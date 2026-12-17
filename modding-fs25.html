@@ -302,6 +302,8 @@
 				<form class="glass reveal" action="https://formspree.io/f/xqpaqoqg" method="POST" data-ajax data-sending="Wysyłanie…" data-ok="Dzięki! Wiadomość dotarła — odezwiemy się wkrótce." data-err="Nie udało się wysłać. Spróbuj ponownie albo napisz na dodo@dodoscompany.com.">
 					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="name"><label for="f-name">Imię lub nazwa firmy</label></div>
 					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">Adres e-mail</label></div>
+					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">Temat (opcjonalnie)</label></div>
+					<input type="hidden" name="_subject" value="">
 					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">Opisz, czego potrzebujesz</label></div>
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 					<button class="btn primary" type="submit">Wyślij wiadomość <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>

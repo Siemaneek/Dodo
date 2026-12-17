@@ -35,8 +35,8 @@ const PAGES = {
 	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
 };
 const UI = {
-	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
-	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
+	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
+	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
@@ -158,6 +158,8 @@ function contact(C, lang) {
 				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(u.fOk)}" data-err="${esc(u.fErr + S.email + '.')}">
 					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="name"><label for="f-name">${u.fName}</label></div>
 					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
+					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">${u.fSubj}</label></div>
+					<input type="hidden" name="_subject" value="">
 					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${u.fMsg}</label></div>
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
@@ -620,18 +622,20 @@ const LAW = {
 function lawPage(C, lang) {
 	const p = PAGES[lang], L = LAW[lang], pl = lang === 'pl', S = C.settings;
 	const icons = ['copyright', 'shield', 'checkC', 'ban', 'mail', 'flag'], cols = ['blue', 'violet', 'green', 'pink', 'orange', 'teal'];
-	const subj = encodeURIComponent(pl ? 'Zgoda na wykorzystanie — Siemanek × Dodos Company' : 'Permission request — Siemanek × Dodos Company');
+	const subjText = pl ? 'Prośba o zgodę na wykorzystanie prac' : 'Permission request to use your work';
+	const msgHint = pl ? 'Co chcę wykorzystać (link):\nGdzie i w jakim celu:\n' : 'What I want to use (link):\nWhere and for what purpose:\n';
+	const toForm = (inner, cls) => `<a${cls ? ` class="${cls}"` : ''} href="#kontakt" data-subject="${esc(subjText)}" data-message="${esc(msgHint)}">${inner}</a>`;
 	const body = `		<section class="page-hero">
 			<div class="wrap center">
 				<span class="eyebrow glass reveal"><i></i>© Siemanek × Dodos Company</span>
 				<h1 data-split>${L.h1}</h1>
 				<p class="lead reveal">${esc(L.lead)}</p>
-				<div class="actions reveal"><a class="btn primary" href="mailto:${esc(S.email)}?subject=${subj}">${esc(L.contact)} ${I.arrow}</a><a class="btn" href="${p.gal}">${pl ? 'Galeria' : 'Gallery'}</a></div>
+				<div class="actions reveal">${toForm(`${esc(L.contact)} ${I.arrow}`, 'btn primary')}<a class="btn" href="${p.gal}">${pl ? 'Galeria' : 'Gallery'}</a></div>
 			</div>
 		</section>
 		<section class="tight">
 			<div class="wrap law">
-${L.sections.map(([t, ps], i) => `				<article class="glass card law-card reveal">${ic(icons[i], cols[i])}<h2>${esc(t)}</h2>${ps.map(x => `<p>${esc(x)}</p>`).join('')}${i === 4 || i === 5 ? `<p><a class="law-mail" href="mailto:${esc(S.email)}?subject=${subj}">${esc(S.email)}</a></p>` : ''}</article>`).join('\n')}
+${L.sections.map(([t, ps], i) => `				<article class="glass card law-card reveal">${ic(icons[i], cols[i])}<h2>${esc(t)}</h2>${ps.map(x => `<p>${esc(x)}</p>`).join('')}${i === 4 ? `<p>${toForm(esc(pl ? 'Wypełnij formularz zgody' : 'Fill in the permission form') + ' ' + I.arrow, 'law-mail')} · <a class="law-mail" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>` : i === 5 ? `<p><a class="law-mail" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>` : ''}</article>`).join('\n')}
 				<p class="form-note center">${esc(L.note)} ${L.updated} ${dateFmt('2026-12-17')}.</p>
 			</div>
 		</section>

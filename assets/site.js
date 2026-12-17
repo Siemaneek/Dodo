@@ -210,6 +210,20 @@
 	document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest(PROT + ', .protected a')) e.preventDefault(); });
 	$$('.protected img').forEach(i => i.setAttribute('draggable', 'false'));
 
+	/* Przyciski z gotowym tematem (np. „Napisz w sprawie zgody”) → formularz kontaktowy na dole z wypełnionym tematem */
+	document.addEventListener('click', e => {
+		const a = e.target.closest('a[data-subject]');
+		if (!a) return;
+		const f = $('#kontakt form'); if (!f) return;
+		e.preventDefault();
+		const subj = $('input[name="subject"]', f), msg = $('textarea[name="message"]', f);
+		if (subj) subj.value = a.dataset.subject;
+		if (msg && a.dataset.message && !msg.value.trim()) msg.value = a.dataset.message;
+		$('#kontakt').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+		history.replaceState(null, '', '#kontakt');
+		setTimeout(() => { const n = $('input[name="name"]', f); (n && !n.value ? n : msg).focus({ preventScroll: true }); }, reduce ? 0 : 650);
+	});
+
 	/* Contact form — sent in the background */
 	$$('form[data-ajax]').forEach(form => {
 		const status = $('.form-status', form);
@@ -218,6 +232,8 @@
 			if ($('.hp input', form).value) return;
 			const btn = $('button[type=submit]', form);
 			btn.disabled = true; status.className = 'form-status'; status.textContent = form.dataset.sending;
+			const sj = $('input[name="subject"]', form), hs = $('input[name="_subject"]', form);
+			if (hs) hs.value = (sj && sj.value.trim()) || 'Wiadomość ze strony dodoscompany.com';
 			try {
 				const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
 				if (!r.ok) throw 0;
