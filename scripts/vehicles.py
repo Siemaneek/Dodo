@@ -1,7 +1,8 @@
 """Pojazdy z modów: czyta pliki modów (.zip) → content/site.json (modding.vehicles) + miniatury sklepu (images/vehicles/<klucz>.webp).
    Strona dostaje z tego content/vehicles.json (generuje admin/engine/build.mjs). Pojazdy i obroty 3D można też edytować w panelu.
    Użycie:  python3 scripts/vehicles.py <folder z zipami>
-   Obrót 3D:  python3 scripts/vehicles.py --spin <klucz pojazdu> <folder galeria_dodos/<nazwa>> (pliki <nazwa>_000.png … _345.png, ułamki _007_5, opcjonalnie <nazwa>.json)
+   Obrót 3D:  python3 scripts/vehicles.py --spin <klucz pojazdu> <folder galeria_dodos/<nazwa>> ["Nazwa konfiguracji"]
+              (pliki <nazwa>_000.png … _345.png, ułamki _007_5, opcjonalnie <nazwa>.json; z nazwą konfiguracji = dodatkowa wersja, np. „Renault Nostalgia”)
 """
 import sys, os, io, re, json, zipfile
 import xml.etree.ElementTree as ET
@@ -46,10 +47,16 @@ def read_mod(path):
             n = tr(c.get('name') or ''); hp = c.get('hp')
             if n and not any(m['name'] == n for m in models): models.append({'name': n, **({'hp': int(float(hp))} if hp else {})})
         key = slug(f'{brand} {name}')
+        # nazwane wersje wyglądu (np. „Renault Nostalgia”, „Warrior”) — podpowiedzi konfiguracji w panelu
+        opts = []
+        for c in v.iter():
+            if re.fullmatch(r'design\d*Configuration', c.tag):
+                n = tr(c.get('name') or '')
+                if n and not n.startswith('$') and n != name and n not in opts: opts.append(n)
         item = {'key': key, 'brand': brand, 'name': name, 'category': sd.findtext('category'),
                 'power': int(float(sd.findtext('specs/power'))) if sd.findtext('specs/power') else None,
                 'maxSpeed': int(float(sd.findtext('specs/maxSpeed'))) if sd.findtext('specs/maxSpeed') else None,
-                'models': models, 'thumb': None, 'spin': None}
+                'models': models, 'thumb': None, 'spin': None, 'options': opts, 'configs': []}
         img = (sd.findtext('image') or '').replace('$moddir$', '').lower().replace('.png', '.dds')
         if img in names:
             im = Image.open(io.BytesIO(z.read(names[img]))).convert('RGBA')
@@ -70,7 +77,9 @@ def import_mods(folder):
         vs = read_mod(p)
         for v in vs:  # zachowaj to, co ustawiono ręcznie (podgląd 3D, poprawione nazwy)
             o = old.get(v['key'])
-            if o: v['spin'] = o.get('spin'); v['name'] = o.get('name', v['name']); v['hidden'] = o.get('hidden', False)
+            if o:
+                v['spin'] = o.get('spin'); v['name'] = o.get('name', v['name']); v['hidden'] = o.get('hidden', False)
+                v['configs'] = o.get('configs', []); v['spinLabel'] = o.get('spinLabel')
         d['mods'][mid] = {'zip': zp, 'vehicles': vs}
         print(mid, zp, '→', ', '.join(f"{v['brand']} {v['name']}" for v in vs))
     save(d)
@@ -91,9 +100,14 @@ def angle_of(fname):
 def angle_name(a):  # 7.5 → "007_5", 15 → "015" (tak jak w nazwach renderów)
     w = int(a); f = round(a - w, 3)
     return f'{w:03d}' + (('_' + str(f)[2:]) if f else '')
-def import_spin(key, folder):
+def import_spin(key, folder, config=None):
     d = load(); veh = next((v for m in d['mods'].values() for v in m['vehicles'] if v['key'] == key), None)
     if not veh: sys.exit(f'Nie ma pojazdu {key}')
+    target = veh
+    if config:  # dodatkowa konfiguracja (np. „Renault Nostalgia”) z własnym obrotem
+        veh.setdefault('configs', [])
+        target = next((c for c in veh['configs'] if c['name'] == config), None)
+        if not target: target = {'key': slug(f'{key} {config}'), 'name': config, 'spin': None}; veh['configs'].append(target)
     meta = {}
     for f in os.listdir(folder):
         if f.lower().endswith('.json'):
@@ -105,15 +119,15 @@ def import_spin(key, folder):
         if a is not None and (a not in files or f.lower().endswith('.png')): files[a] = os.path.join(folder, f)
     if not files: sys.exit('Brak plików *_000.png … *_345.png')
     tag = os.urandom(3).hex()
-    out = f'images/vehicles/spin/{key}-{tag}'; os.makedirs(os.path.join(ROOT, out), exist_ok=True)
+    out = f'images/vehicles/spin/{target.get("key", key)}-{tag}'; os.makedirs(os.path.join(ROOT, out), exist_ok=True)
     size, q = frame_size(len(files))
     for ang, f in sorted(files.items()):
         spin_frame(Image.open(f), size).save(os.path.join(ROOT, out, angle_name(ang) + '.webp'), quality=q, method=5)
     direction = str(meta.get('direction', meta.get('kierunek', ''))).lower()
-    veh['spin'] = {'path': out + '/', 'angles': sorted(files), 'reverse': direction in ('cw', 'clockwise', 'zgodnie', 'prawo', 'right', '-1')}
-    save(d); print(key, 'klatki:', len(files), sorted(files)[:4], '…')
+    target['spin'] = {'path': out + '/', 'angles': sorted(files), 'reverse': direction in ('cw', 'clockwise', 'zgodnie', 'prawo', 'right', '-1')}
+    save(d); print(key, config or '', 'klatki:', len(files), sorted(files)[:4], '…')
 
 if __name__ == '__main__':
-    if len(sys.argv) == 4 and sys.argv[1] == '--spin': import_spin(sys.argv[2], sys.argv[3])
+    if len(sys.argv) in (4, 5) and sys.argv[1] == '--spin': import_spin(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) == 5 else None)
     elif len(sys.argv) == 2: import_mods(sys.argv[1])
     else: print(__doc__)

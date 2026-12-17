@@ -279,3 +279,10 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 .veh-item .tt input:hover, .veh-item .tt input:focus { border-color: var(--line2); background: var(--panel2); }
 .veh-item .acts { flex-wrap: wrap; justify-content: flex-end; }
 .ok-txt { color: var(--ok); }
+
+.veh-group { display: flex; flex-direction: column; gap: 6px; }
+.veh-configs { margin-left: 34px; padding-left: 14px; border-left: 2px solid var(--line2); display: flex; flex-direction: column; gap: 6px; }
+.veh-configs > .row-inline input { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; max-width: 220px; }
+.veh-config .cfg-arrow { color: var(--faint); font-size: 18px; }
+.cfg-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.cfg-chips small { flex-basis: 100%; }

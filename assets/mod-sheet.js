@@ -12,13 +12,13 @@
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
 		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
-		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
+		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
 		dl: 'Download from ModsFire', km: 'View on KingMods', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
 		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
-		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
+		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
 	};
 	const fmtNum = n => Number(n || 0).toLocaleString(PL ? 'pl-PL' : 'en-GB');
 	const fmtDate = d => d ? new Date(d).toLocaleDateString(PL ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -108,13 +108,15 @@
 	const powerText = v => { const hp = (v.models || []).map(m => m.hp).filter(Boolean); if (hp.length) { const lo = Math.min(...hp), hi = Math.max(...hp); return lo === hi ? `${lo} ${L.hp}` : `${lo}–${hi} ${L.hp}`; } return v.power ? `${v.power} ${L.hp}` : ''; };
 	const vName = v => `${v.brands.join(' / ')} ${v.name}`;
 
+	const views = v => [...(v.spin ? [{ name: v.spinLabel || (v.configs?.length ? L.standard : ''), spin: v.spin }] : []), ...(v.configs || [])];
 	function vehicleRow(list) {
 		return h('div', { class: 'veh-sec', role: 'group', 'aria-label': L.vehicles(list.length) },
 			h('div', { class: 'veh-label', text: L.vehicles(list.length) }),
 			h('div', { class: 'veh-row' }, list.map(v => {
-				const src = v.thumb ? ROOT + v.thumb : v.spin ? frameUrl(v.spin, nearest(v.spin.angles, 45)) : null; // miniatura ze sklepu (z pliku moda), klatka 3D tylko gdy jej brak
-				return h('button', { type: 'button', class: 'veh' + (v.spin ? ' has3d' : ''), 'aria-label': vName(v) + (v.spin ? ' — ' + L.open3d : ''), onclick: () => openVehicle(v) },
-					h('span', { class: 'veh-img' }, src ? h('img', { src, alt: '', loading: 'lazy', draggable: 'false' }) : null, v.spin ? h('span', { class: 'b3d', text: '3D' }) : null),
+				const vs = views(v), first = vs[0];
+				const src = v.thumb ? ROOT + v.thumb : first ? frameUrl(first.spin, nearest(first.spin.angles, 45)) : null; // miniatura ze sklepu (z pliku moda), klatka 3D tylko gdy jej brak
+				return h('button', { type: 'button', class: 'veh' + (vs.length ? ' has3d' : ''), 'aria-label': vName(v) + (vs.length ? ' — ' + L.open3d : ''), onclick: () => openVehicle(v) },
+					h('span', { class: 'veh-img' }, src ? h('img', { src, alt: '', loading: 'lazy', draggable: 'false' }) : null, vs.length ? h('span', { class: 'b3d', text: vs.length > 1 ? `3D ×${vs.length}` : '3D' }) : null),
 					h('span', { class: 'veh-brand', text: v.brands.join(' · ') }),
 					h('b', { text: v.name }),
 					powerText(v) ? h('small', { text: powerText(v) }) : null);
@@ -122,7 +124,7 @@
 	}
 
 	// przeglądarka obrotu: klatki co N stopni, przeciąganie z rozpędem, strzałki, jeden obrót na start
-	function spinViewer(spin) {
+	function spinViewer(spin, init = {}) {
 		const angles = [...spin.angles].sort((a, b) => a - b), n = angles.length;
 		const step = n > 1 ? Math.min(...angles.slice(1).map((x, i) => x - angles[i])) : 360;
 		const full = n > 2 && angles[n - 1] + step >= 359.9;
@@ -146,7 +148,8 @@
 		let a = angles[0], shown = null, vel = 0, raf = 0, alive = true, last = 0;
 		// stały, powolny obrót (pełny obrót w ok. 18 s), dopóki użytkownik nie przejmie kontroli
 		const SPEED = 360 / 18000;
-		let spinning = full && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let spinning = init.spinning ?? (full && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+		if (init.angle != null) a = init.angle;
 		const sign = spin.reverse ? -1 : 1;
 		const draw = () => {
 			if (!ready.size) return;
@@ -197,7 +200,8 @@
 		});
 		const btn = h('button', { type: 'button', class: 'btn small spin-auto', text: spinning ? L.stop : L.autoplay, onclick: () => { spinning = !spinning; btn.textContent = spinning ? L.stop : L.autoplay; vel = 0; kick(); } });
 		function takeOver() { if (spinning) { spinning = false; btn.textContent = L.autoplay; } } // przeciągnięcie albo strzałki = koniec samoczynnego obrotu
-		return { el: h('div', { class: 'spin' }, cv, bar, hint, full ? btn : null), stop: () => { alive = false; cancelAnimationFrame(raf); } };
+		if (init.angle != null) hint.classList.add('off');
+		return { el: h('div', { class: 'spin' }, cv, bar, hint, full ? btn : null), stop: () => { alive = false; cancelAnimationFrame(raf); }, state: () => ({ angle: a, spinning }) };
 	}
 
 	let vehLayer = null;
@@ -208,8 +212,18 @@
 	}
 	function openVehicle(v) {
 		closeVehicle();
-		const viewer = v.spin ? spinViewer(v.spin) : null;
-		const big = viewer ? viewer.el : (v.thumb ? h('div', { class: 'spin' }, h('img', { class: 'veh-big', src: ROOT + v.thumb, alt: vName(v), draggable: 'false' })) : null);
+		const vs = views(v);
+		let viewer = vs.length ? spinViewer(vs[0].spin) : null;
+		const stage = h('div', { class: 'veh-stage' }, viewer ? viewer.el : (v.thumb ? h('div', { class: 'spin' }, h('img', { class: 'veh-big', src: ROOT + v.thumb, alt: vName(v), draggable: 'false' })) : null));
+		// kilka konfiguracji (np. CLAAS / Renault Nostalgia): przełącznik nad obrotem, kąt i obracanie zostają
+		const tabs = vs.length > 1 ? h('div', { class: 'veh-tabs', role: 'tablist' }, vs.map((x, i) => h('button', { type: 'button', role: 'tab', 'aria-selected': i === 0 ? 'true' : 'false', text: x.name, onclick: e => {
+			if (e.currentTarget.getAttribute('aria-selected') === 'true') return;
+			const st = viewer.state(); viewer.stop();
+			viewer = spinViewer(x.spin, st); vehLayer.viewer = viewer;
+			stage.querySelector('.spin').replaceWith(viewer.el);
+			tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b === e.currentTarget ? 'true' : 'false'));
+		} }))) : null;
+		const big = h('div', { class: 'veh-left' }, tabs, stage);
 		const el = h('div', { class: 'veh-layer', role: 'dialog', 'aria-modal': 'true', 'aria-label': vName(v) },
 			h('button', { class: 'sheet-close', 'aria-label': L.back, onclick: closeVehicle }, '×'),
 			h('div', { class: 'veh-view' },
@@ -223,7 +237,7 @@
 					v.models?.length > 1 ? h('div', {}, h('small', { class: 'muted', text: L.models }), h('ul', { class: 'veh-models' }, v.models.map(m => h('li', {}, h('span', { text: m.name }), m.hp ? h('b', { text: `${m.hp} ${L.hp}` }) : null)))) : null,
 					h('button', { type: 'button', class: 'btn', onclick: closeVehicle, text: L.back }))));
 		sheet.querySelector('.sheet-panel').append(el);
-		vehLayer = { el, viewer, from: document.activeElement };
+		vehLayer = { el, get viewer() { return viewer; }, set viewer(x) { viewer = x; }, from: document.activeElement };
 		(el.querySelector('.spin-canvas') || el.querySelector('.sheet-close')).focus({ preventScroll: true });
 	}
 

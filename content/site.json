@@ -1227,7 +1227,23 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1234.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Long mud flaps",
+       "Without mud flaps",
+       "Plastic",
+       "None",
+       "Original",
+       "Modified",
+       "Newer (Hella)",
+       "Older",
+       "Frame with Hella lights",
+       "I",
+       "II"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1434",
@@ -1247,7 +1263,23 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1434.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Long mud flaps",
+       "Without mud flaps",
+       "Plastic",
+       "None",
+       "Original",
+       "Modified",
+       "Newer (Hella)",
+       "Older",
+       "Frame with Hella lights",
+       "I",
+       "II"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1634",
@@ -1295,7 +1327,23 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1634.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Long mud flaps",
+       "Without mud flaps",
+       "Plastic",
+       "None",
+       "Original",
+       "Modified",
+       "Newer (Hella)",
+       "Older",
+       "Frame with Hella lights",
+       "I",
+       "II"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1734",
@@ -1323,7 +1371,23 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1734.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Long mud flaps",
+       "Without mud flaps",
+       "Plastic",
+       "None",
+       "Original",
+       "Modified",
+       "Newer (Hella)",
+       "Older",
+       "Frame with Hella lights",
+       "I",
+       "II"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -1348,7 +1412,33 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1201.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Wide",
+       "Extended",
+       "Extended 2",
+       "High",
+       "Short",
+       "Long",
+       "Long 2",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12",
+       "In the hood",
+       "From the side"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1204",
@@ -1368,7 +1458,34 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1204.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Wide",
+       "Extended",
+       "Extended 2",
+       "High",
+       "Plastic",
+       "Short",
+       "Long",
+       "Long 2",
+       "In the hood",
+       "From the side",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1212",
@@ -1388,7 +1505,33 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1212.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Wide",
+       "Extended",
+       "Extended 2",
+       "High",
+       "Short",
+       "Long",
+       "Long 2",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12",
+       "In the hood",
+       "From the side"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1214",
@@ -1408,7 +1551,34 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1214.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Wide",
+       "Extended",
+       "Extended 2",
+       "High",
+       "Plastic",
+       "Short",
+       "Long",
+       "Long 2",
+       "In the hood",
+       "From the side",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1604",
@@ -1428,7 +1598,32 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1604.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Wide",
+       "Extended",
+       "Extended 2",
+       "High",
+       "Plastic",
+       "Short",
+       "Long",
+       "Long 2",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1222",
@@ -1448,7 +1643,31 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1222.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Wide",
+       "Extended",
+       "Extended 2",
+       "High",
+       "Short",
+       "Long",
+       "Long 2",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1224",
@@ -1468,7 +1687,32 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1224.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Wide",
+       "Extended",
+       "Extended 2",
+       "High",
+       "Plastic",
+       "Short",
+       "Long",
+       "Long 2",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "ursus-1614",
@@ -1613,7 +1857,32 @@
         357
        ],
        "reverse": false
-      }
+      },
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Wide",
+       "Extended",
+       "Extended 2",
+       "High",
+       "Plastic",
+       "Short",
+       "Long",
+       "Long 2",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -1638,7 +1907,14 @@
        }
       ],
       "thumb": "images/vehicles/ursus-c-3120.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Modern",
+       "Classic"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -1671,7 +1947,17 @@
        }
       ],
       "thumb": "images/vehicles/deutz-fahr-agrotron-6.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Folded",
+       "Unfolded",
+       "Light (beige)",
+       "Dark (anthracite)",
+       "Deutz-Fahr Agrotron 6"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "lamborghini-spark",
@@ -1699,7 +1985,17 @@
        }
       ],
       "thumb": "images/vehicles/lamborghini-spark.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Folded",
+       "Unfolded",
+       "Light (beige)",
+       "Dark (anthracite)",
+       "Lamborghini Spark"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "same-fortis",
@@ -1727,7 +2023,17 @@
        }
       ],
       "thumb": "images/vehicles/same-fortis.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Folded",
+       "Unfolded",
+       "Light (beige)",
+       "Dark (anthracite)",
+       "SAME Fortis"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "hurlimann-xl-t4i",
@@ -1755,7 +2061,17 @@
        }
       ],
       "thumb": "images/vehicles/hurlimann-xl-t4i.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Folded",
+       "Unfolded",
+       "Light (beige)",
+       "Dark (anthracite)",
+       "Hürlimann XL T4i"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -1771,7 +2087,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/deutz-fahr-pac-750.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "same-pac-750",
@@ -1782,7 +2102,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/same-pac-750.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "lamborghini-pac-750",
@@ -1793,7 +2117,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/lamborghini-pac-750.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "deutz-fahr-pac-1000",
@@ -1804,7 +2132,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/deutz-fahr-pac-1000.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "same-pac-1000",
@@ -1815,7 +2147,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/same-pac-1000.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "lamborghini-pac-1000",
@@ -1826,7 +2162,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/lamborghini-pac-1000.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "deutz-fahr-pac-1500",
@@ -1837,7 +2177,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/deutz-fahr-pac-1500.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "same-pac-1500",
@@ -1848,7 +2192,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/same-pac-1500.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "lamborghini-pac-1500",
@@ -1859,7 +2207,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/lamborghini-pac-1500.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "deutz-fahr-b2500",
@@ -1870,7 +2222,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/deutz-fahr-b2500.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "same-b2500",
@@ -1881,7 +2237,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/same-b2500.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "lamborghini-b2500",
@@ -1892,7 +2252,11 @@
       "maxSpeed": null,
       "models": [],
       "thumb": "images/vehicles/lamborghini-b2500.webp",
-      "spin": null
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -1925,7 +2289,17 @@
        }
       ],
       "thumb": "images/vehicles/deutz-fahr-deutz-fahr-agrotron-series.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Rounded",
+       "Shaped",
+       "Folded",
+       "Unfolded",
+       "Deutz-Fahr Agrotron"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "same-iron",
@@ -1945,7 +2319,17 @@
        }
       ],
       "thumb": "images/vehicles/same-iron.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Rounded",
+       "Shaped",
+       "Folded",
+       "Unfolded",
+       "SAME Iron"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "lamborghini-r6",
@@ -1965,7 +2349,17 @@
        }
       ],
       "thumb": "images/vehicles/lamborghini-r6.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Rounded",
+       "Shaped",
+       "Folded",
+       "Unfolded",
+       "Lamborghini R6"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "hurlimann-xl",
@@ -1985,7 +2379,17 @@
        }
       ],
       "thumb": "images/vehicles/hurlimann-xl.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Rounded",
+       "Shaped",
+       "Folded",
+       "Unfolded",
+       "Hürlimann XL"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -2010,7 +2414,21 @@
        }
       ],
       "thumb": "images/vehicles/claas-xerion-4500-5000.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Trac",
+       "Trac VC",
+       "Cebis",
+       "S3",
+       "S10",
+       "Standard",
+       "Design Line",
+       "Night Edition",
+       "Renault Nostalgia"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -2035,7 +2453,19 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1674-forte.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Left",
+       "Right",
+       "Both",
+       "Mechanical suspension",
+       "Air suspension",
+       "Chrome (Ursus 1954 type)",
+       "Black"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -2064,7 +2494,15 @@
        }
       ],
       "thumb": "images/vehicles/claas-xerion-terra-trac-prototype.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Claas",
+       "Night Edition",
+       "Renault Nostalgia"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    },
@@ -2093,7 +2531,22 @@
        }
       ],
       "thumb": "images/vehicles/deutz-fahr-7-ttv.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Deutz-Fahr 7 TTV",
+       "Warrior",
+       "Left",
+       "Right",
+       "Left and right",
+       "Folded",
+       "Folded backward",
+       "Unfolded",
+       "Light (beige)",
+       "Dark (anthracite)"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "lamborghini-r6-vrt",
@@ -2117,7 +2570,21 @@
        }
       ],
       "thumb": "images/vehicles/lamborghini-r6-vrt.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Lamborghini R6 VRT",
+       "Left",
+       "Right",
+       "Left and right",
+       "Folded",
+       "Folded backward",
+       "Unfolded",
+       "Light (beige)",
+       "Dark (anthracite)"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "lamborghini-mach-vrt",
@@ -2141,7 +2608,21 @@
        }
       ],
       "thumb": "images/vehicles/lamborghini-mach-vrt.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "Lamborghini Mach VRT",
+       "Left",
+       "Right",
+       "Left and right",
+       "Folded",
+       "Folded backward",
+       "Unfolded",
+       "Light (beige)",
+       "Dark (anthracite)"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      },
      {
       "key": "same-audax",
@@ -2161,7 +2642,21 @@
        }
       ],
       "thumb": "images/vehicles/same-audax.webp",
-      "spin": null
+      "spin": null,
+      "options": [
+       "SAME Audax",
+       "Left",
+       "Right",
+       "Left and right",
+       "Folded",
+       "Folded backward",
+       "Unfolded",
+       "Grey (SAME)",
+       "Dark (anthracite)"
+      ],
+      "configs": [],
+      "hidden": false,
+      "spinLabel": null
      }
     ]
    }

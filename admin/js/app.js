@@ -385,7 +385,7 @@ function vehiclesView(c, sec) {
 		const files = h('input', { type: 'file', multiple: true, hidden: true, accept: '.png,.webp,.json', onchange: e => { importSpin(v, [...e.target.files]); e.target.value = ''; } });
 		const hp = (v.models || []).map(x => x.hp).filter(Boolean);
 		const src = vehSrc(v);
-		return h('div', { class: 'item veh-item' + (v.hidden ? ' hidden-item' : ''), 'data-key': v.key },
+		const row = h('div', { class: 'item veh-item' + (v.hidden ? ' hidden-item' : ''), 'data-key': v.key },
 			h('span'),
 			h('div', { class: 'th' }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', { text: 'brak' })),
 			h('div', { class: 'tt' }, h('div', { class: 'row-inline' }, h('span', { class: 'muted', text: v.brand }), name),
@@ -399,9 +399,52 @@ function vehiclesView(c, sec) {
 				v.spin ? h('button', { class: 'btn ghost small', title: 'Jeśli przeciąganie obraca w złą stronę', onclick: () => { v.spin.reverse = !v.spin.reverse; saveDraft(); toast(v.spin.reverse ? 'Kierunek obrotu odwrócony.' : 'Kierunek obrotu przywrócony.'); } }, '⇄ kierunek') : null,
 				v.spin ? icoBtn('trash', 'Usuń obrót 3D', async () => { if (await confirmBox('Usunąć obrót 3D?', `${v.brand} ${v.name} wróci do zwykłej miniatury.`, { ok: 'Usuń', danger: true })) { v.spin = null; saveDraft(); draw(); } }) : null,
 				h('button', { class: 'btn ghost small', onclick: () => { v.hidden = !v.hidden; saveDraft(); draw(); } }, v.hidden ? 'Pokaż' : 'Ukryj'),
+				h('button', { class: 'btn ghost small', title: 'Inna wersja wyglądu z własnym obrotem 3D, np. Renault Nostalgia', onclick: () => addConfig(v) }, svgEl('plus'), 'Konfiguracja'),
+				folder, files));
+		const cfgs = v.configs || [];
+		if (!cfgs.length) return row;
+		const base = h('input', { type: 'text', value: v.spinLabel || '', placeholder: 'Standard', 'aria-label': 'Nazwa podstawowej wersji', onchange: e => { v.spinLabel = e.target.value.trim() || null; saveDraft(); } });
+		return h('div', { class: 'veh-group' }, row,
+			h('div', { class: 'veh-configs' },
+				h('div', { class: 'row-inline' }, h('small', { class: 'muted', text: 'Nazwa podstawowej wersji na stronie:' }), base),
+				cfgs.map((c, i) => configRow(v, c, i))));
+	}
+	function configRow(v, c, i) {
+		const name = h('input', { type: 'text', value: c.name, 'aria-label': 'Nazwa konfiguracji', onchange: e => { c.name = e.target.value.trim() || c.name; saveDraft(); } });
+		const folder = h('input', { type: 'file', multiple: true, hidden: true, webkitdirectory: true, onchange: e => { importSpin(c, [...e.target.files]); e.target.value = ''; } });
+		const files = h('input', { type: 'file', multiple: true, hidden: true, accept: '.png,.webp,.json', onchange: e => { importSpin(c, [...e.target.files]); e.target.value = ''; } });
+		const src = c.spin?.angles?.length ? (S.uploads.get(c.spin.path)?.preview || '../' + c.spin.path + angleName(nearestAngle(c.spin.angles, 45)) + '.webp') : '';
+		return h('div', { class: 'item veh-item veh-config', 'data-key': c.key },
+			h('span', { class: 'cfg-arrow', text: '↳' }),
+			h('div', { class: 'th' }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', { text: 'brak 3D' })),
+			h('div', { class: 'tt' }, name, h('div', { class: 'meta' }, c.spin ? h('span', { class: 'ok-txt', text: `✓ 3D: ${c.spin.angles.length} klatek` }) : h('span', { text: 'bez 3D — nie pokaże się na stronie, dopóki nie wgrasz obrotu' }))),
+			h('div', { class: 'acts' },
+				h('button', { class: 'btn small primary', onclick: () => folder.click() }, svgEl('upload'), c.spin ? 'Zmień obrót 3D' : 'Wgraj obrót 3D'),
+				h('button', { class: 'btn ghost small', onclick: () => files.click() }, 'pliki…'),
+				c.spin ? h('button', { class: 'btn ghost small', onclick: () => { c.spin.reverse = !c.spin.reverse; saveDraft(); toast(c.spin.reverse ? 'Kierunek obrotu odwrócony.' : 'Kierunek obrotu przywrócony.'); } }, '⇄ kierunek') : null,
+				icoBtn('trash', 'Usuń konfigurację', async () => { if (await confirmBox(`Usunąć konfigurację „${c.name}”?`, 'Zniknie z podglądu 3D na stronie po opublikowaniu.', { ok: 'Usuń', danger: true })) { v.configs.splice(i, 1); saveDraft(); draw(); } }),
 				folder, files));
 	}
-	async function importSpin(v, list) {
+	// nowa konfiguracja: podpowiedzi z pliku moda (np. „Renault Nostalgia”), ale dodawana tylko świadomie
+	async function addConfig(v) {
+		const listId = 'cfg-opts-' + v.key;
+		const used = new Set((v.configs || []).map(c => c.name));
+		const opts = (v.options || []).filter(o => !used.has(o));
+		const inp = h('input', { type: 'text', list: listId, placeholder: 'np. Renault Nostalgia', autofocus: true });
+		const ok = await new Promise(res => { let done = false; const mm = openModal([
+			h('h2', { text: `Nowa konfiguracja: ${v.brand} ${v.name}` }),
+			h('p', { text: 'Dodaj tylko wersję, która wyraźnie zmienia wygląd i ma własne rendery obrotu (np. inna marka, malowanie, kabina). Na stronie pokaże się dopiero po wgraniu obrotu 3D i opublikowaniu.' }),
+			h('div', { class: 'field' }, h('label', { text: 'Nazwa konfiguracji' }), inp, h('datalist', { id: listId }, opts.map(o => h('option', { value: o })))),
+			opts.length ? h('div', { class: 'cfg-chips' }, h('small', { class: 'muted', text: 'Podpowiedzi z pliku moda (kliknij, żeby wybrać):' }), opts.slice(0, 24).map(o => h('button', { type: 'button', class: 'btn ghost small', onclick: () => { inp.value = o; inp.focus(); } }, o))) : null,
+			h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => { done = true; mm.close(); res(false); } }, 'Anuluj'), h('button', { class: 'btn primary', onclick: () => { if (!inp.value.trim()) { inp.focus(); return; } done = true; mm.close(); res(true); } }, 'Dodaj konfigurację'))], { onClose: () => { if (!done) res(false); } }); });
+		if (!ok) return;
+		const name = inp.value.trim();
+		(v.configs ||= []).push({ key: vslug(`${v.key} ${name}`), name, spin: null });
+		saveDraft(); draw();
+		toast(`Dodano konfigurację „${name}”. Teraz wgraj do niej obrót 3D.`, 'ok');
+	}
+
+	async function importSpin(v, list) { // v = pojazd albo jego konfiguracja (ma własny klucz i własny obrót)
 		const json = list.find(f => /\.json$/i.test(f.name));
 		let meta = {}; if (json) { try { meta = JSON.parse(await json.text()); } catch (_) { /* bez pliku opisu */ } }
 		const byAngle = new Map();
@@ -449,7 +492,7 @@ function vehiclesView(c, sec) {
 			h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => { done = true; mm.close(); res(false); } }, 'Anuluj'), h('button', { class: 'btn primary', onclick: () => { done = true; mm.close(); res(true); } }, 'Dodaj'))], { onClose: () => { if (!done) res(false); } }); });
 		if (!ok) return;
 		const old = Object.fromEntries((all()[sel.value]?.vehicles || []).map(v => [v.key, v]));
-		for (const v of parsed.vehicles) { const o = old[v.key]; if (o) { v.spin = o.spin; v.thumb = o.thumb; v.name = o.name; v.hidden = o.hidden; } }
+		for (const v of parsed.vehicles) { const o = old[v.key]; if (o) { v.spin = o.spin; v.thumb = o.thumb; v.name = o.name; v.hidden = o.hidden; v.configs = o.configs || []; v.spinLabel = o.spinLabel; } }
 		all()[sel.value] = { zip: parsed.zip || all()[sel.value]?.zip || '', vehicles: parsed.vehicles };
 		saveDraft(); draw(); toast('Dodano pojazdy. Miniatury pojawią się po wgraniu obrotu 3D.', 'ok');
 	}
@@ -499,7 +542,9 @@ async function readModVehicles(list) {
 		const name = tr(q(':scope > name'));
 		const models = [];
 		root.querySelectorAll('motorized > motorConfigurations > motorConfiguration').forEach(c => { const nm = tr(c.getAttribute('name') || ''); const hp = c.getAttribute('hp'); if (nm && !models.some(x => x.name === nm)) models.push({ name: nm, ...(hp ? { hp: Math.round(+hp) } : {}) }); });
-		vehicles.push({ key: vslug(`${brand} ${name}`), brand, name, category: q(':scope > category'), power: +q('specs > power') || null, maxSpeed: +q('specs > maxSpeed') || null, models, thumb: null, spin: null });
+		const options = [];
+		root.querySelectorAll('*').forEach(el => { if (/^design\d*Configuration$/.test(el.nodeName)) { const nm = tr(el.getAttribute('name') || ''); if (nm && !nm.startsWith('$') && nm !== name && !options.includes(nm)) options.push(nm); } });
+		vehicles.push({ key: vslug(`${brand} ${name}`), brand, name, category: q(':scope > category'), power: +q('specs > power') || null, maxSpeed: +q('specs > maxSpeed') || null, models, thumb: null, spin: null, options, configs: [] });
 	}
 	return { zip: zipName, vehicles };
 }

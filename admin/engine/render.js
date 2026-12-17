@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261217-pp';
+export const ASSET_V = '20261217-cfg';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -702,12 +702,15 @@ export function vehiclesData(C) {
 		const groups = [];
 		for (const v of m.vehicles || []) {
 			if (v.hidden) continue;
-			const g = !v.spin && groups.find(x => x.name === v.name && x.category === v.category && !x.spin);
+			const configs = (v.configs || []).filter(c => c.spin && c.spin.angles?.length).map(c => ({ name: c.name, spin: c.spin }));
+			const g = !v.spin && !configs.length && groups.find(x => x.name === v.name && x.category === v.category && !x.spin && !x.configs.length);
 			if (g) { if (!g.brands.includes(v.brand)) g.brands.push(v.brand); continue; }
 			groups.push({ key: v.key, brands: [v.brand], name: v.name, category: v.category, power: v.power ?? null, maxSpeed: v.maxSpeed ?? null,
-				models: v.models || [], thumb: v.thumb || null, spin: v.spin && v.spin.angles?.length ? v.spin : null });
+				models: v.models || [], thumb: v.thumb || null, spin: v.spin && v.spin.angles?.length ? v.spin : null,
+				spinLabel: v.spinLabel || null, configs });
 		}
-		groups.sort((a, b) => (b.spin ? 1 : 0) - (a.spin ? 1 : 0)); // pojazdy z podglądem 3D na początku listy
+		const has3d = x => !!(x.spin || x.configs.length);
+		groups.sort((a, b) => has3d(b) - has3d(a)); // pojazdy z podglądem 3D na początku listy
 		if (groups.length) out[id] = groups;
 	}
 	return out;
