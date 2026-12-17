@@ -126,7 +126,19 @@
 		const angles = [...spin.angles].sort((a, b) => a - b), n = angles.length;
 		const step = n > 1 ? Math.min(...angles.slice(1).map((x, i) => x - angles[i])) : 360;
 		const full = n > 2 && angles[n - 1] + step >= 359.9;
-		const imgs = new Map(); let loaded = 0;
+		const imgs = new Map(), ready = new Set(); let loaded = 0;
+		// Kolejność ładowania od ogółu do szczegółu: co 45°, 15°, 5°, potem reszta. Obrót działa od pierwszych klatek,
+		// a gęstsze dochodzą w tle (przy 360 klatkach co 1° nie czeka się na wszystkie). Przy oszczędzaniu danych: co 5°.
+		const conn = navigator.connection || {};
+		const lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+		const passes = [45, 15, 5, 0], order = [], seen = new Set();
+		for (const st of passes) {
+			if (lite && st === 0) break;
+			const want = st ? Array.from({ length: Math.ceil(360 / st) }, (_, i) => i * st).filter(x => x <= angles[n - 1] + st / 2) : angles;
+			for (const t of want) { const k = st ? nearest(angles, t) : t; if (!seen.has(k)) { seen.add(k); order.push(k); } }
+		}
+		const total = order.length;
+		const coarse = Math.min(total, order.filter((_, i) => i < Math.ceil(360 / 15)).length);
 		const cv = h('canvas', { class: 'spin-canvas', tabindex: '0', role: 'img', 'aria-label': L.drag });
 		const bar = h('div', { class: 'spin-load' }, h('i'));
 		const hint = h('div', { class: 'spin-hint', text: L.drag });
@@ -134,9 +146,10 @@
 		let a = angles[0], shown = null, vel = 0, raf = 0, auto = 0, alive = true;
 		const sign = spin.reverse ? -1 : 1;
 		const draw = () => {
-			const k = full ? nearest(angles, ((a % 360) + 360) % 360) : nearest(angles, Math.min(angles[n - 1], Math.max(angles[0], a)));
-			const im = imgs.get(k);
-			if (!im || !im.complete || !im.naturalWidth || k === shown) return;
+			if (!ready.size) return;
+			const t = full ? ((a % 360) + 360) % 360 : Math.min(angles[n - 1], Math.max(angles[0], a));
+			const k = nearest([...ready], t), im = imgs.get(k);
+			if (!im || k === shown) return;
 			if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
 			ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0); shown = k;
 		};
@@ -149,16 +162,20 @@
 			if (auto || Math.abs(vel) > .05) raf = requestAnimationFrame(loop);
 		};
 		const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-		// kolejność wczytywania: najpierw co 90°, potem reszta — obrót od razu działa „z grubsza”
-		const order = [...angles].sort((x, y) => ((x % 90) === 0 ? 0 : 1) - ((y % 90) === 0 ? 0 : 1));
-		order.forEach(k => {
-			const im = new Image(); im.decoding = 'async'; im.src = frameUrl(spin, k); imgs.set(k, im);
-			im.onload = im.onerror = () => {
-				loaded++; bar.firstChild.style.width = (loaded / n * 100) + '%'; bar.setAttribute('aria-label', L.loading3d(loaded, n));
-				if (loaded === n) { bar.classList.add('done'); if (full && !matchMedia('(prefers-reduced-motion: reduce)').matches) { auto = performance.now(); } }
-				shown = null; kick();
-			};
-		});
+		let qi = 0;
+		const loadNext = () => {
+			if (!alive || qi >= total) return;
+			const k = order[qi++], im = new Image(); im.decoding = 'async'; im.src = frameUrl(spin, k); imgs.set(k, im);
+			im.onload = () => { ready.add(k); done(); };
+			im.onerror = () => done();
+			function done() {
+				loaded++; bar.firstChild.style.width = (loaded / total * 100) + '%'; bar.setAttribute('aria-label', L.loading3d(loaded, total));
+				if (loaded === coarse && full && !matchMedia('(prefers-reduced-motion: reduce)').matches) auto = performance.now(); // obrót na start po klatkach co 15°
+				if (loaded === total) bar.classList.add('done');
+				shown = null; kick(); loadNext();
+			}
+		};
+		for (let i = 0; i < 6; i++) loadNext(); // 6 pobrań naraz
 		let drag = null;
 		cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); drag = { x: e.clientX, t: performance.now(), a }; auto = 0; vel = 0; hint.classList.add('off'); cv.classList.add('grab'); });
 		cv.addEventListener('pointermove', e => {

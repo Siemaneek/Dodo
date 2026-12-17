@@ -69,13 +69,18 @@ export class GitHub {
 		const head = await this.headSha();
 		if (expectHead && head !== expectHead) throw new GitHubError('Ktoś inny opublikował zmiany w międzyczasie.', 409, 'stale');
 		const headCommit = await this.req(`${base}/git/commits/${head}`);
-		const tree = [];
-		let i = 0;
-		for (const f of files) {
-			onProgress(`Wysyłanie plików… (${++i}/${files.length})`);
-			const blob = await this.req(`${base}/git/blobs`, { method: 'POST', body: JSON.stringify(f.base64 != null ? { content: f.base64, encoding: 'base64' } : { content: b64encode(f.text), encoding: 'base64' }) });
-			tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
-		}
+		// pliki wysyłane po kilka naraz (np. 360 klatek obrotu 3D nie czeka jedna za drugą)
+		const tree = new Array(files.length);
+		let next = 0, done = 0;
+		const worker = async () => {
+			while (next < files.length) {
+				const k = next++, f = files[k];
+				const blob = await this.req(`${base}/git/blobs`, { method: 'POST', body: JSON.stringify(f.base64 != null ? { content: f.base64, encoding: 'base64' } : { content: b64encode(f.text), encoding: 'base64' }) });
+				tree[k] = { path: f.path, mode: '100644', type: 'blob', sha: blob.sha };
+				onProgress(`Wysyłanie plików… (${++done}/${files.length})`);
+			}
+		};
+		await Promise.all(Array.from({ length: Math.min(6, files.length) }, worker));
 		onProgress('Zapisywanie zmian…');
 		const newTree = await this.req(`${base}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: headCommit.tree.sha, tree }) });
 		const commit = await this.req(`${base}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });

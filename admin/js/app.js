@@ -409,18 +409,20 @@ function vehiclesView(c, sec) {
 		if (angles.length < 4) { toast('Nie znaleziono klatek obrotu. Pliki muszą się kończyć na _000.png, _015.png … (np. ursus-1614_000.png).', 'err'); return; }
 		if (meta && (meta.frames || meta.klatki) && +(meta.frames || meta.klatki) !== angles.length) toast(`Uwaga: w pliku .json jest ${meta.frames || meta.klatki} klatek, a w folderze ${angles.length}.`, 'warn');
 		const path = `images/vehicles/spin/${v.key}-${Math.random().toString(36).slice(2, 7)}/`;
+		// im więcej klatek, tym mniejsze (360 klatek po 1° waży wtedy ok. 15 MB zamiast ~40 MB)
+		const [size, q] = angles.length <= 48 ? [1200, .84] : angles.length <= 120 ? [1000, .8] : [800, .78];
 		const out = []; let preview = '';
 		const m = openModal([h('h2', { text: 'Przygotowywanie obrotu 3D' }), h('p', { class: 'wm-progress', text: `0 / ${angles.length}` })]);
 		try {
 			const { logo } = await wmAssets();
 			for (const [i, a] of angles.entries()) {
 				const bm = await createImageBitmap(byAngle.get(a));
-				const k = Math.min(1, 1200 / Math.max(bm.width, bm.height));
+				const k = Math.min(1, size / Math.max(bm.width, bm.height));
 				const cv = document.createElement('canvas'); cv.width = Math.round(bm.width * k); cv.height = Math.round(bm.height * k);
 				const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bm, 0, 0, cv.width, cv.height); bm.close && bm.close();
 				const lw = Math.round(cv.width * .15), lh = Math.round(logo.height * lw / logo.width), mg = Math.round(cv.width * .02);
 				ctx.globalAlpha = .85; ctx.drawImage(logo, cv.width - lw - mg, cv.height - lh - mg, lw, lh); ctx.globalAlpha = 1;
-				const blob = await new Promise(r => cv.toBlob(r, 'image/webp', .84));
+				const blob = await new Promise(r => cv.toBlob(r, 'image/webp', q));
 				const buf = new Uint8Array(await blob.arrayBuffer()); let bin = ''; for (let j = 0; j < buf.length; j += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(j, j + 0x8000));
 				out.push({ path: path + angleName(a) + '.webp', base64: btoa(bin) });
 				if (a === nearestAngle(angles, 45)) preview = cv.toDataURL('image/webp', .8);

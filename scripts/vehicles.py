@@ -77,6 +77,8 @@ def import_mods(folder):
 
 # ---------- podgląd 3D: klatki obrotu (przezroczyste PNG) → WebP z małym logo ----------
 LOGO = Image.open(os.path.join(ROOT, 'images/brand/siemanek-logo.png')).convert('RGBA')
+def frame_size(n):  # im więcej klatek, tym mniejsze (tak jak w panelu)
+    return (1200, 84) if n <= 48 else (1000, 80) if n <= 120 else (800, 78)
 def spin_frame(im, size=1200):
     im = im.convert('RGBA'); im.thumbnail((size, size), Image.LANCZOS)
     W, H = im.size; lw = round(W * .15); lh = round(LOGO.height * lw / LOGO.width); lg = LOGO.resize((lw, lh), Image.LANCZOS)
@@ -104,8 +106,9 @@ def import_spin(key, folder):
     if not files: sys.exit('Brak plików *_000.png … *_345.png')
     tag = os.urandom(3).hex()
     out = f'images/vehicles/spin/{key}-{tag}'; os.makedirs(os.path.join(ROOT, out), exist_ok=True)
+    size, q = frame_size(len(files))
     for ang, f in sorted(files.items()):
-        spin_frame(Image.open(f)).save(os.path.join(ROOT, out, angle_name(ang) + '.webp'), quality=84, method=5)
+        spin_frame(Image.open(f), size).save(os.path.join(ROOT, out, angle_name(ang) + '.webp'), quality=q, method=5)
     direction = str(meta.get('direction', meta.get('kierunek', ''))).lower()
     veh['spin'] = {'path': out + '/', 'angles': sorted(files), 'reverse': direction in ('cw', 'clockwise', 'zgodnie', 'prawo', 'right', '-1')}
     save(d); print(key, 'klatki:', len(files), sorted(files)[:4], '…')
