@@ -11,12 +11,14 @@
 		dl: 'Pobierz z ModsFire', km: 'Strona na KingMods', desc: 'Opis', more: 'Pokaż więcej', less: 'Pokaż mniej', changes: 'Historia zmian',
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
-		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
+		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
+		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
 		dl: 'Download from ModsFire', km: 'View on KingMods', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
-		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
+		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
+		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
 	};
 	const fmtNum = n => Number(n || 0).toLocaleString(PL ? 'pl-PL' : 'en-GB');
 	const fmtDate = d => d ? new Date(d).toLocaleDateString(PL ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -97,6 +99,113 @@
 		return { el: h('div', { class: 'sheet-gallery' }, stage, images.length > 1 ? thumbs : null), go: d => images.length > 1 && go(i + d) };
 	}
 
+	/* ---------- pojazdy w modzie + podgląd 3D (obrót z klatek renderu) ---------- */
+	let VEH = null;
+	const loadVehicles = () => VEH ||= fetch(`${ROOT}content/vehicles.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+	const angleName = a => { const w = Math.floor(a), f = Math.round((a - w) * 1000) / 1000; return String(w).padStart(3, '0') + (f ? '_' + String(f).slice(2) : ''); };
+	const frameUrl = (spin, a) => `${ROOT}${spin.path}${angleName(a)}.webp`;
+	const nearest = (angles, a) => angles.reduce((b, x) => Math.abs(((x - a + 540) % 360) - 180) < Math.abs(((b - a + 540) % 360) - 180) ? x : b, angles[0]);
+	const powerText = v => { const hp = (v.models || []).map(m => m.hp).filter(Boolean); if (hp.length) { const lo = Math.min(...hp), hi = Math.max(...hp); return lo === hi ? `${lo} ${L.hp}` : `${lo}–${hi} ${L.hp}`; } return v.power ? `${v.power} ${L.hp}` : ''; };
+	const vName = v => `${v.brands.join(' / ')} ${v.name}`;
+
+	function vehicleRow(list) {
+		return h('section', { class: 'veh-sec', 'aria-label': L.vehicles(list.length) },
+			h('div', { class: 'veh-label', text: L.vehicles(list.length) }),
+			h('div', { class: 'veh-row' }, list.map(v => {
+				const src = v.spin ? frameUrl(v.spin, nearest(v.spin.angles, 45)) : v.thumb ? ROOT + v.thumb : null;
+				return h('button', { type: 'button', class: 'veh' + (v.spin ? ' has3d' : ''), 'aria-label': vName(v) + (v.spin ? ' — ' + L.open3d : ''), onclick: () => openVehicle(v) },
+					h('span', { class: 'veh-img' }, src ? h('img', { src, alt: '', loading: 'lazy', draggable: 'false' }) : null, v.spin ? h('span', { class: 'b3d', text: '3D' }) : null),
+					h('span', { class: 'veh-brand', text: v.brands.join(' · ') }),
+					h('b', { text: v.name }),
+					powerText(v) ? h('small', { text: powerText(v) }) : null);
+			})));
+	}
+
+	// przeglądarka obrotu: klatki co N stopni, przeciąganie z rozpędem, strzałki, jeden obrót na start
+	function spinViewer(spin) {
+		const angles = [...spin.angles].sort((a, b) => a - b), n = angles.length;
+		const step = n > 1 ? Math.min(...angles.slice(1).map((x, i) => x - angles[i])) : 360;
+		const full = n > 2 && angles[n - 1] + step >= 359.9;
+		const imgs = new Map(); let loaded = 0;
+		const cv = h('canvas', { class: 'spin-canvas', tabindex: '0', role: 'img', 'aria-label': L.drag });
+		const bar = h('div', { class: 'spin-load' }, h('i'));
+		const hint = h('div', { class: 'spin-hint', text: L.drag });
+		const ctx = cv.getContext('2d');
+		let a = angles[0], shown = null, vel = 0, raf = 0, auto = 0, alive = true;
+		const sign = spin.reverse ? -1 : 1;
+		const draw = () => {
+			const k = full ? nearest(angles, ((a % 360) + 360) % 360) : nearest(angles, Math.min(angles[n - 1], Math.max(angles[0], a)));
+			const im = imgs.get(k);
+			if (!im || !im.complete || !im.naturalWidth || k === shown) return;
+			if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
+			ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0); shown = k;
+		};
+		const loop = () => {
+			raf = 0; if (!alive) return;
+			if (auto) { const t = Math.min(1, (performance.now() - auto) / 2600); a = angles[0] + 360 * (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); if (t >= 1) auto = 0; }
+			else if (Math.abs(vel) > .05) { a += vel; vel *= .93; }
+			if (!full) a = Math.min(angles[n - 1], Math.max(angles[0], a));
+			draw();
+			if (auto || Math.abs(vel) > .05) raf = requestAnimationFrame(loop);
+		};
+		const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+		// kolejność wczytywania: najpierw co 90°, potem reszta — obrót od razu działa „z grubsza”
+		const order = [...angles].sort((x, y) => ((x % 90) === 0 ? 0 : 1) - ((y % 90) === 0 ? 0 : 1));
+		order.forEach(k => {
+			const im = new Image(); im.decoding = 'async'; im.src = frameUrl(spin, k); imgs.set(k, im);
+			im.onload = im.onerror = () => {
+				loaded++; bar.firstChild.style.width = (loaded / n * 100) + '%'; bar.setAttribute('aria-label', L.loading3d(loaded, n));
+				if (loaded === n) { bar.classList.add('done'); if (full && !matchMedia('(prefers-reduced-motion: reduce)').matches) { auto = performance.now(); } }
+				shown = null; kick();
+			};
+		});
+		let drag = null;
+		cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); drag = { x: e.clientX, t: performance.now(), a }; auto = 0; vel = 0; hint.classList.add('off'); cv.classList.add('grab'); });
+		cv.addEventListener('pointermove', e => {
+			if (!drag) return;
+			const per = 360 / Math.max(240, cv.getBoundingClientRect().width * 1.15);
+			const na = drag.a - (e.clientX - drag.x) * per * sign;
+			const now = performance.now(); vel = (na - a) / Math.max(1, (now - (drag.lt || drag.t)) / 16.7); drag.lt = now;
+			a = na; draw();
+		});
+		const up = () => { if (!drag) return; drag = null; cv.classList.remove('grab'); vel = Math.max(-12, Math.min(12, vel)); kick(); };
+		cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+		cv.addEventListener('keydown', e => {
+			if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+			e.preventDefault(); e.stopPropagation(); auto = 0; vel = 0; hint.classList.add('off');
+			a += (e.key === 'ArrowLeft' ? step : -step) * sign; shown = null; kick();
+		});
+		const btn = h('button', { type: 'button', class: 'btn small spin-auto', text: L.autoplay, onclick: () => { if (auto) { auto = 0; } else { auto = performance.now() - 0; a = angles[0]; } kick(); } });
+		return { el: h('div', { class: 'spin' }, cv, bar, hint, full ? btn : null), stop: () => { alive = false; cancelAnimationFrame(raf); } };
+	}
+
+	let vehLayer = null;
+	function closeVehicle() {
+		if (!vehLayer) return;
+		vehLayer.viewer && vehLayer.viewer.stop(); vehLayer.el.remove(); const back = vehLayer.from; vehLayer = null;
+		back && back.focus({ preventScroll: true });
+	}
+	function openVehicle(v) {
+		closeVehicle();
+		const viewer = v.spin ? spinViewer(v.spin) : null;
+		const big = viewer ? viewer.el : (v.thumb ? h('div', { class: 'spin' }, h('img', { class: 'veh-big', src: ROOT + v.thumb, alt: vName(v), draggable: 'false' })) : null);
+		const el = h('div', { class: 'veh-layer', role: 'dialog', 'aria-modal': 'true', 'aria-label': vName(v) },
+			h('button', { class: 'sheet-close', 'aria-label': L.back, onclick: closeVehicle }, '×'),
+			h('div', { class: 'veh-view' },
+				big,
+				h('div', { class: 'veh-info' },
+					h('span', { class: 'veh-brand', text: v.brands.join(' · ') }),
+					h('h3', { text: v.name }),
+					h('div', { class: 'sheet-facts' },
+						powerText(v) ? h('span', { class: 'fact' }, h('b', { text: powerText(v) })) : null,
+						v.maxSpeed ? h('span', { class: 'fact' }, h('small', { text: L.maxSpeed }), h('b', { text: `${v.maxSpeed} ${L.speed}` })) : null),
+					v.models?.length > 1 ? h('div', {}, h('small', { class: 'muted', text: L.models }), h('ul', { class: 'veh-models' }, v.models.map(m => h('li', {}, h('span', { text: m.name }), m.hp ? h('b', { text: `${m.hp} ${L.hp}` }) : null)))) : null,
+					h('button', { type: 'button', class: 'btn', onclick: closeVehicle, text: L.back }))));
+		sheet.querySelector('.sheet-panel').append(el);
+		vehLayer = { el, viewer, from: document.activeElement };
+		(el.querySelector('.spin-canvas') || el.querySelector('.sheet-close')).focus({ preventScroll: true });
+	}
+
 	/* ---------- treść ---------- */
 	let car = null;
 	function render(d, card) {
@@ -123,6 +232,7 @@
 			h('header', { class: 'sheet-head' },
 				cat ? h('span', { class: 'eyebrow glass' }, h('i'), cat) : null,
 				h('h2', { id: 'sheet-title', text: title }),
+				h('div', { class: 'veh-slot' }),
 				h('div', { class: 'sheet-facts' },
 					d.rating != null ? h('span', { class: 'fact' }, stars(d.rating), h('b', { text: d.rating.toFixed(1) })) : null,
 					d.version ? h('span', { class: 'fact' }, h('small', { text: L.version }), h('b', { text: 'v' + d.version })) : null,
@@ -141,6 +251,7 @@
 				h('h3', {}, L.comments, d.commentCount ? h('span', { class: 'count', text: String(d.commentCount) }) : null),
 				comments.length ? h('ul', { class: 'comments' }, comments) : h('p', { class: 'muted', text: L.noComments }),
 				h('p', { class: 'sheet-src' }, h('small', { text: L.fromKm + ' · ' }), safe(d.url) ? h('a', { href: d.url + '#comments', target: '_blank', rel: 'noopener noreferrer', text: d.commentCount > comments.length ? L.allComments(d.commentCount) : 'KingMods' }) : null)));
+		loadVehicles().then(all => { const list = all[d.id]; const slot = body.querySelector('.veh-slot'); if (list && list.length && slot && openId === String(d.id)) slot.replaceWith(vehicleRow(list)); });
 		// po wyrenderowaniu: przycisk „Pokaż więcej” tylko gdy opis jest naprawdę obcięty
 		requestAnimationFrame(() => { if (descBox.scrollHeight <= descBox.clientHeight + 4) { descBox.classList.remove('clamp'); moreBtn.remove(); } });
 	}
@@ -170,6 +281,7 @@
 	}
 	function close(back = true) {
 		if (!sheet.classList.contains('on')) return;
+		closeVehicle();
 		sheet.classList.remove('on'); sheet.inert = true; document.documentElement.classList.remove('sheet-open');
 		openId = null; car = null;
 		if (back && history.state && history.state.mod) history.back();
@@ -183,8 +295,8 @@
 	});
 	addEventListener('keydown', e => {
 		if (!sheet.classList.contains('on') || document.documentElement.classList.contains('lb-open')) return;
-		if (e.key === 'Escape') close();
-		else if (car && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/INPUT|TEXTAREA|SUMMARY/.test(document.activeElement?.tagName || '')) { e.preventDefault(); car.go(e.key === 'ArrowRight' ? 1 : -1); }
+		if (e.key === 'Escape') { if (vehLayer) closeVehicle(); else close(); }
+		else if (!vehLayer && car && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/INPUT|TEXTAREA|SUMMARY/.test(document.activeElement?.tagName || '')) { e.preventDefault(); car.go(e.key === 'ArrowRight' ? 1 : -1); }
 	});
 	addEventListener('popstate', () => {
 		const m = /^#mod-(\d+)$/.exec(location.hash);

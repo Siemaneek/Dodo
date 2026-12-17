@@ -1199,6 +1199,846 @@
   "seoDescription": {
    "pl": "Mody do Farming Simulator 25 od Siemanek × Dodos Company: {mody} modów, ponad {pobrania} pobrań. Ursus, SDF, CLAAS Xerion, skrypty i mapa Bjornholm.",
    "en": "Farming Simulator 25 mods by Siemanek × Dodos Company: {mody} mods, {pobrania}+ downloads. Ursus, SDF, CLAAS Xerion, scripts and the Bjornholm map."
+  },
+  "vehicles": {
+   "78705": {
+    "zip": "FS25_ursus6Unofficial.zip",
+    "vehicles": [
+     {
+      "key": "ursus-1201",
+      "brand": "Ursus",
+      "name": "1201",
+      "category": "tractorsS",
+      "power": 115,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1201",
+        "hp": 115
+       },
+       {
+        "name": "1201 Fast transmission",
+        "hp": 115
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1201.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1204",
+      "brand": "Ursus",
+      "name": "1204",
+      "category": "tractorsS",
+      "power": 115,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1204",
+        "hp": 115
+       },
+       {
+        "name": "1204 Fast transmission",
+        "hp": 115
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1204.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1212",
+      "brand": "Ursus",
+      "name": "1212",
+      "category": "tractorsS",
+      "power": 115,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1212",
+        "hp": 115
+       },
+       {
+        "name": "1212 Fast transmission",
+        "hp": 115
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1212.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1214",
+      "brand": "Ursus",
+      "name": "1214",
+      "category": "tractorsS",
+      "power": 115,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1214",
+        "hp": 115
+       },
+       {
+        "name": "1214 Fast transmission",
+        "hp": 115
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1214.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1604",
+      "brand": "Ursus",
+      "name": "1604",
+      "category": "tractorsS",
+      "power": 155,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1604",
+        "hp": 155
+       },
+       {
+        "name": "1604 Fast transmission",
+        "hp": 155
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1604.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1222",
+      "brand": "Ursus",
+      "name": "1222",
+      "category": "tractorsS",
+      "power": 115,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1222",
+        "hp": 115
+       },
+       {
+        "name": "1222 Fast transmission",
+        "hp": 115
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1222.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1224",
+      "brand": "Ursus",
+      "name": "1224",
+      "category": "tractorsS",
+      "power": 115,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1224",
+        "hp": 115
+       },
+       {
+        "name": "1224 Fast transmission",
+        "hp": 115
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1224.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1614",
+      "brand": "Ursus",
+      "name": "1614",
+      "category": "tractorsS",
+      "power": 155,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1614",
+        "hp": 155
+       },
+       {
+        "name": "1614 Fast transmission",
+        "hp": 155
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1614.webp",
+      "spin": null
+     }
+    ]
+   },
+   "75918": {
+    "zip": "FS25_Ursus1x34.zip",
+    "vehicles": [
+     {
+      "key": "ursus-1234",
+      "brand": "Ursus",
+      "name": "1234",
+      "category": "tractorsS",
+      "power": 119,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1234",
+        "hp": 119
+       },
+       {
+        "name": "1234 De Luxe",
+        "hp": 119
+       },
+       {
+        "name": "Bison 412",
+        "hp": 119
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1234.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1434",
+      "brand": "Ursus",
+      "name": "1434",
+      "category": "tractorsM",
+      "power": 136,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1434",
+        "hp": 136
+       },
+       {
+        "name": "Bison 414",
+        "hp": 136
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1434.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1634",
+      "brand": "Ursus",
+      "name": "1634",
+      "category": "tractorsM",
+      "power": 155,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1634 (1990-1999)",
+        "hp": 155
+       },
+       {
+        "name": "1634 De Luxe",
+        "hp": 160
+       },
+       {
+        "name": "1634 De Luxe Stage 2",
+        "hp": 205
+       },
+       {
+        "name": "Bison 416 (1990-1999)",
+        "hp": 160
+       },
+       {
+        "name": "Bison 416 (1990-1999) Stage 2",
+        "hp": 205
+       },
+       {
+        "name": "1634 (1999-2003)",
+        "hp": 160
+       },
+       {
+        "name": "1634 (1999-2003) Stage 2",
+        "hp": 205
+       },
+       {
+        "name": "Bison 416 (1999-2003)",
+        "hp": 160
+       },
+       {
+        "name": "Bison 416 (1999-2003) Stage 2",
+        "hp": 205
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1634.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1734",
+      "brand": "Ursus",
+      "name": "1734",
+      "category": "tractorsM",
+      "power": 170,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1734",
+        "hp": 170
+       },
+       {
+        "name": "1734 Stage 2",
+        "hp": 230
+       },
+       {
+        "name": "Bison 418",
+        "hp": 170
+       },
+       {
+        "name": "Bison 418 Stage 2",
+        "hp": 230
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1734.webp",
+      "spin": null
+     }
+    ]
+   },
+   "83758": {
+    "zip": "FS25_ursusC3120.zip",
+    "vehicles": [
+     {
+      "key": "ursus-c-3120",
+      "brand": "Ursus",
+      "name": "C-3120",
+      "category": "tractorsS",
+      "power": 115,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "C-3120",
+        "hp": 115
+       },
+       {
+        "name": "C-3130",
+        "hp": 125
+       }
+      ],
+      "thumb": "images/vehicles/ursus-c-3120.webp",
+      "spin": null
+     }
+    ]
+   },
+   "84373": {
+    "zip": "FS25_Ursus1674Forte.zip",
+    "vehicles": [
+     {
+      "key": "ursus-1674-forte",
+      "brand": "Ursus",
+      "name": "1674 Forte",
+      "category": "tractorsM",
+      "power": 158,
+      "maxSpeed": 43,
+      "models": [
+       {
+        "name": "Perkins 1106D",
+        "hp": 158
+       },
+       {
+        "name": "Perkins 1106D Turbo",
+        "hp": 191
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1674-forte.webp",
+      "spin": null
+     }
+    ]
+   },
+   "84124": {
+    "zip": "FS25_SdfSeries6.zip",
+    "vehicles": [
+     {
+      "key": "deutz-fahr-agrotron-6",
+      "brand": "Deutz-Fahr",
+      "name": "Agrotron 6",
+      "category": "tractorsM",
+      "power": 156,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "Agrotron 6150",
+        "hp": 150
+       },
+       {
+        "name": "Agrotron 6160",
+        "hp": 160
+       },
+       {
+        "name": "Agrotron 6180",
+        "hp": 175
+       },
+       {
+        "name": "Agrotron 6190",
+        "hp": 190
+       }
+      ],
+      "thumb": "images/vehicles/deutz-fahr-agrotron-6.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-spark",
+      "brand": "Lamborghini",
+      "name": "Spark",
+      "category": "tractorsM",
+      "power": 156,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "Spark 150",
+        "hp": 150
+       },
+       {
+        "name": "Spark 160",
+        "hp": 160
+       },
+       {
+        "name": "Spark 180",
+        "hp": 175
+       },
+       {
+        "name": "Spark 190",
+        "hp": 190
+       }
+      ],
+      "thumb": "images/vehicles/lamborghini-spark.webp",
+      "spin": null
+     },
+     {
+      "key": "same-fortis",
+      "brand": "SAME",
+      "name": "Fortis",
+      "category": "tractorsM",
+      "power": 156,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "Fortis 150",
+        "hp": 150
+       },
+       {
+        "name": "Fortis 160",
+        "hp": 160
+       },
+       {
+        "name": "Fortis 180",
+        "hp": 175
+       },
+       {
+        "name": "Fortis 190",
+        "hp": 190
+       }
+      ],
+      "thumb": "images/vehicles/same-fortis.webp",
+      "spin": null
+     },
+     {
+      "key": "hurlimann-xl-t4i",
+      "brand": "Hürlimann",
+      "name": "XL T4i",
+      "category": "tractorsM",
+      "power": 156,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "XL 150 T4i",
+        "hp": 150
+       },
+       {
+        "name": "XL 160 T4i",
+        "hp": 160
+       },
+       {
+        "name": "XL 180 T4i",
+        "hp": 175
+       },
+       {
+        "name": "XL 190 T4i",
+        "hp": 190
+       }
+      ],
+      "thumb": "images/vehicles/hurlimann-xl-t4i.webp",
+      "spin": null
+     }
+    ]
+   },
+   "85095": {
+    "zip": "FS25_SdfSeries7.zip",
+    "vehicles": [
+     {
+      "key": "deutz-fahr-7-ttv",
+      "brand": "Deutz-Fahr",
+      "name": "7 TTV",
+      "category": "tractorsM",
+      "power": 263,
+      "maxSpeed": 60,
+      "models": [
+       {
+        "name": "7210 TTV",
+        "hp": 224
+       },
+       {
+        "name": "7230 TTV",
+        "hp": 245
+       },
+       {
+        "name": "7250 TTV",
+        "hp": 263
+       }
+      ],
+      "thumb": "images/vehicles/deutz-fahr-7-ttv.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-r6-vrt",
+      "brand": "Lamborghini",
+      "name": "R6 VRT",
+      "category": "tractorsM",
+      "power": 263,
+      "maxSpeed": 60,
+      "models": [
+       {
+        "name": "R6.210 VRT",
+        "hp": 224
+       },
+       {
+        "name": "R6.230 VRT",
+        "hp": 245
+       },
+       {
+        "name": "R6.250 VRT",
+        "hp": 263
+       }
+      ],
+      "thumb": "images/vehicles/lamborghini-r6-vrt.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-mach-vrt",
+      "brand": "Lamborghini",
+      "name": "Mach VRT",
+      "category": "tractorsM",
+      "power": 263,
+      "maxSpeed": 60,
+      "models": [
+       {
+        "name": "Mach 210 VRT",
+        "hp": 224
+       },
+       {
+        "name": "Mach 230 VRT",
+        "hp": 245
+       },
+       {
+        "name": "Mach 250 VRT",
+        "hp": 263
+       }
+      ],
+      "thumb": "images/vehicles/lamborghini-mach-vrt.webp",
+      "spin": null
+     },
+     {
+      "key": "same-audax",
+      "brand": "SAME",
+      "name": "Audax",
+      "category": "tractorsM",
+      "power": 220,
+      "maxSpeed": 60,
+      "models": [
+       {
+        "name": "Audax 200 ST",
+        "hp": 200
+       },
+       {
+        "name": "Audax 220 ST",
+        "hp": 220
+       }
+      ],
+      "thumb": "images/vehicles/same-audax.webp",
+      "spin": null
+     }
+    ]
+   },
+   "84225": {
+    "zip": "FS25_SdfSeriesM4.zip",
+    "vehicles": [
+     {
+      "key": "deutz-fahr-deutz-fahr-agrotron-series",
+      "brand": "Deutz-Fahr",
+      "name": "Deutz Fahr Agrotron Series",
+      "category": "tractorsM",
+      "power": 128,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "Agrotron 128",
+        "hp": 126
+       },
+       {
+        "name": "Agrotron M410",
+        "hp": 142
+       },
+       {
+        "name": "Agrotron 150.6",
+        "hp": 150
+       },
+       {
+        "name": "Agrotron M420",
+        "hp": 158
+       }
+      ],
+      "thumb": "images/vehicles/deutz-fahr-deutz-fahr-agrotron-series.webp",
+      "spin": null
+     },
+     {
+      "key": "same-iron",
+      "brand": "SAME",
+      "name": "Iron",
+      "category": "tractorsM",
+      "power": 128,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "Iron 130",
+        "hp": 126
+       },
+       {
+        "name": "Iron 150",
+        "hp": 150
+       }
+      ],
+      "thumb": "images/vehicles/same-iron.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-r6",
+      "brand": "Lamborghini",
+      "name": "R6",
+      "category": "tractorsM",
+      "power": 128,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "R6.130",
+        "hp": 126
+       },
+       {
+        "name": "R6.150",
+        "hp": 150
+       }
+      ],
+      "thumb": "images/vehicles/lamborghini-r6.webp",
+      "spin": null
+     },
+     {
+      "key": "hurlimann-xl",
+      "brand": "Hürlimann",
+      "name": "XL",
+      "category": "tractorsM",
+      "power": 128,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "XL 130",
+        "hp": 126
+       },
+       {
+        "name": "XL 150",
+        "hp": 150
+       }
+      ],
+      "thumb": "images/vehicles/hurlimann-xl.webp",
+      "spin": null
+     }
+    ]
+   },
+   "84171": {
+    "zip": "FS25_SdfWeights.zip",
+    "vehicles": [
+     {
+      "key": "deutz-fahr-pac-750",
+      "brand": "Deutz-Fahr",
+      "name": "PAC-750",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/deutz-fahr-pac-750.webp",
+      "spin": null
+     },
+     {
+      "key": "same-pac-750",
+      "brand": "SAME",
+      "name": "PAC-750",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/same-pac-750.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-pac-750",
+      "brand": "Lamborghini",
+      "name": "PAC-750",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/lamborghini-pac-750.webp",
+      "spin": null
+     },
+     {
+      "key": "deutz-fahr-pac-1000",
+      "brand": "Deutz-Fahr",
+      "name": "PAC-1000",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/deutz-fahr-pac-1000.webp",
+      "spin": null
+     },
+     {
+      "key": "same-pac-1000",
+      "brand": "SAME",
+      "name": "PAC-1000",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/same-pac-1000.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-pac-1000",
+      "brand": "Lamborghini",
+      "name": "PAC-1000",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/lamborghini-pac-1000.webp",
+      "spin": null
+     },
+     {
+      "key": "deutz-fahr-pac-1500",
+      "brand": "Deutz-Fahr",
+      "name": "PAC-1500",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/deutz-fahr-pac-1500.webp",
+      "spin": null
+     },
+     {
+      "key": "same-pac-1500",
+      "brand": "SAME",
+      "name": "PAC-1500",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/same-pac-1500.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-pac-1500",
+      "brand": "Lamborghini",
+      "name": "PAC-1500",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/lamborghini-pac-1500.webp",
+      "spin": null
+     },
+     {
+      "key": "deutz-fahr-b2500",
+      "brand": "Deutz-Fahr",
+      "name": "B2500",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/deutz-fahr-b2500.webp",
+      "spin": null
+     },
+     {
+      "key": "same-b2500",
+      "brand": "SAME",
+      "name": "B2500",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/same-b2500.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-b2500",
+      "brand": "Lamborghini",
+      "name": "B2500",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/lamborghini-b2500.webp",
+      "spin": null
+     }
+    ]
+   },
+   "84297": {
+    "zip": "FS25_XerionTracVC.zip",
+    "vehicles": [
+     {
+      "key": "claas-xerion-4500-5000",
+      "brand": "CLAAS",
+      "name": "XERION 4500 / 5000",
+      "category": "tractorsL",
+      "power": 483,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "XERION 4500",
+        "hp": 483
+       },
+       {
+        "name": "XERION 5000",
+        "hp": 524
+       }
+      ],
+      "thumb": "images/vehicles/claas-xerion-4500-5000.webp",
+      "spin": null
+     }
+    ]
+   },
+   "84530": {
+    "zip": "FS25_ClaasXerionTTPrototype.zip",
+    "vehicles": [
+     {
+      "key": "claas-xerion-terra-trac-prototype",
+      "brand": "CLAAS",
+      "name": "XERION TERRA TRAC Prototype",
+      "category": "tractorsL",
+      "power": 585,
+      "maxSpeed": 43,
+      "models": [
+       {
+        "name": "XERION 12.590",
+        "hp": 585
+       },
+       {
+        "name": "XERION 12.650",
+        "hp": 653
+       },
+       {
+        "name": "Volvo Electric 490 kW",
+        "hp": 666
+       }
+      ],
+      "thumb": "images/vehicles/claas-xerion-terra-trac-prototype.webp",
+      "spin": null
+     }
+    ]
+   }
   }
  },
  "detailing": {

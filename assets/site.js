@@ -198,7 +198,7 @@
 	}
 
 	/* Ochrona zdjęć: bez menu „Zapisz obraz”, przeciągania i długiego przytrzymania (znak wodny jest i tak wtopiony) */
-	const PROT = '.protected img, .lightbox img, .lightbox .lb-frame, .sheet-stage, .sheet-thumbs img';
+	const PROT = '.protected img, .lightbox img, .lightbox .lb-frame, .sheet-stage, .sheet-thumbs img, .spin-canvas, .veh-img img, .veh-big';
 	let noteT = 0;
 	const note = () => {
 		let t = $('.copy-toast');

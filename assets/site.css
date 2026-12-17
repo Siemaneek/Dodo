@@ -635,3 +635,46 @@ img[width] { height: auto; }
 .law-card p { margin: 0; }
 .law-mail, .copy-note a { color: var(--accent); }
 @media (max-width: 860px) { .law { grid-template-columns: 1fr; } }
+
+/* ---------- Pojazdy w modzie + podgląd 3D ---------- */
+.veh-slot:empty { display: none; }
+.veh-sec { display: flex; flex-direction: column; gap: 8px; margin: 2px 0 4px; }
+.veh-label { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.veh-row { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+.veh { flex: 0 0 auto; width: 148px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px 10px; text-align: left; color: var(--text); font: inherit; cursor: pointer;
+	border-radius: 18px; border: 1px solid rgba(255, 255, 255, .1); background: linear-gradient(to bottom, rgba(255, 255, 255, .08), rgba(255, 255, 255, .025));
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); transition: transform .5s var(--jelly), border-color .3s, background .3s; }
+.veh:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, .24); background: linear-gradient(to bottom, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04)); }
+.veh:active { transform: scale(.96); }
+.veh-img { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 4px; border-radius: 12px; background: radial-gradient(ellipse at 50% 70%, rgba(255, 255, 255, .1), transparent 70%); }
+.veh-img img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .45)); transition: transform .6s var(--jelly); }
+.veh:hover .veh-img img { transform: scale(1.06); }
+.b3d { position: absolute; top: 4px; right: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #05060a;
+	background: linear-gradient(135deg, #8fe3ff, #5ac8fa 45%, #bf5af2); box-shadow: 0 4px 12px -2px rgba(90, 200, 250, .6); }
+.veh-brand { font-size: 11.5px; color: var(--muted); }
+.veh b { font-size: 15px; line-height: 1.2; }
+.veh small { font-size: 12.5px; color: var(--accent); }
+.veh-layer { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 28px; overflow: auto; border-radius: inherit;
+	background: radial-gradient(ellipse at 40% 45%, rgba(40, 46, 66, .96), rgba(10, 11, 18, .98)); animation: lb-in .4s var(--liquid) both; }
+.veh-view { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: 28px; align-items: center; width: 100%; max-width: 980px; }
+.spin { position: relative; display: grid; place-items: center; }
+.spin-canvas, .veh-big { width: 100%; max-height: 68vh; aspect-ratio: 1; object-fit: contain; cursor: grab; touch-action: pan-y; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .5)); }
+.spin-canvas.grab { cursor: grabbing; }
+.veh-big { cursor: default; aspect-ratio: auto; }
+.spin-load { position: absolute; left: 25%; right: 25%; bottom: 6px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; transition: opacity .6s; }
+.spin-load i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.spin-load.done { opacity: 0; }
+.spin-hint { position: absolute; bottom: 18px; left: 50%; translate: -50% 0; padding: 6px 14px; border-radius: 999px; font-size: 13px; color: #fff; pointer-events: none;
+	background: rgba(16, 18, 26, .6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: opacity .5s; }
+.spin-hint.off { opacity: 0; }
+.spin-auto { position: absolute; top: 4px; left: 4px; }
+.veh-info { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.veh-info h3 { margin: 0; font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; }
+.veh-models { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; min-width: 220px; }
+.veh-models li { display: flex; justify-content: space-between; gap: 18px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .05); font-size: 14px; }
+.veh-models b { color: var(--accent); font-weight: 600; }
+@media (max-width: 760px) {
+	.veh-layer { align-items: flex-start; padding: 64px 16px 24px; }
+	.veh-view { grid-template-columns: 1fr; gap: 16px; }
+	.veh { width: 128px; }
+}

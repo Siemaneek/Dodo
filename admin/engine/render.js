@@ -691,6 +691,24 @@ function fixPaths(fname, html) {
 		.replace('href="favicon.ico"', 'href="../favicon.ico"');
 }
 
+/* ------------------------------------------------------------------ pojazdy w modach (dla podglądu moda na stronie) */
+// te same nazwy w różnych markach (np. obciążniki PAC-750 Deutz-Fahr / SAME / Lamborghini) = jedna pozycja z listą marek
+export function vehiclesData(C) {
+	const out = {};
+	for (const [id, m] of Object.entries(C.modding?.vehicles || {})) {
+		const groups = [];
+		for (const v of m.vehicles || []) {
+			if (v.hidden) continue;
+			const g = !v.spin && groups.find(x => x.name === v.name && x.category === v.category && !x.spin);
+			if (g) { if (!g.brands.includes(v.brand)) g.brands.push(v.brand); continue; }
+			groups.push({ key: v.key, brands: [v.brand], name: v.name, category: v.category, power: v.power ?? null, maxSpeed: v.maxSpeed ?? null,
+				models: v.models || [], thumb: v.thumb || null, spin: v.spin && v.spin.angles?.length ? v.spin : null });
+		}
+		if (groups.length) out[id] = groups;
+	}
+	return out;
+}
+
 /* ------------------------------------------------------------------ wszystko naraz */
 export function renderSite(C, images = {}, live = null) {
 	const IMG = images.images || images;
@@ -700,6 +718,7 @@ export function renderSite(C, images = {}, live = null) {
 		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
+	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
 	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html'];
 	const today = new Date().toISOString().slice(0, 10);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
