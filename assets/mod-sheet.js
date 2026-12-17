@@ -112,7 +112,7 @@
 		return h('div', { class: 'veh-sec', role: 'group', 'aria-label': L.vehicles(list.length) },
 			h('div', { class: 'veh-label', text: L.vehicles(list.length) }),
 			h('div', { class: 'veh-row' }, list.map(v => {
-				const src = v.spin ? frameUrl(v.spin, nearest(v.spin.angles, 45)) : v.thumb ? ROOT + v.thumb : null;
+				const src = v.thumb ? ROOT + v.thumb : v.spin ? frameUrl(v.spin, nearest(v.spin.angles, 45)) : null; // miniatura ze sklepu (z pliku moda), klatka 3D tylko gdy jej brak
 				return h('button', { type: 'button', class: 'veh' + (v.spin ? ' has3d' : ''), 'aria-label': vName(v) + (v.spin ? ' — ' + L.open3d : ''), onclick: () => openVehicle(v) },
 					h('span', { class: 'veh-img' }, src ? h('img', { src, alt: '', loading: 'lazy', draggable: 'false' }) : null, v.spin ? h('span', { class: 'b3d', text: '3D' }) : null),
 					h('span', { class: 'veh-brand', text: v.brands.join(' · ') }),

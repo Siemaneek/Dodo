@@ -357,6 +357,7 @@ const angleOf = n => { const m = /_(\d{3})(?:_(\d+))?\.(png|webp)$/i.exec(n); re
 const angleName = a => { const w = Math.floor(a), f = Math.round((a - w) * 1000) / 1000; return String(w).padStart(3, '0') + (f ? '_' + String(f).slice(2) : ''); };
 const nearestAngle = (angles, a) => angles.reduce((b, x) => Math.abs(x - a) < Math.abs(b - a) ? x : b, angles[0]);
 function vehSrc(v) {
+	if (v.thumb) return '../' + v.thumb;
 	if (v.spin?.angles?.length) { const u = S.uploads.get(v.spin.path); if (u) return u.preview; return '../' + v.spin.path + angleName(nearestAngle(v.spin.angles, 45)) + '.webp'; }
 	return v.thumb ? '../' + v.thumb : '';
 }
