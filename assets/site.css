@@ -656,7 +656,7 @@ img[width] { height: auto; }
 .veh small { font-size: 12.5px; color: var(--accent); }
 .veh-layer { position: absolute; inset: 0; z-index: 10; isolation: isolate; display: flex; align-items: center; justify-content: center; padding: 28px; overflow: auto; border-radius: inherit;
 	background: radial-gradient(ellipse at 40% 45%, #262b3d, #0b0c13 75%); animation: lb-in .4s var(--liquid) both; }
-.spin-canvas:focus-visible { outline: 2px solid rgba(90, 200, 250, .6); outline-offset: 6px; border-radius: 24px; }
+.spin-canvas:focus, .spin-canvas:focus-visible { outline: none; }
 .veh-view { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: 28px; align-items: center; width: 100%; max-width: 980px; }
 .spin { position: relative; display: grid; place-items: center; }
 .spin-canvas, .veh-big { width: 100%; max-height: 68vh; aspect-ratio: 1; object-fit: contain; cursor: grab; touch-action: pan-y; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .5)); }
