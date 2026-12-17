@@ -63,6 +63,30 @@ async function fetchComments(detail) {
 	const j = await r.json();
 	return parseComments(j.components?.[0]?.effects?.html || '');
 }
+// pełna lista modów z profilu: KingMods doładowuje ją przy przewijaniu (Livewire „loadNextPage”) — wołamy to samo, strona po stronie
+async function fullModList(html) {
+	const csrf = (/name="csrf-token" content="([^"]+)"/.exec(html) || [])[1];
+	const dec = s => s.replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&amp;/g, '&');
+	let snap = [...html.matchAll(/wire:snapshot="([^"]+)"/g)].map(m => dec(m[1])).find(s => /"initialCount"/.test(s) && /"user"/.test(s) && !/"sortBy"/.test(s));
+	const seen = new Map(parseProfile(html).candidates.map(c => [c.id, c.url]));
+	if (!csrf || !snap) { console.warn('  pełna lista: nie znaleziono listy na profilu (zmienił się wygląd KingMods?)'); return [...seen].map(([id, url]) => ({ id, url })); }
+	for (let page = 0; page < 40 && snap; page++) {
+		await sleep(900);
+		const r = await fetch('https://www.kingmods.net/livewire/update', {
+			method: 'POST', signal: AbortSignal.timeout(20000),
+			headers: { 'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Livewire': '', 'Origin': 'https://www.kingmods.net', Cookie: cookieHeader() },
+			body: JSON.stringify({ _token: csrf, components: [{ snapshot: snap, updates: {}, calls: [{ path: '', method: 'loadNextPage', params: [] }] }] }),
+		});
+		keepCookies(r);
+		if (!r.ok) { console.warn(`  pełna lista: HTTP ${r.status} na stronie ${page + 2}`); break; }
+		const c = (await r.json()).components?.[0]; if (!c) break;
+		const before = seen.size;
+		for (const x of parseProfile(c.effects?.html || '').candidates) seen.set(x.id, x.url);
+		snap = c.snapshot;
+		if (seen.size === before) break; // koniec listy
+	}
+	return [...seen].map(([id, url]) => ({ id, url }));
+}
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (_) { return null; } };
 mkdirSync(DETAIL_DIR, { recursive: true });
 let detailsChanged = 0;
@@ -121,10 +145,21 @@ for (const pt of site.modding?.partners || []) {
 	const listed = new Set((pt.mods || []).map(it => modIdFromUrl(typeof it === 'string' ? it : it.url)).filter(Boolean));
 	const hiddenIds = new Set((pt.hiddenMods || []).map(String));
 	const auto = new Map(Object.values(before.mods || {}).filter(x => x.auto && !listed.has(x.id) && !hiddenIds.has(x.id)).map(x => [x.id, x.url]));
+	const minId = Number(modIdFromUrl(pt.since)) || 0;
+	out.listScan = before.listScan || null;
 	try {
 		await sleep(700);
-		for (const c of parseProfile(await get(pt.profile.replace(/\/[a-z]{2}\/[a-z]+\/([^/?#]+).*$/i, '/en/profile/$1?tab=mods'))).candidates)
-			if (!listed.has(c.id) && !hiddenIds.has(c.id)) auto.set(c.id, c.url);
+		const html = await get(pt.profile.replace(/\/[a-z]{2}\/[a-z]+\/([^/?#]+).*$/i, '/en/profile/$1?tab=mods'));
+		// pierwsza strona: ostatnio wydane i zaktualizowane — wszystkie (aktualizacja starszego moda też się liczy)
+		for (const c of parseProfile(html).candidates) if (!listed.has(c.id) && !hiddenIds.has(c.id)) auto.set(c.id, c.url);
+		// cała lista (doładowywana przy przewijaniu, Livewire) — raz na 6 godzin; tylko mody od progu „mody od…”
+		if (!out.listScan || Date.now() - Date.parse(out.listScan) > 6 * 36e5) {
+			const all = await fullModList(html);
+			let n = 0;
+			for (const c of all) if ((!minId || Number(c.id) >= minId) && !listed.has(c.id) && !hiddenIds.has(c.id) && !auto.has(c.id)) { auto.set(c.id, c.url); n++; }
+			out.listScan = new Date().toISOString();
+			console.log(`  pełna lista modów z profilu: ${all.length}, nowych do sprawdzenia: ${n}`);
+		}
 	} catch (e) { console.warn('  lista modów z profilu: ' + e.message); }
 	const queue = [...(pt.mods || []).map(it => typeof it === 'string' ? it : it.url), ...[...auto.values()]];
 	for (const url of queue) {
