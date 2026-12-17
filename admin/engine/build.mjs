@@ -12,6 +12,6 @@ const out = renderSite(C, IMG, LIVE);
 const target = process.argv[2] || root;
 for (const [f, html] of Object.entries(out)) {
 	mkdirSync(dirname(join(target, f)), { recursive: true });
-	writeFileSync(join(target, f), html.replace(/\r?\n/g, '\r\n'));
+	writeFileSync(join(target, f), f.endsWith('.html') ? html.replace(/\r?\n/g, '\r\n') : html);
 }
 console.log('Zbudowano', Object.keys(out).length, 'plików');
