@@ -143,7 +143,10 @@
 		const bar = h('div', { class: 'spin-load' }, h('i'));
 		const hint = h('div', { class: 'spin-hint', text: L.drag });
 		const ctx = cv.getContext('2d');
-		let a = angles[0], shown = null, vel = 0, raf = 0, auto = 0, alive = true;
+		let a = angles[0], shown = null, vel = 0, raf = 0, alive = true, last = 0;
+		// stały, powolny obrót (pełny obrót w ok. 18 s), dopóki użytkownik nie przejmie kontroli
+		const SPEED = 360 / 18000;
+		let spinning = full && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const sign = spin.reverse ? -1 : 1;
 		const draw = () => {
 			if (!ready.size) return;
@@ -155,11 +158,12 @@
 		};
 		const loop = () => {
 			raf = 0; if (!alive) return;
-			if (auto) { const t = Math.min(1, (performance.now() - auto) / 2600); a = angles[0] + 360 * (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); if (t >= 1) auto = 0; }
+			const now = performance.now(), dt = last ? Math.min(64, now - last) : 16; last = now;
+			if (spinning) a += dt * SPEED;
 			else if (Math.abs(vel) > .05) { a += vel; vel *= .93; }
 			if (!full) a = Math.min(angles[n - 1], Math.max(angles[0], a));
 			draw();
-			if (auto || Math.abs(vel) > .05) raf = requestAnimationFrame(loop);
+			if (spinning || Math.abs(vel) > .05) raf = requestAnimationFrame(loop); else last = 0;
 		};
 		const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
 		let qi = 0;
@@ -170,14 +174,13 @@
 			im.onerror = () => done();
 			function done() {
 				loaded++; bar.firstChild.style.width = (loaded / total * 100) + '%'; bar.setAttribute('aria-label', L.loading3d(loaded, total));
-				if (loaded === coarse && full && !matchMedia('(prefers-reduced-motion: reduce)').matches) auto = performance.now(); // obrót na start po klatkach co 15°
 				if (loaded === total) bar.classList.add('done');
 				shown = null; kick(); loadNext();
 			}
 		};
 		for (let i = 0; i < 6; i++) loadNext(); // 6 pobrań naraz
 		let drag = null;
-		cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); drag = { x: e.clientX, t: performance.now(), a }; auto = 0; vel = 0; hint.classList.add('off'); cv.classList.add('grab'); });
+		cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); drag = { x: e.clientX, t: performance.now(), a }; takeOver(); vel = 0; hint.classList.add('off'); cv.classList.add('grab'); });
 		cv.addEventListener('pointermove', e => {
 			if (!drag) return;
 			const per = 360 / Math.max(240, cv.getBoundingClientRect().width * 1.15);
@@ -189,10 +192,11 @@
 		cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 		cv.addEventListener('keydown', e => {
 			if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-			e.preventDefault(); e.stopPropagation(); auto = 0; vel = 0; hint.classList.add('off');
+			e.preventDefault(); e.stopPropagation(); takeOver(); vel = 0; hint.classList.add('off');
 			a += (e.key === 'ArrowLeft' ? step : -step) * sign; shown = null; kick();
 		});
-		const btn = h('button', { type: 'button', class: 'btn small spin-auto', text: L.autoplay, onclick: () => { if (auto) { auto = 0; } else { auto = performance.now() - 0; a = angles[0]; } kick(); } });
+		const btn = h('button', { type: 'button', class: 'btn small spin-auto', text: spinning ? L.stop : L.autoplay, onclick: () => { spinning = !spinning; btn.textContent = spinning ? L.stop : L.autoplay; vel = 0; kick(); } });
+		function takeOver() { if (spinning) { spinning = false; btn.textContent = L.autoplay; } } // przeciągnięcie albo strzałki = koniec samoczynnego obrotu
 		return { el: h('div', { class: 'spin' }, cv, bar, hint, full ? btn : null), stop: () => { alive = false; cancelAnimationFrame(raf); } };
 	}
 
