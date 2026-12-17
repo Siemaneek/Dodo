@@ -2965,9 +2965,15 @@
       "url": "https://www.kingmods.net/en/fs25/mods/79563/little-pigsty",
       "title": "",
       "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/75472/amazone-d1",
+      "title": "",
+      "visible": true
      }
     ],
-    "visible": true
+    "visible": true,
+    "since": "https://www.kingmods.net/en/fs25/mods/75472/amazone-d1"
    },
    {
     "name": "Dor Jannik",

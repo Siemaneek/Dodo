@@ -116,8 +116,9 @@ for (const pt of site.modding?.partners || []) {
 	console.log('Współpraca:', pt.name || slug);
 	try { await sleep(700); const m = parseProfileMeta(await get(pt.profile.replace(/\/[a-z]{2}\/[a-z]+\//i, '/en/profile/'))); for (const k of ['subscribers', 'modsCount', 'avatar', 'youtube']) if (m[k] != null) out[k] = m[k]; }
 	catch (e) { console.warn('  profil: ' + e.message); }
+	const minId = Number(modIdFromUrl(pt.since)) || 0; // prośba twórcy: tylko mody od wskazanego
 	for (const it of pt.mods || []) {
-		const url = typeof it === 'string' ? it : it.url, id = modIdFromUrl(url); if (!id) continue;
+		const url = typeof it === 'string' ? it : it.url, id = modIdFromUrl(url); if (!id || Number(id) < minId) continue;
 		await sleep(700);
 		try {
 			const html = await get(url);

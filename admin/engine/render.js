@@ -227,6 +227,9 @@ export function applyLive(C, K) {
 	if (K.profile?.subscribers != null) M.subscribers = K.profile.subscribers;
 	// współpracujący twórcy: dane z ich profilu i wybranych modów
 	for (const pt of M.partners || []) {
+		// prośba twórcy: tylko mody od wskazanego (numer moda na KingMods rośnie z każdym nowym modem)
+		const min = Number(kmId(pt.since)) || 0;
+		if (min) pt.mods = (pt.mods || []).filter(x => (Number(kmId(x.url)) || 0) >= min);
 		const slug = profSlug(pt.profile), L = K.partners?.[slug];
 		if (!L) continue;
 		pt.live = { subscribers: L.subscribers, modsCount: L.modsCount, avatar: L.avatar, youtube: L.youtube };
@@ -418,7 +421,7 @@ function partnerCards(M, lang, IMG) {
 	const list = (M.partners || []).filter(p => p.visible !== false && p.name);
 	const httpsOnly = u => /^https:\/\//i.test(u || '') ? u : '';
 	const cards = list.map(p => {
-		const L = p.live || {}, ms = (p.mods || []).filter(m => m.url && m.visible !== false);
+		const L = p.live || {}, minId = Number(kmId(p.since)) || 0, ms = (p.mods || []).filter(m => m.url && m.visible !== false && (Number(kmId(m.url)) || 0) >= minId);
 		const dls = ms.reduce((a, m) => a + (Number(m.downloads) || 0), 0);
 		const avatar = httpsOnly(p.avatar) || L.avatar;
 		const yt = httpsOnly(p.youtube) || L.youtube;
@@ -460,7 +463,7 @@ function modding(C, lang, IMG) {
 	const partners = (M.partners || []).filter(x => x.visible !== false && x.name);
 	const own = (M.mods || []).filter(m => m.visible !== false).map(m => ({ ...m, author: partners.length ? 'Siemanek' : '', authorKey: 'siemanek' }));
 	const seenIds = new Set(own.map(m => kmId(m.url)).filter(Boolean));
-	const theirs = partners.flatMap(x => (x.mods || []).filter(m => m.visible !== false && m.url && m.image && !seenIds.has(kmId(m.url)))
+	const theirs = partners.flatMap(x => (x.mods || []).filter(m => m.visible !== false && m.url && m.image && !seenIds.has(kmId(m.url)) && (Number(kmId(m.url)) || 0) >= (Number(kmId(x.since)) || 0))
 		.map(m => ({ ...m, author: x.name, authorKey: profSlug(x.profile) || 'partner', partner: true })));
 	const mixed = [...own, ...theirs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 	const mods = mixed.map(m => modCard(m, lang, IMG)).join('');
