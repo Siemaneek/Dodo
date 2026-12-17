@@ -40,7 +40,7 @@
 	}, { passive: true });
 	if ('IntersectionObserver' in window) {
 		const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('offscreen', !e.isIntersecting)));
-		$$('.orb-wrap, .marquee, .collab, .eyebrow').forEach(el => pio.observe(el));
+		$$('.orb-wrap, .marquee, .collab, .eyebrow, .hero, .page-hero').forEach(el => pio.observe(el));
 	}
 
 	/* Headline word-by-word entrance */
