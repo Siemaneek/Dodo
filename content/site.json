@@ -1202,6 +1202,131 @@
    "en": "Farming Simulator 25 mods by Siemanek × Dodos Company: {mody} mods, {pobrania}+ downloads. Ursus, SDF, CLAAS Xerion, scripts and the Bjornholm map."
   },
   "vehicles": {
+   "75918": {
+    "zip": "FS25_Ursus1x34.zip",
+    "vehicles": [
+     {
+      "key": "ursus-1234",
+      "brand": "Ursus",
+      "name": "1234",
+      "category": "tractorsS",
+      "power": 119,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1234",
+        "hp": 119
+       },
+       {
+        "name": "1234 De Luxe",
+        "hp": 119
+       },
+       {
+        "name": "Bison 412",
+        "hp": 119
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1234.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1434",
+      "brand": "Ursus",
+      "name": "1434",
+      "category": "tractorsM",
+      "power": 136,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1434",
+        "hp": 136
+       },
+       {
+        "name": "Bison 414",
+        "hp": 136
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1434.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1634",
+      "brand": "Ursus",
+      "name": "1634",
+      "category": "tractorsM",
+      "power": 155,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1634 (1990-1999)",
+        "hp": 155
+       },
+       {
+        "name": "1634 De Luxe",
+        "hp": 160
+       },
+       {
+        "name": "1634 De Luxe Stage 2",
+        "hp": 205
+       },
+       {
+        "name": "Bison 416 (1990-1999)",
+        "hp": 160
+       },
+       {
+        "name": "Bison 416 (1990-1999) Stage 2",
+        "hp": 205
+       },
+       {
+        "name": "1634 (1999-2003)",
+        "hp": 160
+       },
+       {
+        "name": "1634 (1999-2003) Stage 2",
+        "hp": 205
+       },
+       {
+        "name": "Bison 416 (1999-2003)",
+        "hp": 160
+       },
+       {
+        "name": "Bison 416 (1999-2003) Stage 2",
+        "hp": 205
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1634.webp",
+      "spin": null
+     },
+     {
+      "key": "ursus-1734",
+      "brand": "Ursus",
+      "name": "1734",
+      "category": "tractorsM",
+      "power": 170,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1734",
+        "hp": 170
+       },
+       {
+        "name": "1734 Stage 2",
+        "hp": 230
+       },
+       {
+        "name": "Bison 418",
+        "hp": 170
+       },
+       {
+        "name": "Bison 418 Stage 2",
+        "hp": 230
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1734.webp",
+      "spin": null
+     }
+    ]
+   },
    "78705": {
     "zip": "FS25_ursus6Unofficial.zip",
     "vehicles": [
@@ -1364,160 +1489,131 @@
       ],
       "thumb": "images/vehicles/ursus-1614.webp",
       "spin": {
-       "path": "images/vehicles/spin/ursus-1614-0cfec5/",
+       "path": "images/vehicles/spin/ursus-1614-0uygi/",
        "angles": [
         0,
+        3,
+        6,
+        9,
+        12,
         15,
+        18,
+        21,
+        24,
+        27,
         30,
+        33,
+        36,
+        39,
+        42,
         45,
+        48,
+        51,
+        54,
+        57,
         60,
+        63,
+        66,
+        69,
+        72,
         75,
+        78,
+        81,
+        84,
+        87,
         90,
+        93,
+        96,
+        99,
+        102,
         105,
+        108,
+        111,
+        114,
+        117,
         120,
+        123,
+        126,
+        129,
+        132,
         135,
+        138,
+        141,
+        144,
+        147,
         150,
+        153,
+        156,
+        159,
+        162,
         165,
+        168,
+        171,
+        174,
+        177,
         180,
+        183,
+        186,
+        189,
+        192,
         195,
+        198,
+        201,
+        204,
+        207,
         210,
+        213,
+        216,
+        219,
+        222,
         225,
+        228,
+        231,
+        234,
+        237,
         240,
+        243,
+        246,
+        249,
+        252,
         255,
+        258,
+        261,
+        264,
+        267,
         270,
+        273,
+        276,
+        279,
+        282,
         285,
+        288,
+        291,
+        294,
+        297,
         300,
+        303,
+        306,
+        309,
+        312,
         315,
+        318,
+        321,
+        324,
+        327,
         330,
-        345
+        333,
+        336,
+        339,
+        342,
+        345,
+        348,
+        351,
+        354,
+        357
        ],
        "reverse": false
       }
-     }
-    ]
-   },
-   "75918": {
-    "zip": "FS25_Ursus1x34.zip",
-    "vehicles": [
-     {
-      "key": "ursus-1234",
-      "brand": "Ursus",
-      "name": "1234",
-      "category": "tractorsS",
-      "power": 119,
-      "maxSpeed": 40,
-      "models": [
-       {
-        "name": "1234",
-        "hp": 119
-       },
-       {
-        "name": "1234 De Luxe",
-        "hp": 119
-       },
-       {
-        "name": "Bison 412",
-        "hp": 119
-       }
-      ],
-      "thumb": "images/vehicles/ursus-1234.webp",
-      "spin": null
-     },
-     {
-      "key": "ursus-1434",
-      "brand": "Ursus",
-      "name": "1434",
-      "category": "tractorsM",
-      "power": 136,
-      "maxSpeed": 40,
-      "models": [
-       {
-        "name": "1434",
-        "hp": 136
-       },
-       {
-        "name": "Bison 414",
-        "hp": 136
-       }
-      ],
-      "thumb": "images/vehicles/ursus-1434.webp",
-      "spin": null
-     },
-     {
-      "key": "ursus-1634",
-      "brand": "Ursus",
-      "name": "1634",
-      "category": "tractorsM",
-      "power": 155,
-      "maxSpeed": 40,
-      "models": [
-       {
-        "name": "1634 (1990-1999)",
-        "hp": 155
-       },
-       {
-        "name": "1634 De Luxe",
-        "hp": 160
-       },
-       {
-        "name": "1634 De Luxe Stage 2",
-        "hp": 205
-       },
-       {
-        "name": "Bison 416 (1990-1999)",
-        "hp": 160
-       },
-       {
-        "name": "Bison 416 (1990-1999) Stage 2",
-        "hp": 205
-       },
-       {
-        "name": "1634 (1999-2003)",
-        "hp": 160
-       },
-       {
-        "name": "1634 (1999-2003) Stage 2",
-        "hp": 205
-       },
-       {
-        "name": "Bison 416 (1999-2003)",
-        "hp": 160
-       },
-       {
-        "name": "Bison 416 (1999-2003) Stage 2",
-        "hp": 205
-       }
-      ],
-      "thumb": "images/vehicles/ursus-1634.webp",
-      "spin": null
-     },
-     {
-      "key": "ursus-1734",
-      "brand": "Ursus",
-      "name": "1734",
-      "category": "tractorsM",
-      "power": 170,
-      "maxSpeed": 40,
-      "models": [
-       {
-        "name": "1734",
-        "hp": 170
-       },
-       {
-        "name": "1734 Stage 2",
-        "hp": 230
-       },
-       {
-        "name": "Bison 418",
-        "hp": 170
-       },
-       {
-        "name": "Bison 418 Stage 2",
-        "hp": 230
-       }
-      ],
-      "thumb": "images/vehicles/ursus-1734.webp",
-      "spin": null
      }
     ]
    },
@@ -1542,31 +1638,6 @@
        }
       ],
       "thumb": "images/vehicles/ursus-c-3120.webp",
-      "spin": null
-     }
-    ]
-   },
-   "84373": {
-    "zip": "FS25_Ursus1674Forte.zip",
-    "vehicles": [
-     {
-      "key": "ursus-1674-forte",
-      "brand": "Ursus",
-      "name": "1674 Forte",
-      "category": "tractorsM",
-      "power": 158,
-      "maxSpeed": 43,
-      "models": [
-       {
-        "name": "Perkins 1106D",
-        "hp": 158
-       },
-       {
-        "name": "Perkins 1106D Turbo",
-        "hp": 191
-       }
-      ],
-      "thumb": "images/vehicles/ursus-1674-forte.webp",
       "spin": null
      }
     ]
@@ -1684,196 +1755,6 @@
        }
       ],
       "thumb": "images/vehicles/hurlimann-xl-t4i.webp",
-      "spin": null
-     }
-    ]
-   },
-   "85095": {
-    "zip": "FS25_SdfSeries7.zip",
-    "vehicles": [
-     {
-      "key": "deutz-fahr-7-ttv",
-      "brand": "Deutz-Fahr",
-      "name": "7 TTV",
-      "category": "tractorsM",
-      "power": 263,
-      "maxSpeed": 60,
-      "models": [
-       {
-        "name": "7210 TTV",
-        "hp": 224
-       },
-       {
-        "name": "7230 TTV",
-        "hp": 245
-       },
-       {
-        "name": "7250 TTV",
-        "hp": 263
-       }
-      ],
-      "thumb": "images/vehicles/deutz-fahr-7-ttv.webp",
-      "spin": null
-     },
-     {
-      "key": "lamborghini-r6-vrt",
-      "brand": "Lamborghini",
-      "name": "R6 VRT",
-      "category": "tractorsM",
-      "power": 263,
-      "maxSpeed": 60,
-      "models": [
-       {
-        "name": "R6.210 VRT",
-        "hp": 224
-       },
-       {
-        "name": "R6.230 VRT",
-        "hp": 245
-       },
-       {
-        "name": "R6.250 VRT",
-        "hp": 263
-       }
-      ],
-      "thumb": "images/vehicles/lamborghini-r6-vrt.webp",
-      "spin": null
-     },
-     {
-      "key": "lamborghini-mach-vrt",
-      "brand": "Lamborghini",
-      "name": "Mach VRT",
-      "category": "tractorsM",
-      "power": 263,
-      "maxSpeed": 60,
-      "models": [
-       {
-        "name": "Mach 210 VRT",
-        "hp": 224
-       },
-       {
-        "name": "Mach 230 VRT",
-        "hp": 245
-       },
-       {
-        "name": "Mach 250 VRT",
-        "hp": 263
-       }
-      ],
-      "thumb": "images/vehicles/lamborghini-mach-vrt.webp",
-      "spin": null
-     },
-     {
-      "key": "same-audax",
-      "brand": "SAME",
-      "name": "Audax",
-      "category": "tractorsM",
-      "power": 220,
-      "maxSpeed": 60,
-      "models": [
-       {
-        "name": "Audax 200 ST",
-        "hp": 200
-       },
-       {
-        "name": "Audax 220 ST",
-        "hp": 220
-       }
-      ],
-      "thumb": "images/vehicles/same-audax.webp",
-      "spin": null
-     }
-    ]
-   },
-   "84225": {
-    "zip": "FS25_SdfSeriesM4.zip",
-    "vehicles": [
-     {
-      "key": "deutz-fahr-deutz-fahr-agrotron-series",
-      "brand": "Deutz-Fahr",
-      "name": "Deutz Fahr Agrotron Series",
-      "category": "tractorsM",
-      "power": 128,
-      "maxSpeed": 50,
-      "models": [
-       {
-        "name": "Agrotron 128",
-        "hp": 126
-       },
-       {
-        "name": "Agrotron M410",
-        "hp": 142
-       },
-       {
-        "name": "Agrotron 150.6",
-        "hp": 150
-       },
-       {
-        "name": "Agrotron M420",
-        "hp": 158
-       }
-      ],
-      "thumb": "images/vehicles/deutz-fahr-deutz-fahr-agrotron-series.webp",
-      "spin": null
-     },
-     {
-      "key": "same-iron",
-      "brand": "SAME",
-      "name": "Iron",
-      "category": "tractorsM",
-      "power": 128,
-      "maxSpeed": 50,
-      "models": [
-       {
-        "name": "Iron 130",
-        "hp": 126
-       },
-       {
-        "name": "Iron 150",
-        "hp": 150
-       }
-      ],
-      "thumb": "images/vehicles/same-iron.webp",
-      "spin": null
-     },
-     {
-      "key": "lamborghini-r6",
-      "brand": "Lamborghini",
-      "name": "R6",
-      "category": "tractorsM",
-      "power": 128,
-      "maxSpeed": 50,
-      "models": [
-       {
-        "name": "R6.130",
-        "hp": 126
-       },
-       {
-        "name": "R6.150",
-        "hp": 150
-       }
-      ],
-      "thumb": "images/vehicles/lamborghini-r6.webp",
-      "spin": null
-     },
-     {
-      "key": "hurlimann-xl",
-      "brand": "Hürlimann",
-      "name": "XL",
-      "category": "tractorsM",
-      "power": 128,
-      "maxSpeed": 50,
-      "models": [
-       {
-        "name": "XL 130",
-        "hp": 126
-       },
-       {
-        "name": "XL 150",
-        "hp": 150
-       }
-      ],
-      "thumb": "images/vehicles/hurlimann-xl.webp",
       "spin": null
      }
     ]
@@ -2015,6 +1896,99 @@
      }
     ]
    },
+   "84225": {
+    "zip": "FS25_SdfSeriesM4.zip",
+    "vehicles": [
+     {
+      "key": "deutz-fahr-deutz-fahr-agrotron-series",
+      "brand": "Deutz-Fahr",
+      "name": "Deutz Fahr Agrotron Series",
+      "category": "tractorsM",
+      "power": 128,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "Agrotron 128",
+        "hp": 126
+       },
+       {
+        "name": "Agrotron M410",
+        "hp": 142
+       },
+       {
+        "name": "Agrotron 150.6",
+        "hp": 150
+       },
+       {
+        "name": "Agrotron M420",
+        "hp": 158
+       }
+      ],
+      "thumb": "images/vehicles/deutz-fahr-deutz-fahr-agrotron-series.webp",
+      "spin": null
+     },
+     {
+      "key": "same-iron",
+      "brand": "SAME",
+      "name": "Iron",
+      "category": "tractorsM",
+      "power": 128,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "Iron 130",
+        "hp": 126
+       },
+       {
+        "name": "Iron 150",
+        "hp": 150
+       }
+      ],
+      "thumb": "images/vehicles/same-iron.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-r6",
+      "brand": "Lamborghini",
+      "name": "R6",
+      "category": "tractorsM",
+      "power": 128,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "R6.130",
+        "hp": 126
+       },
+       {
+        "name": "R6.150",
+        "hp": 150
+       }
+      ],
+      "thumb": "images/vehicles/lamborghini-r6.webp",
+      "spin": null
+     },
+     {
+      "key": "hurlimann-xl",
+      "brand": "Hürlimann",
+      "name": "XL",
+      "category": "tractorsM",
+      "power": 128,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "XL 130",
+        "hp": 126
+       },
+       {
+        "name": "XL 150",
+        "hp": 150
+       }
+      ],
+      "thumb": "images/vehicles/hurlimann-xl.webp",
+      "spin": null
+     }
+    ]
+   },
    "84297": {
     "zip": "FS25_XerionTracVC.zip",
     "vehicles": [
@@ -2036,6 +2010,31 @@
        }
       ],
       "thumb": "images/vehicles/claas-xerion-4500-5000.webp",
+      "spin": null
+     }
+    ]
+   },
+   "84373": {
+    "zip": "FS25_Ursus1674Forte.zip",
+    "vehicles": [
+     {
+      "key": "ursus-1674-forte",
+      "brand": "Ursus",
+      "name": "1674 Forte",
+      "category": "tractorsM",
+      "power": 158,
+      "maxSpeed": 43,
+      "models": [
+       {
+        "name": "Perkins 1106D",
+        "hp": 158
+       },
+       {
+        "name": "Perkins 1106D Turbo",
+        "hp": 191
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1674-forte.webp",
       "spin": null
      }
     ]
@@ -2065,6 +2064,103 @@
        }
       ],
       "thumb": "images/vehicles/claas-xerion-terra-trac-prototype.webp",
+      "spin": null
+     }
+    ]
+   },
+   "85095": {
+    "zip": "FS25_SdfSeries7.zip",
+    "vehicles": [
+     {
+      "key": "deutz-fahr-7-ttv",
+      "brand": "Deutz-Fahr",
+      "name": "7 TTV",
+      "category": "tractorsM",
+      "power": 263,
+      "maxSpeed": 60,
+      "models": [
+       {
+        "name": "7210 TTV",
+        "hp": 224
+       },
+       {
+        "name": "7230 TTV",
+        "hp": 245
+       },
+       {
+        "name": "7250 TTV",
+        "hp": 263
+       }
+      ],
+      "thumb": "images/vehicles/deutz-fahr-7-ttv.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-r6-vrt",
+      "brand": "Lamborghini",
+      "name": "R6 VRT",
+      "category": "tractorsM",
+      "power": 263,
+      "maxSpeed": 60,
+      "models": [
+       {
+        "name": "R6.210 VRT",
+        "hp": 224
+       },
+       {
+        "name": "R6.230 VRT",
+        "hp": 245
+       },
+       {
+        "name": "R6.250 VRT",
+        "hp": 263
+       }
+      ],
+      "thumb": "images/vehicles/lamborghini-r6-vrt.webp",
+      "spin": null
+     },
+     {
+      "key": "lamborghini-mach-vrt",
+      "brand": "Lamborghini",
+      "name": "Mach VRT",
+      "category": "tractorsM",
+      "power": 263,
+      "maxSpeed": 60,
+      "models": [
+       {
+        "name": "Mach 210 VRT",
+        "hp": 224
+       },
+       {
+        "name": "Mach 230 VRT",
+        "hp": 245
+       },
+       {
+        "name": "Mach 250 VRT",
+        "hp": 263
+       }
+      ],
+      "thumb": "images/vehicles/lamborghini-mach-vrt.webp",
+      "spin": null
+     },
+     {
+      "key": "same-audax",
+      "brand": "SAME",
+      "name": "Audax",
+      "category": "tractorsM",
+      "power": 220,
+      "maxSpeed": 60,
+      "models": [
+       {
+        "name": "Audax 200 ST",
+        "hp": 200
+       },
+       {
+        "name": "Audax 220 ST",
+        "hp": 220
+       }
+      ],
+      "thumb": "images/vehicles/same-audax.webp",
       "spin": null
      }
     ]
@@ -2131,5 +2227,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-17T14:59:38.595Z Siemaneek"
+ "_version": "2026-12-17T17:24:15.588Z Siemaneek"
 }
