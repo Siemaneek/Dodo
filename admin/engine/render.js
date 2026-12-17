@@ -38,6 +38,8 @@ const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
+// wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
+export const ASSET_V = '20261217-3d';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -98,10 +100,10 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="${/^https?:/.test(ogImg) ? esc(ogImg) : SITE + esc(ogImg)}">${extraHead}
 	<script type="application/ld+json">${ld}</script>
-	<script src="assets/boot.js"></script>
-	<link rel="stylesheet" href="assets/site.css">
-	<script src="assets/site.js" defer></script>
-	<script src="assets/glass.js" defer></script>
+	<script src="assets/boot.js?v=${ASSET_V}"></script>
+	<link rel="stylesheet" href="assets/site.css?v=${ASSET_V}">
+	<script src="assets/site.js?v=${ASSET_V}" defer></script>
+	<script src="assets/glass.js?v=${ASSET_V}" defer></script>
 </head>
 <body>
 	<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -481,7 +483,7 @@ ${modSheet(lang)}`;
 	const L = IMG['images/brand/siemanek-logo.png'];
 	const head = `
 	<link rel="preconnect" href="${K}">
-	<script src="assets/mod-sheet.js" defer></script>` + (L ? `
+	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>` + (L ? `
 	<link rel="preload" as="image" href="${L.variants[L.variants.length - 1][1]}" imagesrcset="${L.variants.map(([w, f]) => `${f} ${w}w`).join(', ')}" imagesizes="(max-width: 760px) 80vw, 440px" fetchpriority="high">` : '');
 	const desc = fill(plain(T(M.seoDescription)), C, lang);
 	return [fname, shell(C, lang, fname, 2, pl ? 'Modding FS25 — Siemanek × Dodos Company' : 'FS25 Modding — Siemanek × Dodos Company', desc, body, 'images/collab/siemanek-x-dodos.jpg', head)];
