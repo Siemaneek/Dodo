@@ -1001,7 +1001,8 @@ async function publish() {
 			const files = [
 				{ path: 'content/site.json', text: JSON.stringify(site, null, 1) + '\n' },
 				{ path: 'content/images.json', text: JSON.stringify(images, null, 1) + '\n' },
-				...Object.entries(pages).map(([p, t]) => ({ path: p, text: p.endsWith('.html') ? t.replace(/\r?\n/g, '\r\n') : t })),
+				// strony modów i indeks wyszukiwarki buduje bot KingMods (ma pełne opisy z KingMods) — uruchamia się sam po publikacji
+				...Object.entries(pages).filter(([p]) => !/^(en\/)?mod-\d+\.html$/.test(p) && p !== 'content/mods-index.json').map(([p, t]) => ({ path: p, text: p.endsWith('.html') ? t.replace(/\r?\n/g, '\r\n') : t })),
 			];
 			for (const [p, u] of S.uploads) if (used.includes(p)) files.push(...u.files);
 			s1.className = 'done';

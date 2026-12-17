@@ -12,13 +12,13 @@
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
 		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
-		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
+		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', share: 'Udostępnij', copied: 'Skopiowano link', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
 		dl: 'Download from ModsFire', km: 'View on KingMods', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
 		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
-		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', photos: 'Photos', fullscreen: 'Full screen', tapFull: 'Click to open full screen', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
+		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', photos: 'Photos', share: 'Share', copied: 'Link copied', fullscreen: 'Full screen', tapFull: 'Click to open full screen', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
 	};
 	const fmtNum = n => Number(n || 0).toLocaleString(PL ? 'pl-PL' : 'en-GB');
 	const fmtDate = d => d ? new Date(d).toLocaleDateString(PL ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -66,6 +66,7 @@
 		return el;
 	}
 	const ICON = {
+		share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
 		full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
 		photos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>',
 		dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
@@ -382,6 +383,18 @@
 		stage.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 	}
 
+	function shareBtn(d, title) {
+		const b = h('button', { type: 'button', class: 'btn share-btn', onclick: async () => {
+			const url = shareUrl(d.id);
+			try {
+				if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title, url }); return; }
+				await navigator.clipboard.writeText(url); b.lastChild.textContent = L.copied; b.classList.add('ok');
+				setTimeout(() => { b.lastChild.textContent = L.share; b.classList.remove('ok'); }, 2200);
+			} catch (_) { /* anulowane udostępnianie */ }
+		} }, icon('share'), h('span', { text: L.share }));
+		return b;
+	}
+
 	/* ---------- treść ---------- */
 	let car = null;
 	function render(d, card) {
@@ -419,7 +432,8 @@
 				d.credits?.length ? h('p', { class: 'sheet-credits' }, h('small', { text: L.authors + ': ' }), d.credits.join(', ')) : null,
 				h('div', { class: 'actions' },
 					safe(d.download) ? h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl) : null,
-					safe(d.url) ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null)),
+					safe(d.url) ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
+					shareBtn(d, title))),
 			desc ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.desc }), descBox, moreBtn) : null,
 			changes.length ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.changes }),
 				h('div', { class: 'changes' }, changes.map((c, k) => h('details', { open: k === 0 },
@@ -438,13 +452,18 @@
 	/* ---------- otwieranie / zamykanie ---------- */
 	const cache = new Map();
 	let opener = null, openId = null;
+	// adres moda: mod-<id>.html w tym samym katalogu (dodoscompany.com/mod-85411) — link do udostępnienia
+	const PAGE_ID = sheet.dataset.modPage || null;
+	const modUrl = id => `mod-${id}.html`;
+	const idFromUrl = () => (/\/mod-(\d+)(?:\.html)?$/.exec(location.pathname) || /^#mod-(\d+)$/.exec(location.hash) || [])[1] || null;
+	const shareUrl = id => new URL(modUrl(id), location.href).href.replace(/\.html$/, '');
 	async function open(id, card, push = true) {
 		openId = id; opener = card || null;
 		sheet.inert = false; sheet.classList.add('on'); document.documentElement.classList.add('sheet-open');
 		body.scrollTop = 0;
 		body.replaceChildren(h('div', { class: 'sheet-loading', text: L.loading }));
 		sheet.querySelector('.sheet-close').focus({ preventScroll: true });
-		if (push && location.hash !== '#mod-' + id) history.pushState({ mod: id }, '', '#mod-' + id);
+		if (push && idFromUrl() !== String(id)) history.pushState({ mod: id }, '', modUrl(id));
 		try {
 			if (!cache.has(id)) {
 				const r = await fetch(`${ROOT}content/mods/${id}.json`, { cache: 'no-cache' });
@@ -465,6 +484,7 @@
 		openId = null; car = null; if (inline) { inline.viewer?.stop(); inline = null; }
 		if (back && history.state && history.state.mod) history.back();
 		else if (location.hash.startsWith('#mod-')) history.replaceState(null, '', location.pathname + location.search);
+		else if (!PAGE_ID && idFromUrl()) history.replaceState(null, '', HOME_URL);
 		opener && opener.focus({ preventScroll: true });
 	}
 	document.addEventListener('click', e => {
@@ -477,11 +497,15 @@
 		if (e.key === 'Escape') { if (vehLayer) closeVehicle(); else close(); }
 		else if (!vehLayer && car && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/INPUT|TEXTAREA|SUMMARY/.test(document.activeElement?.tagName || '')) { e.preventDefault(); car.go(e.key === 'ArrowRight' ? 1 : -1); }
 	});
+	// adres strony, na której otwarto podgląd (do powrotu bez historii)
+	const HOME_URL = location.pathname.replace(/\/mod-\d+(\.html)?$/, '/') + location.search;
 	addEventListener('popstate', () => {
-		const m = /^#mod-(\d+)$/.exec(location.hash);
-		if (m) open(m[1], document.querySelector(`[data-mod="${m[1]}"]`), false); else close(false);
+		const id = idFromUrl();
+		if (id) { if (String(openId) !== id) open(id, document.querySelector(`[data-mod="${id}"]`), false); }
+		else close(false);
 	});
-	// link bezpośredni: …/modding-fs25.html#mod-86029
+	// strona moda (mod-<id>.html): pełny podgląd od razu; stary link …/modding-fs25.html#mod-86029 też działa
 	const m0 = /^#mod-(\d+)$/.exec(location.hash);
-	if (m0) open(m0[1], document.querySelector(`[data-mod="${m0[1]}"]`), false);
+	if (PAGE_ID) open(PAGE_ID, null, false);
+	else if (m0) open(m0[1], document.querySelector(`[data-mod="${m0[1]}"]`), false);
 })();

@@ -23,7 +23,7 @@ const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/
 /* ------------------------------------------------------------------ adresy */
 const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
-const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : f);
+const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : /(^|\/)mod-\d+\.html$/.test(f) ? f.slice(0, -5) : f); // strony modów bez .html: dodoscompany.com/mod-85411
 function rel(from, to) {
 	const up = from.includes('/') ? '../' : '';
 	const to2 = to.endsWith('index.html') ? to.slice(0, -10) : to;
@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261217-km8';
+export const ASSET_V = '20261217-mp1';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -446,7 +446,7 @@ const starsHtml = r => r == null ? '' : `<span class="km-stars" aria-label="${Nu
 // karta jak na KingMods: zdjęcie 16:9, tytuł na zdjęciu, pobrania, gwiazdki, czas; u nas jeszcze autor
 function kmCard(m, lang, IMG) {
 	const pl = lang === 'pl';
-	return `<a class="km-card" href="${esc(safeUrl(m.url))}"${m.id ? ` data-mod="${m.id}"` : ''} target="_blank" rel="noopener noreferrer" data-a="${esc(m.a)}">
+	return `<a class="km-card" href="${m.id ? `mod-${m.id}.html` : esc(safeUrl(m.url))}"${m.id ? ` data-mod="${m.id}"` : ' target="_blank" rel="noopener noreferrer"'} data-a="${esc(m.a)}">
 						${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, 560px', cls: 'km-img' })}
 						${fsBadge}
 						<span class="km-shade">
@@ -478,7 +478,7 @@ function modCard(m, lang, IMG) {
 		const stars = m.rating != null ? `<span class="chip br" title="${pl ? 'Średnia ocena na KingMods' : 'Average rating on KingMods'}">★ ${Number(m.rating).toFixed(1)}</span>` : '';
 		const desc = T(m.description) || (pl ? `${T(m.category)} do Farming Simulator 25.` : `${T(m.category)} for Farming Simulator 25.`);
 		const by = m.author ? `<span class="by${m.partner ? ' partner' : ''}">${pl ? 'Autor' : 'By'}: <b>${esc(m.author)}</b></span>` : '';
-		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${m.authorKey ? ` data-a="${esc(m.authorKey)}"` : ''}${catKey(m) ? ` data-k="${esc(catKey(m))}"` : ''}${m.brand?.slug ? ` data-b="${esc(m.brand.slug)}"` : ''}${kmId(m.url) ? ` data-mod="${kmId(m.url)}"` : ''} href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">
+		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${m.authorKey ? ` data-a="${esc(m.authorKey)}"` : ''}${catKey(m) ? ` data-k="${esc(catKey(m))}"` : ''}${m.brand?.slug ? ` data-b="${esc(m.brand.slug)}"` : ''}${kmId(m.url) ? ` data-mod="${kmId(m.url)}" href="mod-${kmId(m.url)}.html"` : ` href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer"`}>
 						<div class="media">${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}${chip}<span class="chip bl">⬇ ${num(m.downloads, lang)}</span>${stars}</div>
 						<div class="body">
 							<div class="meta"><span>${esc(catName(m, lang) || T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span>${m.version ? `<span>·</span><span>v${esc(m.version)}</span>` : ''}</div>
@@ -692,7 +692,7 @@ function modsPage(C, lang, IMG) {
 						</div></details>
 						<div class="km-box glass km-popular">
 							<h2>${pl ? 'Najpopularniejsze' : 'Most popular'}</h2>
-							<ul class="km-top-list">${top.map(m => `<li><a href="${esc(safeUrl(m.url))}"${m.id ? ` data-mod="${m.id}"` : ''} target="_blank" rel="noopener noreferrer"><img src="${esc(IMG[m.image]?.variants?.[0]?.[1] || m.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(m.title)}</b><small>${I.dl} ${num(m.dl, lang)} ${starsHtml(m.rating)}</small></span></a></li>`).join('')}</ul>
+							<ul class="km-top-list">${top.map(m => `<li><a href="${m.id ? `mod-${m.id}.html` : esc(safeUrl(m.url))}"${m.id ? ` data-mod="${m.id}"` : ' target="_blank" rel="noopener noreferrer"'}><img src="${esc(IMG[m.image]?.variants?.[0]?.[1] || m.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(m.title)}</b><small>${I.dl} ${num(m.dl, lang)} ${starsHtml(m.rating)}</small></span></a></li>`).join('')}</ul>
 						</div>
 					</aside>
 				</div>
@@ -786,9 +786,9 @@ const copyNote = lang => lang === 'pl'
 	: `© Siemanek × Dodos Company. Photos are protected by copyright — copying or republishing without our permission is prohibited. <a href="${PAGES.en.law}">Terms of use</a>`;
 
 /* ------------------------------------------------------------------ podgląd moda (wypełniany w przeglądarce danymi z content/mods/<id>.json) */
-function modSheet(lang) {
+function modSheet(lang, pageId = '') {
 	const pl = lang === 'pl';
-	return `		<div class="sheet" inert role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-root="${pl ? '' : '../'}">
+	return `		<div class="sheet" inert role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-root="${pl ? '' : '../'}"${pageId ? ` data-mod-page="${esc(pageId)}"` : ''}>
 			<div class="sheet-scrim" data-close></div>
 			<article class="sheet-panel glass">
 				<button class="sheet-close" data-close aria-label="${pl ? 'Zamknij' : 'Close'}">&times;</button>
@@ -965,6 +965,68 @@ export function vehiclesData(C) {
 	return out;
 }
 
+
+/* ------------------------------------------------------------------ osobna strona każdego moda: mod-<id>.html (PL) i en/mod-<id>.html (EN)
+   Link do udostępnienia (podgląd ze zdjęciem na Fluxerze, Discordzie, Facebooku) i do Google. W przeglądarce od razu otwiera się pełny podgląd moda. */
+const modFile = (lang, id) => (lang === 'pl' ? '' : 'en/') + `mod-${id}.html`;
+function richHtml(t) {
+	return String(t || '').replace(/\r/g, '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('\n\t\t\t\t\t\t');
+}
+function modDetailPage(C, lang, m, all) {
+	const p = PAGES[lang], pl = lang === 'pl', D = (DETAILS[m.id] || {}).d || {};
+	const fname = modFile(lang, m.id), other = modFile(pl ? 'en' : 'pl', m.id);
+	PAIR[fname] = other; PAIR[other] = fname;
+	const desc = (pl ? D.description?.pl : D.description?.en) || D.description?.en || D.description?.pl || (pl ? m.desc.pl : m.desc.en) || '';
+	const imgs = (D.images || []).filter(u => /^https:\/\//.test(u));
+	if (!imgs.length && m.image) imgs.push(m.image);
+	const changes = ((pl && D.changelog?.pl?.length ? D.changelog.pl : D.changelog?.en) || []).slice(0, 5);
+	const day = iso => { const t = Date.parse(iso); return t ? new Date(t).toLocaleDateString(pl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' }) : ''; };
+	const catUrl = (k, v) => `${p.mods}?${{ a: pl ? 'tworca' : 'creator', k: pl ? 'kategoria' : 'category', b: pl ? 'marka' : 'brand' }[k]}=${encodeURIComponent(v)}`;
+	const chip = (k, v, pic, text, cls) => `<a class="sheet-tag glass ${cls}" href="${esc(catUrl(k, v))}">${pic ? `<img src="${esc(pic)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(text)}</a>`;
+	const catName = pl ? (m.cat.pl || m.cat.en) : (m.cat.en || m.cat.pl);
+	const more = all.filter(x => x.id !== m.id && (x.a === m.a || (m.brand && x.brand?.slug === m.brand.slug))).slice(0, 4);
+	const plainDesc = desc.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+	const metaDesc = (plainDesc ? plainDesc.slice(0, 150) + (plainDesc.length > 150 ? '…' : '') + ' ' : '') + (pl ? `Mod do Farming Simulator 25 — ${m.author}.` : `Farming Simulator 25 mod by ${m.author}.`);
+	const body = `		<section class="mod-page">
+			<div class="wrap">
+				<nav class="crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Modding FS25</a><span aria-hidden="true">›</span><a href="${p.mods}">${pl ? 'Wszystkie mody' : 'All mods'}</a><span aria-hidden="true">›</span><span aria-current="page">${esc(m.title)}</span></nav>
+				<article class="glass card mod-static">
+					${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
+					<div class="mod-static-body">
+						<div class="sheet-tags">${m.ck ? chip('k', m.ck, m.ci, catName, 'cat') : ''}${m.brand?.slug ? chip('b', m.brand.slug, m.brand.logo, m.brand.name, 'brand') : ''}${m.a ? chip('a', m.a, m.avatar, m.author, 'who') : ''}</div>
+						<h1>${esc(m.title)}</h1>
+						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small></span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
+						<div class="actions">
+							<button class="btn primary" type="button" data-mod="${esc(m.id)}">${pl ? 'Podgląd, zdjęcia i 3D' : 'Preview, photos and 3D'}</button>
+							${/^https:\/\//.test(D.download || '') ? `<a class="btn" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz z ModsFire' : 'Download from ModsFire'}</a>` : ''}
+							<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>
+						</div>
+						${desc ? `<h2>${pl ? 'Opis' : 'Description'}</h2>
+						<div class="mod-desc">${richHtml(desc)}</div>` : ''}
+						${imgs.length > 1 ? `<div class="mod-thumbs">${imgs.slice(1, 9).map((u, i) => `<img src="${esc(u)}" alt="${esc(m.title)} (${i + 2})" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
+						${changes.length ? `<h2>${pl ? 'Historia zmian' : 'Changelog'}</h2>
+						<ul class="mod-changes">${changes.map(c => `<li><b>v${esc(c.version)}</b> <time datetime="${esc(c.date)}">${day(c.date)}</time>${c.text ? `<div>${richHtml(c.text)}</div>` : ''}</li>`).join('')}</ul>` : ''}
+					</div>
+				</article>
+				${more.length ? `<h2 class="mod-more-h">${pl ? 'Zobacz też' : 'See also'}</h2>
+				<div class="km-grid">${more.map(x => kmCard(x, lang, {})).join('')}</div>` : ''}
+				<div class="actions center"><a class="btn" href="${p.mods}">${I.arrowL} ${pl ? 'Wszystkie mody FS25' : 'All FS25 mods'}</a></div>
+			</div>
+		</section>
+${modSheet(lang, m.id)}`;
+	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: m.title, applicationCategory: 'GameApplication', operatingSystem: 'Windows, macOS',
+		description: plainDesc.slice(0, 500) || undefined, image: imgs.slice(0, 5), url: urlOf(fname), author: { '@type': 'Person', name: m.author }, softwareVersion: m.version || undefined,
+		dateModified: m.date || undefined, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, isPartOf: { '@type': 'VideoGame', name: 'Farming Simulator 25' } }).replace(/</g, '\\u003c');
+	const head = `
+	<link rel="preconnect" href="${K}">
+	<meta property="og:type" content="article">
+	<script type="application/ld+json">${ld}</script>
+	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>`;
+	const html = shell(C, lang, fname, 2, `${m.title} — ${pl ? 'mod FS25' : 'FS25 mod'} | ${m.author} × Dodos Company`, metaDesc, body, imgs[0] || 'images/collab/siemanek-x-dodos.jpg', head)
+		.replace('<meta property="og:type" content="website">\n', '');
+	return [fname, html];
+}
+
 /* ------------------------------------------------------------------ wszystko naraz */
 let DETAILS = {};
 export function renderSite(C, images = {}, live = null, details = {}) {
@@ -978,10 +1040,15 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
 	// lista wszystkich modów dla wyszukiwarki i podstrony „Mody FS25”
-	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: allMods(C, DETAILS) }) + '\n';
+	const ALL = allMods(C, DETAILS);
+	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL }) + '\n';
+	// osobne strony modów (tylko mody z KingMods, z numerem)
+	const modPages = [];
+	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
 	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html'];
 	const today = new Date().toISOString().slice(0, 10);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') + '</urlset>\n';
+		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') +
+		modPages.map(([f, d]) => `  <url><loc>${SITE}${f.replace(/\.html$/, '')}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<priority>0.6</priority></url>\n`).join('') + '</urlset>\n';
 	return out;
 }

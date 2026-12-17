@@ -40,8 +40,8 @@
 	const FS = '<img class="km-fs" src="https://www.kingmods.net/uploads/games/farming-simulator-25/fs25-logo-small.png" alt="FS25" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">';
 	const catName = m => PL ? (m.cat?.pl || m.cat?.en || '') : (m.cat?.en || m.cat?.pl || '');
 	const img = (m, cls) => m.image ? `<img class="${cls}" src="${esc(/^https?:/.test(m.image) ? m.image : ROOT + m.image)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer">` : '';
-	const card = m => `<a class="km-card in" href="${esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ''} target="_blank" rel="noopener noreferrer" data-a="${esc(m.a)}">${img(m, 'km-img')}${FS}<span class="km-shade"><span class="km-tags">${m.upd ? `<span class="km-badge upd">${icon('upd')} ${L.updated}</span>` : m.isNew ? `<span class="km-badge new">${L.fresh}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span><b class="km-title">${esc(m.title)}</b><span class="km-meta"><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}<time datetime="${esc(m.date)}">${rel(m.date)}</time></span></span></a>`;
-	const row = m => `<a class="km-row in" href="${esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ''} target="_blank" rel="noopener noreferrer"><span class="km-row-img">${img(m, '')}${FS}</span><span class="km-row-body"><b>${esc(m.title)} ${FS}</b><span class="km-meta"><time datetime="${esc(m.date)}">${rel(m.date)}</time><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}</span><span class="km-author">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i>${esc((m.author || '?').slice(0, 1))}</i>`}${esc(m.author)}</span>${m.ci ? `<span class="km-catname"><img src="${esc(m.ci)}" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">${esc(catName(m))}</span>` : ''}<span class="km-desc">${esc((PL ? m.desc?.pl : m.desc?.en) || m.desc?.pl || m.desc?.en || catName(m))}</span></span></a>`;
+	const card = m => `<a class="km-card in" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'} data-a="${esc(m.a)}">${img(m, 'km-img')}${FS}<span class="km-shade"><span class="km-tags">${m.upd ? `<span class="km-badge upd">${icon('upd')} ${L.updated}</span>` : m.isNew ? `<span class="km-badge new">${L.fresh}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span><b class="km-title">${esc(m.title)}</b><span class="km-meta"><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}<time datetime="${esc(m.date)}">${rel(m.date)}</time></span></span></a>`;
+	const row = m => `<a class="km-row in" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'}><span class="km-row-img">${img(m, '')}${FS}</span><span class="km-row-body"><b>${esc(m.title)} ${FS}</b><span class="km-meta"><time datetime="${esc(m.date)}">${rel(m.date)}</time><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}</span><span class="km-author">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i>${esc((m.author || '?').slice(0, 1))}</i>`}${esc(m.author)}</span>${m.ci ? `<span class="km-catname"><img src="${esc(m.ci)}" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">${esc(catName(m))}</span>` : ''}<span class="km-desc">${esc((PL ? m.desc?.pl : m.desc?.en) || m.desc?.pl || m.desc?.en || catName(m))}</span></span></a>`;
 
 	/* ---------- dane ---------- */
 	let DATA = null;
@@ -92,7 +92,7 @@
 				if (norm(m.author).includes(nq)) { const e = creators.get(m.a) || { key: m.a, name: m.author, avatar: m.avatar, n: 0 }; e.n++; creators.set(m.a, e); }
 			}
 			items = [
-				...hits.slice(0, 5).map(({ m }) => `<a role="option" class="s-mod" href="${esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ''} target="_blank" rel="noopener noreferrer">${esc(m.title)}</a>`),
+				...hits.slice(0, 5).map(({ m }) => `<a role="option" class="s-mod" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'}>${esc(m.title)}</a>`),
 				...[...brands.values()].slice(0, 2).map(b => `<a role="option" class="s-brand" href="${MODS}?${P.b}=${encodeURIComponent(b.slug)}">${b.logo ? `<img class="logo" src="${esc(b.logo)}" alt="" referrerpolicy="no-referrer">` : `<i>${esc(b.name.slice(0, 1))}</i>`}<span>${esc(b.name)}<small>${L.brand(b.n)}</small></span>${FS}</a>`),
 				...[...creators.values()].slice(0, 3).map(c => `<a role="option" class="s-user" href="${MODS}?${P.a}=${encodeURIComponent(c.key)}">${c.avatar ? `<img src="${esc(c.avatar)}" alt="" referrerpolicy="no-referrer">` : `<i>${esc(c.name.slice(0, 1))}</i>`}<span>${esc(c.name)}<small>${L.creator(c.n)}</small></span></a>`),
 			];
@@ -212,7 +212,7 @@
 		st.page = 1; toUrl(false); render(false);
 	});
 	form && form.addEventListener('km-query', e => { st.q = e.detail || ''; st.sort = st.q ? 'rel' : 'new'; st.page = 1; toUrl(true); render(true); });
-	addEventListener('popstate', () => { if (/^#mod-/.test(location.hash)) return; fromUrl(); render(false); });
+	addEventListener('popstate', () => { if (/^#mod-/.test(location.hash) || /\/mod-\d+(\.html)?$/.test(location.pathname)) return; fromUrl(); render(false); });
 	fromUrl();
 	if (st.q || st.page > 1 || st.sort !== 'new' || Object.values(st.f).some(s => s.size)) render(false);
 	else load().then(() => { $$('time[datetime]', grid).forEach(t => { t.textContent = rel(t.getAttribute('datetime')); }); });

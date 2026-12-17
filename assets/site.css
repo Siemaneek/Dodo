@@ -959,3 +959,29 @@ img[width] { height: auto; }
 @media (max-width: 600px) { .si-area > .spin { inset: 10px 10px 54px; } }
 .sheet-tags { width: 100%; justify-content: flex-start; }
 .sheet-tags > * { margin: 0 !important; }
+
+/* osobna strona moda (mod-<id>.html) */
+.mod-page { padding-top: 110px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted, #aab); margin-bottom: 16px; }
+.crumbs a { color: inherit; } .crumbs a:hover { color: #fff; }
+.crumbs [aria-current] { color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60ch; }
+.mod-static { padding: 0; overflow: hidden; }
+.mod-hero { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.mod-static-body { padding: 24px 28px 30px; }
+.mod-static-body h1 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); margin: 4px 0 14px; }
+.mod-static-body h2 { font-size: 1.15rem; margin: 26px 0 10px; }
+.mod-static-body .actions { margin-top: 18px; }
+.mod-desc p { margin: 0 0 10px; line-height: 1.6; color: #d6d9e0; }
+.mod-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 18px; }
+.mod-thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.mod-changes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.mod-changes li { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); }
+.mod-changes time { color: var(--muted, #aab); font-size: .85rem; margin-left: 6px; }
+.mod-changes p { margin: 6px 0 0; }
+.mod-more-h { margin: 34px 0 14px; }
+.mod-page .actions.center { margin-top: 24px; }
+.share-btn.ok { background: rgba(80, 200, 120, .25); }
+.share-btn svg { width: 16px; height: 16px; }
+@media (max-width: 600px) { .mod-page { padding-top: 90px; } .mod-static-body { padding: 18px 16px 22px; } }
+.mod-page .wrap { max-width: 1040px; }
+.mod-hero { max-height: 520px; }
