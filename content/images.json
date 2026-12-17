@@ -1108,6 +1108,24 @@
      "images/uploads/2026/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm-1600.webp"
     ]
    ]
+  },
+  "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg.png": {
+   "w": 1920,
+   "h": 1080,
+   "variants": [
+    [
+     480,
+     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-480.webp"
+    ],
+    [
+     960,
+     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-960.webp"
+    ],
+    [
+     1600,
+     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-1600.webp"
+    ]
+   ]
   }
  }
 }
