@@ -63,10 +63,10 @@ async function fetchComments(detail) {
 	const j = await r.json();
 	return parseComments(j.components?.[0]?.effects?.html || '');
 }
-// pełna lista modów z profilu: KingMods doładowuje ją przy przewijaniu (Livewire „loadNextPage”) — wołamy to samo, strona po stronie
+// pełna lista modów z profilu: KingMods doładowuje ją przy przewijaniu (Livewire: „unlock”, potem „loadNextPage”) — wołamy to samo, strona po stronie
 async function fullModList(html) {
 	const csrf = (/data-csrf="([^"]+)"/.exec(html) || /<meta name="csrf-token" content="([^"]+)"/.exec(html) || [])[1];
-	let snap = [...html.matchAll(/wire:snapshot="([^"]*)"/g)].map(m => decodeHtml(m[1])).find(s => /"initialCount"/.test(s) && /"user"/.test(s) && !/"sortBy"/.test(s));
+	let snap = [...html.matchAll(/wire:snapshot="([^"]*)"/g)].map(m => decodeHtml(m[1])).find(s => s.includes('"infinite-loading.user-profile.mods"'));
 	const seen = new Map(parseProfile(html).candidates.map(c => [c.id, c.url]));
 	if (!csrf || !snap) { console.warn('  pełna lista: nie znaleziono listy na profilu (zmienił się wygląd KingMods?)'); return { list: [...seen].map(([id, url]) => ({ id, url })), complete: false }; }
 	let complete = false;
@@ -75,15 +75,15 @@ async function fullModList(html) {
 		const r = await fetch('https://www.kingmods.net/livewire/update', {
 			method: 'POST', signal: AbortSignal.timeout(20000),
 			headers: { 'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Livewire': '', 'Origin': 'https://www.kingmods.net', Cookie: cookieHeader() },
-			body: JSON.stringify({ _token: csrf, components: [{ snapshot: snap, updates: {}, calls: [{ path: '', method: 'loadNextPage', params: [] }] }] }),
+			body: JSON.stringify({ _token: csrf, components: [{ snapshot: snap, updates: {}, calls: [{ path: '', method: page ? 'loadNextPage' : 'unlock', params: [] }] }] }), // „unlock” = pierwsza strona, potem kolejne
 		});
 		keepCookies(r);
-		if (!r.ok) { const t = (await r.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200); console.warn(`  pełna lista: HTTP ${r.status} na stronie ${page + 2} (komponent ${(/"name":"([^"]+)"/.exec(snap) || [])[1] || '?'}): ${t}`); break; }
+		if (!r.ok) { const t = (await r.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200); console.warn(`  pełna lista: HTTP ${r.status} na stronie ${page + 1} (komponent ${(/"name":"([^"]+)"/.exec(snap) || [])[1] || '?'}): ${t}`); break; }
 		const c = (await r.json()).components?.[0]; if (!c) break;
 		const before = seen.size;
 		for (const x of parseProfile(c.effects?.html || '').candidates) seen.set(x.id, x.url);
 		snap = c.snapshot;
-		if (seen.size === before) { complete = true; break; } // koniec listy
+		if (page && seen.size === before) { complete = true; break; } // koniec listy
 	}
 	return { list: [...seen].map(([id, url]) => ({ id, url })), complete };
 }
