@@ -14,10 +14,11 @@
  "rating": 4.1,
  "version": "2.0.0.0",
  "date": "2026-12-13T19:16:10Z",
- "downloads": 23255,
+ "downloads": 23264,
  "categoryEn": "Small Tractors",
  "credits": [
-  "Interactive Control"
+  "Siemanek",
+  "kasztan18m"
  ],
  "description": {
   "en": "The tractor was developed at the Polish-Czechoslovak Research and Development Center for Tractors in Brno,\n\nthen produced at the ZM Ursus plant in Poland in 1984–2009.\n\nProduced in 4857 copies. Many of them still work on Polish farms\n\nand in less quantity in many other countries.\n\n\n\nPrice: 58000 $\n\nPower: 155 hp\n\nMax. speed: 28/38 kph\n\n\n\nConfiurations:\n\n- Tires\n\n- Transmission\n\n- Decals\n\n- Front weight\n\n- Wheel weight\n\n- Back fenders\n\n- Front fenders\n\n- Mud guards\n\n- Cabine\n\n- Front lights\n\n- Grill\n\n- Back attacher\n\n- Exhaust\n\n- Steering wheel\n\n- Hood\n\n- Frontloader console\n\n- Animations: IC/MC\n\n\n\nColor confiurations:\n\n- Engine\n\n- Hood\n\n- Fenders\n\n- Cabine\n\n- Grill\n\n- Rims\n\n- Front weight\n\n- Wheel weights\n\n\n\nUnofficial conversion of six-cylindered Ursus by Kasztan18. I contacted the original author but didn't get a response yet, but I hope its okay with him and you. Initially made it for my own use but thought that there is large demand for it so I might as well share it with you. If you find any errors or occur any wierd behaviour of the mod it would be much appreciated if you comment exact issue. Thank you for understanding.",
@@ -182,5 +183,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-17T14:57:57.063Z"
+ "updated": "2026-12-17T15:16:59.872Z"
 }

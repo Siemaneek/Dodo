@@ -12,10 +12,10 @@
  "rating": 3.9,
  "version": "1.0.3.0",
  "date": "2026-11-07T10:03:51Z",
- "downloads": 4246,
+ "downloads": 4248,
  "categoryEn": "Small Tractors",
  "credits": [
-  "Interactive Control"
+  "Siemanek"
  ],
  "description": {
   "en": "Ursus C-3120 / C-3130\n\n\n\nPolish utility tractor Ursus C-3120 with a 4-cylinder 115 hp engine (C-3130: 125 hp) and a 16/16 powershift transmission.\n\n\n\nPrice: 92,000 €\n\nPower: 115 – 125 hp\n\nMax. speed: 40 km/h\n\nFuel tank: 180 l\n\n\n\nFeatures:\n\n- Engine: C-3120 (115 hp) or C-3130 (125 hp), with matching hood decals\n\n- Two engine hood versions: modern and classic, both with perforated grilles\n\n- Front weights: 250 kg block (standard) or 500 kg, with a front tow hitch in the weight\n\n- Tyres from 7 base game brands, including wide and dual wheels\n\n- 6 rim colours, including aluminium\n\n- Removable front fenders\n\n- Front loader console\n\n- Crop sensor\n\n- GPS terminal and 40 km/h speed sign\n\n- Passenger seat\n\n- Original black Ursus rear fenders with rear lights\n\n- Working doors, rear window and wipers\n\n\n\nInteractive Control support (optional, requires FS25_interactiveControl):\n\n- Open and close the doors from inside and outside, and open the rear window\n\n- Lights, front and rear work lights, beacon and hazard lights from the dashboard switches\n\n- External rear hitch (EHR) and rear PTO buttons on the rear fenders",
@@ -100,5 +100,5 @@
    "replies": 3
   }
  ],
- "updated": "2026-12-17T14:58:31.861Z"
+ "updated": "2026-12-17T15:17:39.528Z"
 }

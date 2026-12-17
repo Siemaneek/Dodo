@@ -11,10 +11,10 @@
  "rating": 4.5,
  "version": "1.0.0.1",
  "date": "2026-11-11T08:46:02Z",
- "downloads": 8437,
+ "downloads": 8445,
  "categoryEn": "Medium Tractors",
  "credits": [
-  "Interactive Control"
+  "Siemanek"
  ],
  "description": {
   "en": "SDF Pack M4 – SAME Deutz-Fahr Group Twin Tractors, Series M4 (2005-2007)\n\n\n\nFour brands, one shared base – just like the real SDF Group tractors. Every brand has its own bonnet, paint, decals and badges, built on one common chassis, cab and interior.\n\n\n\nIncluded tractors:\n\n- Deutz-Fahr Agrotron 128 / M410 / 150.6 / M420 (126-158 hp)\n\n- SAME Iron 130 / 150 (126-150 hp)\n\n- Lamborghini R6.130 / R6.150 (126-150 hp)\n\n- Hürlimann XL 130 / XL 150 (126-150 hp)\n\n\n\nBrand details:\n\n- SAME: Iron bonnet with 3D \"Iron\" lettering and model number on both sides, SAME script on the rear window\n\n- Lamborghini: silver or white paint, R6 model decal on the bonnet matching the engine, Lamborghini script on the rear window\n\n- Hürlimann: XL model decal on the bonnet matching the engine, Hürlimann oval on the rear window\n\n- Deutz-Fahr: Agrotron 128 / M410 / 150.6 / M420 with its own bonnet and decals\n\n\n\nFeatures:\n\n- FS25 game shaders and materials only, colours set by brand material templates\n\n- base game grids in the bonnet grilles\n\n- lights and dashboards working with FS25 lighting\n\n- real dimensions (wheelbase 2.65 m, factory tyre sizes)\n\n- detailed rear three-point hitch and front hitch lower links (Deutz-Fahr parts from the base game)\n\n- front weights: block 100 kg, extra block 370 kg and up to 10 plates of 40 kg; the pin of the weight block works as a front trailer hitch\n\n- animated turn signal stalk and gear lever, opening front window with turning handle\n\n- power shift transmission\n\n- warning signs configuration (none / folded / unfolded)\n\n- configurations: rear fenders, front fenders, front part (front hitch / weights), wheels (incl. twin wheels), rim colours, front loader (Stoll, Quicke, Hauer)\n\n- Interactive Control support (optional mod): doors, front and rear windows, sun blind, warning signs folding, rear hitch buttons on the fenders\n\n\n\nSpecifications:\n\n- Max speed: 50 km/h\n\n- Price: from 77 000 € (all brands)\n\n\n\nOther series of the pack: SDF Series 6, SDF Weights.",
@@ -149,5 +149,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-17T14:58:21.512Z"
+ "updated": "2026-12-17T15:17:27.837Z"
 }

@@ -11,10 +11,10 @@
  "rating": 4.2,
  "version": "1.2.0.8",
  "date": "2026-11-09T07:13:00Z",
- "downloads": 18710,
+ "downloads": 18713,
  "categoryEn": "Small Tractors",
  "credits": [
-  "Interactive Control"
+  "Siemanek"
  ],
  "description": {
   "en": "Ursus 30 series (1234 - 1734) - Polish tractors from 1990-2009, including the Bison versions.\n\n\n\nModels:\n\n- Ursus 1234 / 1234 De Luxe / Bison 412 - 119 hp\n\n- Ursus 1434 / Bison 414 - 136 hp\n\n- Ursus 1634 / 1634 De Luxe / Bison 416 - 155-160 hp (steel and plastic hood)\n\n- Ursus 1734 / Bison 418 - 170 hp\n\n- Stage 2 versions of the 160 and 170 hp models: 205 / 230 hp\n\n\n\nFeatures:\n\n- many wheel sets: original Mitas / Nokian tyres, star rims, wide track, twin wheels, base game tyres\n\n- body, rim, hub, housing, front axle and front weight colours\n\n- front weights 0 - 1110 kg, older / newer front hitch\n\n- front loader consoles: Metal-Fach, Tur 16B, MP-Lift\n\n- work lights, extra Hella light frame, side grilles, removable rear mud flaps, decals and more\n\n- Interactive Control: doors, windows, roof, hood parts, lights, radio, PTO, lift lever with EHR buttons\n\n- dirt, wear and rain drops on the wet body\n\n- mud on the tyres\n\n- blow-off valve sound on the turbo versions\n\n\n\nPrice: from 45 500\n\nMax. speed: 40 km/h\n\n\n\nRequired for Interactive Control: Interactive Control mod (FS25_interactiveControl).\n\nRecommended: FS25_CabCinematic (enter / exit animation - works with this tractor as is).\n\n\n\nCredits: Siemanek",
@@ -169,5 +169,5 @@
    "replies": 3
   }
  ],
- "updated": "2026-12-17T14:58:25.022Z"
+ "updated": "2026-12-17T15:17:31.844Z"
 }
