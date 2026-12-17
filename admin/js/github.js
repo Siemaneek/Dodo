@@ -9,6 +9,15 @@ export class GitHubError extends Error {
 const b64encode = str => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
 const b64decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
 export const toBase64 = b64encode;
+const b64bytes = b64 => Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0));
+const bytesB64 = bytes => { let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+// suma pliku taka jak w gicie: sha1("blob <rozmiar>\0" + treść)
+async function gitSha(bytes) {
+	const head = new TextEncoder().encode(`blob ${bytes.length}\0`), all = new Uint8Array(head.length + bytes.length);
+	all.set(head); all.set(bytes, head.length);
+	return [...new Uint8Array(await crypto.subtle.digest('SHA-1', all))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const SENT_KEY = 'dodo-admin-sent-blobs';
 
 export class GitHub {
 	constructor(token) { this.token = token; }
@@ -25,11 +34,13 @@ export class GitHub {
 			throw new GitHubError('Brak połączenia z GitHubem. Sprawdź internet i spróbuj ponownie.', 0, 'network');
 		}
 		if (r.status === 401) throw new GitHubError('Klucz dostępu jest nieprawidłowy albo wygasł. Wygeneruj nowy i zaloguj się ponownie.', 401, 'auth');
-		if (r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0') throw new GitHubError('GitHub chwilowo ogranicza liczbę zapytań. Odczekaj kilka minut.', 403, 'rate');
+		if ((r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0') || r.status === 429) { const e = new GitHubError('GitHub chwilowo ogranicza liczbę zapytań. Odczekaj kilka minut.', r.status, 'rate'); e.retryAfter = +r.headers.get('retry-after') || 0; throw e; }
 		if (!r.ok) {
 			let msg = '';
 			try { msg = (await r.json()).message || ''; } catch (_) { /* */ }
-			throw new GitHubError(msg || `Błąd GitHub (${r.status})`, r.status, r.status === 404 ? 'notfound' : r.status === 409 || r.status === 422 ? 'conflict' : 'other');
+			const e = new GitHubError(msg || `Błąd GitHub (${r.status})`, r.status, r.status === 404 ? 'notfound' : r.status === 409 || r.status === 422 ? 'conflict' : /secondary rate limit/i.test(msg) ? 'rate' : 'other');
+			e.retryAfter = +r.headers.get('retry-after') || 0;
+			throw e;
 		}
 		return r.status === 204 ? null : r.json();
 	}
@@ -69,20 +80,40 @@ export class GitHub {
 		const head = await this.headSha();
 		if (expectHead && head !== expectHead) throw new GitHubError('Ktoś inny opublikował zmiany w międzyczasie.', 409, 'stale');
 		const headCommit = await this.req(`${base}/git/commits/${head}`);
-		// pliki wysyłane po kilka naraz (np. 360 klatek obrotu 3D nie czeka jedna za drugą)
-		const tree = new Array(files.length);
-		let next = 0, done = 0;
-		const worker = async () => {
-			while (next < files.length) {
-				const k = next++, f = files[k];
-				const blob = await this.req(`${base}/git/blobs`, { method: 'POST', body: JSON.stringify(f.base64 != null ? { content: f.base64, encoding: 'base64' } : { content: b64encode(f.text), encoding: 'base64' }) });
-				tree[k] = { path: f.path, mode: '100644', type: 'blob', sha: blob.sha };
-				onProgress(`Wysyłanie plików… (${++done}/${files.length})`);
+		// 1) pliki, które już są na GitHubie w tej samej postaci, pomijamy (porównanie sumy SHA-1 jak w gicie) — zwykle zostaje kilka plików zamiast setek
+		onProgress('Sprawdzanie, co się zmieniło…');
+		let remote = new Map();
+		try { const t = await this.req(`${base}/git/trees/${headCommit.tree.sha}?recursive=1`); if (!t.truncated) remote = new Map(t.tree.filter(x => x.type === 'blob').map(x => [x.path, x.sha])); } catch (_) { /* bez porównania — wyślemy wszystko */ }
+		const prepared = await Promise.all(files.map(async f => { const bytes = f.base64 != null ? b64bytes(f.base64) : new TextEncoder().encode(f.text); return { path: f.path, bytes, sha: await gitSha(bytes) }; }));
+		const changed = prepared.filter(f => remote.get(f.path) !== f.sha);
+		// 2) pliki wysłane przy poprzedniej, przerwanej próbie już są na GitHubie — nie wysyłamy ich drugi raz
+		const sent = new Set(JSON.parse(localStorage.getItem(SENT_KEY) || '[]'));
+		const remember = sha => { sent.add(sha); try { localStorage.setItem(SENT_KEY, JSON.stringify([...sent].slice(-4000))); } catch (_) { /* pełna pamięć */ } };
+		const todo = changed.filter(f => !sent.has(f.sha));
+		// 3) wysyłanie w spokojnym tempie (GitHub blokuje zbyt szybkie tworzenie plików), a przy blokadzie — czekamy i wznawiamy sami
+		let done = 0, last = 0;
+		const pace = async () => { const wait = last + 900 - Date.now(); last = Math.max(Date.now(), last + 900); if (wait > 0) await new Promise(r => setTimeout(r, wait)); };
+		const send = async f => {
+			for (let attempt = 0; ; attempt++) {
+				await pace();
+				try { await this.req(`${base}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: bytesB64(f.bytes), encoding: 'base64' }) }); remember(f.sha); return; }
+				catch (e) {
+					const limited = e.kind === 'rate' || e.status === 429 || (e.status === 403 && /rate limit|abuse/i.test(e.message));
+					if (!limited || attempt >= 6) throw e;
+					const secs = Math.min(300, e.retryAfter || 60 * (attempt + 1));
+					for (let t = secs; t > 0; t--) { onProgress(`GitHub prosi o chwilę przerwy — wznawiam za ${t} s (wysłano ${done}/${todo.length})`); await new Promise(r => setTimeout(r, 1000)); }
+				}
 			}
 		};
-		await Promise.all(Array.from({ length: Math.min(6, files.length) }, worker));
+		let next = 0;
+		const worker = async () => { while (next < todo.length) { const f = todo[next++]; await send(f); onProgress(`Wysyłanie plików… (${++done}/${todo.length})${changed.length < files.length ? ` · bez zmian: ${files.length - changed.length}` : ''}`); } };
+		await Promise.all(Array.from({ length: Math.min(3, todo.length) }, worker));
+		const tree = changed.map(f => ({ path: f.path, mode: '100644', type: 'blob', sha: f.sha }));
+		if (!tree.length) return head; // nic się nie zmieniło
 		onProgress('Zapisywanie zmian…');
-		const newTree = await this.req(`${base}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: headCommit.tree.sha, tree }) });
+		let newTree;
+		try { newTree = await this.req(`${base}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: headCommit.tree.sha, tree }) }); }
+		catch (e) { if (e.status === 422) { localStorage.removeItem(SENT_KEY); throw new GitHubError('Część wcześniej wysłanych plików wygasła na GitHubie. Kliknij „Spróbuj ponownie” — wyślą się jeszcze raz.', 422, 'other'); } throw e; }
 		const commit = await this.req(`${base}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
 		try {
 			await this.req(`${base}/git/refs/heads/${REPO.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
