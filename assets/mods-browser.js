@@ -36,7 +36,7 @@
 		if (s < 7 * 86400) { const n = Math.round(s / 86400); return PL ? (n === 1 ? 'wczoraj' : `${n} dni temu`) : (n === 1 ? 'yesterday' : `${n} days ago`); }
 		return new Date(t).toLocaleDateString(PL ? 'pl-PL' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 	};
-	const stars = r => r == null ? '' : `<span class="km-stars" aria-label="${Number(r).toFixed(1)} / 5">${[1, 2, 3, 4, 5].map(i => `<i class="${r >= i - .25 ? 'f' : r >= i - .75 ? 'h' : ''}"></i>`).join('')}</span>`;
+	const stars = r => r == null ? '' : `<span class="km-stars" role="img" aria-label="${Number(r).toFixed(1)} / 5">${[1, 2, 3, 4, 5].map(i => `<i class="${r >= i - .25 ? 'f' : r >= i - .75 ? 'h' : ''}"></i>`).join('')}</span>`;
 	const FS = '<img class="km-fs" src="https://www.kingmods.net/uploads/games/farming-simulator-25/fs25-logo-small.png" alt="FS25" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">';
 	const catName = m => PL ? (m.cat?.pl || m.cat?.en || '') : (m.cat?.en || m.cat?.pl || '');
 	const img = (m, cls) => m.image ? `<img class="${cls}" src="${esc(/^https?:/.test(m.image) ? m.image : ROOT + m.image)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer">` : '';
@@ -139,7 +139,8 @@
 	if (!cat) return;
 	const PER = +cat.dataset.per || 12;
 	// telefon: filtry schowane pod przyciskiem, żeby mody były od razu widoczne
-	const fd = $('.km-filters', cat); if (fd && matchMedia('(max-width: 1020px)').matches) fd.open = false;
+	// filtry rozwinięte tylko na dużym ekranie (w HTML są zwinięte, żeby telefon nie pobierał ikon kategorii i logo marek)
+	const fd = $('.km-filters', cat); if (fd) fd.open = !matchMedia('(max-width: 1020px)').matches;
 	const grid = $('[data-grid]', cat), pagesEl = $('[data-pages]', cat), title = $('[data-title]', cat), pill = $('[data-pill]', cat), empty = $('[data-empty]', cat), active = $('[data-active]', cat);
 	const form = $('[data-ms]', cat), input = form && $('input', form);
 	if (form) form.dataset.live = '1';

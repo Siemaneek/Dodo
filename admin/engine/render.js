@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261217-mp1';
+export const ASSET_V = '20261218-a11y';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -442,7 +442,7 @@ const relTime = (iso, lang) => {
 	if (s < 7 * 86400) { const n = Math.round(s / 86400); return pl ? (n === 1 ? 'wczoraj' : `${n} dni temu`) : (n === 1 ? 'yesterday' : `${n} days ago`); }
 	return new Date(t).toLocaleDateString(pl ? 'pl-PL' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
 };
-const starsHtml = r => r == null ? '' : `<span class="km-stars" aria-label="${Number(r).toFixed(1)} / 5">${[1, 2, 3, 4, 5].map(i => `<i class="${r >= i - .25 ? 'f' : r >= i - .75 ? 'h' : ''}"></i>`).join('')}</span>`;
+const starsHtml = r => r == null ? '' : `<span class="km-stars" role="img" aria-label="${Number(r).toFixed(1)} / 5">${[1, 2, 3, 4, 5].map(i => `<i class="${r >= i - .25 ? 'f' : r >= i - .75 ? 'h' : ''}"></i>`).join('')}</span>`;
 // karta jak na KingMods: zdjęcie 16:9, tytuł na zdjęciu, pobrania, gwiazdki, czas; u nas jeszcze autor
 function kmCard(m, lang, IMG) {
 	const pl = lang === 'pl';
@@ -458,7 +458,7 @@ function kmCard(m, lang, IMG) {
 }
 // wyszukiwarka jak na KingMods: pole z podpowiedziami (działa w assets/mods-browser.js)
 const searchBox = (lang, cls = '') => `<form class="km-search ${cls}" action="${PAGES[lang].mods}" method="get" role="search" data-ms>
-					<input type="search" name="q" placeholder="${lang === 'pl' ? 'Szukaj modów…' : 'Search mods...'}" autocomplete="off" aria-label="${lang === 'pl' ? 'Szukaj modów' : 'Search mods'}" aria-autocomplete="list" aria-expanded="false">
+					<input type="search" name="q" placeholder="${lang === 'pl' ? 'Szukaj modów…' : 'Search mods...'}" autocomplete="off" aria-label="${lang === 'pl' ? 'Szukaj modów' : 'Search mods'}" role="combobox" aria-autocomplete="list" aria-expanded="false">
 					<button type="button" class="km-clear" aria-label="${lang === 'pl' ? 'Wyczyść' : 'Clear'}" hidden>×</button>
 					<button type="submit" class="km-go" aria-label="${lang === 'pl' ? 'Szukaj' : 'Search'}">${I.search || '⌕'}</button>
 					<div class="km-suggest" role="listbox" hidden></div>
@@ -511,7 +511,7 @@ function partnerCards(M, lang, IMG) {
 						${avatar ? `<img class="partner-avatar" src="${esc(avatar)}" alt="" width="96" height="96" loading="lazy" referrerpolicy="no-referrer">` : `<div class="partner-avatar empty">${esc((p.name || '?').slice(0, 1))}</div>`}
 						<div class="partner-id">
 							<span class="eyebrow glass"><i></i>${pl ? 'Oficjalna współpraca' : 'Official collab'}</span>
-							<h3>${esc(p.name)} <span class="x" aria-hidden="true">×</span> <span class="partner-with">Dodos Company</span></h3>
+							<h2>${esc(p.name)} <span class="x" aria-hidden="true">×</span> <span class="partner-with">Dodos Company</span></h2>
 							${T(p.intro) ? `<p>${fmt(T(p.intro))}</p>` : ''}
 						</div>
 					</div>
@@ -674,7 +674,7 @@ function modsPage(C, lang, IMG) {
 						<p class="mods-empty center muted" data-empty hidden>${pl ? 'Nic nie znaleziono. Spróbuj innych słów albo wyczyść filtry.' : 'Nothing found. Try other words or clear the filters.'} <button type="button" class="link-btn" data-reset>${pl ? 'Wyczyść filtry' : 'Clear filters'}</button></p>
 						<div data-pages>${pages > 1 ? pagination(1) : ''}</div>
 					</div>
-					<aside class="km-side"><details class="km-filters" open><summary class="btn">${pl ? 'Filtry i sortowanie' : 'Filters & sorting'}</summary><div class="km-side-in">
+					<aside class="km-side"><details class="km-filters"><summary class="btn">${pl ? 'Filtry i sortowanie' : 'Filters & sorting'}</summary><div class="km-side-in">
 						<div class="km-box glass">
 							<h2>${pl ? 'Sortuj' : 'Sort by'}</h2>
 							<div class="km-sort" role="group">

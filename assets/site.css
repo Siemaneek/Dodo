@@ -638,6 +638,7 @@ img[width] { height: auto; }
 .law-card h2 { font-size: 22px; letter-spacing: -.02em; }
 .law-card p { margin: 0; }
 .law-mail, .copy-note a { color: var(--accent); }
+.copy-note a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 860px) { .law { grid-template-columns: 1fr; } }
 
 /* ---------- Pojazdy w modzie + podgląd 3D ---------- */
@@ -729,8 +730,8 @@ img[width] { height: auto; }
 .partner-avatar { flex: 0 0 auto; width: clamp(72px, 9vw, 104px); height: clamp(72px, 9vw, 104px); border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px rgba(255, 255, 255, .14), 0 18px 40px -12px rgba(0, 0, 0, .6); }
 .partner-avatar.empty { display: grid; place-items: center; font-size: 40px; font-weight: 700; background: linear-gradient(135deg, #30d158, #1e5bff); }
 .partner-id { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
-.partner-id h3 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.03em; line-height: 1.1; }
-.partner-id h3 .x { font-weight: 200; color: rgba(255, 255, 255, .6); }
+.partner-id h2, .partner-id h3 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.03em; line-height: 1.1; }
+.partner-id h2 .x, .partner-id h3 .x { font-weight: 200; color: rgba(255, 255, 255, .6); }
 .partner-with { font-size: .55em; font-weight: 600; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
 .partner-id p { margin: 0; color: var(--muted); max-width: 70ch; }
 .partner-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
