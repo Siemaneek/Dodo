@@ -7,10 +7,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/fs15-trees-fs25-aoO95.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/fs15-trees-fs25-Tbf3M.jpg"
  ],
- "rating": 4.4,
+ "rating": 4.5,
  "version": "1.0.0.7",
  "date": "2026-12-17T07:36:44Z",
- "downloads": 926,
+ "downloads": 944,
  "categoryEn": "Other Decorations",
  "credits": [
   "Siemanek"
@@ -35,7 +35,18 @@
    }
   ]
  },
- "commentCount": 0,
- "comments": [],
- "updated": "2026-12-17T20:32:14.740Z"
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "285496",
+   "author": "TM Agro Modding",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-67069-zmjWkLhsdf.jpg",
+   "date": "2026-12-17T20:39:42Z",
+   "text": "Does it change with the seasons? For example, turning golden in autumn?",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T20:50:06.231Z"
 }
