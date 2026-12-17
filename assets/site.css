@@ -796,8 +796,8 @@ img[width] { height: auto; }
 .km-card { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; color: #fff; text-decoration: none; background: #15161d;
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 40px -24px rgba(0, 0, 0, .9); transition: transform .5s var(--jelly), box-shadow .3s; }
 .km-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), 0 26px 50px -24px rgba(0, 0, 0, .95); }
-.km-card picture, .km-card .km-img, .km-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
-.km-card:hover .km-img, .km-card:hover > img { transform: scale(1.03); }
+.km-card picture, .km-card .km-img, .km-card > img:not(.km-fs) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.km-card:hover .km-img, .km-card:hover > img:not(.km-fs) { transform: scale(1.03); }
 .km-card .km-img img { width: 100%; height: 100%; object-fit: cover; }
 .km-fs { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .5)); }
 .km-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -865,8 +865,8 @@ img[width] { height: auto; }
 .km-rows { display: flex; flex-direction: column; gap: 18px; }
 .km-row { display: grid; grid-template-columns: minmax(180px, 320px) minmax(0, 1fr); gap: 20px; color: var(--text); text-decoration: none; }
 .km-row-img { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #15161d; }
-.km-row-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
-.km-row:hover .km-row-img img { transform: scale(1.03); }
+.km-row-img img:not(.km-fs) { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.km-row:hover .km-row-img img:not(.km-fs) { transform: scale(1.03); }
 .km-row-img .km-fs { position: absolute; }
 .km-row-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding-top: 4px; }
 .km-row-body > b { font-size: 21px; line-height: 1.2; }
@@ -903,3 +903,6 @@ img[width] { height: auto; }
 	.km-filters[open] > summary { margin-bottom: 14px; }
 	.km-popular { display: none; }
 }
+
+.km-top-list .km-stars { flex-direction: row; gap: 2px; }
+.km-card .km-fs, .km-row-img .km-fs { z-index: 2; }
