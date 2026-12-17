@@ -413,17 +413,37 @@ function vehiclesView(c, sec) {
 		const name = h('input', { type: 'text', value: c.name, 'aria-label': 'Nazwa konfiguracji', onchange: e => { c.name = e.target.value.trim() || c.name; saveDraft(); } });
 		const folder = h('input', { type: 'file', multiple: true, hidden: true, webkitdirectory: true, onchange: e => { importSpin(c, [...e.target.files]); e.target.value = ''; } });
 		const files = h('input', { type: 'file', multiple: true, hidden: true, accept: '.png,.webp,.json', onchange: e => { importSpin(c, [...e.target.files]); e.target.value = ''; } });
-		const src = c.spin?.angles?.length ? (S.uploads.get(c.spin.path)?.preview || '../' + c.spin.path + angleName(nearestAngle(c.spin.angles, 45)) + '.webp') : '';
+		const icon = h('input', { type: 'file', hidden: true, accept: '.png,.webp,.jpg,.jpeg,.avif', onchange: e => { const f = e.target.files[0]; e.target.value = ''; f && importIcon(c, f); } });
+		const src = c.thumb ? (S.uploads.get(c.thumb)?.preview || '../' + c.thumb) : c.spin?.angles?.length ? (S.uploads.get(c.spin.path)?.preview || '../' + c.spin.path + angleName(nearestAngle(c.spin.angles, 45)) + '.webp') : '';
 		return h('div', { class: 'item veh-item veh-config', 'data-key': c.key },
 			h('span', { class: 'cfg-arrow', text: '↳' }),
-			h('div', { class: 'th' }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', { text: 'brak 3D' })),
-			h('div', { class: 'tt' }, name, h('div', { class: 'meta' }, c.spin ? h('span', { class: 'ok-txt', text: `✓ 3D: ${c.spin.angles.length} klatek` }) : h('span', { text: 'bez 3D — nie pokaże się na stronie, dopóki nie wgrasz obrotu' }))),
+			h('button', { type: 'button', class: 'th tile-btn', title: 'Zmień ikonę podglądu', onclick: () => icon.click() }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', { text: 'brak 3D' })),
+			h('div', { class: 'tt' }, name, h('div', { class: 'meta' }, c.spin ? h('span', { class: 'ok-txt', text: `✓ 3D: ${c.spin.angles.length} klatek` }) : h('span', { text: 'bez 3D — nie pokaże się na stronie, dopóki nie wgrasz obrotu' }),
+				c.thumb ? h('span', { class: 'ok-txt', text: '✓ własna ikona' }) : h('span', { text: 'ikona: klatka z obrotu' }))),
 			h('div', { class: 'acts' },
+				h('button', { class: 'btn ghost small', title: 'Ikona na kafelku pojazdu i w przełączniku wersji (najlepiej PNG z przezroczystym tłem)', onclick: () => icon.click() }, svgEl('upload'), c.thumb ? 'Zmień ikonę' : 'Wgraj ikonę'),
+				c.thumb ? h('button', { class: 'btn ghost small', title: 'Wróć do klatki z obrotu 3D', onclick: () => { c.thumb = null; saveDraft(); draw(); } }, 'usuń ikonę') : null,
 				h('button', { class: 'btn small primary', onclick: () => folder.click() }, svgEl('upload'), c.spin ? 'Zmień obrót 3D' : 'Wgraj obrót 3D'),
 				h('button', { class: 'btn ghost small', onclick: () => files.click() }, 'pliki…'),
 				c.spin ? h('button', { class: 'btn ghost small', onclick: () => { c.spin.reverse = !c.spin.reverse; saveDraft(); toast(c.spin.reverse ? 'Kierunek obrotu odwrócony.' : 'Kierunek obrotu przywrócony.'); } }, '⇄ kierunek') : null,
 				icoBtn('trash', 'Usuń konfigurację', async () => { if (await confirmBox(`Usunąć konfigurację „${c.name}”?`, 'Zniknie z podglądu 3D na stronie po opublikowaniu.', { ok: 'Usuń', danger: true })) { v.configs.splice(i, 1); saveDraft(); draw(); } }),
-				folder, files));
+				folder, files, icon));
+	}
+	// własna ikona konfiguracji: przezroczyste tło zostaje, max 512 px, WebP
+	async function importIcon(c, file) {
+		try {
+			const bm = await createImageBitmap(file);
+			const k = Math.min(1, 512 / Math.max(bm.width, bm.height));
+			const cv = document.createElement('canvas'); cv.width = Math.round(bm.width * k); cv.height = Math.round(bm.height * k);
+			const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bm, 0, 0, cv.width, cv.height); bm.close && bm.close();
+			const blob = await new Promise(r => cv.toBlob(r, 'image/webp', .9));
+			const buf = new Uint8Array(await blob.arrayBuffer()); let bin = ''; for (let j = 0; j < buf.length; j += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(j, j + 0x8000));
+			const path = `images/vehicles/${c.key}-${Math.random().toString(36).slice(2, 7)}.webp`;
+			const preview = cv.toDataURL('image/webp', .9);
+			S.uploads.set(path, { files: [{ path, base64: btoa(bin) }], preview }); await idb.put(path, { files: [{ path, base64: btoa(bin) }], preview });
+			c.thumb = path; saveDraft(); draw();
+			toast(`Ikona „${c.name}” gotowa. Sprawdź w podglądzie i opublikuj.`, 'ok');
+		} catch (e) { toast('Nie udało się wczytać obrazka (PNG, WebP albo JPG): ' + e.message, 'err'); }
 	}
 	// nowa konfiguracja: podpowiedzi z pliku moda (np. „Renault Nostalgia”), ale dodawana tylko świadomie
 	async function addConfig(v) {

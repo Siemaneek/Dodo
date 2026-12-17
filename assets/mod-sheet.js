@@ -108,18 +108,27 @@
 	const powerText = v => { const hp = (v.models || []).map(m => m.hp).filter(Boolean); if (hp.length) { const lo = Math.min(...hp), hi = Math.max(...hp); return lo === hi ? `${lo} ${L.hp}` : `${lo}–${hi} ${L.hp}`; } return v.power ? `${v.power} ${L.hp}` : ''; };
 	const vName = v => `${v.brands.join(' / ')} ${v.name}`;
 
-	const views = v => [...(v.spin ? [{ name: v.spinLabel || (v.configs?.length ? L.standard : ''), spin: v.spin }] : []), ...(v.configs || [])];
+	const views = v => [...(v.spin ? [{ name: v.spinLabel || (v.configs?.length ? L.standard : ''), spin: v.spin, thumb: v.thumb }] : []), ...(v.configs || [])];
+	const viewIcon = x => x.thumb ? ROOT + x.thumb : frameUrl(x.spin, nearest(x.spin.angles, 45));
 	function vehicleRow(list) {
 		return h('div', { class: 'veh-sec', role: 'group', 'aria-label': L.vehicles(list.length) },
 			h('div', { class: 'veh-label', text: L.vehicles(list.length) }),
 			h('div', { class: 'veh-row' }, list.map(v => {
 				const vs = views(v), first = vs[0];
-				const src = v.thumb ? ROOT + v.thumb : first ? frameUrl(first.spin, nearest(first.spin.angles, 45)) : null; // miniatura ze sklepu (z pliku moda), klatka 3D tylko gdy jej brak
-				return h('button', { type: 'button', class: 'veh' + (vs.length ? ' has3d' : ''), 'aria-label': vName(v) + (vs.length ? ' — ' + L.open3d : ''), onclick: () => openVehicle(v) },
-					h('span', { class: 'veh-img' }, src ? h('img', { src, alt: '', loading: 'lazy', draggable: 'false' }) : null, vs.length ? h('span', { class: 'b3d', text: vs.length > 1 ? `3D ×${vs.length}` : '3D' }) : null),
+				const src = v.thumb ? ROOT + v.thumb : first ? viewIcon(first) : null; // miniatura ze sklepu (z pliku moda), klatka 3D tylko gdy jej brak
+				// konfiguracje z własnymi ikonami: małe kółka na kafelku; najechanie podmienia obrazek, klik otwiera tę wersję
+				let pick = 0;
+				const img = src ? h('img', { src, alt: '', loading: 'lazy', draggable: 'false' }) : null;
+								const chips = vs.length > 1 && img ? h('span', { class: 'veh-cfgs', 'aria-hidden': 'true' }, vs.map((x, i) => h('span', { class: 'veh-cfg' + (i ? '' : ' on'), title: x.name,
+					onpointerenter: e => { pick = i; img.src = i === 0 ? src : viewIcon(x); e.currentTarget.parentNode.querySelectorAll('.veh-cfg').forEach((c, k) => c.classList.toggle('on', k === i)); } },
+					h('img', { src: i === 0 ? src : viewIcon(x), alt: '', loading: 'lazy', draggable: 'false' })))) : null;
+				const card = h('button', { type: 'button', class: 'veh' + (vs.length ? ' has3d' : ''), 'aria-label': vName(v) + (vs.length ? ' — ' + L.open3d : ''), onclick: () => openVehicle(v, pick),
+					onpointerleave: () => { if (!chips) return; pick = 0; img.src = src; chips.querySelectorAll('.veh-cfg').forEach((c, k) => c.classList.toggle('on', !k)); } },
+					h('span', { class: 'veh-img' }, img, vs.length ? h('span', { class: 'b3d', text: vs.length > 1 ? `3D ×${vs.length}` : '3D' }) : null, chips),
 					h('span', { class: 'veh-brand', text: v.brands.join(' · ') }),
 					h('b', { text: v.name }),
 					powerText(v) ? h('small', { text: powerText(v) }) : null);
+				return card;
 			})));
 	}
 
@@ -210,19 +219,19 @@
 		vehLayer.viewer && vehLayer.viewer.stop(); vehLayer.el.remove(); const back = vehLayer.from; vehLayer = null;
 		back && back.focus({ preventScroll: true });
 	}
-	function openVehicle(v) {
+	function openVehicle(v, start = 0) {
 		closeVehicle();
-		const vs = views(v);
-		let viewer = vs.length ? spinViewer(vs[0].spin) : null;
+		const vs = views(v); start = vs[start] ? start : 0;
+		let viewer = vs.length ? spinViewer(vs[start].spin) : null;
 		const stage = h('div', { class: 'veh-stage' }, viewer ? viewer.el : (v.thumb ? h('div', { class: 'spin' }, h('img', { class: 'veh-big', src: ROOT + v.thumb, alt: vName(v), draggable: 'false' })) : null));
 		// kilka konfiguracji (np. CLAAS / Renault Nostalgia): przełącznik nad obrotem, kąt i obracanie zostają
-		const tabs = vs.length > 1 ? h('div', { class: 'veh-tabs', role: 'tablist' }, vs.map((x, i) => h('button', { type: 'button', role: 'tab', 'aria-selected': i === 0 ? 'true' : 'false', text: x.name, onclick: e => {
+		const tabs = vs.length > 1 ? h('div', { class: 'veh-tabs', role: 'tablist' }, vs.map((x, i) => h('button', { type: 'button', role: 'tab', 'aria-selected': i === start ? 'true' : 'false', onclick: e => {
 			if (e.currentTarget.getAttribute('aria-selected') === 'true') return;
 			const st = viewer.state(); viewer.stop();
 			viewer = spinViewer(x.spin, st); vehLayer.viewer = viewer;
 			stage.querySelector('.spin').replaceWith(viewer.el);
 			tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b === e.currentTarget ? 'true' : 'false'));
-		} }))) : null;
+		} }, h('img', { src: viewIcon(x), alt: '', draggable: 'false' }), h('span', { text: x.name })))) : null;
 		const big = h('div', { class: 'veh-left' }, tabs, stage);
 		const el = h('div', { class: 'veh-layer', role: 'dialog', 'aria-modal': 'true', 'aria-label': vName(v) },
 			h('button', { class: 'sheet-close', 'aria-label': L.back, onclick: closeVehicle }, '×'),
