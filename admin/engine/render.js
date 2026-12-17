@@ -978,7 +978,7 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
 	// lista wszystkich modów dla wyszukiwarki i podstrony „Mody FS25”
-	out['content/mods-index.json'] = JSON.stringify({ updated: new Date().toISOString(), mods: allMods(C, DETAILS) }) + '\n';
+	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: allMods(C, DETAILS) }) + '\n';
 	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html'];
 	const today = new Date().toISOString().slice(0, 10);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
