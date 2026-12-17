@@ -3502,7 +3502,30 @@
        }
       ],
       "thumb": "images/vehicles/ursus-1034-1134-pt0r9.webp",
-      "spin": null,
+      "spin": {
+       "path": "images/vehicles/spin/ursus-1034-1134-p908a/",
+       "angles": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48,
+        51
+       ],
+       "reverse": false
+      },
       "options": [
        "Bez",
        "Obciążniki kół",
@@ -3845,5 +3868,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-17T21:52:32.997Z Siemaneek"
+ "_version": "2026-12-17T22:01:58.094Z Siemaneek"
 }
