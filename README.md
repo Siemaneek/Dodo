@@ -54,3 +54,11 @@ a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie
   albo w panelu: Pojazdy i 3D → „Dodaj pojazdy z pliku moda”). Strona dostaje z tego `content/vehicles.json`.
 - Obrót 3D: rendery `<nazwa>_000.png … _345.png` (+ `<nazwa>.json`) z folderu `galeria_dodos\<nazwa>\` → panel „Wgraj obrót 3D”
   albo `python3 scripts/vehicles.py --spin <klucz> <folder>`. Klatki: `images/vehicles/spin/<klucz>-<wersja>/NNN.webp` (1200 px, z logo).
+
+## Bot Fluxer — Dodos Company Modding BOT
+
+Serwer „Dodos Company Modding Team” na Fluxer konfiguruje bot z folderu `fluxer-bot/`.
+- `fluxer-bot/server.json` — role, kategorie, kanały, uprawnienia (główny język: angielski, `#polski-czat` po polsku). Po zmianie i wypchnięciu bot sam ustawia serwer.
+- Twórcy z panelu („Współpraca”) dostają automatycznie rolę i prywatny kanał. Ukrycie twórcy przełącznikiem odbiera mu dostęp do kanału (historia zostaje).
+- Moderacja: GitHub → Actions → „Dodos Company Modding BOT” → Run workflow → akcja (kick, ban, timeout, purge, role-add…).
+- Token bota jest tylko w sekrecie `FLUXER_BOT_TOKEN` (Settings → Secrets and variables → Actions). Nigdy nie wpisuj go do plików.

@@ -1,0 +1,32 @@
+{
+ "_info": "Server layout for the Dodos Company Modding BOT. Edit and push: the bot applies it (GitHub Actions → 'Dodos Company Modding BOT'). Old names in 'aliases' let the bot find and rename existing channels/roles. Nothing is ever deleted.",
+ "guild": "1583210470108569601",
+ "name": "Dodos Company Modding Team",
+ "roles": [
+  { "name": "Dodos Management", "aliases": ["Zarząd Dodos"], "color": "#bf5af2", "hoist": true, "permissions": ["ADMINISTRATOR"], "staff": true },
+  { "name": "Collaborator", "aliases": ["Współtwórca"], "color": "#30d158", "hoist": true }
+ ],
+ "categories": [
+  { "name": "📢 Information", "aliases": ["📢 Informacje", "Informacje"], "readOnly": true, "channels": [
+   { "name": "announcements", "aliases": ["ogloszenia", "ogłoszenia"], "type": "announcement", "topic": "News from the Dodos Company Modding Team." },
+   { "name": "rules", "aliases": ["zasady"], "topic": "Server rules — please read before posting." },
+   { "name": "links-and-resources", "aliases": ["linki-i-materialy"], "topic": "Our website, KingMods, ModsFire and useful modding resources." }
+  ] },
+  { "name": "🛠 Team", "aliases": ["🛠 Zespół", "Text channels"], "channels": [
+   { "name": "general", "aliases": ["ogolny"], "topic": "Main chat of the Dodos Company Modding Team (English). Polish chat: #polski-czat" },
+   { "name": "polski-czat", "topic": "🇵🇱 Czat po polsku — główny język serwera to angielski." },
+   { "name": "work-in-progress", "aliases": ["postepy-wip"], "topic": "Show what you are working on: screenshots, test builds, feedback." },
+   { "name": "renders-and-3d", "aliases": ["rendery-i-3d"], "topic": "Store icons, previews and 3D spin renders for the website." },
+   { "name": "tech-support", "aliases": ["pomoc-techniczna"], "topic": "Giants Editor, i3d, XML, Lua, textures — ask for help here." }
+  ] },
+  { "name": "🎙 Voice", "aliases": ["Voice channels"], "channels": [
+   { "name": "Team meeting", "aliases": ["Spotkanie zespołu", "General"], "type": "voice" }
+  ] },
+  { "name": "🤝 Collabs (private)", "aliases": ["🤝 Współprace (prywatne)"], "private": true, "partnersFromWebsite": true, "channels": [] }
+ ],
+ "partnerChannel": { "topic": "Private channel for {name} and Dodos Company. Mods, website profile ({url}), renders and YouTube videos." },
+ "messages": [
+  { "channel": "rules", "file": "messages/rules.md", "pin": true },
+  { "channel": "links-and-resources", "file": "messages/links.md", "pin": true }
+ ]
+}

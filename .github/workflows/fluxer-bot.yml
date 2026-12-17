@@ -1,0 +1,87 @@
+# Dodos Company Modding BOT — konfiguracja i moderacja serwera Fluxer.
+# Token bota: GitHub → Settings → Secrets and variables → Actions → sekret FLUXER_BOT_TOKEN.
+# Uruchamianie ręczne: GitHub → Actions → "Dodos Company Modding BOT" → Run workflow (wybierz akcję).
+# Automatycznie: po zmianie fluxer-bot/server.json albo listy twórców w panelu strony (content/site.json) → sync.
+name: Dodos Company Modding BOT
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Akcja'
+        type: choice
+        default: sync
+        options: [sync, post, status, role-add, role-remove, kick, ban, unban, timeout, purge, say]
+      user:
+        description: 'ID użytkownika (role-add/remove, kick, ban, unban, timeout)'
+        required: false
+      role:
+        description: 'Nazwa roli (role-add/remove), np. Collaborator'
+        required: false
+      channel:
+        description: 'Kanał (purge, say), np. general'
+        required: false
+      count:
+        description: 'Ile wiadomości usunąć (purge, max 100)'
+        required: false
+      minutes:
+        description: 'Minuty wyciszenia (timeout; 0 = zdejmij)'
+        required: false
+      hours:
+        description: 'Godziny bana (puste = na stałe)'
+        required: false
+      text:
+        description: 'Treść wiadomości (say)'
+        required: false
+      reason:
+        description: 'Powód (widoczny w dzienniku serwera)'
+        required: false
+      dry:
+        description: 'Tylko podgląd, bez zmian'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['fluxer-bot/server.json', 'fluxer-bot/bot.mjs', 'content/site.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fluxer-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Uruchom bota
+        env:
+          FLUXER_BOT_TOKEN: ${{ secrets.FLUXER_BOT_TOKEN }}
+          ACTION: ${{ github.event_name == 'push' && 'sync' || inputs.action }}
+          A_USER: ${{ inputs.user }}
+          A_ROLE: ${{ inputs.role }}
+          A_CHANNEL: ${{ inputs.channel }}
+          A_COUNT: ${{ inputs.count }}
+          A_MINUTES: ${{ inputs.minutes }}
+          A_HOURS: ${{ inputs.hours }}
+          A_TEXT: ${{ inputs.text }}
+          A_REASON: ${{ inputs.reason }}
+          DRY_RUN: ${{ inputs.dry && 'true' || 'false' }}
+        run: |
+          if [ -z "$FLUXER_BOT_TOKEN" ]; then echo "Brak sekretu FLUXER_BOT_TOKEN — dodaj go w Settings → Secrets and variables → Actions."; exit 0; fi
+          args=("$ACTION")
+          [ -n "$A_USER" ] && args+=(--user "$A_USER")
+          [ -n "$A_ROLE" ] && args+=(--role "$A_ROLE")
+          [ -n "$A_CHANNEL" ] && args+=(--channel "$A_CHANNEL")
+          [ -n "$A_COUNT" ] && args+=(--count "$A_COUNT")
+          [ -n "$A_MINUTES" ] && args+=(--minutes "$A_MINUTES")
+          [ -n "$A_HOURS" ] && args+=(--hours "$A_HOURS")
+          [ -n "$A_TEXT" ] && args+=(--text "$A_TEXT")
+          [ -n "$A_REASON" ] && args+=(--reason "$A_REASON")
+          node fluxer-bot/bot.mjs "${args[@]}"
