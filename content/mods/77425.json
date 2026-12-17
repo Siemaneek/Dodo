@@ -1,0 +1,76 @@
+{
+ "id": "77425",
+ "title": "Sipma N219/1",
+ "url": "https://www.kingmods.net/en/fs25/mods/77425/sipma-n2191",
+ "download": "https://modsfire.com/grZHli4f1WNsOHQ",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/sipma-n2191-fs25-cTvdm.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sipma-n2191-fs25-pDApq.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sipma-n2191-fs25-Oqexo.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sipma-n2191-fs25-vIpyW.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sipma-n2191-fs25-fbXYv.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sipma-n2191-fs25-cF5kQ.jpg"
+ ],
+ "rating": 2.7,
+ "version": "2.0.0.0",
+ "date": "2026-12-15T07:22:52Z",
+ "downloads": 6432,
+ "categoryEn": "Trailers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "spreaders:\n\nsipma N219/1\n\nFMR N219/5\n\n-price 5200\n\n-working width 3M\n\n-required power 13 HP/H\n\nconfigurations:\n\n-capacities\n\n-front mesh\n\n-lights\n\n-stickers\n\n-reflectors\n\n-PTO guard\n\n\n\ncolor configurations:\n\n-frame\n\n-sideboards\n\n-adapter\n\n-shaft\n\n-extensions\n\n-guards\n\n-rims\n\n\n\nmod features Interactive Control\n\n!!!CLEAN LOG!!!\n\n!!The lights work; if they do not work for you, reinstall the game!!",
+  "pl": "rozrzutniki:\n\nsipma N219/1\n\nFMR N219/5\n\n-cena 5200\n\n-szerokość robocza 3M\n\n-wymagana moc 13 KM/H\n\nkonfiguracje:\n\n-pojemności\n\n-siatka przednia\n\n-światła\n\n-naklejki\n\n-odblaski\n\n-osłona WOM\n\n\n\nkonfiguracje koloru:\n\n-rama\n\n-burty\n\n-adapter\n\n-wał\n\n-nadstawki\n\n-Osłony\n\n-felgi\n\n\n\nmod posiadają interactive control\n\n!!!CZYSTY LOG!!!\n\n!!Światła działają jeżeli u ciebie nie działają reinstaluj grę!!"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-15T07:22:52Z",
+    "text": "The mod has been converted from scratch\n\nupdated with materials from FS25\n\nconfigurations and color configurations have been rewritten\n\ninteractive controls have been added\n\nthe spreader model can now be changed in the FMR/Sipma configuration\n\nall errors in the log have been fixed"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-02T08:24:26Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-15T07:22:52Z",
+    "text": "Mod został skonwertowany na nowo\n\nzaaktulizowano do materiałów z fs25\n\nnapisano na nowo konfiguracje oraz konfiguracje kolorów\n\ndodano interaktywne sterownanie\n\nteraz model rozrzutnika można zmienić w konfiguracji FMR/Sipma\n\nNaprawiono wszystkie błędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-02T08:24:26Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "242398",
+   "author": "JohnnyTheFarmer",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-05-26T07:47:30Z",
+   "text": "Very cool mod but is not working. !!! Cannot be attached to a tractor(it appear like is connected but is on the ground and not moving), supports every single crop from the game(it appear but didn't tried), normally would be cool to support manure,lime, solid fertilizer maybe and compost.!!! Hope gonna get fix!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "238094",
+   "author": "Fredthefarmer",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-05-04T15:09:20Z",
+   "text": "czy tylko mi nie działa podczepianie tego rozrzutnika",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T19:45:57.478Z"
+}

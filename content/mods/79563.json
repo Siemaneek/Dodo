@@ -1,0 +1,76 @@
+{
+ "id": "79563",
+ "title": "Little Pigsty",
+ "url": "https://www.kingmods.net/en/fs25/mods/79563/little-pigsty",
+ "download": "https://modsfire.com/9l8A67PSW1t7CDH",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/little-pigsty-fs25-CsLPJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/little-pigsty-fs25-imszQ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/little-pigsty-fs25-pE6TV.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/little-pigsty-fs25-0CvQI.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/little-pigsty-fs25-fXzgP.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/little-pigsty-fs25-DZXLv.jpg"
+ ],
+ "rating": 2.2,
+ "version": "1.0.0.1",
+ "date": "2026-11-13T06:59:07Z",
+ "downloads": 4626,
+ "categoryEn": "Pigs",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "price 28000\n\ncategory animalpens\n\ncapacity LIQUIDMANURE 70000\n\ncapacity TRAW 7000\n\npojemność chlewa 20 świń",
+  "pl": "price 28000\n\ncategory animalpens\n\ncapacity LIQUIDMANURE 70000\n\ncapacity TRAW 7000\n\npojemność chlewa 20 świń"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-11-13T06:59:07Z",
+    "text": "One of the doors has been fixed; it no longer clips into the wall."
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-10T05:50:19Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-11-13T06:59:07Z",
+    "text": "poprawiono jedno z drzwi teraz nie wchodzi w ściane"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-10T05:50:19Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 4,
+ "comments": [
+  {
+   "id": "278570",
+   "author": "Piotreq007",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-11-15T20:35:07Z",
+   "text": "Problem z słomą - nie da się jej dawać.",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "278207",
+   "author": "KARteK2332",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-11-14T09:01:29Z",
+   "text": "Mialem ja i w poprzedniej wersji nie dalo sie dawac slomy naprawiles to?",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T19:46:05.551Z"
+}

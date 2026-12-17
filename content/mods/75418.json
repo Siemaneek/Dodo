@@ -1,0 +1,166 @@
+{
+ "id": "75418",
+ "title": "Farmtrac 675 DT",
+ "url": "https://www.kingmods.net/en/fs25/mods/75418/farmtrac-675-dt",
+ "download": "https://modsfire.com/6o22C83G46FLrjO",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/farmtrac-675-dt-fs25-rLuK1.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/farmtrac-675-dt-fs25-nSmCX.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/farmtrac-675-dt-fs25-w2qel.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/farmtrac-675-dt-fs25-brfZX.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/farmtrac-675-dt-fs25-A7wYf.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/farmtrac-675-dt-fs25-8NRmi.jpg"
+ ],
+ "rating": 2.6,
+ "version": "2.0.0.0",
+ "date": "2026-12-07T07:53:30Z",
+ "downloads": 8122,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Farmtrac 675 DT\n\n\n\n-cost 58000\n\n-power 73KM\n\n-speed 31km/h\n\nconfigurations:\n\n-wheels\n\n-wheel color\n\n-beacons\n\n-fenders\n\n-hood\n\n-additional work lights\n\n-hitches\n\n-color configurations\n\n\n\nThe tractor has Interactive Control\n\n!!!CLEAN LOG!!!\n\n!!The lights work; if they do not work for you, reinstall the game!!",
+  "pl": "Farmtrac 675 DT\n\n\n\n-koszt 58000\n\n-moc 73KM\n\n-prędkość 31km/h\n\nkonfigurację\n\n-kół\n\n-koloru kół\n\n-koguty\n\n-błotniki\n\n-maska\n\n-dodatkowe swiatła robocze\n\n-zaczepy\n\n-konfiguracje koloru\n\n\n\nciągnikiposiadają interactive control\n\n!!!CZYSTY LOG!!!\n\n!!Światła działają jeżeli u ciebie nie działają reinstaluj grę!!"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-07T07:53:30Z",
+    "text": "updated the tractor with materials from FS25\n\nfixed all lights\n\nfixed all errors in the log\n\nfixed the driver, who now sits correctly\n\nadded the missing front turn signals\n\nexpanded the color palette in the color configuration\n\nfixed texture errors\n\ncorrected the license plates\n\nfixed the front and rear hitches\n\nadded a new counterweight configuration\n\nfixed the sticker on the fuel tank\n\nadjusted the colors"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2026-05-12T07:19:55Z",
+    "text": "Fixed the head sticking out of the tractor cab\n\nand the texture of the cables in the engine"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-28T09:42:03Z",
+    "text": "added color configurations and engine texture"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-06T07:34:37Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-07T07:53:30Z",
+    "text": "zaaktualizowano ciągnik od materiałów z fs25\n\nnaprawiono wszystkie światła\n\nNaprawiono wszystkie błędy w logu\n\npoprawiono kierowce, teraz siedzi poprawnie\n\ndodano brakujące przednie kierunkowskazy\n\npowiększono paletę barw w konfiguracji koloru\n\npoprawiono błędy texturowe\n\npoprawiono rejestracje\n\npoprawiono przednie i tylnie ciągno\n\ndodano nowy konfig obciążnika\n\npoprawiono naklejkę na zbiorniku paliwa\n\nskorygowano kolory"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2026-05-12T07:19:55Z",
+    "text": "Poprawiono wystającą glowę poza kabinę traktora\n\ni teksturę kabli w silniku"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-28T09:42:03Z",
+    "text": "dodano konfiguracje koloru oraz teksturę silnika"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-06T07:34:37Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 12,
+ "comments": [
+  {
+   "id": "273407",
+   "author": "kamix991",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-10-24T19:36:58Z",
+   "text": "Bardzo fajny ciągnik ale dużo rzeczy do poprawy",
+   "likes": 0,
+   "version": "1.0.0.2",
+   "replies": 0
+  },
+  {
+   "id": "234408",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:03Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.1.0.0",
+   "replies": 0
+  },
+  {
+   "id": "231017",
+   "author": "TitanUA",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-28T14:37:21Z",
+   "text": "Український конструктор це зроблено в польщі і Україні",
+   "likes": 0,
+   "version": "1.1.0.0",
+   "replies": 0
+  },
+  {
+   "id": "230972",
+   "author": "Empithre",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-28T10:56:56Z",
+   "text": "brak kirunkowskazów przednich i postac za wysoko siedzi nad fotelem",
+   "likes": 0,
+   "version": "1.1.0.0",
+   "replies": 0
+  },
+  {
+   "id": "229287",
+   "author": "Pawelf",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-03-19T18:35:40Z",
+   "text": "Ma IC?",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 2
+  },
+  {
+   "id": "228166",
+   "author": "AgroZiom",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-03-14T12:43:23Z",
+   "text": "Popraw kierowce w środku, rejestracje \n\ntylną i bedzie git",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "227593",
+   "author": "agrojakubekxd",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-11T13:45:02Z",
+   "text": "a zrobisz jakiegos stara",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "227592",
+   "author": "agrojakubekxd",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-11T13:42:52Z",
+   "text": "polecam fajny traktory",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "226842",
+   "author": "zaapamman",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-03-06T20:05:32Z",
+   "text": "ile trojanow? bo nwm czy pobierac czy zawczasu joz se nasrac w plyte glowna",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T19:45:53.599Z"
+}

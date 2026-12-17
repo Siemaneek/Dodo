@@ -1,0 +1,237 @@
+{
+ "id": "85030",
+ "title": "Krone BigX 480-630 New Gen",
+ "url": "https://www.kingmods.net/en/fs25/mods/85030/krone-bigx-480-630-new-gen",
+ "download": null,
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-b5zr2.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-u3SUa.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-TWOTZ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-riCDM.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-LJQF5.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-9FNGz.jpg"
+ ],
+ "rating": 4.1,
+ "version": "1.0.0.9",
+ "date": "2026-12-15T07:23:58Z",
+ "downloads": 12071,
+ "categoryEn": "Forage Harvesters",
+ "credits": [
+  "Dor Jannik",
+  "Renemods"
+ ],
+ "description": {
+  "en": "Krone BigX 480-630 of the new generation\n\n\n\nPrice: 265.000§\n\nSpeed: 40 KM/H\n\nWeight: 14.5t\n\n\n\nConfigurations:\n\nEngine: 490 HP / 530 HP / 593 HP / 653 HP\n\nGPS\n\n40 KM/H stickers\n\nCompressed air hose reel\n\nVaristream\n\nOptimaize\n\nAir horn\n\nPipe with 2 more variants\n\noptimaize\n\n\n\nImproved sound\n\n\n\nwhen you find problems pls let me know\n\n\n\nHave fun :)",
+  "pl": "Krone BigX 480-630 nowej generacji\n\n\n\nCena: 265.000§\n\nPrędkość: 40 KM/H\n\nMasa: 14,5 t\n\n\n\nKonfiguracje:\n\nSilnik: 490 KM / 530 KM / 593 KM / 653 KM\n\nGPS\n\nNaklejki 40 KM/H\n\nBęben na przewód sprężonego powietrza\n\nVaristream\n\nOptimaize\n\nKlakson pneumatyczny\n\nRura z 2 dodatkowymi wariantami\n\noptimaize\n\n\n\nUlepszony dźwięk\n\n\n\nJeśli znajdziecie jakieś problemy, proszę dajcie mi znać\n\n\n\nDobrej zabawy :)"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.9",
+    "date": "2026-12-15T07:23:58Z",
+    "text": "- stickers fixed\n\n- working pressure cleaner\n\n- eco mode addon"
+   },
+   {
+    "version": "1.0.0.8",
+    "date": "2026-12-12T13:04:23Z",
+    "text": "- stickers fixed"
+   },
+   {
+    "version": "1.0.0.7",
+    "date": "2026-12-11T07:13:11Z",
+    "text": "- Krone NIR sensors added"
+   },
+   {
+    "version": "1.0.0.6",
+    "date": "2026-12-10T07:08:25Z",
+    "text": "- better front logo\n\n- sticker options"
+   },
+   {
+    "version": "1.0.0.5",
+    "date": "2026-12-05T19:45:47Z",
+    "text": "-manual pipe multiplayer fixed"
+   },
+   {
+    "version": "1.0.0.4",
+    "date": "2026-12-05T08:47:51Z",
+    "text": "- optional manual pipe added"
+   },
+   {
+    "version": "1.0.0.3",
+    "date": "2026-12-01T06:45:09Z",
+    "text": "-900 tires added"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2026-11-29T13:29:39Z",
+    "text": "- textures fixed\n\n- krone GPS added"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2026-11-29T13:12:35Z",
+    "text": "-wheel fixed\n\n- long pipe added"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-28T14:07:38Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.9",
+    "date": "2026-12-15T07:23:58Z",
+    "text": "- naprawiono naklejki\n\n- działająca myjka ciśnieniowa\n\n- dodano tryb eco"
+   },
+   {
+    "version": "1.0.0.8",
+    "date": "2026-12-12T13:04:23Z",
+    "text": "- naklejki poprawione"
+   },
+   {
+    "version": "1.0.0.7",
+    "date": "2026-12-11T07:13:11Z",
+    "text": "- Dodano czujniki NIR Krone"
+   },
+   {
+    "version": "1.0.0.6",
+    "date": "2026-12-10T07:08:25Z",
+    "text": "- lepsze logo z przodu\n\n- opcje naklejek"
+   },
+   {
+    "version": "1.0.0.5",
+    "date": "2026-12-05T19:45:47Z",
+    "text": "- Naprawiono ręczną rurę w trybie wieloosobowym"
+   },
+   {
+    "version": "1.0.0.4",
+    "date": "2026-12-05T08:47:51Z",
+    "text": "- dodano opcjonalną rurę ręczną"
+   },
+   {
+    "version": "1.0.0.3",
+    "date": "2026-12-01T06:45:09Z",
+    "text": "Dodano opony -900"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2026-11-29T13:29:39Z",
+    "text": "- poprawiono tekstury\n\n- dodano GPS Krone"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2026-11-29T13:12:35Z",
+    "text": "- naprawiono koło\n\n- dodano długą rurę"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-28T14:07:38Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 31,
+ "comments": [
+  {
+   "id": "285260",
+   "author": "fendtfahreralex926",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-16T23:28:45Z",
+   "text": "servus.\n\nmir sind 2 Fehler aufgefallen die cool wären wenn du sie entfernen könntest.\n\n\n\n1: Siliermittel wird nicht verbraucht\n\n2: Das Licht beim entladerohr ist dauerhaft an\n\n\n\nSonst ein Top Mod🫡",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "284966",
+   "author": "PfuscherByLukas",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-58742-XOQEu1uUOR.jpg",
+   "date": "2026-12-15T18:20:41Z",
+   "text": "hau den man in modhub",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "284942",
+   "author": "Spikko90",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-15T15:59:59Z",
+   "text": "Ok Hab nochmal überprüft läuft fehlerfrei super Cooler Häcksler mit mega sound",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "284938",
+   "author": "Spikko90",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-15T15:45:32Z",
+   "text": "so ein Guter sound aber schmeißt Logfehler schade",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "284381",
+   "author": "M4TTH3W",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-13T10:36:24Z",
+   "text": "Good job. I just wanted to point out that the right turn signal isn't working.",
+   "likes": 1,
+   "version": "1.0.0.8",
+   "replies": 7
+  },
+  {
+   "id": "284286",
+   "author": "D3rHabicht",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-95621-uPEleYg7Yq.jpg",
+   "date": "2026-12-12T19:39:30Z",
+   "text": "kommen noch Warnstreifen am Rohr?",
+   "likes": 1,
+   "version": "1.0.0.8",
+   "replies": 1
+  },
+  {
+   "id": "283311",
+   "author": "Finnzockt21",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-75049-7AzAhbwSUC.jpg",
+   "date": "2026-12-08T16:47:29Z",
+   "text": "schön wenn man keine freigaben hat und den trotzdem zum dl raushaut ohne worte...... \n\nund ich habe mit dem ursprünglichen modder kontakt und der findet das auch nicht so geil....",
+   "likes": 0,
+   "version": "1.0.0.5",
+   "replies": 4
+  },
+  {
+   "id": "281414",
+   "author": "PfuscherByLukas",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-58742-XOQEu1uUOR.jpg",
+   "date": "2026-11-30T09:18:52Z",
+   "text": "900 reifen vorne bitte",
+   "likes": 1,
+   "version": "1.0.0.2",
+   "replies": 1
+  },
+  {
+   "id": "281319",
+   "author": "Ricofarmfs",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-11-29T17:37:06Z",
+   "text": "Hi, nice mod, could you make a tracked Krone Big X 1180 with a height-adjustable cab, please?",
+   "likes": 1,
+   "version": "1.0.0.2",
+   "replies": 1
+  },
+  {
+   "id": "281288",
+   "author": "Omen",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-29T14:18:04Z",
+   "text": "Possible Krone Big X650 with old cabin 2007 model in future?",
+   "likes": 1,
+   "version": "1.0.0.2",
+   "replies": 2
+  }
+ ],
+ "updated": "2026-12-17T19:46:17.723Z"
+}

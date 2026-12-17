@@ -1,0 +1,126 @@
+{
+ "id": "75603",
+ "title": "Horse-drawn seeder",
+ "url": "https://www.kingmods.net/en/fs25/mods/75603/horse-drawn-seeder",
+ "download": "https://modsfire.com/YBjBbhNHfM5Lcp5",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/horse-drawn-seeder-fs25-ASeE1.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horse-drawn-seeder-fs25-g3yUv.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horse-drawn-seeder-fs25-gTtaE.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horse-drawn-seeder-fs25-kQrcc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horse-drawn-seeder-fs25-RAh8I.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horse-drawn-seeder-fs25-5pbNc.jpg"
+ ],
+ "rating": 2.2,
+ "version": "1.5.0.0",
+ "date": "2026-12-15T07:23:21Z",
+ "downloads": 8299,
+ "categoryEn": "Seeders",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Horse-drawn seeder\n\n-cost 500\n\n-working width 4M\n\n-capacity 500L\n\n- required power 25 HP\n\n- operating speed 15KM/H\n\nconfigurations\n\n-color",
+  "pl": "Siewnik Konny\n\n-koszt 500\n\n-szerokość robocza 4M\n\n-pojemność 500L\n\n-wymagana moc 25KM\n\n-prędkość pracy 15KM/H\n\nkonfiguracje\n\n-koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.5.0.0",
+    "date": "2026-12-15T07:23:21Z",
+    "text": "Improved filling\n\nmoddesc updated"
+   },
+   {
+    "version": "1.2.0.0",
+    "date": "2026-07-07T19:33:38Z",
+    "text": "all errors in the log have been corrected"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-12T08:03:35Z",
+    "text": "added color configurations\n\nthe seeder is on materials"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T09:46:40Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.5.0.0",
+    "date": "2026-12-15T07:23:21Z",
+    "text": "Poprawiono napełnianie\n\nzaaktualizowano moddesc"
+   },
+   {
+    "version": "1.2.0.0",
+    "date": "2026-07-07T19:33:38Z",
+    "text": "poprawiono wszystkie błędy w logu"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-12T08:03:35Z",
+    "text": "dodano konfiguracje koloru\n\nsiewnik jest na materiałach"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T09:46:40Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 5,
+ "comments": [
+  {
+   "id": "257291",
+   "author": "IllGib",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-57830-E7yl6YXZdB.jpg",
+   "date": "2026-08-10T10:09:20Z",
+   "text": "You forgot to put triggers to fill seeds, cannot be filled from selling stations nore from seed pallets or crates, can be filled only via console.",
+   "likes": 0,
+   "version": "1.2.0.0",
+   "replies": 0
+  },
+  {
+   "id": "250414",
+   "author": "Karpinho",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-51795-MsQ0eoCFXq.jpg",
+   "date": "2026-07-08T12:48:29Z",
+   "text": "nie da się do tego załadować nasion",
+   "likes": 0,
+   "version": "1.2.0.0",
+   "replies": 0
+  },
+  {
+   "id": "249347",
+   "author": "Kiezrzq2137",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-07-03T16:10:47Z",
+   "text": "Dasz nowy link???",
+   "likes": 0,
+   "version": "1.1.0.0",
+   "replies": 0
+  },
+  {
+   "id": "234414",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:24Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.1.0.0",
+   "replies": 0
+  },
+  {
+   "id": "227639",
+   "author": "agrojakubekxd",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-11T17:55:12Z",
+   "text": "jest tylko 1 minus to ze jest 1 kolorowy",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T19:46:01.514Z"
+}
