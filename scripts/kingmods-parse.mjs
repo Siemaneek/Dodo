@@ -40,7 +40,7 @@ export function parseMod(html) {
 	for (const b of html.matchAll(/<a[^>]+href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/fs25\/brands\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
 		const txt = strip(b[2]);
 		if (!/\d\s*mods?\b/i.test(txt)) continue;
-		const name = txt.replace(/[\d\s,.]+mods?\s*$/i, '').trim();
+		const name = txt.replace(/[\d\s,.]+mods?\s*$/i, '').replace(/^[\d\s,.]+mods?\s*/i, '').trim();
 		brand = { slug: b[1].toLowerCase(), name: name || b[1].replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) };
 		break;
 	}

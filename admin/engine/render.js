@@ -466,7 +466,7 @@ function modding(C, lang, IMG) {
 	const mods = mixed.map(m => modCard(m, lang, IMG)).join('');
 	// filtry z KingMods: kategorie i marki obecne na naszej liście (z liczbą modów)
 	const tally = (key, name) => { const mp = new Map(); for (const m of mixed) { const k = key(m); if (!k) continue; const e = mp.get(k) || { k, name: name(m), n: 0 }; e.n++; mp.set(k, e); } return [...mp.values()].sort((a, b) => a.name.localeCompare(b.name, lang)); };
-	const cats = tally(catKey, m => catName(m, lang)), brands = tally(m => m.brand?.slug, m => m.brand?.name);
+	const cats = tally(catKey, m => catName(m, lang)), brands = tally(m => m.brand?.slug, m => String(m.brand?.name || '').replace(/^[\d\s,.]+mods?\s*/i, '').replace(/[\d\s,.]+mods?\s*$/i, '').trim() || m.brand?.slug);
 	const sel = (id, label, all, list) => list.length > 1 ? `<label class="fsel glass"><span>${label}</span><select data-sel="${id}" aria-label="${label}"><option value="all">${all}</option>${list.map(x => `<option value="${esc(x.k)}">${esc(x.name)} (${x.n})</option>`).join('')}</select></label>` : '';
 	const selects = `<div class="filter-row reveal">${sel('k', pl ? 'Kategoria' : 'Category', pl ? 'Wszystkie' : 'All', cats)}${sel('b', pl ? 'Marka' : 'Brand', pl ? 'Wszystkie' : 'All', brands)}<span class="mods-count muted" aria-live="polite"></span></div>`;
 	// pasek twórcy po wybraniu filtra (stąd dopiero na KingMods)
