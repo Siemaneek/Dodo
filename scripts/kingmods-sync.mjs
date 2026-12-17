@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseMod, parseProfile, parseProfileMeta, profileSlug, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
+import { decode as decodeHtml, parseMod, parseProfile, parseProfileMeta, profileSlug, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'content/kingmods.json');
@@ -65,9 +65,8 @@ async function fetchComments(detail) {
 }
 // pełna lista modów z profilu: KingMods doładowuje ją przy przewijaniu (Livewire „loadNextPage”) — wołamy to samo, strona po stronie
 async function fullModList(html) {
-	const csrf = (/name="csrf-token" content="([^"]+)"/.exec(html) || [])[1];
-	const dec = s => s.replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&amp;/g, '&');
-	let snap = [...html.matchAll(/wire:snapshot="([^"]+)"/g)].map(m => dec(m[1])).find(s => /"initialCount"/.test(s) && /"user"/.test(s) && !/"sortBy"/.test(s));
+	const csrf = (/data-csrf="([^"]+)"/.exec(html) || /<meta name="csrf-token" content="([^"]+)"/.exec(html) || [])[1];
+	let snap = [...html.matchAll(/wire:snapshot="([^"]*)"/g)].map(m => decodeHtml(m[1])).find(s => /"initialCount"/.test(s) && /"user"/.test(s) && !/"sortBy"/.test(s));
 	const seen = new Map(parseProfile(html).candidates.map(c => [c.id, c.url]));
 	if (!csrf || !snap) { console.warn('  pełna lista: nie znaleziono listy na profilu (zmienił się wygląd KingMods?)'); return [...seen].map(([id, url]) => ({ id, url })); }
 	for (let page = 0; page < 40 && snap; page++) {
@@ -78,7 +77,7 @@ async function fullModList(html) {
 			body: JSON.stringify({ _token: csrf, components: [{ snapshot: snap, updates: {}, calls: [{ path: '', method: 'loadNextPage', params: [] }] }] }),
 		});
 		keepCookies(r);
-		if (!r.ok) { console.warn(`  pełna lista: HTTP ${r.status} na stronie ${page + 2}`); break; }
+		if (!r.ok) { const t = (await r.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200); console.warn(`  pełna lista: HTTP ${r.status} na stronie ${page + 2} (komponent ${(/"name":"([^"]+)"/.exec(snap) || [])[1] || '?'}): ${t}`); break; }
 		const c = (await r.json()).components?.[0]; if (!c) break;
 		const before = seen.size;
 		for (const x of parseProfile(c.effects?.html || '').candidates) seen.set(x.id, x.url);
