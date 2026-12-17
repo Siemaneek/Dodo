@@ -1,0 +1,186 @@
+{
+ "id": "78705",
+ "title": "Ursus 6 Cylinder Pack",
+ "url": "https://www.kingmods.net/en/fs25/mods/78705/ursus-6-cylinder-pack",
+ "download": "https://modsfire.com/NO2SNbfq5ptooVV",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-6-cylinder-pack-fs25-SmwVL.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-6-cylinder-pack-fs25-YEGx5.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-6-cylinder-pack-fs25-DlzGH.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-6-cylinder-pack-fs25-f317z.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-6-cylinder-pack-fs25-BKKCm.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-6-cylinder-pack-fs25-zrZuC.jpg"
+ ],
+ "rating": 4.1,
+ "version": "2.0.0.0",
+ "date": "2026-12-13T19:16:10Z",
+ "downloads": 23255,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "Interactive Control"
+ ],
+ "description": {
+  "en": "The tractor was developed at the Polish-Czechoslovak Research and Development Center for Tractors in Brno,\n\nthen produced at the ZM Ursus plant in Poland in 1984–2009.\n\nProduced in 4857 copies. Many of them still work on Polish farms\n\nand in less quantity in many other countries.\n\n\n\nPrice: 58000 $\n\nPower: 155 hp\n\nMax. speed: 28/38 kph\n\n\n\nConfiurations:\n\n- Tires\n\n- Transmission\n\n- Decals\n\n- Front weight\n\n- Wheel weight\n\n- Back fenders\n\n- Front fenders\n\n- Mud guards\n\n- Cabine\n\n- Front lights\n\n- Grill\n\n- Back attacher\n\n- Exhaust\n\n- Steering wheel\n\n- Hood\n\n- Frontloader console\n\n- Animations: IC/MC\n\n\n\nColor confiurations:\n\n- Engine\n\n- Hood\n\n- Fenders\n\n- Cabine\n\n- Grill\n\n- Rims\n\n- Front weight\n\n- Wheel weights\n\n\n\nUnofficial conversion of six-cylindered Ursus by Kasztan18. I contacted the original author but didn't get a response yet, but I hope its okay with him and you. Initially made it for my own use but thought that there is large demand for it so I might as well share it with you. If you find any errors or occur any wierd behaviour of the mod it would be much appreciated if you comment exact issue. Thank you for understanding.",
+  "pl": "Ciągnik został opracowany w Polsko-Czechosłowackim Ośrodku Badawczo-Rozwojowym Ciągników w Brnie,\n\na następnie produkowany w zakładach ZM Ursus w Polsce w latach 1984–2009.\n\nWyprodukowano 4857 egzemplarzy. Wiele z nich nadal pracuje w polskich gospodarstwach\n\noraz, w mniejszej liczbie, w wielu innych krajach.\n\n\n\nCena: 58000 $\n\nMoc: 155 KM\n\nPrędkość maks.: 28/38 km/h\n\n\n\nKonfiguracje:\n\n- Opony\n\n- Skrzynia biegów\n\n- Naklejki\n\n- Obciążnik przedni\n\n- Obciążniki kół\n\n- Błotniki tylne\n\n- Błotniki przednie\n\n- Chlapacze\n\n- Kabina\n\n- Przednie światła\n\n- Grill\n\n- Tylny zaczep\n\n- Wydech\n\n- Kierownica\n\n- Maska\n\n- Konsola ładowacza czołowego\n\n- Animacje: IC/MC\n\n\n\nKonfiguracje kolorów:\n\n- Silnik\n\n- Maska\n\n- Błotniki\n\n- Kabina\n\n- Grill\n\n- Felgi\n\n- Obciążnik przedni\n\n- Obciążniki kół\n\n\n\nNieoficjalna konwersja sześciocylindrowego Ursusa autorstwa Kasztan18. Skontaktowałem się z oryginalnym autorem, ale nie otrzymałem jeszcze odpowiedzi. Mam jednak nadzieję, że jemu i wam to odpowiada. Początkowo stworzyłem go na własny użytek, ale pomyślałem, że jest na niego duże zapotrzebowanie, więc postanowiłem się nim z wami podzielić. Jeśli znajdziecie jakieś błędy lub zauważycie dziwne działanie moda, będę wdzięczny za opisanie dokładnego problemu w komentarzach. Dziękuję za zrozumienie."
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-13T19:16:10Z",
+    "text": "- Added roof colour configuration to all models (previously only 1614);\n\n- Added Interactive Control functions: engine, lights, turn signals, hazard lights, work lights, beacon, cruise control, PTO, front and rear linkage;\n\n- Updated modDesc to the current game version (patch 1.25);\n\n- Added high beam and radio (power, previous/next station) Interactive Control;\n\n- Moved the indoor lift/lower Interactive Control of the rear linkage to the hydraulic lever next to the seat;\n\n- Fixed the camera moving and the driver's hand staying on the turn signal switch while the turn signals are on;\n\n- Restored the original door hinges: both hinge pins are back at the rear edge of the doors, removed leftover front hinge parts;\n\n- Restored the original door model of the new cab (it was using the old cab door mesh);\n\n- Chamfered the edges of the front weight plates;\n\n- Added working levelling crank on the right lift rod: it raises/lowers the right lower link and tilts the attached implement (Interactive Control click points above and below the crank or Left Alt + Page Up/Page Down);\n\n- Added the plastic hood of the 1734 as a hood configuration for the 1604 and 1614: no lower side panels, large URSUS and 1604/1614 stickers, headlights of the 1614 fitted to the openings of the nose;\n\n- New wear look: front weights with their frame and steel ropes, wheel weights, exhaust, rims and hubs wear gradually in an uneven pattern, bare metal starts to rust from about 65% wear and gets light rust streaks;\n\n- Metal fenders lose paint, rust and are finally rusted through with real see-through holes at high wear, pieces of the fender edges rust away; the wheel arches inside the cab rust through until the tyre is visible; rust also on the doors, the cab steps, in random bare spots and in rare bigger rust patches;\n\n- Paint fades and gets matte with wear; plastic fenders only fade and turn lighter;\n\n- Heavily worn sheet metal gets bent and dented: the fenders slightly lose their shape, fenders and hoods show dents;\n\n- Stickers on the hood peel off in flakes with wear;\n\n- Windows get slightly dull with wear, with arc scratches where the wiper sweeps and a little dust in the corners; lamp lenses get dull and yellow;\n\n- The seat cover cracks and is finally torn open with the foam showing, water stains on the headliner, rust with streaks on the roof;\n\n- Soot around the exhaust outlet, oil stains on the engine, gearbox, rear axle and cylinders;\n\n- New shop option \"Body wear\": the tractor can be bought with 0-100% worn bodywork, a worn one is cheaper;\n\n- Parts get loose with wear: work lights and mirrors hang crooked, the rear lamps swing on their brackets, headlight lenses come out of their housings, some lamps lose their glass;\n\n- Rubber perishes with wear: it turns grey and dull and gets fine cracks;\n\n- The plastic hood fades and bleaches with wear instead of losing paint, metal hoods wear more, lose their gloss in uneven patches and rust in the corners and along the edges;\n\n- Hood decal and front light options are hidden in the shop while the plastic hood is selected;\n\n- Moved the Interactive Control door triggers onto the door handles;\n\n- Fixed mudflaps and fenders having the same name in the shop;\n\n- Rescaled the whole tractor to the real wheelbase of 2700 mm (about 1.8% larger);\n\n- Adjusted wheel track: rear 1.56 m (1.71 m with wide wheels), front track of the 4WD models matched to it (1.71 m with wide wheels);\n\n- Fixed 1214 listed under the UNIA brand in the shop instead of URSUS;\n\n- Fixed typos in the description;"
+   },
+   {
+    "version": "1.2.4.0",
+    "date": "2026-11-09T07:14:47Z",
+    "text": "- Migrated all materials to the FS25 vehicle shader and FS25 material library (fixes missing textures on some PCs);\n\n- Fixed \"Failed to create Graphics Pipeline State\" errors;\n\n- Replaced fender lamps and roof work lights with working FS25 lights;\n\n- Fixed decal lettering colour (black again) and removed glow around decals;\n\n- Fixed hub and wheel weight colour configurations;\n\n- Fixed beige colour option;\n\n- New gearbox layout: 8 gears with R/I/II range lever and matching gear lever animations;\n\n- Fixed licence plate lighting (removed duplicate light turning on with front lights);\n\n- Removed unused files and optimized textures (smaller download, ~40 MB less);\n\n- Small HotFixes;"
+   },
+   {
+    "version": "1.2.3.0",
+    "date": "2026-10-21T07:11:21Z",
+    "text": "- Fixed issues with right side stickers;\n\n- Fixed right side mirror not changing color, and being white instead;\n\n- Fixed all remaining warnings in log;\n\n- Reduced file size and loading times;\n\n- Small HotFixes;\n\n- All visible changes are on 4th picture;"
+   },
+   {
+    "version": "1.2.0.0",
+    "date": "2026-07-14T05:12:18Z",
+    "text": "- Fixed cocpit shader\n\n- Fixed michelin wheels setup\n\n- Fixed rear window animation\n\n- Added support for FS25 shader for both roofs\n\n- Added roof color configuration\n\n- Fixed rear trailer attacher\n\n- Fixed radio textures (roof 4-12)\n\n- Partially fixed license plate light (now the license plate is in fact light but there is an off center light which i couldn't menage to find node of)\n\n- Visual changes are shown on pictures 4-5\n\n\n\n----CHANGELOG----\n\n\n\n\n\n* Coudn't find/ see/ replicate \"issues\" with decals. Would appreciate more detailed description of this issue/ error\n\n\n\n* Big shoutout to all commenters for quick and fairly detailed reports of errors/ things that could have been done better, and overall positive reactions.\n\n\n\n* Further updates are expected (for both URSUS mods from my profile)"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-06-15T08:42:19Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-13T19:16:10Z",
+    "text": "- Dodano możliwość wyboru koloru dachu we wszystkich modelach (wcześniej tylko w 1614);\n\n- Dodano funkcje w ramach systemu Interactive Control: silnik, światła, kierunkowskazy, światła awaryjne, oświetlenie robocze, światło ostrzegawcze (kogut), tempomat, WOM oraz przedni i tylny układ zawieszenia;\n\n- Zaktualizowano plik modDesc do najnowszej wersji gry (patch 1.25);\n\n- Dodano obsługę świateł drogowych oraz radia (włączanie/wyłączanie, zmiana stacji) za pomocą systemu Interactive Control;\n\n- Przeniesiono punkt sterowania tylnym układem zawieszenia (podnoszenie/opuszczanie) na dźwignię hydrauliki znajdującą się obok fotela kierowcy;\n\n- Naprawiono błąd, w wyniku którego kamera przesuwała się, a dłoń kierowcy pozostawała na przełączniku kierunkowskazów podczas ich pracy;\n\n- Przywrócono oryginalne zawiasy drzwi: oba sworznie znajdują się ponownie przy tylnej krawędzi drzwi; usunięto zbędne elementy przednich zawiasów;\n\n- Przywrócono oryginalny model drzwi dla nowej kabiny (wcześniej błędnie wykorzystywano siatkę drzwi ze starej wersji kabiny);\n\n- Zastosowano fazowanie krawędzi płyt przedniego obciążnika;\n\n- Dodano funkcjonalną korbę poziomującą przy prawym cięgle dolnym: umożliwia ona podnoszenie/opuszczanie prawego cięgna i zmianę kąta nachylenia podpiętej maszyny (punkty aktywacji Interactive Control znajdują się powyżej i poniżej korby; alternatywnie: Lewy Alt + Page Up/Page Down);\n\n- Dodano plastikową maskę z modelu 1734 jako opcję konfiguracyjną dla modeli 1604 i 1614 (brak dolnych paneli bocznych, duże napisy URSUS oraz oznaczenia 1604/1614, reflektory z modelu 1614 dopasowane do otworów w masce);\n\n- Wprowadzono nowy system zużycia: przednie obciążniki (wraz z ramą i stalowymi linkami), obciążniki kół, układ wydechowy, felgi oraz piasty zużywają się stopniowo i nierównomiernie; przy około 65% zużycia odsłonięty metal zaczyna rdzewieć, pojawiają się też rdzawe zacieki;\n\n- Metalowe błotniki tracą lakier, rdzewieją, a przy wysokim stopniu zużycia pojawiają się w nich dziury (prześwity); krawędzie błotników również ulegają korozji i wykruszaniu; wewnątrz kabiny nadkola rdzewieją aż do momentu, gdy widoczna staje się opona; ślady rdzy pojawiają się także na drzwiach, stopniach kabiny oraz w przypadkowych miejscach, gdzie odsłonięto metal;\n\n- W miarę zużycia lakier blaknie i staje się matowy. - Plastikowe błotniki blakną i stają się jaśniejsze;\n\n- Mocno wyeksploatowane elementy blaszane ulegają wygięciom i wgnieceniom: błotniki tracą swój pierwotny kształt, a na nich oraz na maskach pojawiają się wgniecenia;\n\n- Naklejki na masce z czasem łuszczą się i odpadają;\n\n- Szyby z biegiem czasu matowieją – widoczne są na nich łukowate zarysowania od wycieraczek oraz drobny kurz w narożnikach; klosze lamp matowieją i żółkną;\n\n- Poszycie siedzenia pęka, a z czasem rozdziera się, odsłaniając piankę; na podsufitce widoczne są zacieki od wody, a na dachu ślady rdzy;\n\n- Wokół wylotu układu wydechowego osadza się sadza; na silniku, skrzyni biegów, tylnym moście i cylindrach widoczne są ślady oleju;\n\n- Nowa opcja w sklepie – „Zużycie karoserii”: ciągnik można zakupić z karoserią zużytą w stopniu od 0 do 100% (wersja zużyta jest tańsza);\n\n- W wyniku eksploatacji elementy stają się luźne: reflektory robocze i lusterka wiszą krzywo, tylne lampy chwieją się na swoich mocowaniach, szkła reflektorów wypadają z obudów, a niektóre lampy tracą swoje klosze;\n\n- Elementy gumowe ulegają degradacji: szarzeją, matowieją i pokrywają się drobnymi pęknięciami;\n\n- Plastikowa maska ​​w miarę zużycia blaknie i traci kolor (nie łuszczy się z niej lakier); maski metalowe zużywają się bardziej – tracą połysk w sposób nierównomierny oraz rdzewieją w narożnikach i wzdłuż krawędzi;\n\n- W przypadku wyboru plastikowej maski, opcje naklejek na maskę oraz przedniego oświetlenia stają się niedostępne w sklepie;\n\n- Punkty aktywacji systemu Interactive Control przeniesiono na klamki drzwi;\n\n- Poprawiono nazewnictwo chlapaczy i błotników w sklepie (wcześniej miały identyczne nazwy);\n\n- Skalę całego ciągnika dostosowano do rzeczywistego rozstawu osi wynoszącego 2700 mm (model jest o około 1,8% większy);\n\n- Skorygowano rozstaw kół: tylne – 1,56 m (1,71 m w przypadku szerokich opon); rozstaw kół przednich w modelach z napędem na cztery koła (4WD) dostosowano do powyższych wartości (1,71 m przy szerokich oponach);\n\n- Naprawiono błąd, przez który model 1214 był w sklepie przypisany do marki UNIA zamiast URSUS;\n\n- Poprawiono literówki w opisie."
+   },
+   {
+    "version": "1.2.4.0",
+    "date": "2026-11-09T07:14:47Z",
+    "text": "- Przeniesiono wszystkie materiały do shadera pojazdów FS25 i biblioteki materiałów FS25 (naprawia brakujące tekstury na niektórych komputerach);\n\n- Naprawiono błędy „Failed to create Graphics Pipeline State”;\n\n- Zastąpiono lampy na błotnikach i dachowe światła robocze działającymi światłami FS25;\n\n- Naprawiono kolor napisów na naklejkach (ponownie są czarne) i usunięto poświatę wokół naklejek;\n\n- Naprawiono konfiguracje kolorów piast i obciążników kół;\n\n- Naprawiono opcję koloru beżowego;\n\n- Nowy układ skrzyni biegów: 8 biegów z dźwignią zakresów R/I/II i pasującymi animacjami dźwigni zmiany biegów;\n\n- Naprawiono oświetlenie tablicy rejestracyjnej (usunięto dodatkowe światło włączające się wraz z przednimi światłami);\n\n- Usunięto nieużywane pliki i zoptymalizowano tekstury (mniejszy rozmiar pobierania, około 40 MB mniej);\n\n- Drobne poprawki HotFix;"
+   },
+   {
+    "version": "1.2.3.0",
+    "date": "2026-10-21T07:11:21Z",
+    "text": "- Naprawiono problemy z naklejkami po prawej stronie;\n\n- Naprawiono prawy lusterko, które nie zmieniało koloru i pozostawało białe;\n\n- Naprawiono wszystkie pozostałe ostrzeżenia w logu;\n\n- Zmniejszono rozmiar pliku i czas ładowania;\n\n- Drobne poprawki;\n\n- Wszystkie widoczne zmiany znajdują się na 4. zdjęciu;"
+   },
+   {
+    "version": "1.2.0.0",
+    "date": "2026-07-14T05:12:18Z",
+    "text": "- Naprawiono shader kokpitu\n\n- Naprawiono konfigurację kół Michelin\n\n- Naprawiono animację tylnej szyby\n\n- Dodano obsługę shaderów FS25 dla obu dachów\n\n- Dodano konfigurację koloru dachu\n\n- Naprawiono tylne mocowanie przyczepy\n\n- Naprawiono tekstury radia (dach 4-12)\n\n- Częściowo naprawiono oświetlenie tablicy rejestracyjnej (teraz tablica rejestracyjna jest w rzeczywistości jasna, ale znajduje się poza centrum światła, którego nie udało mi się znaleźć)\n\n- Zmiany wizualne pokazano na zdjęciach 4-5\n\n\n\n----DZIENNIK ZMIAN----\n\n\n\n\n\n* Nie można znaleźć/zobaczyć/odtworzyć „problemów” z naklejkami. Byłbym wdzięczny za bardziej szczegółowy opis tego problemu/błędu\n\n\n\n* Wielkie brawa dla wszystkich komentatorów za szybkie i dość szczegółowe raporty o błędach/rzeczach, które można było zrobić lepiej, i ogólnie pozytywne reakcje.\n\n\n\n* Oczekiwane są dalsze aktualizacje (dla obu modów URSUS z mojego profilu)"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-06-15T08:42:19Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 73,
+ "comments": [
+  {
+   "id": "284974",
+   "author": "BigDee",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-15T19:11:36Z",
+   "text": "Top Mod! Einzig die Heckhydraulik drückt zu sehr nach unten, was ihn beim Arbeiten mit Grubber, Pflug oder Sämaschine schlingern lässt, da es die Hinterachse hochdrückt.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "284712",
+   "author": "Manczewsky",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-14T17:23:29Z",
+   "text": "No i elegancko  jeszcze jakby ci się chciało kokpity nowe zrobić to o jezu",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "284632",
+   "author": "anonymus1",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-14T13:00:04Z",
+   "text": "Może teraz ostrówka zrobisz?",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "284530",
+   "author": "creepy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-43724-bVp4nFAk2z.jpg",
+   "date": "2026-12-13T20:14:08Z",
+   "text": "okay bro this is the best mod ever i love it and that rust man thats really good thank you for your work",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "268903",
+   "author": "niksdgfsg",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-10-02T18:10:02Z",
+   "text": "shader?",
+   "likes": 0,
+   "version": "1.2.0.0",
+   "replies": 1
+  },
+  {
+   "id": "261496",
+   "author": "QuenoGames",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-08-27T15:52:42Z",
+   "text": "Tak długiego Czarwonego loga to ja jeszcze w życiu nie widziałem 0/5",
+   "likes": 0,
+   "version": "1.2.0.0",
+   "replies": 0
+  },
+  {
+   "id": "257938",
+   "author": "Karpinho",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-51795-MsQ0eoCFXq.jpg",
+   "date": "2026-08-13T09:51:55Z",
+   "text": "Fajny Mod żeby śie Udał Update na Jutro bo Krajów Wychodzi troche tam Ursus do Poprawy Jest",
+   "likes": 1,
+   "version": "1.2.0.0",
+   "replies": 0
+  },
+  {
+   "id": "257446",
+   "author": "jozko123",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-08-10T17:55:22Z",
+   "text": "hey its me again theres a decal missing on the left side of all models but its only the ursus logo",
+   "likes": 1,
+   "version": "1.2.0.0",
+   "replies": 4
+  },
+  {
+   "id": "256517",
+   "author": "jozko123",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-08-06T18:17:43Z",
+   "text": "could you pls add this on modhub",
+   "likes": 1,
+   "version": "1.2.0.0",
+   "replies": 4
+  },
+  {
+   "id": "255554",
+   "author": "terray",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-251346-pLkTrqnA8b.jpg",
+   "date": "2026-08-02T19:25:17Z",
+   "text": "ogólnie to po update jest zajebiście, nie ma się do czego przyczepić",
+   "likes": 1,
+   "version": "1.2.0.0",
+   "replies": 2
+  }
+ ],
+ "updated": "2026-12-17T14:57:57.063Z"
+}

@@ -1,0 +1,104 @@
+{
+ "id": "83758",
+ "title": "Ursus C-3120/3130",
+ "url": "https://www.kingmods.net/en/fs25/mods/83758/ursus-c-31203130",
+ "download": "https://modsfire.com/eSNp0a1shweJ3qH",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-srPFZ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-nCsRK.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-0nMGb.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-pi0EA.jpg"
+ ],
+ "rating": 3.9,
+ "version": "1.0.3.0",
+ "date": "2026-11-07T10:03:51Z",
+ "downloads": 4246,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "Interactive Control"
+ ],
+ "description": {
+  "en": "Ursus C-3120 / C-3130\n\n\n\nPolish utility tractor Ursus C-3120 with a 4-cylinder 115 hp engine (C-3130: 125 hp) and a 16/16 powershift transmission.\n\n\n\nPrice: 92,000 €\n\nPower: 115 – 125 hp\n\nMax. speed: 40 km/h\n\nFuel tank: 180 l\n\n\n\nFeatures:\n\n- Engine: C-3120 (115 hp) or C-3130 (125 hp), with matching hood decals\n\n- Two engine hood versions: modern and classic, both with perforated grilles\n\n- Front weights: 250 kg block (standard) or 500 kg, with a front tow hitch in the weight\n\n- Tyres from 7 base game brands, including wide and dual wheels\n\n- 6 rim colours, including aluminium\n\n- Removable front fenders\n\n- Front loader console\n\n- Crop sensor\n\n- GPS terminal and 40 km/h speed sign\n\n- Passenger seat\n\n- Original black Ursus rear fenders with rear lights\n\n- Working doors, rear window and wipers\n\n\n\nInteractive Control support (optional, requires FS25_interactiveControl):\n\n- Open and close the doors from inside and outside, and open the rear window\n\n- Lights, front and rear work lights, beacon and hazard lights from the dashboard switches\n\n- External rear hitch (EHR) and rear PTO buttons on the rear fenders",
+  "pl": "Ursus C-3120 / C-3130\n\n\n\nPolski ciągnik użytkowy Ursus C-3120 z 4-cylindrowym silnikiem o mocy 115 KM (C-3130: 125 KM) oraz przekładnią powershift 16/16.\n\n\n\nCena: 92 000 €\n\nMoc: 115 – 125 KM\n\nPrędkość maks.: 40 km/h\n\nZbiornik paliwa: 180 l\n\n\n\nFunkcje:\n\n- Silnik: C-3120 (115 KM) lub C-3130 (125 KM), z odpowiednimi naklejkami na masce\n\n- Dwie wersje maski silnika: nowoczesna i klasyczna, obie z perforowanymi osłonami\n\n- Obciążniki przednie: blok 250 kg (standardowy) lub 500 kg, z przednim zaczepem holowniczym w obciążniku\n\n- Opony 7 marek z podstawowej wersji gry, w tym szerokie i bliźniacze\n\n- 6 kolorów felg, w tym aluminiowy\n\n- Demontowane przednie błotniki\n\n- Konsola ładowacza czołowego\n\n- Czujnik upraw\n\n- Terminal GPS i tabliczka z oznaczeniem prędkości 40 km/h\n\n- Fotel pasażera\n\n- Oryginalne czarne tylne błotniki Ursus z tylnymi światłami\n\n- Działające drzwi, tylna szyba i wycieraczki\n\n\n\nObsługa Interactive Control (opcjonalna, wymaga FS25_interactiveControl):\n\n- Otwieranie i zamykanie drzwi od wewnątrz i z zewnątrz oraz otwieranie tylnej szyby\n\n- Światła, przednie i tylne światła robocze, kogut oraz światła awaryjne obsługiwane przełącznikami na desce rozdzielczej\n\n- Przyciski zewnętrznego tylnego zaczepu (EHR) i tylnego WOM-u na tylnych błotnikach"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.3.0",
+    "date": "2026-11-07T10:03:51Z",
+    "text": "- Fixed: right door glass was missing on the inside (no rain and wet glass effect from the cab)\n\n- Fixed: front axle moved up so the axle trunnions sit in the chassis pivot brackets\n\n- Fixed: front axle beam now uses painted metal\n\n- Changed: driver seating position moved slightly back"
+   },
+   {
+    "version": "1.0.2.0",
+    "date": "2026-10-31T13:31:50Z",
+    "text": "- Fixed: red \"axis_vis doesn't have all required vertex attributes\" error in the log (front axle)\n\n- Fixed: red \"Failed to create Graphics Pipeline State\" errors in the log (daytime running lights in the hood)\n\n- Changed: new shop and mod icons"
+   },
+   {
+    "version": "1.0.1.0",
+    "date": "2026-10-30T09:39:39Z",
+    "text": "- Fixed: steering wheel was lying flat while driving – it now keeps its angle and faces the driver (perpendicular to the steering column)\n\n- Fixed: pedals – removed static duplicate pedals from the cab model; pressed pedals no longer leave a second copy behind\n\n- Fixed: gear lever is now animated (4-gear H pattern, the driver's hand moves to the lever when shifting)\n\n- Fixed: red \"Failed to create Graphics Pipeline State\" errors in the log (dashboard warning lights and gauge needles)\n\n- Fixed: engine sound inside the cab no longer disappears at idle\n\n- Changed: front weight options – no weight and no front hitch, 250 kg block with front hitch, or 500 kg with front hitch"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-29T08:09:21Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.3.0",
+    "date": "2026-11-07T10:03:51Z",
+    "text": "- Naprawiono: brakowało wewnętrznej szyby w prawych drzwiach (brak deszczu i efektu mokrej szyby z kabiny)\n\n- Naprawiono: przednia oś została podniesiona, aby czopy osi znalazły się w uchwytach obrotowych ramy\n\n- Naprawiono: belka przedniej osi korzysta teraz z malowanego metalu\n\n- Zmieniono: pozycja siedząca kierowcy została nieznacznie przesunięta do tyłu"
+   },
+   {
+    "version": "1.0.2.0",
+    "date": "2026-10-31T13:31:50Z",
+    "text": "- Naprawiono: czerwony błąd „axis_vis doesn't have all required vertex attributes” w logu (przednia oś)\n\n- Naprawiono: czerwone błędy „Failed to create Graphics Pipeline State” w logu (światła do jazdy dziennej w masce)\n\n- Zmieniono: nowe ikony sklepu i modów"
+   },
+   {
+    "version": "1.0.1.0",
+    "date": "2026-10-30T09:39:39Z",
+    "text": "- Naprawiono: kierownica leżała płasko podczas jazdy – teraz zachowuje swój kąt i jest skierowana w stronę kierowcy (prostopadle do kolumny kierownicy)\n\n- Naprawiono: pedały – usunięto statyczne zduplikowane pedały z modelu kabiny; wciśnięte pedały nie pozostawiają już drugiej kopii\n\n- Naprawiono: dźwignia zmiany biegów jest teraz animowana (układ H z 4 biegami, ręka kierowcy przesuwa się do dźwigni podczas zmiany biegu)\n\n- Naprawiono: czerwone błędy „Failed to create Graphics Pipeline State” w logu (lampki ostrzegawcze deski rozdzielczej i wskazówki zegarów)\n\n- Naprawiono: dźwięk silnika w kabinie nie znika już na biegu jałowym\n\n- Zmieniono: opcje obciążników przednich – brak obciążnika i przedniego zaczepu, blok 250 kg z przednim zaczepem lub 500 kg z przednim zaczepem"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-29T08:09:21Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 6,
+ "comments": [
+  {
+   "id": "277760",
+   "author": "davidaloy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-12T09:54:56Z",
+   "text": "puedes indicar que cargadora frontal utiliza?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "274808",
+   "author": "Monford",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-10-30T20:59:53Z",
+   "text": "Brak przedniego mostu",
+   "likes": 2,
+   "version": "1.0.1.0",
+   "replies": 0
+  },
+  {
+   "id": "274577",
+   "author": "Jacob1583",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-10-29T19:21:00Z",
+   "text": "czerwony błąd w logu bo brakuje tekstury na przedni wał a widać tylko drążki kierownicze \n\nkierownica skierowana w sufit a nie do operatora \n\nwajcha rewersu sie rusza ale zmiana biegów już nie \n\npedały mają dwie tekstury i gdy gaz jest wciśnięty to widać że jedna tekstura poszła do spodu a druga tekstura sie nie ruszyła \n\nbłędy nie przeszkadzają w grze aczkolwiek troche kolą w oczy można by je poprawić \n\nfajnie gdyby miał opcje założenia tuza ale ogólnie super traktor polecam graczom",
+   "likes": 3,
+   "version": "1.0.0.0",
+   "replies": 3
+  }
+ ],
+ "updated": "2026-12-17T14:58:31.861Z"
+}

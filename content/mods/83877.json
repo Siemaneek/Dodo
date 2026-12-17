@@ -1,0 +1,41 @@
+{
+ "id": "83877",
+ "title": "Icon generator",
+ "url": "https://www.kingmods.net/en/fs25/mods/83877/icon-generator",
+ "download": "https://modsfire.com/t1WATi9VgkD0KtA",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-KQGAH.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-UQ2GA.jpg"
+ ],
+ "rating": 4.2,
+ "version": "1.0.0.0",
+ "date": "2026-10-31T15:05:01Z",
+ "downloads": 1615,
+ "categoryEn": "i3D",
+ "credits": [
+  "Siemanek"
+ ],
+ "description": {
+  "en": "------Note-----\n\nthis is a tool for modders of Farming Simulator 25 not a mod for the game itself\n\n------Note-----\n\n\n\nRe-render every store icon in an FS25 mod ZIP with one click: drag the ZIP in and the icons are rendered by GIANTS Editor and saved back into the mod.\n\n\n\n\n\nFS25 Icons is a simple Windows tool for modders and players who want clean, consistent store icons in Farming Simulator 25.\n\n\n\nDrag a mod ZIP into the window (or click Browse) and the program does the rest. It reads every vehicle and implement in the mod, renders new store icons with GIANTS Editor 10 in the same style as the base game, converts them to DDS with the GIANTS texture tool and saves them straight into the ZIP. You don’t need to unpack anything or know which files to edit.\n\n\n\nFeatures:\n\n\n\nOne-click re-render of all store icons in a mod ZIP\n\nOptional mod icon (the picture in the in-game mod list) on the GIANTS background\n\nDrag & drop, several ZIPs at once (they are processed in a queue)\n\nAutomatic ground snapping, centered framing, shadow under the vehicle\n\n256 / 512 / 1024 px icons\n\nSafe saving: before every change a small backup of only the changed files is kept (a few KB instead of the whole mod), and old backups are cleaned up automatically\n\n18 languages: Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Polish, Portuguese (Brazil), Romanian, Russian, Spanish, Swedish, Turkish, Ukrainian\n\nSimple installer, no administrator rights needed, uninstall from Windows Settings → Apps\n\n\n\nRequirements:\n\n\n\nFarming Simulator 25\n\nGIANTS Editor 10 (free download from gdn.giants-software.com)\n\nWindows 10 / 11 (64-bit)\n\n\n\nHow to use:\n\n\n\nRun setup_fs25icons.exe, choose your language and click Install.\n\nOn first start, check the settings: the FS25 game folder, the mods folder and GIANTS Editor are usually detected automatically.\n\nClose the game, then drag a mod ZIP into the window.\n\nDone: the new icons are saved in the ZIP.\n\n\n\nNotes:\n\n\n\nThe mod ZIP name may contain only letters, digits and underscores (the same rule as in the game).\n\nItems that use icons from the base game are skipped.\n\nGIANTS Editor opens in the background while rendering. Don’t close it while the program works.\n\nWarnings shown by GIANTS Editor while loading the game are normal; the icons are still created.\n\n\n\nCredits: Siemanek\n\nIcons by Icons8 (https://icons8.com)",
+  "pl": "------Uwaga-----\n\nto narzędzie dla modderów Farming Simulator 25, a nie mod do samej gry\n\n------Uwaga-----\n\n\n\nPonownie renderuj wszystkie ikony sklepu w ZIP-ie moda FS25 jednym kliknięciem: przeciągnij ZIP do okna, a ikony zostaną wyrenderowane przez GIANTS Editor i zapisane z powrotem w modzie.\n\n\n\n\n\nFS25 Icons to proste narzędzie dla systemu Windows przeznaczone dla modderów i graczy, którzy chcą mieć estetyczne i spójne ikony sklepu w Farming Simulator 25.\n\n\n\nPrzeciągnij ZIP moda do okna (lub kliknij Przeglądaj), a program zajmie się resztą. Odczytuje każdy pojazd i maszynę w modzie, renderuje nowe ikony sklepu za pomocą GIANTS Editor 10 w stylu gry podstawowej, konwertuje je do DDS za pomocą GIANTS Texture Tool i zapisuje bezpośrednio w ZIP-ie. Nie musisz niczego rozpakowywać ani wiedzieć, które pliki edytować.\n\n\n\nFunkcje:\n\n\n\nPonowne renderowanie wszystkich ikon sklepu w ZIP-ie moda jednym kliknięciem\n\nOpcjonalna ikona moda (obraz wyświetlany na liście modów w grze) na tle GIANTS\n\nPrzeciąganie i upuszczanie, wiele ZIP-ów naraz (są przetwarzane w kolejce)\n\nAutomatyczne ustawianie na podłożu, wyśrodkowane kadrowanie, cień pod pojazdem\n\nIkony 256 / 512 / 1024 px\n\nBezpieczny zapis: przed każdą zmianą przechowywana jest mała kopia zapasowa zawierająca tylko zmienione pliki (kilka KB zamiast całego moda), a stare kopie zapasowe są automatycznie usuwane\n\n18 języków: czeski, duński, niderlandzki, angielski, fiński, francuski, niemiecki, węgierski, włoski, norweski, polski, portugalski (Brazylia), rumuński, rosyjski, hiszpański, szwedzki, turecki, ukraiński\n\nProsty instalator, nie są wymagane uprawnienia administratora, odinstalowanie w Ustawieniach systemu Windows → Aplikacje\n\n\n\nWymagania:\n\n\n\nFarming Simulator 25\n\nGIANTS Editor 10 (bezpłatne pobieranie z gdn.giants-software.com)\n\nWindows 10 / 11 (64-bitowy)\n\n\n\nJak używać:\n\n\n\nUruchom setup_fs25icons.exe, wybierz język i kliknij Zainstaluj.\n\nPrzy pierwszym uruchomieniu sprawdź ustawienia: folder gry FS25, folder modów i GIANTS Editor są zwykle wykrywane automatycznie.\n\nZamknij grę, a następnie przeciągnij ZIP moda do okna.\n\nGotowe: nowe ikony zostaną zapisane w ZIP-ie.\n\n\n\nUwagi:\n\n\n\nNazwa ZIP-a moda może zawierać wyłącznie litery, cyfry i podkreślenia (taka sama zasada jak w grze).\n\nElementy korzystające z ikon z gry podstawowej są pomijane.\n\nGIANTS Editor otwiera się w tle podczas renderowania. Nie zamykaj go, gdy program pracuje.\n\nOstrzeżenia wyświetlane przez GIANTS Editor podczas ładowania gry są normalne; ikony i tak zostaną utworzone.\n\n\n\nAutor: Siemanek\n\nIkony: Icons8 (https://icons8.com)"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-31T15:05:01Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-31T15:05:01Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T14:58:38.782Z"
+}

@@ -1,0 +1,156 @@
+{
+ "id": "84373",
+ "title": "Ursus 1674 Forte",
+ "url": "https://www.kingmods.net/en/fs25/mods/84373/ursus-1674-forte",
+ "download": "https://modsfire.com/8kn2FVk60yQt0Nf",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1674-forte-fs25-IAmcW.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1674-forte-fs25-J3040.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1674-forte-fs25-m6jjJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1674-forte-fs25-y4NtN.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1674-forte-fs25-PZgKY.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1674-forte-fs25-Gy3U9.jpg"
+ ],
+ "rating": 4.3,
+ "version": "1.0.0.5",
+ "date": "2026-11-23T07:50:52Z",
+ "downloads": 6657,
+ "categoryEn": "Medium Tractors",
+ "credits": [
+  "Siemanek"
+ ],
+ "description": {
+  "en": "Ursus 1674 Forte - the Polish tractor with a 6-cylinder Perkins engine and the Forte styling, built in Lublin in 2009-2011.\n\n\n\nTechnical data:\n\n- Price: 76500 €\n\n- Engine: Perkins 1106D, 6 cylinders, 6.6 l, 158 hp, 683 Nm (Turbo option: 191 hp)\n\n- Transmission: 16+8 with torque amplifier, max. speed 43 km/h (52 km/h with the Turbo engine)\n\n- Fuel tank: 355 l\n\n- Empty weight: 6250 kg\n\n- Category: tractors M\n\n\n\nFeatures:\n\n- Real dimensions: wheelbase 2.71 m, length 4.57 m, height 3.14 m\n\n- Body colour: red (2011) or orange (2010 show tractor)\n\n- Black paint colour for the hood, roof and rear fenders: black, matte black, graphite, red, orange or white\n\n- Rim colour: silver, red or orange\n\n- Wheel options: default 440/80R28 + 540/80R38, standard 480/70R28 + 520/70R38, medium 480/70R28 + 580/70R38, wide 600/60R30 + 650/65R38 with Zetor Crystal type front fenders, wide Michelin with white lettering, wide Mitas 600/65R28 + 650/65R38 (also with white lettering), rear wheel weights, rear twin wheels\n\n- Front options: weight frame, front weights 600 / 1200 / 1500 / 2000 kg (with front hitch on 1500 and 2000 kg), classic front linkage or Deutz-Fahr front linkage with folding arms\n\n- Front PTO with the front linkage\n\n- Front loader console options: Stoll, Quicke and Hauer, painted like the frame\n\n- Rear three-point linkage with its own kinematics (lower links, lift arms, lift rods, cylinders, stabilizers), rear hitches and rear PTO (also for trailed PTO machines)\n\n- Seat options: mechanical seat or air suspension seat\n\n- Passenger seat: a second player can ride on the instructor seat in multiplayer\n\n- Front fenders on the steering knuckles, turning with the wheels (can be removed in the shop)\n\n- Cab interior with working gauges (rpm, fuel, temperature), instrument cluster lamps working with their functions, seat on slide rails, steering column and animated pedals, dark upholstery trims, roof hatch\n\n- Working front and rear wipers\n\n- Beacon lights: none, left, right or both\n\n- Exhaust: chrome (Ursus 1954 type) or black\n\n- All lamps are base game lamps working with the FS25 light system: headlights, high beam, turn indicators, tail and brake lights, front and rear work lights\n\n- Base game FS25 shaders, materials and detail library, base game rims, hubs, tyres and grilles\n\n- Base game Zetor Crystal 6-cylinder sound\n\n- Collisions matching the selected front configuration\n\n- Interactive Control (IC) support: doors, rear window, seat slide, engine, lights, beacons, indicators, PTO and rear linkage (inside and outside)\n\n- Precision Farming: ISARIA PRO Compact crop sensor option (requires the Precision Farming DLC)\n\n- Multiplayer supported\n\n\n\nCredits: Siemanek",
+  "pl": "Ursus 1674 Forte – polski ciągnik z 6-cylindrowym silnikiem Perkins i stylistyką z serii Forte, produkowany w Lublinie w latach 2009–2011.\n\n\n\nDane techniczne:\n\n- Cena: 76 500 €\n\n- Silnik: Perkins 1106D, 6 cylindrów, 6,6 l, 158 KM, 683 Nm (opcja Turbo: 191 KM)\n\n- Skrzynia biegów: 16+8 ze wzmacniaczem momentu obrotowego, maks. - Prędkość: 43 km/h (52 km/h z silnikiem Turbo)\n\n- Zbiornik paliwa: 355 l\n\n- Masa własna: 6250 kg\n\n- Kategoria: ciągniki M\n\n\n\nCechy:\n\n- Rzeczywiste wymiary: rozstaw osi 2,71 m, długość 4,57 m, wysokość 3,14 m\n\n- Kolor nadwozia: czerwony (model 2011) lub pomarańczowy (egzemplarz wystawowy z 2010 r.)\n\n- Kolor maski, dachu i tylnych błotników: czarny, czarny matowy, grafitowy, czerwony, pomarańczowy lub biały\n\n- Kolor felg: srebrny, czerwony lub pomarańczowy\n\n- Opcje kół: standardowe 440/80R28 + 540/80R38, standardowe 480/70R28 + 520/70R38, średnie 480/70R28 + 580/70R28, szerokie 600/60R30 + 650/65R38 (z przednimi błotnikami typu Zetor Crystal), szerokie opony Michelin z białymi napisami, szerokie opony Mitas 600/65R28 + 650/65R38 (również z białymi napisami), obciążniki tylnych kół, tylne koła bliźniacze\n\n- Opcje wyposażenia przedniego: rama obciążników, obciążniki przednie 600 / 1200 / 1500 / 2000 kg (warianty 1500 i 2000 kg z przednim zaczepem), klasyczny przedni układ zawieszenia (TUZ) lub układ typu Deutz-Fahr ze składanymi ramionami\n\n- Przedni WOM (wał odbioru mocy) dostępny wraz z przednim układem zawieszenia\n\n- Opcje konsoli ładowacza czołowego: Stoll, Quicke lub Hauer (w kolorze ramy)\n\n- Tylny układ zawieszenia z własną kinematyką (dolne cięgła, ramiona podnośnika, łączniki, siłowniki, stabilizatory), tylne zaczepy oraz tylny WOM (kompatybilny z maszynami ciągnionymi napędzanymi przez WOM)\n\n- Opcje fotela: fotel mechaniczny lub fotel z zawieszeniem pneumatycznym\n\n- Siedzenie pasażera: możliwość przewożenia drugiego gracza na miejscu instruktora - Tryb wieloosobowy (multiplayer)\n\n- Przednie błotniki zamontowane na zwrotnicach, skręcające wraz z kołami (możliwość demontażu w sklepie)\n\n- Wnętrze kabiny z działającymi wskaźnikami (obroty silnika, poziom paliwa, temperatura), podświetlanymi kontrolkami na desce rozdzielczej, przesuwanym fotelem, ruchomą kolumną kierownicy i animowanymi pedałami; ciemna tapicerka, otwierany luk dachowy\n\n- Działające przednie i tylne wycieraczki\n\n- Oświetlenie ostrzegawcze (koguty): brak, lewy, prawy lub oba\n\n- Układ wydechowy: chromowany (typ Ursus 1954) lub czarny\n\n- Pełne oświetlenie zgodne z systemem gry FS25: światła drogowe i mijania, kierunkowskazy, światła tylne i stopu, przednie oraz tylne oświetlenie robocze\n\n- Wykorzystanie shaderów, materiałów, bibliotek detali, felg, piast, opon oraz osłon chłodnicy z podstawowej wersji gry FS25\n\n- Dźwięk silnika 6-cylindrowego z modelu Zetor Crystal (podstawowa wersja gry)\n\n- Kolizje dostosowane do wybranej konfiguracji przedniej części ciągnika\n\n- Obsługa systemu Interactive Control (IC): drzwi, tylna szyba, regulacja fotela, uruchamianie silnika, światła, koguty, kierunkowskazy, wałek WOM oraz tylny układ zawieszenia (obsługa zarówno z wnętrza, jak i z zewnątrz)\n\n- Wsparcie dla dodatku Precision Farming: opcjonalny czujnik roślin ISARIA PRO Compact (wymaga zainstalowanego DLC Precision Farming)\n\n- Obsługa trybu wieloosobowego\n\n\n\nAutor: Siemanek"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.5",
+    "date": "2026-11-23T07:50:52Z",
+    "text": "- Cab suspension removed: the cab no longer clips through the hood, and the lamps, roof light and URSUS lettering no longer move against the body on bumps\n\n- Seat suspension (mechanical and air seat) is kept\n\n- Accelerator and brake pedals are animated\n\n- Precision Farming support: ISARIA PRO Compact crop sensor can be bought as an option (roof unit and two sensors on the mirror arms)\n\n- White tire lettering reworked: cleaner letter edges, complete size markings, readable Mitas logo, no stray marks\n\n- White lettering wheel options are now listed together with the other Michelin and Mitas wheels in the shop\n\n- Removed the front PTO log warning in configurations without the front linkage"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-18T10:05:36Z",
+    "text": "- First full release, the mod is out of beta\n\n- New engine option: Perkins 1106D Turbo with 191 hp, top speed 43 km/h (standard) and 52 km/h (Turbo)\n\n- New rear three-point linkage and new front linkage built from base game Deutz-Fahr 6C parts, with their own kinematics; classic front linkage kept as a second option\n\n- New wheel options: wide 600/60R30 + 650/65R38 with wider Zetor Crystal type front fenders, wide Michelin with white lettering, wide Mitas with and without white lettering\n\n- New front loader consoles: Stoll, Quicke and Hauer\n\n- New options: air suspension seat, beacon lights, chrome or black exhaust, front fenders on or off\n\n- Passenger seat for a second player\n\n- Separate, softer cab suspension; lights, mirrors, wipers, decals and beacons follow the cab\n\n- Cab interior reworked: new materials, dark upholstery trims, new headliner with roof hatch, seat on slide rails, working instrument cluster lamps, working wipers\n\n- Lamps on the cab pillar brackets, restored front and rear cab work lights\n\n- Bevelled edges on the frame, front weights and weight carrier\n\n- Collisions rebuilt: hood, engine frame, rear fenders and one collision box per front weight option\n\n- Many more Interactive Control points inside and outside the cab\n\n- Cab glass with the base game window material, perforated steel exhaust guard, new air filter, new decals\n\n- New store image and mod icon\n\n- Many smaller model, material and shading fixes"
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.5",
+    "date": "2026-11-23T07:50:52Z",
+    "text": "- Usunięto zawieszenie kabiny: kabina nie przenika już przez maskę, a lampy, lampa dachowa i napis URSUS nie przesuwają się już względem nadwozia podczas pokonywania nierówności\n\n- Zachowano zawieszenie fotela (fotel mechaniczny i pneumatyczny)\n\n- Pedały gazu i hamulca są animowane\n\n- Wsparcie dla Precision Farming: czujnik upraw ISARIA PRO Compact można kupić jako opcję (moduł dachowy i dwa czujniki na ramionach lusterek)\n\n- Przerobiono białe napisy na oponach: czystsze krawędzie liter, kompletne oznaczenia rozmiaru, czytelne logo Mitas, brak przypadkowych śladów\n\n- Opcje kół z białymi napisami są teraz wyświetlane w sklepie razem z pozostałymi kołami Michelin i Mitas\n\n- Usunięto ostrzeżenie w logu dotyczące przedniego WOM-u w konfiguracjach bez przedniego podnośnika"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-18T10:05:36Z",
+    "text": "- Pierwsze pełne wydanie, mod nie jest już w fazie beta\n\n- Nowa opcja silnika: Perkins 1106D Turbo o mocy 191 KM, prędkość maksymalna 43 km/h (standard) i 52 km/h (Turbo)\n\n- Nowy tylny układ zawieszenia na trzy punkty oraz nowy przedni układ zawieszenia zbudowane z części Deutz-Fahr 6C z gry podstawowej, z własną kinematyką; klasyczny przedni układ zawieszenia pozostaje jako druga opcja\n\n- Nowe opcje kół: szerokie 600/60R30 + 650/65R38 z szerszymi przednimi błotnikami typu Zetor Crystal, szerokie opony Michelin z białymi napisami, szerokie opony Mitas z białymi napisami lub bez nich\n\n- Nowe konsole ładowacza czołowego: Stoll, Quicke i Hauer\n\n- Nowe opcje: fotel na zawieszeniu pneumatycznym, światła ostrzegawcze, chromowany lub czarny wydech, przednie błotniki włączone lub wyłączone\n\n- Fotel pasażera dla drugiego gracza\n\n- Oddzielne, bardziej miękkie zawieszenie kabiny; światła, lusterka, wycieraczki, naklejki i światła ostrzegawcze podążają za kabiną\n\n- Przebudowane wnętrze kabiny: nowe materiały, ciemne wykończenie tapicerki, nowa podsufitka z lukiem dachowym, fotel na szynach, działające lampki zestawu wskaźników, działające wycieraczki\n\n- Lampy na wspornikach słupków kabiny, przywrócone przednie i tylne reflektory robocze kabiny\n\n- Fazowane krawędzie ramy, obciążników przednich i uchwytu obciążników\n\n- Przebudowane kolizje: maska, rama silnika, tylne błotniki oraz jedna skrzynka kolizji dla każdej opcji obciążnika przedniego\n\n- Wiele dodatkowych punktów Interactive Control wewnątrz i na zewnątrz kabiny\n\n- Szyby kabiny z materiałem okiennym z gry podstawowej, perforowana stalowa osłona wydechu, nowy filtr powietrza, nowe naklejki\n\n- Nowe zdjęcie w sklepie i nowa ikona moda\n\n- Wiele mniejszych poprawek modelu, materiałów i cieniowania"
+   }
+  ]
+ },
+ "commentCount": 24,
+ "comments": [
+  {
+   "id": "282864",
+   "author": "creepy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-43724-bVp4nFAk2z.jpg",
+   "date": "2026-12-06T18:58:59Z",
+   "text": "how is it going?",
+   "likes": 1,
+   "version": null,
+   "replies": 4
+  },
+  {
+   "id": "280908",
+   "author": "JohnnyAdi1995",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-11-27T17:34:36Z",
+   "text": "nie działaja podpinanie węzy np.przczepy hamulce itp",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "280094",
+   "author": "deluFS",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-321080-AEdwBoRUjR.jpg",
+   "date": "2026-11-23T15:55:48Z",
+   "text": "Poprawka co do opisu - Ciągnik wyprodukowano jeszcze w Warszawie w 2010 roku. To były dosłownie ostatnie sztuki, które wyszły z Warszawy.",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "280006",
+   "author": "creepy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-43724-bVp4nFAk2z.jpg",
+   "date": "2026-11-23T11:32:21Z",
+   "text": "lets goooo pls make animated gear lever its fantastic mod love it",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "279978",
+   "author": "Mystical Pickle",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-29099-VaWNzmh6wo.jpg",
+   "date": "2026-11-23T01:13:30Z",
+   "text": "Aw man beautiful, is there any chance to get this in FS22 ? Amazing work.",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "279251",
+   "author": "Stachu",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-19T15:45:48Z",
+   "text": "Ogólnie, mod bardzo fajny, tylko część kabiny przenika przez maskę (nie wiem jak to określić) i boli trochę brak animacji pedałów.",
+   "likes": 2,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "279241",
+   "author": "xmalesax",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-19T13:59:52Z",
+   "text": "zwroc uwage na tylne swiatła na nierownosciach ruszają sie w błotnikach",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "279068",
+   "author": "FemGame",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-11-18T12:34:46Z",
+   "text": "Kabin üstü lamba ve URSUS yazısı,arka stop lamlaları süspansiyon ile birlikte hareket ediyor.Düzelitirseniz çok güzel olur",
+   "likes": 2,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "279054",
+   "author": "Adriano12345678911",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-18T11:18:03Z",
+   "text": "panie zajebisty",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "278006",
+   "author": "Waski104",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-13T08:43:33Z",
+   "text": "Jak byś mógł dodać wsparcie dla Precision Farming do swoich ciągników to było by totalne mistrzostwo😍",
+   "likes": 1,
+   "version": null,
+   "replies": 3
+  }
+ ],
+ "updated": "2026-12-17T14:58:10.956Z"
+}

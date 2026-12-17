@@ -1,0 +1,173 @@
+{
+ "id": "75918",
+ "title": "Ursus 1x34 Series",
+ "url": "https://www.kingmods.net/en/fs25/mods/75918/ursus-1x34-series",
+ "download": "https://modsfire.com/73yhYreSG6y3nFK",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1x34-series-fs25-vE6dJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1x34-series-fs25-Tunuh.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-1x34-series-fs25-ZEOYD.jpg"
+ ],
+ "rating": 4.2,
+ "version": "1.2.0.8",
+ "date": "2026-11-09T07:13:00Z",
+ "downloads": 18710,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "Interactive Control"
+ ],
+ "description": {
+  "en": "Ursus 30 series (1234 - 1734) - Polish tractors from 1990-2009, including the Bison versions.\n\n\n\nModels:\n\n- Ursus 1234 / 1234 De Luxe / Bison 412 - 119 hp\n\n- Ursus 1434 / Bison 414 - 136 hp\n\n- Ursus 1634 / 1634 De Luxe / Bison 416 - 155-160 hp (steel and plastic hood)\n\n- Ursus 1734 / Bison 418 - 170 hp\n\n- Stage 2 versions of the 160 and 170 hp models: 205 / 230 hp\n\n\n\nFeatures:\n\n- many wheel sets: original Mitas / Nokian tyres, star rims, wide track, twin wheels, base game tyres\n\n- body, rim, hub, housing, front axle and front weight colours\n\n- front weights 0 - 1110 kg, older / newer front hitch\n\n- front loader consoles: Metal-Fach, Tur 16B, MP-Lift\n\n- work lights, extra Hella light frame, side grilles, removable rear mud flaps, decals and more\n\n- Interactive Control: doors, windows, roof, hood parts, lights, radio, PTO, lift lever with EHR buttons\n\n- dirt, wear and rain drops on the wet body\n\n- mud on the tyres\n\n- blow-off valve sound on the turbo versions\n\n\n\nPrice: from 45 500\n\nMax. speed: 40 km/h\n\n\n\nRequired for Interactive Control: Interactive Control mod (FS25_interactiveControl).\n\nRecommended: FS25_CabCinematic (enter / exit animation - works with this tractor as is).\n\n\n\nCredits: Siemanek",
+  "pl": "Seria Ursus 30 (1234 - 1734) – polskie ciągniki z lat 1990–2009, w tym wersje Bison.\n\n\n\nModele:\n\n- Ursus 1234 / 1234 De Luxe / Bison 412 – 119 KM\n\n- Ursus 1434 / Bison 414 – 136 KM\n\n- Ursus 1634 / 1634 De Luxe / Bison 416 – 155–160 KM (maska stalowa i plastikowa)\n\n- Ursus 1734 / Bison 418 – 170 KM\n\n- Wersje Stage 2 modeli o mocy 160 i 170 KM: 205 / 230 KM\n\n\n\nFunkcje:\n\n- wiele zestawów kół: oryginalne opony Mitas / Nokian, gwiaździste felgi, szeroki rozstaw kół, koła bliźniacze, opony z podstawowej wersji gry\n\n- kolory nadwozia, felg, piast, maski, przedniej osi i obciążników przednich\n\n- obciążniki przednie 0–1110 kg, starszy / nowszy przedni zaczep\n\n- konsole ładowacza czołowego: Metal-Fach, Tur 16B, MP-Lift\n\n- światła robocze, dodatkowa rama świateł Hella, kratki boczne, zdejmowane tylne chlapacze, naklejki i wiele więcej\n\n- Interactive Control: drzwi, szyby, dach, elementy maski, światła, radio, WOM, dźwignia podnośnika z przyciskami EHR\n\n- zabrudzenia, zużycie i krople deszczu na mokrym nadwoziu\n\n- błoto na oponach\n\n- dźwięk zaworu upustowego w wersjach turbo\n\n\n\nCena: od 45 500\n\nMaksymalna prędkość: 40 km/h\n\n\n\nWymagane do Interactive Control: mod Interactive Control (FS25_interactiveControl).\n\nZalecane: FS25_CabCinematic (animacja wsiadania / wysiadania – działa z tym ciągnikiem bez dodatkowej konfiguracji).\n\n\n\nAutor: Siemanek"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.2.0.8",
+    "date": "2026-11-09T07:13:00Z",
+    "text": "Wheels\n\n- new base-game wheel sets: wide (600/60 R28 + 710/60 R38 with wheel spacers between hub and final drive), rear twin wheels, front + rear twin wheels\n\n- twin wheels are real twin wheels now: the outer wheel has its own rim and physics, with a twin wheel connector like in the base game\n\n- wheel sets named in words like in the base game (low profile, standard, medium, medium low profile, wide, twin wheels), sorted from the smallest to the biggest tyres, one set per tyre brand (no more \"Standard (3)\")\n\n- base-game tyre sets: fixed tyres that did not appear on some brands\n\n- mud on all Mitas, Nokian, Stomil and Cultor tyres, fitted to the tread (builds up in the field, washes off)\n\n- wheels split into one file per tyre / rim set (lighter loading)\n\n\n\nBody and equipment\n\n- rear mud flaps can be removed: the bolts, the triangle and the reflectors fastened to them go with them\n\n- TLM decal and air filter options removed\n\n- masses of the real tractors: 1234 5.1 t, 1434 5.15 t, 1634 5.2 t, 1734 5.6 t (with standard wheels)\n\n- plastic hood and turbo cover grilles use the same perforated grille texture as the steel hood\n\n- Bison stickers: white plate in the same paint material as the hood\n\n\n\nLights\n\n- all old FS22 lamps replaced with FS25 base-game lamps (rear combination lamps, cab pillar lamps, work lights, side markers)\n\n- original rear fender lamps on FS25 materials, glowing in their real colours, with number plate lamp\n\n- hood light frame: both work lamps light the way and switch on with the front work lights\n\n- cab pillar work lights stand on their mounts and face forward\n\n\n\nTechnical\n\n- mod loads in game version 1.24 (modDesc version 114)\n\n- no custom shader left - every material uses the FS25 shaders\n\n- GIANTS TestRunner fixes: mip maps on all textures, duplicate textures and sounds merged, vehicle height\n\n- engine sound converted to Ogg Vorbis (no more \"raw audio format\" warning)\n\n- smaller archive: never visible models and unused files removed, hidden / small parts use 2048 textures\n\n\n\n- new shop images and mod icon, every shop entry has its own image"
+   },
+   {
+    "version": "1.0.0.5",
+    "date": "2026-10-31T13:33:09Z",
+    "text": "- mud meshes on all Mitas, Nokian, Stomil and Cultor tyres (mud builds up in the field, washes off)\n\n- tyre mud fitted to the tread of each tyre: sits between the lugs, lugs stay visible (no more bloated mud shell)"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2026-10-30T08:24:37Z",
+    "text": "- exhaust smoke now comes out of the top of the pipe (1434 - 1734), it used to come out in front of the muffler\n\n- clutch, brake and throttle pedals added (they move while driving, driver's feet on the pedals)\n\n- gear shift animation: gear, range and creeper levers move, the driver reaches for them"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-29T07:44:46Z",
+    "text": "-Fixed reported issues\n\n-added new cosmetics\n\n-fixed i3d models\n\n-fixed interactive control\n\n-small bug fixes"
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.2.0.8",
+    "date": "2026-11-09T07:13:00Z",
+    "text": "Koła\n\n- nowe zestawy kół z podstawowej wersji gry: szerokie (600/60 R28 + 710/60 R38 z dystansami między piastą a przekładnią końcową), tylne koła bliźniacze, przednie + tylne koła bliźniacze\n\n- koła bliźniacze są teraz prawdziwymi kołami bliźniaczymi: zewnętrzne koło ma własną felgę i własną fizykę, a także łącznik kół bliźniaczych, taki jak w podstawowej wersji gry\n\n- zestawy kół mają nazwy słowne, tak jak w podstawowej wersji gry (niskoprofilowe, standardowe, średnie, średnie niskoprofilowe, szerokie, koła bliźniacze), posortowane od najmniejszych do największych opon, po jednym zestawie na markę opon (bez kolejnego „Standard (3)”)\n\n- zestawy opon z podstawowej wersji gry: poprawione opony, które nie pojawiały się w przypadku niektórych marek\n\n- błoto na wszystkich oponach Mitas, Nokian, Stomil i Cultor, dopasowane do bieżnika (narasta na polu, zmywa się)\n\n- koła podzielone na osobny plik dla każdego zestawu opon / felg (lżejsze ładowanie)\n\n\n\nNadwozie i wyposażenie\n\n- tylne chlapacze można usunąć: przykręcone do nich śruby, trójkąt i odblaski są usuwane razem z nimi\n\n- usunięto opcje naklejki TLM i filtra powietrza\n\n- masy prawdziwych ciągników: 1234 5.1 t, 1434 5.15 t, 1634 5.2 t, 1734 5.6 t (ze standardowymi kołami)\n\n- kratki plastikowej maski i osłony turbosprężarki używają tej samej tekstury perforowanej kratki co stalowa maska\n\n- naklejki Bison: biała tablica z tego samego materiału lakieru co maska\n\n\n\nOświetlenie\n\n- wszystkie stare lampy FS22 zastąpiono lampami z podstawowej wersji gry FS25 (tylne lampy zespolone, lampy na słupkach kabiny, światła robocze, boczne światła obrysowe)\n\n- oryginalne lampy tylnych błotników na materiałach FS25, świecące w swoich rzeczywistych kolorach, z lampą tablicy rejestracyjnej\n\n- rama lamp na masce: oba światła robocze oświetlają drogę i włączają się wraz z przednimi światłami roboczymi\n\n- światła robocze na słupkach kabiny stoją na swoich mocowaniach i są skierowane do przodu\n\n\n\nTechniczne\n\n- mod działa w wersji gry 1.24 (wersja modDesc 114)\n\n- brak niestandardowych shaderów — każdy materiał używa shaderów FS25\n\n- poprawki GIANTS TestRunner: mipmapy na wszystkich teksturach, połączone zduplikowane tekstury i dźwięki, wysokość pojazdu\n\n- dźwięk silnika przekonwertowany do Ogg Vorbis (brak ostrzeżenia „raw audio format”)\n\n- mniejsze archiwum: usunięto modele nigdy niewidoczne i nieużywane pliki, ukryte / małe części używają tekstur 2048\n\n\n\n- nowe zdjęcia w sklepie i nowa ikona moda, każdy wpis w sklepie ma własne zdjęcie"
+   },
+   {
+    "version": "1.0.0.5",
+    "date": "2026-10-31T13:33:09Z",
+    "text": "- siatki błota na wszystkich oponach Mitas, Nokian, Stomil i Cultor (błoto gromadzi się na polu i jest spłukiwane)\n\n- błoto na oponach dopasowane do bieżnika każdej opony: znajduje się między klockami bieżnika, które pozostają widoczne (koniec z nabrzmiałą powłoką błota)"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2026-10-30T08:24:37Z",
+    "text": "- dym z wydechu wydobywa się teraz z górnej części rury (1434 - 1734), wcześniej wydobywał się z przodu tłumika\n\n- dodano pedały sprzęgła, hamulca i gazu (poruszają się podczas jazdy, stopy kierowcy znajdują się na pedałach)\n\n- animacja zmiany biegów: dźwignie biegów, zakresów i pełzania poruszają się, a kierowca sięga po nie"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-29T07:44:46Z",
+    "text": "-Naprawiono zgłoszone problemy\n\n-dodano nowe elementy kosmetyczne\n\n-naprawiono modele i3d\n\n-naprawiono interaktywne sterowanie\n\n-drobne poprawki błędów"
+   }
+  ]
+ },
+ "commentCount": 71,
+ "comments": [
+  {
+   "id": "280878",
+   "author": "Sylwestro87",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-27T15:25:35Z",
+   "text": "Najlepszy Ursus w całej grze.Chyle czoło dla Twórcy.Gra się bardzo przyjemnie aż nie chce się wychodzić.Nie ma lepszego Traktoru do gry.",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "277795",
+   "author": "Fredthefarmer",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-12T11:33:08Z",
+   "text": "cześć,po aktualizacji ze skrzyni manualnej zrobił się powershift i by zmieniać biegi główne nie trzeba naciskać sprzęgła",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "277149",
+   "author": "nitero",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-09T19:16:55Z",
+   "text": "Bardzo dobrze to wygląda, trochę małych błędów z IC, no i super by było jakbyś dodał dźwięki z 6cyl packa, bo obecne są trochę liche.",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "277145",
+   "author": "creepy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-43724-bVp4nFAk2z.jpg",
+   "date": "2026-11-09T19:03:33Z",
+   "text": "hey pls add model of spacers to the wheels because they not connected to the axles",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "275657",
+   "author": "kaka537",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-03T15:39:58Z",
+   "text": "@Siemanek dodaj jeszcze prosze ursusa 1934",
+   "likes": 1,
+   "version": "1.0.0.5",
+   "replies": 2
+  },
+  {
+   "id": "275617",
+   "author": "Mateusz41",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-203789-6Xj9ezmonP.jpg",
+   "date": "2026-11-03T10:58:54Z",
+   "text": "w logu jest contsns raw audio format w 1434, tak ogólnie spoko mod",
+   "likes": 1,
+   "version": "1.0.0.5",
+   "replies": 7
+  },
+  {
+   "id": "275613",
+   "author": "Manczewsky",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-03T09:50:21Z",
+   "text": "jest jakiś konflikt z kokpitami na oryginalnym widać kontrolki z przerobionego no i ta waga samego moda.\n\nale ogólnie jest spoko",
+   "likes": 1,
+   "version": "1.0.0.5",
+   "replies": 1
+  },
+  {
+   "id": "275043",
+   "author": "sayonara",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-10-31T21:26:57Z",
+   "text": "CZEMU TE WASZE CIAGNIKI WAZA TYLE CO PRAWIE MAPA",
+   "likes": 1,
+   "version": "1.0.0.5",
+   "replies": 3
+  },
+  {
+   "id": "275038",
+   "author": "33ms",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-10-31T21:16:41Z",
+   "text": "czy dodal bys dzwieki malych ciagnikow takie jak maja srednie ciagniki",
+   "likes": 1,
+   "version": "1.0.0.5",
+   "replies": 1
+  },
+  {
+   "id": "274768",
+   "author": "creepy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-43724-bVp4nFAk2z.jpg",
+   "date": "2026-10-30T17:27:44Z",
+   "text": "pls add mud mesh bro and everything its goood i like this one",
+   "likes": 1,
+   "version": "1.0.0.2",
+   "replies": 3
+  }
+ ],
+ "updated": "2026-12-17T14:58:25.022Z"
+}

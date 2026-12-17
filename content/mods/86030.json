@@ -1,0 +1,41 @@
+{
+ "id": "86030",
+ "title": "FS15 Trees",
+ "url": "https://www.kingmods.net/en/fs25/mods/86030/fs15-trees",
+ "download": "https://modsfire.com/MdJZ7Uz5u3iCWE0",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-trees-fs25-aoO95.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-trees-fs25-Tbf3M.jpg"
+ ],
+ "rating": 4,
+ "version": "1.0.0.7",
+ "date": "2026-12-17T07:36:44Z",
+ "downloads": 562,
+ "categoryEn": "Other Decorations",
+ "credits": [
+  "Siemanek"
+ ],
+ "description": {
+  "en": "The eight trees of Farming Simulator 15, brought back for Farming Simulator 25.\n\n\n\nThese are the original FS15 trees, not look-alikes from the base game. They work like the base game trees: you can buy and plant them, cut them with a chainsaw or a harvester, and turn the logs into wood.\n\n\n\nTREES\n\n- Spruce 15 m\n\n- Spruce 40 m\n\n- Pine 27 m\n\n- Birch 15 m\n\n- Maple 15 m\n\n- Oak 20 m\n\n- Ash 15 m\n\n- Poplar 40 m\n\n\n\nFEATURES\n\n- Original Farming Simulator 15 shapes and colours\n\n- Rounder trunks and branches with smooth shading\n\n- Leaves and branches move in the wind\n\n- Cut surfaces of trunks and logs use the end grain of the Farming Simulator 25 trees\n\n- Textures in DXT, so the game does not repack them when it loads\n\n- Made for the Bjornholm FS15 Remake map, but they work on any map\n\n\n\nHOW TO USE\n\nBuy the trees in the shop and plant them where you like.\n\n\n\nCredits: Siemanek",
+  "pl": "Osiem drzew z Farming Simulator 15, przywróconych w Farming Simulator 25.\n\n\n\nSą to oryginalne drzewa z FS15, a nie podobnie wyglądające drzewa z gry podstawowej. Działają jak drzewa z gry podstawowej: można je kupować i sadzić, ścinać piłą łańcuchową lub harwesterem, a następnie przerabiać kłody na drewno.\n\n\n\nDRZEWA\n\n- Świerk 15 m\n\n- Świerk 40 m\n\n- Sosna 27 m\n\n- Brzoza 15 m\n\n- Klon 15 m\n\n- Dąb 20 m\n\n- Jesion 15 m\n\n- Topola 40 m\n\n\n\nFUNKCJE\n\n- Oryginalne kształty i kolory z Farming Simulator 15\n\n- Bardziej zaokrąglone pnie i gałęzie z płynnym cieniowaniem\n\n- Liście i gałęzie poruszają się na wietrze\n\n- Powierzchnie cięcia pni i kłód wykorzystują przekrój poprzeczny drzew z Farming Simulator 25\n\n- Tekstury w formacie DXT, dzięki czemu gra nie pakuje ich ponownie podczas wczytywania\n\n- Stworzone z myślą o mapie Bjornholm FS15 Remake, ale działają na każdej mapie\n\n\n\nJAK UŻYWAĆ\n\nKup drzewa w sklepie i posadź je tam, gdzie chcesz.\n\n\n\nAutor: Siemanek"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.7",
+    "date": "2026-12-17T07:36:44Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.7",
+    "date": "2026-12-17T07:36:44Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T14:57:46.575Z"
+}

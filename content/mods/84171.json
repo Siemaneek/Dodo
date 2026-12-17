@@ -1,0 +1,45 @@
+{
+ "id": "84171",
+ "title": "SDF Weights – Deutz, SAME, Lamborghini",
+ "url": "https://www.kingmods.net/en/fs25/mods/84171/sdf-weights-deutz-same-lamborghini",
+ "download": "https://modsfire.com/vB9N2j4WmH6I2G1",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-4kASM.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-340zF.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-e1OSj.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-H2Nui.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-hXbxh.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-8Txy9.jpg"
+ ],
+ "rating": 4.1,
+ "version": "1.0.0.0",
+ "date": "2026-11-08T14:10:31Z",
+ "downloads": 3500,
+ "categoryEn": "Weights",
+ "credits": [
+  "Siemanek"
+ ],
+ "description": {
+  "en": "SDF Pack – Tenwinkel Front Weights for Deutz-Fahr, SAME and Lamborghini\n\n\n\nTenwinkel (SDF partner) front weights made to match the SDF Pack tractors. Each brand gets its own weight with its own emblem, listed in the shop of that brand.\n\n\n\nIncluded weights:\n\n- PAC-750 (750 kg) – Deutz-Fahr / SAME / Lamborghini\n\n- PAC-1000 (1000 kg) – Deutz-Fahr / SAME / Lamborghini\n\n- PAC-1500 (1500 kg) – Deutz-Fahr / SAME / Lamborghini\n\n- B2500 (2500 kg) – Deutz-Fahr / SAME / Lamborghini\n\n\n\nBrand details:\n\n- Deutz-Fahr: chrome DF arrow emblem from the Deutz-Fahr 6C bonnet\n\n- SAME: chrome SAME lettering from the SAME Virtus bonnet\n\n- Lamborghini: chrome Lamborghini bull emblem\n\n\n\nFeatures:\n\n- 12 separate weights, each with its own shop image\n\n- painted in the chassis colour of the SDF Series 6 tractors (Deutz-Fahr grey) by default\n\n- all default game colours available in the shop\n\n- B2500 restyled to match the PAC weights, bigger than the PAC-1500, with full collision\n\n- FS25 game shaders and materials only\n\n- tension belt support\n\n- server compatible\n\n\n\nSpecifications:\n\n- PAC-750: 750 kg, 1 250 €\n\n- PAC-1000: 1000 kg, 1 700 €\n\n- PAC-1500: 1500 kg, 2 550 €\n\n- B2500: 2500 kg, 4 250 €",
+  "pl": "SDF Pack – Przednie obciążniki Tenwinkel do Deutz-Fahr, SAME i Lamborghini\n\n\n\nPrzednie obciążniki Tenwinkel (partner SDF) stworzone z myślą o ciągnikach z pakietu SDF Pack. Każda marka otrzymuje własny obciążnik z własnym emblematem, dostępny w sklepie danej marki.\n\n\n\nObciążniki w zestawie:\n\n- PAC-750 (750 kg) – Deutz-Fahr / SAME / Lamborghini\n\n- PAC-1000 (1000 kg) – Deutz-Fahr / SAME / Lamborghini\n\n- PAC-1500 (1500 kg) – Deutz-Fahr / SAME / Lamborghini\n\n- B2500 (2500 kg) – Deutz-Fahr / SAME / Lamborghini\n\n\n\nSzczegóły marek:\n\n- Deutz-Fahr: chromowany emblemat ze strzałką DF z maski Deutz-Fahr 6C\n\n- SAME: chromowany napis SAME z maski SAME Virtus\n\n- Lamborghini: chromowany emblemat byka Lamborghini\n\n\n\nFunkcje:\n\n- 12 oddzielnych obciążników, każdy z własnym zdjęciem w sklepie\n\n- domyślnie pomalowane na kolor podwozia ciągników SDF Series 6 (szary Deutz-Fahr)\n\n- wszystkie domyślne kolory gry dostępne w sklepie\n\n- B2500 przeprojektowany tak, aby pasował do obciążników PAC, większy od PAC-1500, z pełną kolizją\n\n- wyłącznie shadery i materiały z gry FS25\n\n- obsługa pasów mocujących\n\n- kompatybilność z serwerami\n\n\n\nSpecyfikacja:\n\n- PAC-750: 750 kg, 1 250 €\n\n- PAC-1000: 1000 kg, 1 700 €\n\n- PAC-1500: 1500 kg, 2 550 €\n\n- B2500: 2500 kg, 4 250 €"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-08T14:10:31Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-08T14:10:31Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T14:58:28.416Z"
+}

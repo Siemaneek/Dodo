@@ -1,0 +1,148 @@
+{
+ "id": "84124",
+ "title": "SDF Series 6 – Agrotron 6, Fortis, Spark, XL T4i",
+ "url": "https://www.kingmods.net/en/fs25/mods/84124/sdf-series-6-agrotron-6-fortis-spark-xl-t4i",
+ "download": "https://modsfire.com/210F96kIVVyrn4U",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-KX3S7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-aiZpp.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-PBynE.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-WR94n.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-Squxa.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-hlOo2.jpg"
+ ],
+ "rating": 4.5,
+ "version": "1.0.0.0",
+ "date": "2026-11-06T08:35:43Z",
+ "downloads": 9059,
+ "categoryEn": "Medium Tractors",
+ "credits": [
+  "Interactive Control",
+  "Realistic Window Rain and Dust (Addon)",
+  "Realistic window rain and dust"
+ ],
+ "description": {
+  "en": "SDF Pack 6 – SAME Deutz-Fahr Group Twin Tractors, Series 6 (2013-2017)\n\n\n\nFour brands, one shared base – just like the real SDF Group tractors. Every brand has its own bonnet, paint, decals, badges and lights, built on one common chassis, cab and interior.\n\n\n\nIncluded tractors:\n\n- Deutz-Fahr Agrotron 6150 / 6160 / 6180 / 6190 (150-190 hp)\n\n- SAME Fortis 150 / 160 / 180 / 190 (150-190 hp)\n\n- Lamborghini Spark 150 / 160 / 180 / 190 (150-190 hp)\n\n- Hürlimann XL 150 / 160 / 180 / 190 T4i (150-190 hp)\n\n\n\nBrand details:\n\n- Deutz-Fahr: four body colours (green, java green, matt green, black), LED daytime strip in the bonnet\n\n- SAME: original Fortis bonnet with side vents and Fortis model lettering\n\n- Lamborghini: white Spark bonnet with its own grilles and LED headlights\n\n- Hürlimann: green bonnet with body-coloured grilles, red side vents matching the rim colour, chrome or white bonnet stripes, 3D H emblem on the nose and steering wheel\n\n\n\nFeatures:\n\n- FS25 game shaders and materials only, colours set by brand material templates\n\n- base game grids in all bonnet grilles and the air duct\n\n- headlights and daytime running lights built from FS25 game light assets\n\n- working dashboards and interior lighting\n\n- passenger seat with a seated passenger and passenger camera\n\n- warning signs configuration (none / folded / unfolded)\n\n- front loader configuration (Quicke / Hauer consoles)\n\n- wheel configurations: default, weights, broad, narrow, twin wheels\n\n- rim colours: grey, white, silver, red, black\n\n- Interactive Control support (optional mod): left door, rear window and roof hatch on gas struts, warning signs folding, rear and front hitch buttons\n\n\n\nSpecifications:\n\n- Max speed: 50 km/h\n\n- Deutz-Fahr Agrotron 6: from 129 000 €\n\n- SAME Fortis: from 130 000 €\n\n- Hürlimann XL T4i: from 135 500 €\n\n- Lamborghini Spark: from 138 000 €",
+  "pl": "SDF Pack 6 – bliźniacze ciągniki grupy SAME Deutz-Fahr, seria 6 (2013-2017)\n\n\n\nCztery marki, jedna wspólna baza – tak jak w prawdziwych ciągnikach grupy SDF. Każda marka ma własną maskę, lakier, naklejki, emblematy i światła, zbudowane na wspólnym podwoziu, kabinie i wnętrzu.\n\n\n\nZawarte ciągniki:\n\n- Deutz-Fahr Agrotron 6150 / 6160 / 6180 / 6190 (150-190 KM)\n\n- SAME Fortis 150 / 160 / 180 / 190 (150-190 KM)\n\n- Lamborghini Spark 150 / 160 / 180 / 190 (150-190 KM)\n\n- Hürlimann XL 150 / 160 / 180 / 190 T4i (150-190 KM)\n\n\n\nSzczegóły marek:\n\n- Deutz-Fahr: cztery kolory nadwozia (zielony, zieleń Java, matowa zieleń, czarny), listwa LED świateł do jazdy dziennej w masce\n\n- SAME: oryginalna maska Fortis z bocznymi wlotami powietrza i oznaczeniem modelu Fortis\n\n- Lamborghini: biała maska Spark z własnymi atrapami i reflektorami LED\n\n- Hürlimann: zielona maska z atrapami w kolorze nadwozia, czerwone boczne wloty powietrza dopasowane do koloru obręczy, chromowane lub białe pasy na masce, emblemat H 3D na przodzie i kierownicy\n\n\n\nFunkcje:\n\n- Wyłącznie shadery i materiały z gry FS25, kolory ustawiane przez szablony materiałów danej marki\n\n- kratki z podstawowej gry we wszystkich kratkach maski i kanale powietrznym\n\n- reflektory i światła do jazdy dziennej zbudowane z elementów oświetlenia gry FS25\n\n- działające deski rozdzielcze i oświetlenie wnętrza\n\n- fotel pasażera z siedzącym pasażerem i kamerą pasażera\n\n- konfiguracja znaków ostrzegawczych (brak / złożone / rozłożone)\n\n- konfiguracja ładowacza czołowego (konsole Quicke / Hauer)\n\n- konfiguracje kół: domyślne, obciążniki, szerokie, wąskie, koła bliźniacze\n\n- kolory obręczy: szary, biały, srebrny, czerwony, czarny\n\n- obsługa Interactive Control (opcjonalny mod): lewe drzwi, tylna szyba i szyberdach na siłownikach gazowych, składanie znaków ostrzegawczych, przyciski tylnego i przedniego zaczepu\n\n\n\nSpecyfikacja:\n\n- Maksymalna prędkość: 50 km/h\n\n- Deutz-Fahr Agrotron 6: od 129 000 €\n\n- SAME Fortis: od 130 000 €\n\n- Hürlimann XL T4i: od 135 500 €\n\n- Lamborghini Spark: od 138 000 €"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-06T08:35:43Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-06T08:35:43Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 36,
+ "comments": [
+  {
+   "id": "283073",
+   "author": "jjfarms2448",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-07T17:02:12Z",
+   "text": "great mod and nice interiors, however the decal on the seat moves with the cabin rather than the seat.",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "278767",
+   "author": "sanyi1611",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-191289-6Pt92kHsa0.jpg",
+   "date": "2026-11-16T20:40:20Z",
+   "text": "Hello, can you make the original Deutz cab interior?",
+   "likes": 2,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "278695",
+   "author": "peter schmitt",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-11-16T15:50:19Z",
+   "text": "das hintere fenster da bugt der scheibenwischer rum",
+   "likes": 1,
+   "version": null,
+   "replies": 2
+  },
+  {
+   "id": "278370",
+   "author": "MATHIS du 70",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-85428-MKMdt1mqud.jpg",
+   "date": "2026-11-14T20:24:12Z",
+   "text": "J’adore tes mods merci beaucoup pour le 6150 et le pack du m4 merci d’avoir fait les vrais masse fixe frontale des agrotron merci pour touts tes m",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "277957",
+   "author": "Agrarschafter",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-12T21:31:34Z",
+   "text": "Hey, the Decal of the Seat is moving with the Cabin, not with the Seat :)",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "277664",
+   "author": "ben king",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-152706-yjB2kiVtDu.jpg",
+   "date": "2026-11-11T18:46:46Z",
+   "text": "was looking for a deutz 6160 for age thanks",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "277510",
+   "author": "DeerePoWr7",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-36628-2lmTSdPMoG.jpg",
+   "date": "2026-11-11T11:42:37Z",
+   "text": "Hi man,sorry for bother you again, i saw you made the same's roof white in the other pack,could you do it as well in this one,and also, the hurlimann, if i'm not wrong ,have the front grid painted red and not green. Cheers mate,finally another one taking care of sdf group!!!",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "276695",
+   "author": "Burbonerist",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-07T22:04:26Z",
+   "text": "Hello, could you add more dirt on the bonnet of Lamborghini?",
+   "likes": 1,
+   "version": null,
+   "replies": 4
+  },
+  {
+   "id": "276570",
+   "author": "NathanAgri2023",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-07T13:44:30Z",
+   "text": "bravo et merci si tu pourais faire la gamme viti si possible bonne journée",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "276533",
+   "author": "A LE X",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-14142-XMA41tl5HX.jpg",
+   "date": "2026-11-07T12:23:34Z",
+   "text": "Great mod! Just one bug I noted. When I change motor hp configuration the sticker stays the same.",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T14:58:35.303Z"
+}

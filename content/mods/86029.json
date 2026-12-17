@@ -1,0 +1,53 @@
+{
+ "id": "86029",
+ "title": "FS15 Buildings",
+ "url": "https://www.kingmods.net/en/fs25/mods/86029/fs15-buildings",
+ "download": "https://modsfire.com/ZJNRKkRKTav1FhV",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-UYkX3.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-6eBYk.jpg"
+ ],
+ "rating": 5,
+ "version": "1.0.0.3",
+ "date": "2026-12-17T07:36:31Z",
+ "downloads": 559,
+ "categoryEn": "Other Buildings",
+ "credits": [
+  "Siemanek"
+ ],
+ "description": {
+  "en": "The buildings of the Farming Simulator 15 maps, brought to Farming Simulator 25 as placeables you can use on any map. 27 buildings to buy in the construction menu.\n\n\n\nREBUILT FOR FS25 - WITH INTERIORS\n\n- Machine hall, with and without loft - sliding gates that open on foot or from the seat of a vehicle\n\n- Hayloft - also as a hay and straw store and as a bale and pallet store\n\n- Shed and tall shed - the tall shed with a wagon gate, retaining walls and the old plank floor\n\n- Garage and large garage - fitted out as workshops with benches, tool boards, racks and lighting\n\n- Base game shaders and materials: parallax, wetness and snow\n\n- Collisions and triggers in their real size\n\n\n\nORIGINAL FARMING SIMULATOR 15 MODELS\n\n- Barn, storage barn, warehouse, two utility buildings, wood shed and log cabin\n\n- Eleven village houses\n\n\n\nUSE\n\n- Buy them in the construction menu under the FS15 name\n\n- Required by the map Bjornholm FS15 Remake, which places them where they stood in Farming Simulator 15\n\n- Multiplayer supported\n\n\n\nOriginal buildings: GIANTS Software (Farming Simulator 15).\n\nCredits: Siemanek",
+  "pl": "Budynki z map Farming Simulator 15, przeniesione do Farming Simulator 25 jako obiekty do postawienia, których można używać na dowolnej mapie. 27 budynków do kupienia w menu budowy.\n\n\n\nPRZEBUDOWANE DLA FS25 – Z WNĘTRZAMI\n\n- Hala na maszyny, z poddaszem lub bez – bramy przesuwne otwierane pieszo lub z siedzenia pojazdu\n\n- Strych na siano – dostępny również jako magazyn siana i słomy oraz magazyn bel i palet\n\n- Szopa i wysoka szopa – wysoka szopa z bramą dla wozów, murami oporowymi i starą podłogą z desek\n\n- Garaż i duży garaż – wyposażone jako warsztaty w stoły robocze, tablice na narzędzia, regały i oświetlenie\n\n- Shadery i materiały z podstawowej wersji gry: paralaksa, wilgoć i śnieg\n\n- Kolizje i triggery w rzeczywistym rozmiarze\n\n\n\nORYGINALNE MODELE FARMING SIMULATOR 15\n\n- Obora, stodoła magazynowa, magazyn, dwa budynki gospodarcze, drewutnia i chata z bali\n\n- Jedenaście wiejskich domów\n\n\n\nUŻYCIE\n\n- Kup je w menu budowy pod nazwą FS15\n\n- Wymagane przez mapę Bjornholm FS15 Remake, która umieszcza je w miejscach, w których stały w Farming Simulator 15\n\n- Obsługa trybu wieloosobowego\n\n\n\nOryginalne budynki: GIANTS Software (Farming Simulator 15).\n\nAutorzy: Siemanek"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.3",
+    "date": "2026-12-17T07:36:31Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.3",
+    "date": "2026-12-17T07:36:31Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "285363",
+   "author": "Paprik",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-17T14:04:40Z",
+   "text": "Planujesz wydanie Remake mapy Bjornholm?",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T14:57:49.976Z"
+}

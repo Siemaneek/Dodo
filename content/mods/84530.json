@@ -1,0 +1,104 @@
+{
+ "id": "84530",
+ "title": "CLAAS XERION TERRA TRAC Prototype",
+ "url": "https://www.kingmods.net/en/fs25/mods/84530/claas-xerion-terra-trac-prototype",
+ "download": "https://modsfire.com/be7ZLCJY7peVCDI",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/claas-xerion-terra-trac-prototype-fs25-TzbHX.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/claas-xerion-terra-trac-prototype-fs25-P5iBJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/claas-xerion-terra-trac-prototype-fs25-UKhp9.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/claas-xerion-terra-trac-prototype-fs25-xvbPW.jpg"
+ ],
+ "rating": 4,
+ "version": "1.0.0.0",
+ "date": "2026-11-16T08:44:07Z",
+ "downloads": 5907,
+ "categoryEn": "Large Tractors",
+ "credits": [
+  "Siemanek"
+ ],
+ "description": {
+  "en": "CLAAS XERION TERRA TRAC (TT) Prototype - a fictional tracked concept: the cab and bonnet of the CLAAS XERION 12 on the two-track undercarriage of the Fendt 1100 Vario MT.\n\n\n\nTechnical data:\n\n- Power: 585 hp (XERION 12.590) / 653 hp (XERION 12.650) / 666 hp (Volvo Electric 490 kW)\n\n- Transmission: CVT (diesel) / electric driveline\n\n- Max. speed: 43 km/h forward, 22 km/h reverse\n\n- Fuel tank: 1400 l diesel + 90 l DEF / battery: 540 kWh\n\n- Weight: 19.9 t (diesel) / 21.1 t (electric)\n\n- Price: 537 000 EUR\n\n\n\nConfigurations:\n\n- Engine: XERION 12.590 / XERION 12.650 (+26 500 EUR) / Volvo Electric 490 kW (+31 000 EUR) - electric motor with its own sound, no exhaust, battery instead of fuel tank\n\n- Colour scheme: Claas (green, white roof, red rims) / Night Edition (+7 000 EUR; black roof, black rims, black CLAAS sticker) / Renault Nostalgia (+1 500 EUR; orange, white rims, black lettering)\n\n- Night Edition repaint options (+1 000 EUR each): rims onyx / aluminium / white / red, roof black / white\n\n- Track setup: default / 3 m (+10 000 EUR)\n\n\n\nFeatures:\n\n- XERION 12 cab with full interior, dashboard, lights and mirrors\n\n- Passenger seat (instructor seat) for multiplayer\n\n- XERION 12 bonnet scaled to fit the chassis, with working headlights\n\n- Fendt 1100 Vario MT crawlers, chassis, fenders, ladder and rear hitch in CLAAS colours\n\n- Rear three-point hitch, trailer hitches and PTO\n\n- Model badge follows the selected engine (12.590 / 12.650)\n\n- Interactive Control support (optional, needs the Interactive Control mod): ignition, lights, work lights, beacon, turn signals, hazard lights, rear hitch and PTO from the cab, plus hitch and PTO buttons on the rear fenders\n\n- Base game materials, shaders, sounds and crawlers only",
+  "pl": "CLAAS XERION TERRA TRAC (TT) Prototype - fikcyjna koncepcja ciągnika gąsienicowego: kabina i maska CLAAS XERION 12 na dwuścieżkowym podwoziu Fendt 1100 Vario MT.\n\n\n\nDane techniczne:\n\n- Moc: 585 KM (XERION 12.590) / 653 KM (XERION 12.650) / 666 KM (Volvo Electric 490 kW)\n\n- Skrzynia biegów: CVT (diesel) / elektryczny układ napędowy\n\n- Maksymalna prędkość: 43 km/h do przodu, 22 km/h do tyłu\n\n- Zbiornik paliwa: 1400 l oleju napędowego + 90 l DEF / akumulator: 540 kWh\n\n- Masa: 19,9 t (diesel) / 21,1 t (elektryczny)\n\n- Cena: 537 000 EUR\n\n\n\nKonfiguracje:\n\n- Silnik: XERION 12.590 / XERION 12.650 (+26 500 EUR) / Volvo Electric 490 kW (+31 000 EUR) - silnik elektryczny z własnym dźwiękiem, bez wydechu, akumulator zamiast zbiornika paliwa\n\n- Kolorystyka: Claas (zielony, biały dach, czerwone felgi) / Night Edition (+7 000 EUR; czarny dach, czarne felgi, czar­na naklejka CLAAS) / Renault Nostalgia (+1 500 EUR; pomarańczowy, białe felgi, czarne napisy)\n\n- Opcje malowania Night Edition (+1 000 EUR za każdą): felgi onyksowe / aluminiowe / białe / czerwone, dach czarny / biały\n\n- Konfiguracja gąsienic: domyślna / 3 m (+10 000 EUR)\n\n\n\nFunkcje:\n\n- Kabina XERION 12 z pełnym wnętrzem, deską rozdzielczą, oświetleniem i lusterkami\n\n- Fotel pasażera (fotel instruktora) do trybu multiplayer\n\n- Maska XERION 12 dopasowana do podwozia, z działającymi reflektorami\n\n- Gąsienice, podwozie, błotniki, drabina i tylny zaczep Fendt 1100 Vario MT w kolorach CLAAS\n\n- Tylny trzypunktowy układ zawieszenia, zaczepy do przyczep i WOM\n\n- Oznaczenie modelu zależy od wybranego silnika (12.590 / 12.650)\n\n- Obsługa Interactive Control (opcjonalna, wymaga moda Interactive Control): zapłon, światła, światła robocze, kogut, kierunkowskazy, światła awaryjne, tylny zaczep i WOM z kabiny, a także przyciski zaczepu i WOM na tylnych błotnikach\n\n- Wyłącznie materiały, shadery, dźwięki i gąsienice z gry podstawowej"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-16T08:44:07Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-16T08:44:07Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 22,
+ "comments": [
+  {
+   "id": "280778",
+   "author": "lucifer",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-26T22:01:12Z",
+   "text": "bonsoir ou bonjour j'ai remarqué un petit défault sur le claas il manque d'adérence pourrai tu lui r'ajouté des mass sur les chenilles arriére car quand on lui met un outil lourd il se met en travers",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "279699",
+   "author": "PicsbyPaul",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-233824-2g2236tFa9.jpg",
+   "date": "2026-11-21T22:53:56Z",
+   "text": "It would be awesome to see the new CLAAS AXION 6 and 9 series! I hope you manage to get them",
+   "likes": 1,
+   "version": null,
+   "replies": 5
+  },
+  {
+   "id": "279016",
+   "author": "lucifer",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-18T00:09:28Z",
+   "text": "beau travail",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "278799",
+   "author": "Cabbage",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-17T01:21:08Z",
+   "text": "good effort but needs IC on the door and rear window and the rear link is not connected correctly",
+   "likes": 1,
+   "version": null,
+   "replies": 2
+  },
+  {
+   "id": "278708",
+   "author": "Samu sapi",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-130204-B1PVTOfrCC.jpg",
+   "date": "2026-11-16T16:50:18Z",
+   "text": "Nice mod 🤩, pls create the landini legend top first version 😢🥹",
+   "likes": 1,
+   "version": null,
+   "replies": 2
+  },
+  {
+   "id": "278632",
+   "author": "lszocker33",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-16T09:50:43Z",
+   "text": "Wirds den axion 9.450 für den 22er geveb",
+   "likes": 1,
+   "version": null,
+   "replies": 3
+  }
+ ],
+ "updated": "2026-12-17T14:58:14.508Z"
+}
