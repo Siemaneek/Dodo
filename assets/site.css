@@ -403,3 +403,5 @@ section.tight { padding: 10px 0; }
 	.scroll-hint { display: none; }
 	.hero { padding-top: 110px; }
 }
+.collab .lead { margin-inline: auto; }
+.collab .actions { justify-content: center; }
