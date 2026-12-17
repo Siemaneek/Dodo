@@ -13,6 +13,7 @@
      timeout --user <id> --minutes N [--reason]                      (0 = zdejmij wyciszenie)
      purge --channel <nazwa> --count N                               (usuwa ostatnie N wiadomości, max 100)
      say   --channel <nazwa> --text "…"
+     youtube                      nowe filmy z kanału YouTube (server.json → youtube) → kanał #renders-and-3d
      announce --old <mods-index.json> --new <mods-index.json>       (nowe mody i aktualizacje → #new-mods; uruchamia bot KingMods)
    Opcja --dry pokazuje, co by się zmieniło, bez zmieniania. Bot niczego nie kasuje przy sync. */
 import { readFileSync } from 'node:fs';
@@ -182,6 +183,28 @@ async function announce() {
 	if (news.length > 5) log(`(pominięto ${news.length - 5} starszych)`);
 }
 
+/* ------------------------------------------------------------------ YouTube: nowe filmy z kanału → #renders-and-3d (bez listy w repozytorium: bot sprawdza, co już wrzucił) */
+async function youtube() {
+	const Y = CFG.youtube; if (!Y?.channelId) return log('Brak youtube.channelId w server.json.');
+	const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${Y.channelId}`, { signal: AbortSignal.timeout(20000) });
+	if (!r.ok) throw new Error(`YouTube: HTTP ${r.status}`);
+	const xml = await r.text();
+	const dec = t => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+	const videos = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(m => ({ id: (/<yt:videoId>([^<]+)</.exec(m[1]) || [])[1], title: dec((/<title>([^<]*)</.exec(m[1]) || [])[1] || ''), date: (/<published>([^<]+)</.exec(m[1]) || [])[1] || '' })).filter(v => v.id);
+	if (!videos.length) return log('YouTube: brak filmów w kanale RSS.');
+	const ch = await channelByName(Y.channel || 'renders-and-3d');
+	// co już jest na kanale (ostatnie 100 wiadomości) — po identyfikatorze filmu
+	const recent = (await api('GET', `/channels/${ch.id}/messages?limit=100`)) || [];
+	const posted = new Set(recent.flatMap(m => [...String(m.content || '').matchAll(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/g)].map(x => x[1])));
+	const todo = videos.filter(v => !posted.has(v.id)).sort((a, b) => a.date.localeCompare(b.date));
+	if (!todo.length) return log('YouTube: wszystkie filmy już są na kanale.');
+	for (const v of todo) {
+		await api('POST', `/channels/${ch.id}/messages`, { content: `🎬 **${v.title}**\nhttps://www.youtube.com/watch?v=${v.id}`, allowed_mentions: { parse: [] } });
+		log(`#${ch.name}: ${v.title} (${v.date.slice(0, 10)})`);
+		await sleep(1500);
+	}
+}
+
 /* ------------------------------------------------------------------ moderacja */
 async function status() {
 	const [roles, chs, members] = await Promise.all([api('GET', `/guilds/${G}/roles`), api('GET', `/guilds/${G}/channels`), api('GET', `/guilds/${G}/members?limit=1000`)]);
@@ -199,6 +222,7 @@ async function main() {
 		case 'post': return post();
 		case 'status': return status();
 		case 'announce': return announce();
+		case 'youtube': return youtube();
 		case 'role-add': case 'role-remove': { const u = need('user', 'ID użytkownika'), r = await roleByName(need('role', 'nazwa roli')); await api(action === 'role-add' ? 'PUT' : 'DELETE', `/guilds/${G}/members/${u}/roles/${r.id}`); return log(`${action === 'role-add' ? 'Dodano' : 'Zabrano'} rolę ${r.name} użytkownikowi ${u}`); }
 		case 'kick': { const u = need('user', 'ID użytkownika'); await api('DELETE', `/guilds/${G}/members/${u}`); return log(`Wyrzucono ${u}`); }
 		case 'ban': { const u = need('user', 'ID użytkownika'); await api('PUT', `/guilds/${G}/bans/${u}`, { ...(opt.reason ? { reason: String(opt.reason) } : {}), delete_message_seconds: Math.min(604800, (+opt['delete-hours'] || 0) * 3600), ban_duration_seconds: opt.hours ? Math.max(60, +opt.hours * 3600) : 0 }); return log(`Zbanowano ${u}${opt.hours ? ` na ${opt.hours} h` : ' na stałe'}`); }

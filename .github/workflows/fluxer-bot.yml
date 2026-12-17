@@ -11,7 +11,7 @@ on:
         description: 'Akcja'
         type: choice
         default: sync
-        options: [sync, post, status, role-add, role-remove, kick, ban, unban, timeout, purge, say]
+        options: [sync, post, youtube, status, role-add, role-remove, kick, ban, unban, timeout, purge, say]
       user:
         description: 'ID użytkownika (role-add/remove, kick, ban, unban, timeout)'
         required: false
@@ -40,6 +40,8 @@ on:
         description: 'Tylko podgląd, bez zmian'
         type: boolean
         default: false
+  schedule:
+    - cron: '17 * * * *' # co godzinę: nowe filmy z YouTube → #renders-and-3d
   push:
     branches: [main]
     paths: ['fluxer-bot/server.json', 'fluxer-bot/bot.mjs', 'content/site.json']
@@ -63,7 +65,7 @@ jobs:
       - name: Uruchom bota
         env:
           FLUXER_BOT_TOKEN: ${{ secrets.FLUXER_BOT_TOKEN }}
-          ACTION: ${{ github.event_name == 'push' && 'sync' || inputs.action }}
+          ACTION: ${{ github.event_name == 'schedule' && 'youtube' || (github.event_name == 'push' && 'sync' || inputs.action) }}
           A_USER: ${{ inputs.user }}
           A_ROLE: ${{ inputs.role }}
           A_CHANNEL: ${{ inputs.channel }}

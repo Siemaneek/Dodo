@@ -25,6 +25,7 @@
   ] },
   { "name": "🤝 Collabs (private)", "aliases": ["🤝 Współprace (prywatne)"], "private": true, "partnersFromWebsite": true, "channels": [] }
  ],
+ "youtube": { "channelId": "UCpLVBFmnwxKgt81bsEdr53A", "handle": "@Siemaneek", "channel": "renders-and-3d" },
  "partnerChannel": { "topic": "Private channel for {name} and Dodos Company. Mods, website profile ({url}), renders and YouTube videos." },
  "messages": [
   { "channel": "rules", "file": "messages/rules.md", "pin": true },
