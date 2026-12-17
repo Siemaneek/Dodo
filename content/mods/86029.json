@@ -11,7 +11,7 @@
  "rating": 3,
  "version": "1.0.0.3",
  "date": "2026-12-17T07:36:31Z",
- "downloads": 896,
+ "downloads": 909,
  "categoryEn": "Other Buildings",
  "credits": [
   "Siemanek"
@@ -36,7 +36,7 @@
    }
   ]
  },
- "commentCount": 2,
+ "commentCount": 4,
  "comments": [
   {
    "id": "285363",
@@ -46,8 +46,8 @@
    "text": "Planujesz wydanie Remake mapy Bjornholm?",
    "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 3
   }
  ],
- "updated": "2026-12-17T20:12:38.728Z"
+ "updated": "2026-12-17T20:32:20.302Z"
 }
