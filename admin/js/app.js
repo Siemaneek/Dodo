@@ -2,7 +2,7 @@
 import { GitHub, GitHubError, REPO } from './github.js';
 import { processImage } from './images.js';
 import { SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum } from './schema.js';
-import { renderSite, modStats } from '../engine/render.js';
+import { renderSite, modStats, kmId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 
 /* ================================================================ narzędzia DOM */
@@ -138,10 +138,51 @@ async function start(token, remember) {
 	await loadContent();
 }
 
+/* dane z KingMods aktualizowane automatycznie (GitHub Actions) — tylko do odczytu w panelu */
+async function loadLive() {
+	try { return JSON.parse((await S.gh.readText('content/kingmods.json')).text); } catch (_) { return null; }
+}
+const liveOf = m => { const id = kmId(m?.url); return id && S.live?.mods?.[id] || null; };
+function detectedMods() {
+	if (!S.live?.mods) return [];
+	const M = S.draft.site.modding || {};
+	const have = new Set((M.mods || []).map(m => kmId(m.url)).filter(Boolean));
+	const hidden = new Set(M.hiddenKingmods || []);
+	return Object.values(S.live.mods).filter(x => !have.has(x.id) && !hidden.has(x.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+const CAT_MAP = { 'small tractors': ['Małe ciągniki', 'Small tractors', 'tractor'], 'medium tractors': ['Średnie ciągniki', 'Medium tractors', 'tractor'], 'large tractors': ['Duże ciągniki', 'Large tractors', 'tractor'], weights: ['Obciążniki', 'Weights', 'tractor'], scripts: ['Skrypty', 'Scripts', 'script'], i3d: ['Narzędzia i3D', 'i3D tools', 'script'], 'other buildings': ['Budynki', 'Buildings', 'map'], 'other decorations': ['Dekoracje', 'Decorations', 'map'], maps: ['Mapy', 'Maps', 'map'] };
+function liveBanner(c, draw) {
+	if (!S.live) return null;
+	const when = S.live.updated ? new Date(S.live.updated).toLocaleString('pl-PL') : '—';
+	const box = h('div');
+	const paint = () => {
+		const det = detectedMods();
+		box.replaceChildren(
+			h('div', { class: 'banner ok' }, h('span', {}, '🔄 Pobrania, oceny, wersje i daty modów z KingMods aktualizują się ', h('b', { text: 'same, co ok. 30 minut' }), ` (ostatnia zmiana danych: ${when}). Nie musisz ich wpisywać ręcznie — wystarczy poprawny link do KingMods.`)),
+			det.length ? h('div', { class: 'banner warn detected' },
+				h('div', {}, h('b', { text: `Na KingMods ${det.length === 1 ? 'pojawił się nowy mod' : `są ${det.length} nowe mody`}, których nie ma na liście.` }), h('br'), 'Już są na stronie z automatycznym opisem. Kliknij „Przejmij”, żeby dopisać własny opis, albo „Ukryj”, żeby nie pokazywać go na stronie.'),
+				h('div', { class: 'items' }, det.map(x => h('div', { class: 'item' }, h('span'), thumb(x.image),
+					h('div', { class: 'tt' }, h('b', { text: x.title }), h('div', { class: 'meta' }, h('span', { text: x.categoryEn || '' }), h('span', { text: fmtDate((x.date || '').slice(0, 10)) }), h('span', { text: `⬇ ${fmtNum(x.downloads)}` }), x.rating != null ? h('span', { text: `★ ${x.rating}` }) : null)),
+					h('div', { class: 'acts' },
+						h('button', { class: 'btn small primary', onclick: () => adopt(x) }, svgEl('plus'), 'Przejmij'),
+						h('button', { class: 'btn small', onclick: () => { const M = S.draft.site.modding; (M.hiddenKingmods ||= []).push(x.id); saveDraft(); paint(); toast(`„${x.title}” nie będzie pokazywany na stronie (po opublikowaniu).`, '', { label: 'Cofnij', fn: () => { M.hiddenKingmods = M.hiddenKingmods.filter(i => i !== x.id); saveDraft(); paint(); } }); } }, 'Ukryj')))))) : null);
+	};
+	function adopt(x) {
+		const c = CAT_MAP[String(x.categoryEn || '').toLowerCase()] || [x.categoryEn || 'Mod', x.categoryEn || 'Mod', 'tractor'];
+		const fresh = x.date && Date.now() - Date.parse(x.date) < 30 * 864e5;
+		S.draft.site.modding.mods.unshift({ title: x.title, category: { pl: c[0], en: c[1] }, filter: c[2], date: (x.date || '').slice(0, 10), downloads: x.downloads || 0, url: x.url, image: x.image, description: { pl: '', en: '' }, badge: fresh ? 'new' : '', visible: true });
+		saveDraft(); paint(); draw(); editItem(SECTIONS.find(s => s.id === 'mods'), 0);
+		toast('Dodano do listy — dopisz krótki opis i zapisz.', 'ok');
+	}
+	paint();
+	return box;
+}
+
 async function loadContent() {
 	$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' }, h('div', { class: 'progress' }, h('div', { class: 'act', text: 'Wczytywanie treści strony…' })))));
 	const [site, images, head] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json'), S.gh.headSha()]);
 	S.base = { site: JSON.parse(site.text), images: JSON.parse(images.text), head };
+	S.live = await loadLive();
 	S.draft = { site: clone(S.base.site), images: clone(S.base.images) };
 	S.uploads = await idb.all();
 	// niedokończony szkic?
@@ -244,7 +285,7 @@ function listView(c, sec) {
 		sec.searchable ? h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj…', value: S.search, oninput: e => { S.search = e.target.value; draw(); } }) : h('span', { class: 'grow' }),
 		sec.sorters ? h('select', { 'aria-label': 'Sortowanie', onchange: e => { const s = sec.sorters.find(x => x[0] === e.target.value); if (s) { arr().sort(s[2]); saveDraft(); draw(); toast('Posortowano. Kolejność zmieni się na stronie po opublikowaniu.'); } e.target.value = ''; } }, h('option', { value: '', text: 'Sortuj…' }), sec.sorters.map(s => h('option', { value: s[0], text: s[1] }))) : null);
 	const listEl = h('div');
-	c.replaceChildren(...head, toolbar, listEl);
+	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner(c, () => draw()) || '' : '', toolbar, listEl);
 	let dragFrom = -1;
 	function draw() {
 		const items = arr();
@@ -262,7 +303,7 @@ function listView(c, sec) {
 			const row = h('div', { class: 'item' + (it.visible === false ? ' hidden-item' : '') + (isNew ? ' changed-item' : ''), draggable: q ? 'false' : 'true' },
 				h('span', { class: 'grip', title: 'Przeciągnij, żeby zmienić kolejność', text: '⋮⋮' }),
 				sec.itemThumb ? thumb(sec.itemThumb(it)) : h('span'),
-				h('div', { class: 'tt' }, h('b', { text: sec.itemTitle(it) }), h('div', { class: 'meta' }, (sec.itemMeta(it) || []).map(m => h('span', { text: m })), isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
+				h('div', { class: 'tt' }, h('b', { text: sec.itemTitle(it) }), h('div', { class: 'meta' }, (sec.itemMeta(it, sec.id === 'mods' ? liveOf(it) : null) || []).map(m => h('span', { text: m })), isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
 				h('div', { class: 'acts' },
 					icoBtn('up', 'Przesuń wyżej', () => move(i, -1)), icoBtn('down', 'Przesuń niżej', () => move(i, 1)),
 					icoBtn('copy', 'Duplikuj', () => { const cp = clone(it); if (cp.title && typeof cp.title === 'string') cp.title += ' (kopia)'; items.splice(i + 1, 0, cp); saveDraft(); draw(); editItem(sec, i + 1); }),
@@ -284,8 +325,12 @@ function listView(c, sec) {
 async function removeItem(sec, i) {
 	const items = getPath(S.draft.site, sec.path), it = items[i];
 	if (!(await confirmBox(`Usunąć „${sec.itemTitle(it)}”?`, 'Zniknie ze strony po opublikowaniu. Do tego czasu możesz to cofnąć.', { ok: 'Usuń', danger: true }))) return;
-	items.splice(i, 1); saveDraft(); listView.redraw?.();
-	toast(`Usunięto „${sec.itemTitle(it)}”.`, '', { label: 'Cofnij', fn: () => { items.splice(i, 0, it); saveDraft(); listView.redraw?.(); } });
+	items.splice(i, 1);
+	const km = sec.id === 'mods' && S.live?.mods?.[kmId(it.url)] ? kmId(it.url) : null;
+	const M = S.draft.site.modding;
+	if (km && !(M.hiddenKingmods || []).includes(km)) (M.hiddenKingmods ||= []).push(km); // inaczej wróciłby sam z KingMods
+	saveDraft(); listView.redraw?.();
+	toast(`Usunięto „${sec.itemTitle(it)}”.`, '', { label: 'Cofnij', fn: () => { items.splice(i, 0, it); if (km) M.hiddenKingmods = M.hiddenKingmods.filter(x => x !== km); saveDraft(); listView.redraw?.(); } });
 }
 async function multiUpload(sec, files) {
 	const items = getPath(S.draft.site, sec.path);
@@ -495,7 +540,7 @@ function imageField(f, obj, ctx, set) {
 /* ================================================================ podgląd */
 const PREVIEW_PAGES = [['index.html', 'Strona główna'], ['oferta.html', 'Oferta'], ['modding-fs25.html', 'Modding FS25'], ['detailing.html', 'Detailing']];
 function previewHtml(page, lang) {
-	const files = renderSite(S.draft.site, S.draft.images);
+	const files = renderSite(S.draft.site, S.draft.images, S.live);
 	const map = { 'index.html': 'index.html', 'oferta.html': 'services.html', 'modding-fs25.html': 'fs25-modding.html', 'detailing.html': 'detailing.html' };
 	const f = lang === 'pl' ? page : 'en/' + map[page];
 	let html = files[f];
@@ -572,7 +617,8 @@ async function publish() {
 			const used = JSON.stringify(site);
 			const images = clone(S.draft.images);
 			for (const p of Object.keys(images.images || {})) if (/^images\/uploads\//.test(p) && !used.includes(p)) delete images.images[p];
-			const pages = renderSite(site, images);
+			S.live = (await loadLive()) || S.live; // najświeższe dane z KingMods
+			const pages = renderSite(site, images, S.live);
 			const files = [
 				{ path: 'content/site.json', text: JSON.stringify(site, null, 1) + '\n' },
 				{ path: 'content/images.json', text: JSON.stringify(images, null, 1) + '\n' },

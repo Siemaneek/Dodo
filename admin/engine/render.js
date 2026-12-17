@@ -171,6 +171,44 @@ const card = (cls, icon, color, t, text, { href, more, tag, extra = '' } = {}) =
 };
 const TAGS = { new: ['new', { pl: 'Nowość', en: 'New' }], upd: ['upd', { pl: 'Aktualizacja', en: 'Updated' }], soon: ['soon', { pl: 'Wkrótce', en: 'Coming soon' }] };
 
+/* ------------------------------------------------------------------ dane na żywo z KingMods (content/kingmods.json) */
+const CAT_EN = {
+	'small tractors': ['Małe ciągniki', 'tractor'], 'medium tractors': ['Średnie ciągniki', 'tractor'], 'large tractors': ['Duże ciągniki', 'tractor'],
+	'tractors': ['Ciągniki', 'tractor'], 'weights': ['Obciążniki', 'tractor'], 'trailers': ['Przyczepy', 'tractor'], 'harvesters': ['Kombajny', 'tractor'], 'combines': ['Kombajny', 'tractor'],
+	'scripts': ['Skrypty', 'script'], 'i3d': ['Narzędzia i3D', 'script'], 'maps': ['Mapy', 'map'], 'other buildings': ['Budynki', 'map'], 'buildings': ['Budynki', 'map'],
+	'other decorations': ['Dekoracje', 'map'], 'decorations': ['Dekoracje', 'map'], 'productions': ['Produkcje', 'map'], 'placeables': ['Obiekty', 'map'],
+};
+export const kmId = u => (/kingmods\.net\/.*\/mods\/(\d+)(?:\/|$)/.exec(u || '') || [])[1] || null;
+/* Łączy treść z panelu z aktualnymi danymi z KingMods. Treść z panelu (nazwa, opis, kolejność) ma pierwszeństwo,
+   a liczby (pobrania, ocena, wersja, data) są brane na żywo. Mody wykryte na KingMods, których nie ma w panelu, dochodzą automatycznie. */
+export function applyLive(C, K) {
+	if (!K || !K.mods) return C;
+	const out = JSON.parse(JSON.stringify(C)), M = out.modding;
+	const seen = new Set();
+	for (const m of M.mods || []) {
+		const id = kmId(m.url), live = id && K.mods[id];
+		if (!live) continue;
+		seen.add(id);
+		if (live.downloads != null) m.downloads = live.downloads;
+		if (live.rating != null) m.rating = live.rating;
+		if (live.version) m.version = live.version;
+		if (live.date) m.date = live.date.slice(0, 10);
+		if (!m.image && live.image) m.image = live.image;
+		m.live = true;
+	}
+	const hidden = new Set(M.hiddenKingmods || []);
+	const recent = d => d && (Date.now() - Date.parse(d)) < 30 * 864e5;
+	const autos = Object.values(K.mods).filter(x => !seen.has(x.id) && !hidden.has(x.id)).sort((a, b) => String(b.date).localeCompare(String(a.date))).map(x => {
+		const c = CAT_EN[String(x.categoryEn || '').toLowerCase()] || [x.categoryEn || 'Mod', 'tractor'];
+		return { title: x.title, url: x.url, image: x.image, downloads: x.downloads, rating: x.rating, version: x.version, date: (x.date || '').slice(0, 10),
+			category: { pl: c[0], en: x.categoryEn || c[0] }, filter: c[1], description: { pl: '', en: '' }, badge: recent(x.date) ? 'new' : '', visible: true, live: true, auto: true };
+	});
+	M.mods = [...autos, ...(M.mods || [])];
+	if (K.profile?.subscribers != null) M.subscribers = K.profile.subscribers;
+	if (K.updated && (!M.updated || K.updated.slice(0, 10) > M.updated)) M.updated = K.updated.slice(0, 10);
+	return out;
+}
+
 /* ------------------------------------------------------------------ statystyki modów */
 export function modStats(C) {
 	const mods = (C.modding.mods || []).filter(m => m.visible !== false);
@@ -333,12 +371,14 @@ function modding(C, lang, IMG) {
 	const st = modStats(C), sep = pl ? ' ' : ',';
 	const mods = (M.mods || []).filter(m => m.visible !== false).map(m => {
 		const chip = m.badge && TAGS[m.badge] ? `<span class="chip tl ${m.badge}"><i></i>${T(TAGS[m.badge][1])}</span>` : '';
+		const stars = m.rating != null ? `<span class="chip br" title="${pl ? 'Średnia ocena na KingMods' : 'Average rating on KingMods'}">★ ${Number(m.rating).toFixed(1)}</span>` : '';
+		const desc = T(m.description) || (pl ? `${T(m.category)} do Farming Simulator 25.` : `${T(m.category)} for Farming Simulator 25.`);
 		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">
-						<div class="media">${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}${chip}<span class="chip bl">⬇ ${num(m.downloads, lang)}</span></div>
+						<div class="media">${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}${chip}<span class="chip bl">⬇ ${num(m.downloads, lang)}</span>${stars}</div>
 						<div class="body">
-							<div class="meta"><span>${esc(T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span></div>
+							<div class="meta"><span>${esc(T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span>${m.version ? `<span>·</span><span>v${esc(m.version)}</span>` : ''}</div>
 							<h3>${esc(m.title)}</h3>
-							<p>${fmt(T(m.description))}</p>
+							<p>${fmt(desc)}</p>
 							<div class="meta"><span>${num(m.downloads, lang)} ${pl ? 'pobrań' : 'downloads'}</span><span class="more">${/kingmods/i.test(m.url) ? 'KingMods' : (pl ? 'Zobacz' : 'View')} ${I.ext}</span></div>
 						</div>
 					</a>
@@ -493,8 +533,9 @@ function fixPaths(fname, html) {
 }
 
 /* ------------------------------------------------------------------ wszystko naraz */
-export function renderSite(C, images = {}) {
+export function renderSite(C, images = {}, live = null) {
 	const IMG = images.images || images;
+	C = applyLive(C, live);
 	const out = {};
 	for (const lang of ['pl', 'en']) {
 		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), detailing(C, lang)]) out[f] = fixPaths(f, h);

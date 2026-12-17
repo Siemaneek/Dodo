@@ -23,3 +23,11 @@ Dostęp: konto GitHub dodane jako współpracownik repozytorium (Settings → Co
 - Wygenerowane pliki (`*.html`, `en/*.html`, `sitemap.xml`) nie powinny być edytowane ręcznie — zostaną nadpisane przy następnej publikacji.
 
 Adresy: PL `/`, `/oferta.html`, `/modding-fs25.html`, `/detailing.html`; EN `/en/…`; krótki link do modów `/fs25/` (EN) i `/fs25/pl/` (PL).
+
+## Automatyczne dane z KingMods
+
+`.github/workflows/kingmods.yml` uruchamia co ~30 minut `scripts/kingmods-sync.mjs`, który pobiera z KingMods
+liczby pobrań, oceny, wersje i daty modów Siemanka, liczbę subskrybentów oraz wykrywa nowe mody z profilu.
+Wynik trafia do `content/kingmods.json` (nie edytuj ręcznie), po czym strony są przebudowywane i publikowane.
+Treść z panelu (nazwy, opisy, kolejność) ma pierwszeństwo; nowe mody pojawiają się na stronie same,
+a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie: Actions → „Aktualizacja z KingMods” → Run workflow.

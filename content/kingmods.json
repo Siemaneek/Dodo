@@ -1,0 +1,192 @@
+{
+ "_info": "Dane pobierane automatycznie z KingMods (GitHub Actions co 30 min). Nie edytuj ręcznie.",
+ "profile": {
+  "url": "https://www.kingmods.net/en/profile/siemanek",
+  "subscribers": 242
+ },
+ "mods": {
+  "86030": {
+   "id": "86030",
+   "title": "FS15 Trees",
+   "url": "https://www.kingmods.net/en/fs25/mods/86030/fs15-trees",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-trees-fs25-aoO95.jpg",
+   "downloads": 538,
+   "rating": 4.0,
+   "version": "1.0.0.7",
+   "date": "2026-12-17T07:36:44Z",
+   "categoryEn": "Other Decorations"
+  },
+  "86029": {
+   "id": "86029",
+   "title": "FS15 Buildings",
+   "url": "https://www.kingmods.net/en/fs25/mods/86029/fs15-buildings",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg",
+   "downloads": 535,
+   "rating": 5.0,
+   "version": "1.0.0.3",
+   "date": "2026-12-17T07:36:31Z",
+   "categoryEn": "Other Buildings"
+  },
+  "83383": {
+   "id": "83383",
+   "title": "Perf Profiler",
+   "url": "https://www.kingmods.net/en/fs25/mods/83383/perf-profiler",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/perf-profiler-fs25-VQA5H.jpg",
+   "downloads": 1608,
+   "rating": 4.1,
+   "version": "1.2.3.0",
+   "date": "2026-12-17T07:26:53Z",
+   "categoryEn": "Scripts"
+  },
+  "78705": {
+   "id": "78705",
+   "title": "Ursus 6 Cylinder Pack",
+   "url": "https://www.kingmods.net/en/fs25/mods/78705/ursus-6-cylinder-pack",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/ursus-6-cylinder-pack-fs25-SmwVL.jpg",
+   "downloads": 23250,
+   "rating": 4.1,
+   "version": "2.0.0.0",
+   "date": "2026-12-13T19:16:10Z",
+   "categoryEn": "Small Tractors"
+  },
+  "85095": {
+   "id": "85095",
+   "title": "SDF Series 7 – 7 TTV, R6 VRT, Mach VRT, Audax",
+   "url": "https://www.kingmods.net/en/fs25/mods/85095/sdf-series-7-7-ttv-r6-vrt-mach-vrt-audax",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/sdf-series-7-7-ttv-r6-vrt-mach-vrt-audax-fs25-kBGUy.jpg",
+   "downloads": 4739,
+   "rating": 4.3,
+   "version": "1.0.0.0",
+   "date": "2026-11-30T10:56:34Z",
+   "categoryEn": "Medium Tractors"
+  },
+  "84823": {
+   "id": "84823",
+   "title": "Shop Seat Info",
+   "url": "https://www.kingmods.net/en/fs25/mods/84823/shop-seat-info",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/shop-seat-info-fs25-PNXIW.jpg",
+   "downloads": 2016,
+   "rating": 4.0,
+   "version": "1.0.0.0",
+   "date": "2026-11-23T11:29:51Z",
+   "categoryEn": "Scripts"
+  },
+  "83764": {
+   "id": "83764",
+   "title": "FS 2011 / 2013 / 15 / 17, Modern & Arcade HUD",
+   "url": "https://www.kingmods.net/en/fs25/mods/83764/fs-2011-2013-15-17-modern-arcade-hud",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/fs-2011-2013-15-17-modern-arcade-hud-fs25-gOzYx.jpg",
+   "downloads": 7682,
+   "rating": 4.5,
+   "version": "3.7.0.0",
+   "date": "2026-11-23T07:53:59Z",
+   "categoryEn": "Scripts"
+  },
+  "84373": {
+   "id": "84373",
+   "title": "Ursus 1674 Forte",
+   "url": "https://www.kingmods.net/en/fs25/mods/84373/ursus-1674-forte",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/ursus-1674-forte-fs25-IAmcW.jpg",
+   "downloads": 6650,
+   "rating": 4.3,
+   "version": "1.0.0.5",
+   "date": "2026-11-23T07:50:52Z",
+   "categoryEn": "Medium Tractors"
+  },
+  "84530": {
+   "id": "84530",
+   "title": "CLAAS XERION TERRA TRAC Prototype",
+   "url": "https://www.kingmods.net/en/fs25/mods/84530/claas-xerion-terra-trac-prototype",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/claas-xerion-terra-trac-prototype-fs25-TzbHX.jpg",
+   "downloads": 5903,
+   "rating": 4.0,
+   "version": "1.0.0.0",
+   "date": "2026-11-16T08:44:07Z",
+   "categoryEn": "Large Tractors"
+  },
+  "84297": {
+   "id": "84297",
+   "title": "CLAAS Xerion 4500/5000 Trac/Trac VC",
+   "url": "https://www.kingmods.net/en/fs25/mods/84297/claas-xerion-45005000-tractrac-vc",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/claas-xerion-45005000-tractrac-vc-fs25-LIhh5.jpg",
+   "downloads": 7506,
+   "rating": 4.5,
+   "version": "1.0.1.0",
+   "date": "2026-11-16T08:25:56Z",
+   "categoryEn": "Large Tractors"
+  },
+  "84225": {
+   "id": "84225",
+   "title": "SDF Series M4 – Agrotron, Iron, R6, XL",
+   "url": "https://www.kingmods.net/en/fs25/mods/84225/sdf-series-m4-agrotron-iron-r6-xl",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/sdf-series-m4-agrotron-iron-r6-xl-fs25-f1Tlu.jpg",
+   "downloads": 8435,
+   "rating": 4.5,
+   "version": "1.0.0.1",
+   "date": "2026-11-11T08:46:02Z",
+   "categoryEn": "Medium Tractors"
+  },
+  "75918": {
+   "id": "75918",
+   "title": "Ursus 1x34 Series",
+   "url": "https://www.kingmods.net/en/fs25/mods/75918/ursus-1x34-series",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/ursus-1x34-series-fs25-vE6dJ.jpg",
+   "downloads": 18707,
+   "rating": 4.2,
+   "version": "1.2.0.8",
+   "date": "2026-11-09T07:13:00Z",
+   "categoryEn": "Small Tractors"
+  },
+  "84171": {
+   "id": "84171",
+   "title": "SDF Weights – Deutz, SAME, Lamborghini",
+   "url": "https://www.kingmods.net/en/fs25/mods/84171/sdf-weights-deutz-same-lamborghini",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-4kASM.jpg",
+   "downloads": 3498,
+   "rating": 4.1,
+   "version": "1.0.0.0",
+   "date": "2026-11-08T14:10:31Z",
+   "categoryEn": "Weights"
+  },
+  "83758": {
+   "id": "83758",
+   "title": "Ursus C-3120/3130",
+   "url": "https://www.kingmods.net/en/fs25/mods/83758/ursus-c-31203130",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-srPFZ.jpg",
+   "downloads": 4243,
+   "rating": 3.9,
+   "version": "1.0.3.0",
+   "date": "2026-11-07T10:03:51Z",
+   "categoryEn": "Small Tractors"
+  },
+  "84124": {
+   "id": "84124",
+   "title": "SDF Series 6 – Agrotron 6, Fortis, Spark, XL T4i",
+   "url": "https://www.kingmods.net/en/fs25/mods/84124/sdf-series-6-agrotron-6-fortis-spark-xl-t4i",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-KX3S7.jpg",
+   "downloads": 9056,
+   "rating": 4.5,
+   "version": "1.0.0.0",
+   "date": "2026-11-06T08:35:43Z",
+   "categoryEn": "Medium Tractors"
+  },
+  "83877": {
+   "id": "83877",
+   "title": "Icon generator",
+   "url": "https://www.kingmods.net/en/fs25/mods/83877/icon-generator",
+   "image": "https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-KQGAH.jpg",
+   "downloads": 1613,
+   "rating": 4.2,
+   "version": "1.0.0.0",
+   "date": "2026-10-31T15:05:01Z",
+   "categoryEn": "i3D"
+  }
+ },
+ "notMine": [
+  "84988",
+  "85974",
+  "85998",
+  "86041"
+ ],
+ "updated": "2026-12-17T14:40:00Z"
+}

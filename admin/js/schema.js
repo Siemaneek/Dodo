@@ -36,7 +36,7 @@ export const SECTIONS = [
 		desc: 'Lista modów na stronie „Modding FS25”. Kolejność tutaj = kolejność na stronie (najnowsze na górze).',
 		page: 'modding-fs25.html', addLabel: 'Dodaj mod', searchable: true,
 		itemTitle: m => m.title || '(bez nazwy)', itemThumb: m => m.image,
-		itemMeta: m => [m.category?.pl, fmtDate(m.date), `⬇ ${fmtNum(m.downloads)}`, m.badge === 'new' ? '🟢 Nowość' : m.badge === 'upd' ? '🔵 Aktualizacja' : '', m.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
+		itemMeta: (m, live) => [m.category?.pl, fmtDate(live?.date ? live.date.slice(0, 10) : m.date), `⬇ ${fmtNum(live?.downloads ?? m.downloads)}`, live?.rating != null ? `★ ${live.rating}` : '', live?.version ? `v${live.version}` : '', live ? '🔄 na żywo z KingMods' : '', m.badge === 'new' ? '🟢 Nowość' : m.badge === 'upd' ? '🔵 Aktualizacja' : '', m.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
 		newItem: () => ({ title: '', category: T('Średnie ciągniki', 'Medium tractors'), filter: 'tractor', date: today(), downloads: 0, url: '', image: '', description: T(), badge: 'new', visible: true }),
 		sorters: [['date', 'Sortuj od najnowszych', (a, b) => String(b.date).localeCompare(String(a.date))], ['downloads', 'Sortuj wg pobrań', (a, b) => (b.downloads || 0) - (a.downloads || 0)]],
 		fields: [
@@ -45,7 +45,7 @@ export const SECTIONS = [
 			{ k: 'image', t: 'image', label: 'Miniaturka', required: true, hint: 'Wgraj zdjęcie z komputera albo wklej link do obrazka z KingMods (prawy przycisk na obrazku → „Kopiuj adres obrazu”).' },
 			{ k: '_cat', t: 'modCategory', label: 'Kategoria', hint: 'Decyduje też, pod którym filtrem mod się pokaże.' },
 			{ k: 'date', t: 'date', label: 'Data dodania / aktualizacji', required: true },
-			{ k: 'downloads', t: 'number', label: 'Liczba pobrań', min: 0, hint: 'Z KingMods. Suma pobrań na stronie liczy się sama.' },
+			{ k: 'downloads', t: 'number', label: 'Liczba pobrań', min: 0, hint: 'Dla modów z KingMods uzupełnia się automatycznie (co ok. 30 min) — tak samo ocena, wersja i data. Ręcznie wpisuj tylko dla linków spoza KingMods.' },
 			{ k: 'badge', t: 'select', label: 'Oznaczenie na miniaturce', options: BADGES },
 			{ k: 'description', t: 'i18nArea', label: 'Krótki opis (1–2 zdania)', required: 'pl', hint: 'Wersja angielska jest opcjonalna — jeśli ją pominiesz, na angielskiej stronie pokaże się polski opis.' },
 			{ k: 'visible', t: 'check', label: 'Widoczny na stronie', hint: 'Odznacz, żeby ukryć mod bez usuwania.' },
@@ -90,7 +90,7 @@ export const SECTIONS = [
 		fields: [
 			{ k: '_stats', t: 'statsInfo', label: 'Liczone automatycznie' },
 			{ k: 'modsfireDownloads', t: 'text', label: 'Pobrania na ModsFire', placeholder: 'np. 29K', hint: 'Możesz wpisać liczbę (np. 29000) albo skrót (np. 29K).' },
-			{ k: 'subscribers', t: 'number', label: 'Subskrybenci na KingMods', min: 0 },
+			{ k: 'subscribers', t: 'number', label: 'Subskrybenci na KingMods', min: 0, hint: 'Aktualizuje się automatycznie z profilu KingMods. Ta wartość jest tylko zapasowa.' },
 			{ k: 'updated', t: 'date', label: 'Data „Stan na…” pod listą modów', hint: 'Ustaw na dzisiaj, gdy aktualizujesz liczby pobrań.', today: true },
 			{ k: 'lead', t: 'i18nArea', label: 'Opis pod logo Siemanek × Dodos', required: 'pl', hint: '**tekst** = pogrubienie.' },
 			{ k: 'subline', t: 'text', label: 'Mały napis pod przyciskami', placeholder: 'Farming Simulator 25 · Modding · 2026' },
