@@ -1,0 +1,701 @@
+/* Panel administracyjny Dodos Company */
+import { GitHub, GitHubError, REPO } from './github.js';
+import { processImage } from './images.js';
+import { SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum } from './schema.js';
+import { renderSite, modStats } from '../engine/render.js';
+import { ICONS } from '../engine/icons.js';
+
+/* ================================================================ narzędzia DOM */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, props = {}, ...kids) {
+	const el = document.createElement(tag);
+	for (const [k, v] of Object.entries(props || {})) {
+		if (v == null || v === false) continue;
+		if (k === 'class') el.className = v;
+		else if (k === 'text') el.textContent = v;
+		else if (k === 'svg') el.innerHTML = v; // tylko zaufane ikony z engine/icons.js
+		else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+		else if (k === 'value') el.value = v;
+		else if (k === 'checked') el.checked = !!v;
+		else el.setAttribute(k, v === true ? '' : v);
+	}
+	for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+	return el;
+}
+const icoBtn = (name, label, on, cls = 'btn ghost icon') => h('button', { class: cls, type: 'button', title: label, 'aria-label': label, onclick: on }, svgEl(name));
+function svgEl(name) {
+	const extra = { up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>' };
+	const wrap = document.createElement('span');
+	wrap.innerHTML = extra[name] || ICONS[name] || '';
+	const s = wrap.firstChild || document.createTextNode('');
+	if (s.setAttribute) { s.setAttribute('aria-hidden', 'true'); if (!s.getAttribute('stroke') && ICONS[name]) { s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); } }
+	return s;
+}
+const clone = o => JSON.parse(JSON.stringify(o));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/* ================================================================ komunikaty */
+function toast(msg, type = '', action) {
+	const t = h('div', { class: `toast ${type}`, role: 'status' }, h('span', { text: msg }), action ? h('button', { class: 'btn small', onclick: () => { action.fn(); t.remove(); } }, action.label) : null, h('button', { class: 'btn ghost small', 'aria-label': 'Zamknij', onclick: () => t.remove() }, '✕'));
+	$('#toasts').append(t);
+	setTimeout(() => t.remove(), action ? 9000 : 5000);
+}
+let layer = 0;
+function openModal(content, { wide = false, onClose } = {}) {
+	const ov = h('div', { class: 'overlay' });
+	const m = h('div', { class: `modal${wide ? ' wide' : ''}`, role: 'dialog', 'aria-modal': 'true' }, content);
+	ov.style.zIndex = 65 + layer * 10; m.style.zIndex = 70 + layer * 10; layer++;
+	document.body.append(ov, m);
+	requestAnimationFrame(() => { ov.classList.add('on'); m.classList.add('on'); });
+	const close = () => { layer--; ov.classList.remove('on'); m.classList.remove('on'); setTimeout(() => { ov.remove(); m.remove(); }, 300); document.removeEventListener('keydown', esc); onClose && onClose(); };
+	const esc = e => { if (e.key === 'Escape') close(); };
+	document.addEventListener('keydown', esc);
+	ov.addEventListener('click', close);
+	setTimeout(() => (m.querySelector('[autofocus]') || m.querySelector('button.primary, button.danger') || m).focus?.(), 50);
+	return { close, el: m };
+}
+function confirmBox(title, text, { ok = 'OK', cancel = 'Anuluj', danger = false } = {}) {
+	return new Promise(res => {
+		let done = false;
+		const m = openModal([h('h2', { text: title }), h('p', { text }), h('div', { class: 'acts' },
+			h('button', { class: 'btn', onclick: () => { done = true; m.close(); res(false); } }, cancel),
+			h('button', { class: `btn ${danger ? 'danger' : 'primary'}`, onclick: () => { done = true; m.close(); res(true); } }, ok))], { onClose: () => { if (!done) res(false); } });
+	});
+}
+
+/* ================================================================ magazyn lokalny (szkic + zdjęcia) */
+const LS = { token: 'dodo-admin-token', draft: 'dodo-admin-draft' };
+const idb = (() => {
+	let dbp;
+	const db = () => dbp ||= new Promise((res, rej) => { const r = indexedDB.open('dodo-admin', 1); r.onupgradeneeded = () => r.result.createObjectStore('uploads'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+	const tx = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('uploads', mode); const s = t.objectStore('uploads'); const out = fn(s); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); }); };
+	return {
+		put: (k, v) => tx('readwrite', s => s.put(v, k)).catch(() => {}),
+		del: k => tx('readwrite', s => s.delete(k)).catch(() => {}),
+		clear: () => tx('readwrite', s => s.clear()).catch(() => {}),
+		all: async () => { try { const d = await db(); return await new Promise(res => { const out = new Map(); const c = d.transaction('uploads').objectStore('uploads').openCursor(); c.onsuccess = () => { const cur = c.result; if (cur) { out.set(cur.key, cur.value); cur.continue(); } else res(out); }; c.onerror = () => res(out); }); } catch (_) { return new Map(); } },
+	};
+})();
+
+/* ================================================================ stan */
+const S = {
+	gh: null, user: null,
+	base: null,    // { site, images, head }  - to, co jest teraz na stronie
+	draft: null,   // { site, images }        - edytowana wersja
+	uploads: new Map(), // ścieżka -> { files: [{path, base64}], preview }
+	section: 'mods', search: '',
+};
+let saveT;
+function saveDraft() {
+	clearTimeout(saveT);
+	saveT = setTimeout(() => {
+		try { localStorage.setItem(LS.draft, JSON.stringify({ head: S.base.head, site: S.draft.site, images: S.draft.images, at: Date.now(), by: S.user.login })); } catch (_) { /* pełna pamięć - nic */ }
+	}, 250);
+	refreshChrome();
+}
+function sectionSig(sec, site) {
+	const v = getPath(site, sec.path);
+	if (sec.id === 'modsettings') { const { mods, projects, gallery, ...rest } = v || {}; return JSON.stringify(rest); }
+	return JSON.stringify(v);
+}
+const changedSections = () => SECTIONS.filter(s => sectionSig(s, S.base.site) !== sectionSig(s, S.draft.site));
+
+/* ================================================================ logowanie */
+function loginView(errMsg = '') {
+	const tokenIn = h('input', { type: 'password', id: 'tok', placeholder: 'ghp_… albo github_pat_…', autocomplete: 'off', spellcheck: 'false', autofocus: true });
+	const remember = h('input', { type: 'checkbox', checked: true });
+	const err = h('p', { class: 'err', text: errMsg });
+	const btn = h('button', { class: 'btn primary', type: 'submit' }, 'Zaloguj się');
+	const form = h('form', { onsubmit: async e => {
+		e.preventDefault();
+		const t = tokenIn.value.trim();
+		if (!t) { err.textContent = 'Wklej klucz dostępu.'; return; }
+		btn.disabled = true; btn.textContent = 'Sprawdzanie…'; err.textContent = '';
+		try { await start(t, remember.checked); }
+		catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Zaloguj się'; }
+	} },
+		h('div', { class: 'field' }, h('label', { for: 'tok', text: 'Klucz dostępu GitHub' }), tokenIn, h('span', { class: 'hint', text: 'Klucz zostaje tylko w tej przeglądarce. Nikomu go nie wysyłaj.' })),
+		h('label', { class: 'switch' }, remember, 'Zapamiętaj mnie na tym komputerze'),
+		h('div', { class: 'acts' }, btn), err);
+	const tokenUrl = 'https://github.com/settings/tokens/new?scopes=public_repo&description=Panel%20Dodos%20Company';
+	$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' },
+		h('img', { class: 'logo', src: '../images/brand/icon-192.png', alt: '' }),
+		h('h1', { text: 'Panel Dodos Company' }),
+		h('p', { class: 'hint', text: 'Tutaj zmienisz treść strony dodoscompany.com — mody, projekty, zdjęcia, teksty i dane kontaktowe.' }),
+		h('ol', { class: 'steps-list' },
+			h('li', {}, h('b', { text: 'Potrzebujesz konta na GitHubie z dostępem do strony. ' }), 'Jeśli go nie masz — poproś właściciela strony o zaproszenie (instrukcja dla właściciela jest w zakładce „Pomoc” po zalogowaniu).'),
+			h('li', {}, h('b', { text: 'Utwórz klucz dostępu: ' }), h('a', { href: tokenUrl, target: '_blank', rel: 'noopener' }, 'kliknij tutaj'), ' — otworzy się GitHub z gotowymi ustawieniami. W polu „Expiration” wybierz np. 90 dni, przewiń na sam dół i kliknij zielony przycisk ', h('b', { text: 'Generate token' }), '.'),
+			h('li', {}, h('b', { text: 'Skopiuj klucz ' }), '(zaczyna się od ', h('code', { text: 'ghp_' }), ') i wklej go poniżej. To wszystko — przy następnej wizycie panel Cię zapamięta.')),
+		form)));
+}
+
+async function start(token, remember) {
+	const gh = new GitHub(token);
+	const user = await gh.whoami();
+	if (!user.canPush) throw new GitHubError(`Konto „${user.login}” nie ma uprawnień do edycji strony. Poproś właściciela (Siemaneek), żeby dodał Cię w GitHub → Siemaneek/Dodo → Settings → Collaborators.`, 403, 'perm');
+	(remember ? localStorage : sessionStorage).setItem(LS.token, token);
+	S.gh = gh; S.user = user;
+	await loadContent();
+}
+
+async function loadContent() {
+	$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' }, h('div', { class: 'progress' }, h('div', { class: 'act', text: 'Wczytywanie treści strony…' })))));
+	const [site, images, head] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json'), S.gh.headSha()]);
+	S.base = { site: JSON.parse(site.text), images: JSON.parse(images.text), head };
+	S.draft = { site: clone(S.base.site), images: clone(S.base.images) };
+	S.uploads = await idb.all();
+	// niedokończony szkic?
+	let saved = null;
+	try { saved = JSON.parse(localStorage.getItem(LS.draft) || 'null'); } catch (_) { /* */ }
+	appView();
+	if (saved && !same(saved.site, S.base.site)) {
+		const when = new Date(saved.at).toLocaleString('pl-PL');
+		const ok = await confirmBox('Masz niedokończone zmiany', `Na tym komputerze są zmiany z ${when}, które nie zostały opublikowane. Przywrócić je, żeby dokończyć pracę?`, { ok: 'Przywróć moje zmiany', cancel: 'Odrzuć je' });
+		if (ok) {
+			S.draft = { site: saved.site, images: saved.images || clone(S.base.images) };
+			if (saved.head !== S.base.head) toast('Uwaga: od tamtej pory ktoś opublikował inne zmiany. Przy publikacji panel spróbuje połączyć obie wersje.', 'warn');
+		} else { localStorage.removeItem(LS.draft); await idb.clear(); S.uploads = new Map(); }
+		appView();
+	} else if (saved) { localStorage.removeItem(LS.draft); }
+}
+
+function logout() {
+	const leave = () => { localStorage.removeItem(LS.token); sessionStorage.removeItem(LS.token); location.reload(); };
+	if (changedSections().length) confirmBox('Wylogować się?', 'Twoje nieopublikowane zmiany zostaną na tym komputerze — po ponownym zalogowaniu będzie można je dokończyć.', { ok: 'Wyloguj' }).then(ok => ok && leave());
+	else leave();
+}
+
+/* ================================================================ główny widok */
+function appView() {
+	const groups = [...new Set(SECTIONS.map(s => s.group))];
+	const side = h('aside', { class: 'side', id: 'side' },
+		h('div', { class: 'brand' }, h('img', { src: '../images/brand/icon-192.png', alt: '' }), h('div', {}, 'Dodos Company', h('small', { text: 'Panel administracyjny' }))),
+		groups.map(g => [h('h4', { text: g }), SECTIONS.filter(s => s.group === g).map(s => h('button', { class: 'nav-item', 'data-id': s.id, onclick: () => go(s.id) }, svgEl(s.icon), h('span', { text: s.label }), h('span', { class: 'count' })))]),
+		h('h4', { text: 'Inne' }),
+		h('button', { class: 'nav-item', 'data-id': 'history', onclick: () => go('history') }, svgEl('clock'), h('span', { text: 'Historia zmian' })),
+		h('button', { class: 'nav-item', 'data-id': 'help', onclick: () => go('help') }, svgEl('help'), h('span', { text: 'Pomoc' })),
+		h('a', { class: 'nav-item', href: '../', target: '_blank', rel: 'noopener' }, svgEl('globe'), h('span', { text: 'Otwórz stronę' })));
+	const top = h('div', { class: 'top' },
+		h('button', { class: 'btn icon ghost menu-toggle', 'aria-label': 'Menu', onclick: () => $('#side').classList.toggle('on') }, svgEl('menu')),
+		h('div', { class: 'status', id: 'status' }),
+		h('button', { class: 'btn', onclick: () => preview() }, svgEl('eye'), 'Podgląd'),
+		h('button', { class: 'btn ghost', id: 'discard', onclick: discardAll, title: 'Cofnij wszystkie nieopublikowane zmiany' }, svgEl('undo'), h('span', { text: 'Odrzuć zmiany' })),
+		h('button', { class: 'btn primary', id: 'publish', onclick: publish }, svgEl('rocket'), 'Opublikuj', h('span', { class: 'badge', id: 'pubcount' })),
+		h('div', { class: 'user' }, h('img', { src: S.user.avatar, alt: '' }), h('span', { text: S.user.name }), icoBtn('out', 'Wyloguj', logout)));
+	$('#root').replaceChildren(h('div', { class: 'app' }, side, h('div', { class: 'main' }, top, h('div', { class: 'content', id: 'content' }))));
+	go(S.section);
+}
+function refreshChrome() {
+	const ch = changedSections();
+	const st = $('#status'); if (!st) return;
+	st.className = 'status' + (ch.length ? ' dirty' : '');
+	st.replaceChildren(h('i'), ch.length ? `Nieopublikowane zmiany: ${ch.map(c => c.label).join(', ')}` : 'Wszystko opublikowane — strona jest aktualna');
+	$('#pubcount').textContent = ch.length || '';
+	$('#publish').disabled = !ch.length;
+	$('#discard').hidden = !ch.length;
+	document.querySelectorAll('.nav-item[data-id]').forEach(b => {
+		const s = SECTIONS.find(x => x.id === b.dataset.id);
+		b.classList.toggle('on', b.dataset.id === S.section);
+		const c = b.querySelector('.count');
+		if (s && c) {
+			c.replaceChildren();
+			if (ch.includes(s)) c.append(h('span', { class: 'dot', title: 'Zmienione' }));
+			else if (s.kind === 'list') c.textContent = (getPath(S.draft.site, s.path) || []).length;
+		}
+	});
+}
+function go(id) {
+	S.section = id; S.search = '';
+	$('#side')?.classList.remove('on');
+	const c = $('#content');
+	if (id === 'history') historyView(c);
+	else if (id === 'help') helpView(c);
+	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'list' ? listView(c, s) : objectView(c, s); }
+	refreshChrome();
+	window.scrollTo({ top: 0 });
+}
+async function discardAll() {
+	if (!(await confirmBox('Odrzucić wszystkie zmiany?', 'Wszystko, czego jeszcze nie opublikowano, wróci do wersji, która jest teraz na stronie. Tego nie da się cofnąć.', { ok: 'Odrzuć zmiany', danger: true }))) return;
+	S.draft = { site: clone(S.base.site), images: clone(S.base.images) };
+	localStorage.removeItem(LS.draft); await idb.clear(); S.uploads = new Map();
+	go(S.section); toast('Przywrócono wersję ze strony.');
+}
+
+/* ================================================================ obrazki: adres do podglądu */
+function srcFor(p) {
+	if (!p) return '';
+	const u = S.uploads.get(p); if (u) return u.preview;
+	if (/^images\//.test(p)) { const e = S.draft.images.images?.[p]; const v = e?.variants?.[0]?.[1]; return '../' + (v || p); }
+	return /^https?:\/\//.test(p) ? p : '';
+}
+function thumb(p, cls = 'th') {
+	const s = srcFor(p);
+	return h('div', { class: cls }, s ? h('img', { src: s, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : h('span', { text: 'brak zdjęcia' }));
+}
+
+/* ================================================================ widok listy */
+function listView(c, sec) {
+	const arr = () => getPath(S.draft.site, sec.path);
+	const baseSet = new Set((getPath(S.base.site, sec.path) || []).map(x => JSON.stringify(x)));
+	const head = [h('h1', { text: sec.label }), h('p', { class: 'desc', text: sec.desc })];
+	const toolbar = h('div', { class: 'toolbar' },
+		h('button', { class: 'btn primary', onclick: () => editItem(sec, -1) }, svgEl('plus'), sec.addLabel),
+		sec.multiUpload ? h('label', { class: 'btn' }, svgEl('upload'), 'Wgraj kilka zdjęć naraz', h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: e => multiUpload(sec, e.target.files) })) : null,
+		sec.searchable ? h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj…', value: S.search, oninput: e => { S.search = e.target.value; draw(); } }) : h('span', { class: 'grow' }),
+		sec.sorters ? h('select', { 'aria-label': 'Sortowanie', onchange: e => { const s = sec.sorters.find(x => x[0] === e.target.value); if (s) { arr().sort(s[2]); saveDraft(); draw(); toast('Posortowano. Kolejność zmieni się na stronie po opublikowaniu.'); } e.target.value = ''; } }, h('option', { value: '', text: 'Sortuj…' }), sec.sorters.map(s => h('option', { value: s[0], text: s[1] }))) : null);
+	const listEl = h('div');
+	c.replaceChildren(...head, toolbar, listEl);
+	let dragFrom = -1;
+	function draw() {
+		const items = arr();
+		const q = S.search.trim().toLowerCase();
+		if (!items.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Jeszcze nic tu nie ma. Kliknij „', sec.addLabel, '”.')); return; }
+		if (sec.grid) {
+			listEl.replaceChildren(h('div', { class: 'grid-items' }, items.map((it, i) => h('div', { class: 'tile' + (baseSet.has(JSON.stringify(it)) ? '' : ' new-item') },
+				h('button', { class: 'th tile-btn', onclick: () => editItem(sec, i), 'aria-label': 'Edytuj' }, thumb(it.image, 'th')),
+				h('div', { class: 'bot' }, h('span', { text: sec.itemTitle(it) }), icoBtn('up', 'Przesuń wcześniej', () => move(i, -1), 'btn ghost icon small'), icoBtn('edit', 'Edytuj', () => editItem(sec, i), 'btn ghost icon small'), icoBtn('trash', 'Usuń', () => removeItem(sec, i), 'btn ghost icon small'))))));
+			return;
+		}
+		listEl.replaceChildren(h('div', { class: 'items' }, items.map((it, i) => {
+			if (q && !JSON.stringify(it).toLowerCase().includes(q)) return null;
+			const isNew = !baseSet.has(JSON.stringify(it));
+			const row = h('div', { class: 'item' + (it.visible === false ? ' hidden-item' : '') + (isNew ? ' changed-item' : ''), draggable: q ? 'false' : 'true' },
+				h('span', { class: 'grip', title: 'Przeciągnij, żeby zmienić kolejność', text: '⋮⋮' }),
+				sec.itemThumb ? thumb(sec.itemThumb(it)) : h('span'),
+				h('div', { class: 'tt' }, h('b', { text: sec.itemTitle(it) }), h('div', { class: 'meta' }, (sec.itemMeta(it) || []).map(m => h('span', { text: m })), isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
+				h('div', { class: 'acts' },
+					icoBtn('up', 'Przesuń wyżej', () => move(i, -1)), icoBtn('down', 'Przesuń niżej', () => move(i, 1)),
+					icoBtn('copy', 'Duplikuj', () => { const cp = clone(it); if (cp.title && typeof cp.title === 'string') cp.title += ' (kopia)'; items.splice(i + 1, 0, cp); saveDraft(); draw(); editItem(sec, i + 1); }),
+					h('button', { class: 'btn small', onclick: () => editItem(sec, i) }, svgEl('edit'), 'Edytuj'),
+					icoBtn('trash', 'Usuń', () => removeItem(sec, i))));
+			row.addEventListener('dragstart', e => { dragFrom = i; row.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
+			row.addEventListener('dragend', () => row.classList.remove('dragging'));
+			row.addEventListener('dragover', e => { e.preventDefault(); row.classList.add('drop-before'); });
+			row.addEventListener('dragleave', () => row.classList.remove('drop-before'));
+			row.addEventListener('drop', e => { e.preventDefault(); row.classList.remove('drop-before'); if (dragFrom < 0 || dragFrom === i) return; const [x] = items.splice(dragFrom, 1); items.splice(dragFrom < i ? i - 1 : i, 0, x); dragFrom = -1; saveDraft(); draw(); });
+			row.addEventListener('dblclick', () => editItem(sec, i));
+			return row;
+		})));
+	}
+	function move(i, d) { const items = arr(); const j = i + d; if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; saveDraft(); draw(); }
+	listView.redraw = draw;
+	draw();
+}
+async function removeItem(sec, i) {
+	const items = getPath(S.draft.site, sec.path), it = items[i];
+	if (!(await confirmBox(`Usunąć „${sec.itemTitle(it)}”?`, 'Zniknie ze strony po opublikowaniu. Do tego czasu możesz to cofnąć.', { ok: 'Usuń', danger: true }))) return;
+	items.splice(i, 1); saveDraft(); listView.redraw?.();
+	toast(`Usunięto „${sec.itemTitle(it)}”.`, '', { label: 'Cofnij', fn: () => { items.splice(i, 0, it); saveDraft(); listView.redraw?.(); } });
+}
+async function multiUpload(sec, files) {
+	const items = getPath(S.draft.site, sec.path);
+	let n = 0;
+	for (const f of files) {
+		try {
+			toast(`Przygotowywanie zdjęcia ${++n}/${files.length}…`);
+			const path = await addUpload(f);
+			items.push({ image: path, caption: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) });
+		} catch (e) { toast(`${f.name}: ${e.message}`, 'err'); }
+	}
+	saveDraft(); listView.redraw?.();
+	toast('Dodano zdjęcia. Popraw podpisy (kliknij zdjęcie), a potem opublikuj.', 'ok');
+}
+async function addUpload(file) {
+	const r = await processImage(file);
+	S.uploads.set(r.path, { files: r.files, preview: r.preview });
+	await idb.put(r.path, { files: r.files, preview: r.preview });
+	(S.draft.images.images ||= {})[r.path] = r.entry;
+	return r.path;
+}
+
+/* ================================================================ edycja elementu listy (szuflada) */
+function editItem(sec, index) {
+	const items = getPath(S.draft.site, sec.path);
+	const isNew = index < 0;
+	const obj = isNew ? sec.newItem() : clone(items[index]);
+	const errs = {};
+	const body = h('div', { class: 'body' });
+	const drawForm = () => body.replaceChildren(...renderFields(sec.fields, obj, { errs, onChange: () => {}, sec }));
+	drawForm();
+	const ov = h('div', { class: 'overlay' });
+	const dr = h('div', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': isNew ? sec.addLabel : 'Edycja' },
+		h('header', {}, h('h2', { text: isNew ? sec.addLabel : `Edycja: ${sec.itemTitle(obj)}` }), h('button', { class: 'btn ghost icon', 'aria-label': 'Zamknij', onclick: () => tryClose() }, '✕')),
+		body,
+		h('footer', {}, h('span', { class: 'left', text: 'Zmiany trafią na stronę po kliknięciu „Opublikuj”.' }), h('button', { class: 'btn', onclick: () => tryClose() }, 'Anuluj'), h('button', { class: 'btn primary', onclick: save }, isNew ? 'Dodaj' : 'Zapisz')));
+	document.body.append(ov, dr);
+	requestAnimationFrame(() => { ov.classList.add('on'); dr.classList.add('on'); setTimeout(() => dr.querySelector('input, textarea, select')?.focus(), 350); });
+	const start = JSON.stringify(obj);
+	const close = () => { ov.classList.remove('on'); dr.classList.remove('on'); setTimeout(() => { ov.remove(); dr.remove(); }, 450); document.removeEventListener('keydown', onKey); };
+	async function tryClose() { if (JSON.stringify(obj) !== start && !(await confirmBox('Zamknąć bez zapisywania?', 'Wprowadzone tu zmiany zostaną utracone.', { ok: 'Zamknij bez zapisu', danger: true }))) return; close(); }
+	function save() {
+		const list = validate(obj, sec.fields);
+		Object.keys(errs).forEach(k => delete errs[k]);
+		list.forEach(e => (errs[e.k] = e.msg));
+		if (list.length) { drawForm(); body.querySelector('.field.invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Popraw zaznaczone pola.', 'err'); return; }
+		if (isNew) items.unshift(obj); else items[index] = obj;
+		saveDraft(); close(); listView.redraw?.();
+		toast(isNew ? `Dodano „${sec.itemTitle(obj)}”. Kliknij „Opublikuj”, gdy skończysz.` : 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.', 'ok');
+	}
+	const onKey = e => { if (e.key === 'Escape' && !layer) tryClose(); if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } };
+	document.addEventListener('keydown', onKey);
+	ov.addEventListener('click', tryClose);
+}
+
+/* ================================================================ widok sekcji-obiektu (formularz) */
+function objectView(c, sec) {
+	const obj = getPath(S.draft.site, sec.path);
+	const errs = {};
+	const form = h('div', { class: 'form-card glass' });
+	const draw = () => {
+		Object.keys(errs).forEach(k => delete errs[k]);
+		validate(obj, sec.fields).forEach(e => (errs[e.k] = e.msg));
+		form.replaceChildren(...renderFields(sec.fields, obj, { errs, onChange: () => saveDraft(), sec, live: true }));
+	};
+	c.replaceChildren(h('h1', { text: sec.label }), h('p', { class: 'desc', text: sec.desc + ' Zmiany zapisują się na bieżąco jako szkic — na stronę trafią po kliknięciu „Opublikuj”.' }), form);
+	draw();
+}
+
+/* ================================================================ pola formularza */
+function renderFields(fields, obj, ctx) {
+	return fields.map(f => renderField(f, obj, ctx));
+}
+function wrapField(f, ctx, ...control) {
+	const e = ctx.errs?.[f.k];
+	const w = h('div', { class: 'field' + (e ? ' invalid' : ''), 'data-k': f.k },
+		h('div', { class: 'lbl' }, f.label, f.required ? h('span', { class: 'req', title: 'Wymagane', text: '*' }) : null),
+		...control, f.hint ? h('span', { class: 'hint', text: f.hint }) : null, e ? h('span', { class: 'err', text: e }) : null);
+	// po poprawieniu pola komunikat o błędzie znika od razu
+	const clear = () => { if (!w.classList.contains('invalid')) return; w.classList.remove('invalid'); w.querySelector(':scope > .err')?.remove(); if (ctx.errs) delete ctx.errs[f.k]; };
+	w.addEventListener('input', clear); w.addEventListener('change', clear);
+	return w;
+}
+function renderField(f, obj, ctx) {
+	const set = v => { obj[f.k] = v; ctx.onChange(); if (ctx.errs?.[f.k] && ctx.live) { /* odśwież komunikat przy następnym rysowaniu */ } };
+	const id = 'f' + Math.random().toString(36).slice(2, 8);
+	switch (f.t) {
+		case 'text': case 'url': case 'number': case 'date': {
+			const inp = h('input', { id, type: f.t === 'text' ? (f.type || 'text') : f.t, value: obj[f.k] ?? '', placeholder: f.placeholder || '', min: f.min, inputmode: f.t === 'number' ? 'numeric' : null,
+				oninput: e => {
+					let v = e.target.value; if (f.t === 'number') v = v === '' ? '' : Number(v);
+					set(v);
+					const km = f.k === 'url' && ctx.sec?.id === 'mods' && !obj.title && /kingmods\.net\/.+\/mods\/\d+\/([^/?#]+)/.exec(v);
+					if (km) {
+						obj.title = km[1].split('-').map(w => w.length > 3 ? w[0].toUpperCase() + w.slice(1) : w).join(' ');
+						const t = document.querySelector('[data-k="title"] input'); if (t) { t.value = obj.title; toast('Uzupełniono nazwę z linku — sprawdź, czy jest poprawna.'); }
+					}
+				} });
+			const extra = f.t === 'date' ? h('button', { class: 'btn small', type: 'button', onclick: () => { const d = new Date().toISOString().slice(0, 10); inp.value = d; set(d); } }, 'Dziś') : null;
+			return wrapField(f, ctx, extra ? h('div', { class: 'row-inline' }, inp, extra) : inp);
+		}
+		case 'area':
+			return wrapField(f, ctx, h('textarea', { id, value: obj[f.k] ?? '', oninput: e => set(e.target.value) }));
+		case 'i18n': case 'i18nArea': case 'i18nTitle': {
+			const v = (obj[f.k] && typeof obj[f.k] === 'object') ? obj[f.k] : (obj[f.k] = { pl: obj[f.k] || '', en: '' });
+			const mk = lang => {
+				const props = { value: v[lang] || '', placeholder: lang === 'pl' ? (f.placeholder || '') : (lang === 'en' ? 'English version (optional)' : ''), oninput: e => { v[lang] = e.target.value; ctx.onChange(); } };
+				const ctl = f.t === 'i18n' ? h('input', { type: 'text', ...props }) : h('textarea', { ...props, class: f.t === 'i18nTitle' ? 'short' : '' });
+				const copy = lang === 'en' ? h('button', { type: 'button', title: 'Wstaw tekst z wersji polskiej (do przetłumaczenia)', onclick: () => { v.en = v.pl; ctl.value = v.pl; ctx.onChange(); } }, '⇣ skopiuj z PL') : null;
+				return h('div', { class: 'lang-box' }, h('small', {}, lang === 'pl' ? '🇵🇱 Polski' : '🇬🇧 English', copy), ctl);
+			};
+			const tip = f.t === 'i18nTitle' ? h('span', { class: 'hint' }, 'Wskazówka: ', h('code', { text: '*tekst*' }), ' = kolorowy gradient, Enter = nowa linia.') : null;
+			return wrapField(f, ctx, h('div', { class: 'two' }, mk('pl'), mk('en')), tip);
+		}
+		case 'select':
+			return wrapField(f, ctx, h('select', { id, onchange: e => set(e.target.value) }, f.options.map(([v, l]) => h('option', { value: v, text: l, selected: (obj[f.k] ?? '') === v }))));
+		case 'check':
+			return h('div', { class: 'field' }, h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: obj[f.k] !== false, onchange: e => set(e.target.checked) }), f.label), f.hint ? h('span', { class: 'hint', text: f.hint }) : null);
+		case 'icon': {
+			const grid = h('div', { class: 'icon-grid', role: 'radiogroup' }, ICON_CHOICES.map(([k, l]) => h('button', { type: 'button', class: obj[f.k] === k ? 'on' : '', title: l, 'aria-label': l, svg: ICONS[k], onclick: e => { set(k); grid.querySelectorAll('button').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } })));
+			return wrapField(f, ctx, grid);
+		}
+		case 'color': {
+			const sw = h('div', { class: 'swatches' }, COLOR_CHOICES.map(([k, l]) => h('button', { type: 'button', class: `sw-${k}` + (obj[f.k] === k ? ' on' : ''), title: l, 'aria-label': l, onclick: e => { set(k); sw.querySelectorAll('button').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } })));
+			return wrapField(f, ctx, sw);
+		}
+		case 'modCategory': {
+			const cur = MOD_CATEGORIES.findIndex(c => c.pl === obj.category?.pl);
+			const custom = h('div', { hidden: cur >= 0 },
+				h('div', { class: 'two' },
+					h('div', { class: 'lang-box' }, h('small', { text: '🇵🇱 Własna kategoria' }), h('input', { type: 'text', value: obj.category?.pl || '', oninput: e => { obj.category = { ...(obj.category || {}), pl: e.target.value }; } })),
+					h('div', { class: 'lang-box' }, h('small', { text: '🇬🇧 English' }), h('input', { type: 'text', value: obj.category?.en || '', oninput: e => { obj.category = { ...(obj.category || {}), en: e.target.value }; } }))),
+				h('div', { class: 'lang-box' }, h('small', { text: 'Pod którym filtrem pokazać' }), h('select', { onchange: e => (obj.filter = e.target.value) }, FILTERS.map(([v, l]) => h('option', { value: v, text: l, selected: obj.filter === v })))));
+			const sel = h('select', { onchange: e => {
+				if (e.target.value === 'x') { custom.hidden = false; return; }
+				const c = MOD_CATEGORIES[+e.target.value]; obj.category = { pl: c.pl, en: c.en }; obj.filter = c.filter; custom.hidden = true;
+			} }, MOD_CATEGORIES.map((c, i) => h('option', { value: i, text: c.pl, selected: i === cur })), h('option', { value: 'x', text: 'Inna (wpiszę sam)…', selected: cur < 0 }));
+			return wrapField(f, ctx, sel, custom);
+		}
+		case 'image': return imageField(f, obj, ctx, set);
+		case 'i18nList': {
+			const arr = obj[f.k] ||= [];
+			const box = h('div', { class: 'mini-list' });
+			const draw = () => box.replaceChildren(...arr.map((v, i) => h('div', { class: 'mini-row' },
+				h('input', { type: 'text', value: v.pl || '', placeholder: '🇵🇱 polski', 'aria-label': 'Polski', oninput: e => { v.pl = e.target.value; ctx.onChange(); } }),
+				h('input', { type: 'text', value: v.en || '', placeholder: '🇬🇧 English', 'aria-label': 'English', oninput: e => { v.en = e.target.value; ctx.onChange(); } }),
+				h('div', { class: 'acts' }, icoBtn('up', 'Wyżej', () => { if (i) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; ctx.onChange(); draw(); } }), icoBtn('trash', 'Usuń', () => { arr.splice(i, 1); ctx.onChange(); draw(); })))),
+				h('button', { type: 'button', class: 'btn small', onclick: () => { arr.push({ pl: '', en: '' }); ctx.onChange(); draw(); box.querySelectorAll('input')[arr.length * 2 - 2]?.focus(); } }, svgEl('plus'), f.addLabel || 'Dodaj'));
+			draw();
+			return wrapField(f, ctx, box);
+		}
+		case 'list': {
+			const arr = obj[f.k] ||= [];
+			const box = h('div');
+			const draw = (openIdx = -1) => box.replaceChildren(...arr.map((it, i) => {
+				const d = h('details', { class: 'sub', open: i === openIdx },
+					h('summary', {}, h('span', { class: 't', text: (f.itemTitle && f.itemTitle(it)) || `Pozycja ${i + 1}` }),
+						icoBtn('up', 'Wyżej', e => { e.preventDefault(); if (i) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; ctx.onChange(); draw(); } }),
+						icoBtn('down', 'Niżej', e => { e.preventDefault(); if (i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; ctx.onChange(); draw(); } }),
+						icoBtn('trash', 'Usuń', async e => { e.preventDefault(); if (await confirmBox('Usunąć tę pozycję?', (f.itemTitle && f.itemTitle(it)) || '', { ok: 'Usuń', danger: true })) { arr.splice(i, 1); ctx.onChange(); draw(); } })),
+					h('div', { class: 'inner' }, renderFields(f.fields, it, { ...ctx, errs: {}, onChange: () => { ctx.onChange(); d.querySelector('.t').textContent = (f.itemTitle && f.itemTitle(it)) || `Pozycja ${i + 1}`; } })));
+				return d;
+			}), h('button', { type: 'button', class: 'btn small', onclick: () => { arr.push(f.newItem()); ctx.onChange(); draw(arr.length - 1); } }, svgEl('plus'), f.addLabel || 'Dodaj'));
+			draw();
+			return h('div', { class: 'field' }, h('div', { class: 'lbl', text: f.label }), box, f.hint ? h('span', { class: 'hint', text: f.hint }) : null);
+		}
+		case 'group': {
+			const sub = obj[f.k] ||= {};
+			return h('fieldset', { class: 'group' }, h('legend', { text: f.label }), renderFields(f.fields, sub, { ...ctx, errs: {} }));
+		}
+		case 'statsInfo': {
+			const st = modStats(S.draft.site);
+			return h('div', { class: 'field' }, h('div', { class: 'lbl', text: f.label }), h('div', { class: 'stats-info' }, h('div', {}, h('b', { text: st.count }), 'widocznych modów'), h('div', {}, h('b', { text: fmtNum(st.downloads) }), 'pobrań na KingMods (suma)')));
+		}
+	}
+	return h('div');
+}
+function imageField(f, obj, ctx, set) {
+	const prev = h('div', { class: 'thumb' });
+	const url = h('input', { type: 'url', placeholder: '…albo wklej link do obrazka (https://…)', value: /^https?:/.test(obj[f.k] || '') ? obj[f.k] : '' });
+	const info = h('span', { class: 'hint' });
+	const show = () => {
+		const s = srcFor(obj[f.k]);
+		prev.replaceChildren(s ? h('img', { src: s, alt: '', referrerpolicy: 'no-referrer', onerror: () => { prev.replaceChildren(h('span', { text: '⚠ nie udało się wczytać obrazka z tego linku' })); } }) : h('span', { text: 'Brak zdjęcia' }));
+		info.textContent = S.uploads.has(obj[f.k]) ? '✓ Nowe zdjęcie — zostanie wysłane przy publikacji.' : (/^images\//.test(obj[f.k] || '') ? '✓ Zdjęcie z serwera strony.' : '');
+	};
+	const file = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: e => e.target.files[0] && take(e.target.files[0]) });
+	const drop = h('div', { class: 'drop' }, prev, h('div', { class: 'ctl' },
+		h('div', { class: 'row-inline' }, h('button', { type: 'button', class: 'btn', onclick: () => file.click() }, svgEl('upload'), 'Wgraj z komputera'), obj[f.k] ? h('button', { type: 'button', class: 'btn ghost small', onclick: () => { set(''); url.value = ''; show(); } }, 'Usuń zdjęcie') : null),
+		url, info, file));
+	url.addEventListener('change', () => { set(url.value.trim()); show(); });
+	url.addEventListener('input', () => { if (/^https?:\/\/\S+\.\S+/.test(url.value.trim())) { set(url.value.trim()); show(); } });
+	async function take(fl) {
+		drop.classList.add('busy'); info.textContent = 'Przygotowywanie zdjęcia (zmniejszanie i optymalizacja)…';
+		try { const p = await addUpload(fl); set(p); url.value = ''; show(); drop.dispatchEvent(new Event('change', { bubbles: true })); toast('Zdjęcie gotowe.', 'ok'); }
+		catch (e) { info.textContent = '⚠ ' + e.message; toast(e.message, 'err'); }
+		finally { drop.classList.remove('busy'); }
+	}
+	drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+	drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+	drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const fl = e.dataTransfer.files[0]; if (fl) take(fl); });
+	drop.addEventListener('paste', e => { const fl = [...(e.clipboardData?.files || [])][0]; if (fl) { e.preventDefault(); take(fl); } });
+	show();
+	return wrapField(f, ctx, drop);
+}
+
+/* ================================================================ podgląd */
+const PREVIEW_PAGES = [['index.html', 'Strona główna'], ['oferta.html', 'Oferta'], ['modding-fs25.html', 'Modding FS25'], ['detailing.html', 'Detailing']];
+function previewHtml(page, lang) {
+	const files = renderSite(S.draft.site, S.draft.images);
+	const map = { 'index.html': 'index.html', 'oferta.html': 'services.html', 'modding-fs25.html': 'fs25-modding.html', 'detailing.html': 'detailing.html' };
+	const f = lang === 'pl' ? page : 'en/' + map[page];
+	let html = files[f];
+	for (const u of S.uploads.values()) for (const file of u.files) {
+		const mime = file.path.endsWith('.webp') ? 'image/webp' : file.path.endsWith('.png') ? 'image/png' : 'image/jpeg';
+		const data = `data:${mime};base64,${file.base64}`;
+		html = html.split('../' + file.path).join(data).split(file.path).join(data);
+	}
+	return html.replace('<head>', `<head><base href="/${lang === 'en' ? 'en/' : ''}">`).replace(/action="https:\/\/formspree[^"]*"/, 'action="#"');
+}
+function preview(page) {
+	const sec = SECTIONS.find(s => s.id === S.section);
+	let cur = page || sec?.page || 'index.html', lang = 'pl', mobile = false;
+	const frame = h('iframe', { title: 'Podgląd strony' });
+	const wrap = h('div', { class: 'frame-wrap' }, frame);
+	const seg = (opts, get, setv) => { const box = h('div', { class: 'seg' }); const draw = () => box.replaceChildren(...opts.map(([v, l]) => h('button', { class: get() === v ? 'on' : '', onclick: () => { setv(v); draw(); load(); } }, l))); draw(); return box; };
+	function load() { wrap.classList.toggle('mobile', mobile); frame.srcdoc = previewHtml(cur, lang); }
+	let pm;
+	pm = openModal([h('div', { class: 'preview-bar' },
+		h('b', { text: 'Podgląd (jeszcze nie opublikowany)' }), h('span', { class: 'grow' }),
+		seg(PREVIEW_PAGES, () => cur, v => (cur = v)),
+		seg([['pl', 'PL'], ['en', 'EN']], () => lang, v => (lang = v)),
+		seg([[false, '🖥 Komputer'], [true, '📱 Telefon']], () => mobile, v => (mobile = v)),
+		h('button', { class: 'btn small', onclick: () => pm.close() }, 'Zamknij')), wrap], { wide: true });
+	load();
+}
+
+/* ================================================================ walidacja całości */
+function validateAll() {
+	const out = [];
+	const walk = (fields, obj, where, open) => {
+		for (const e of validate(obj, fields)) out.push({ where, msg: `${fields.find(f => f.k === e.k)?.label}: ${e.msg}`, open });
+		for (const f of fields) {
+			if (f.t === 'list') (obj[f.k] || []).forEach((it, i) => walk(f.fields, it, `${where} → ${f.label} → ${(f.itemTitle && f.itemTitle(it)) || i + 1}`, open));
+			if (f.t === 'group') walk(f.fields, obj[f.k] || {}, `${where} → ${f.label}`, open);
+		}
+	};
+	for (const s of SECTIONS) {
+		const v = getPath(S.draft.site, s.path);
+		if (s.kind === 'list') (v || []).forEach((it, i) => walk(s.fields, it, `${s.label} → ${s.itemTitle(it)}`, () => { go(s.id); editItem(s, i); }));
+		else walk(s.fields, v || {}, s.label, () => go(s.id));
+	}
+	return out;
+}
+
+/* ================================================================ publikacja */
+async function publish() {
+	const ch = changedSections();
+	if (!ch.length) return;
+	const problems = validateAll();
+	if (problems.length) {
+		const m = openModal([h('h2', { text: 'Najpierw popraw kilka rzeczy' }), h('p', { text: 'Te pola są puste albo mają błąd. Kliknij, żeby przejść do miejsca:' }),
+			h('ul', {}, problems.slice(0, 12).map(p => h('li', {}, h('a', { href: '#', onclick: e => { e.preventDefault(); m.close(); p.open(); } }, p.where), ' — ', p.msg))),
+			h('div', { class: 'acts' }, h('button', { class: 'btn primary', onclick: () => m.close() }, 'OK'))]);
+		return;
+	}
+	const msg = h('input', { type: 'text', placeholder: 'np. Dodany nowy mod Ursus 1614', maxlength: 120 });
+	const prog = h('div', { class: 'progress' });
+	const acts = h('div', { class: 'acts' });
+	const m = openModal([h('h2', { text: 'Opublikować zmiany na stronie?' }),
+		h('p', { text: 'Zmienione sekcje:' }), h('ul', {}, ch.map(c => h('li', { text: c.label }))),
+		h('div', { class: 'field' }, h('label', { text: 'Krótki opis zmian (opcjonalnie, pomaga w historii)' }), msg),
+		prog, acts]);
+	const go2 = h('button', { class: 'btn ok', onclick: () => run() }, svgEl('rocket'), 'Opublikuj teraz');
+	acts.replaceChildren(h('button', { class: 'btn', onclick: () => m.close() }, 'Anuluj'), h('button', { class: 'btn', onclick: () => { m.close(); preview(); } }, svgEl('eye'), 'Najpierw podgląd'), go2);
+	const step = (t, state = 'act') => { const d = h('div', { class: state, text: t }); prog.append(d); return d; };
+	async function run(force = false) {
+		acts.replaceChildren(); prog.replaceChildren();
+		let s1 = step('Budowanie stron…');
+		try {
+			const version = `${new Date().toISOString()} ${S.user.login}`;
+			const site = clone(S.draft.site); site._version = version;
+			// zdjęcia: tylko te wgrane, które są faktycznie używane
+			const used = JSON.stringify(site);
+			const images = clone(S.draft.images);
+			for (const p of Object.keys(images.images || {})) if (/^images\/uploads\//.test(p) && !used.includes(p)) delete images.images[p];
+			const pages = renderSite(site, images);
+			const files = [
+				{ path: 'content/site.json', text: JSON.stringify(site, null, 1) + '\n' },
+				{ path: 'content/images.json', text: JSON.stringify(images, null, 1) + '\n' },
+				...Object.entries(pages).map(([p, t]) => ({ path: p, text: p.endsWith('.html') ? t.replace(/\r?\n/g, '\r\n') : t })),
+			];
+			for (const [p, u] of S.uploads) if (used.includes(p)) files.push(...u.files);
+			s1.className = 'done';
+			s1 = step('Wysyłanie na GitHub…');
+			const desc = msg.value.trim() || ch.map(c => c.label).join(', ');
+			const sha = await S.gh.commitFiles(files, `Panel: ${desc} (${S.user.login})`, { expectHead: force ? null : S.base.head, onProgress: t => (s1.textContent = t) });
+			s1.className = 'done'; s1.textContent = 'Zmiany zapisane.';
+			S.base = { site: clone(site), images: clone(images), head: sha };
+			S.draft = { site: clone(site), images: clone(images) };
+			localStorage.removeItem(LS.draft); await idb.clear(); S.uploads = new Map();
+			go(S.section);
+			const s3 = step('Strona się aktualizuje (zwykle 1–2 minuty)…');
+			acts.replaceChildren(h('button', { class: 'btn', onclick: () => m.close() }, 'Zamknij — sprawdzę później'));
+			const ok = await waitLive(version);
+			s3.className = 'done';
+			s3.textContent = ok ? 'Gotowe! Zmiany są już widoczne na stronie.' : 'Zmiany zapisane. Strona odświeży się za chwilę (GitHub ma dziś opóźnienie).';
+			acts.replaceChildren(h('a', { class: 'btn', href: '../', target: '_blank', rel: 'noopener' }, svgEl('globe'), 'Zobacz stronę'), h('button', { class: 'btn primary', onclick: () => m.close() }, 'Zamknij'));
+			toast(ok ? 'Opublikowano! ✓' : 'Opublikowano — strona odświeży się za chwilę.', 'ok');
+		} catch (e) {
+			s1.className = ''; s1.textContent = '⚠ ' + e.message;
+			if (e.kind === 'stale') {
+				acts.replaceChildren(h('button', { class: 'btn', onclick: () => m.close() }, 'Anuluj'), h('button', { class: 'btn primary', onclick: async () => { const merged = await mergeRemote(); if (merged) run(); else m.close(); } }, 'Połącz z ich zmianami i opublikuj'));
+			} else {
+				acts.replaceChildren(h('button', { class: 'btn', onclick: () => m.close() }, 'Zamknij'), h('button', { class: 'btn primary', onclick: () => run() }, 'Spróbuj ponownie'));
+			}
+		}
+	}
+}
+async function waitLive(version) {
+	const t0 = Date.now();
+	while (Date.now() - t0 < 4 * 60 * 1000) {
+		await new Promise(r => setTimeout(r, 6000));
+		try { const r = await fetch('../content/site.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok && (await r.json())._version === version) return true; } catch (_) { /* */ }
+	}
+	return false;
+}
+/* ktoś inny opublikował w międzyczasie: łączymy na poziomie sekcji */
+async function mergeRemote() {
+	const [site, images, head] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json'), S.gh.headSha()]);
+	const remote = { site: JSON.parse(site.text), images: JSON.parse(images.text) };
+	const merged = clone(remote.site);
+	const conflicts = [];
+	for (const s of SECTIONS) {
+		const mine = sectionSig(s, S.draft.site) !== sectionSig(s, S.base.site);
+		const theirs = sectionSig(s, remote.site) !== sectionSig(s, S.base.site);
+		if (mine && theirs && sectionSig(s, remote.site) !== sectionSig(s, S.draft.site)) conflicts.push(s);
+		if (mine) copySection(s, S.draft.site, merged);
+	}
+	if (conflicts.length && !(await confirmBox('Te same sekcje zmienił ktoś inny', `Sekcje: ${conflicts.map(c => c.label).join(', ')}. Jeśli kontynuujesz, w tych sekcjach zostanie Twoja wersja (zmiany drugiej osoby w nich znikną). Pozostałe zmiany obu osób zostaną zachowane.`, { ok: 'Zachowaj moją wersję', cancel: 'Anuluj' }))) {
+		return false;
+	}
+	const imgs = clone(remote.images); imgs.images = { ...(remote.images.images || {}), ...(S.draft.images.images || {}) };
+	S.base = { site: remote.site, images: remote.images, head: head };
+	S.draft = { site: merged, images: imgs };
+	saveDraft();
+	return true;
+}
+function copySection(s, from, to) {
+	if (s.id === 'modsettings') { const src = getPath(from, 'modding'); const dst = getPath(to, 'modding'); for (const k of Object.keys(src)) if (!['mods', 'projects', 'gallery'].includes(k)) dst[k] = clone(src[k]); return; }
+	setPath(to, s.path, clone(getPath(from, s.path)));
+}
+
+/* ================================================================ historia */
+async function historyView(c) {
+	c.replaceChildren(h('h1', { text: 'Historia zmian' }), h('p', { class: 'desc', text: 'Każda publikacja jest zapisywana. Możesz wczytać dowolną wcześniejszą wersję i — jeśli chcesz ją przywrócić — opublikować ją ponownie.' }), h('div', { class: 'progress' }, h('div', { class: 'act', text: 'Wczytywanie…' })));
+	try {
+		const list = await S.gh.history('content/site.json', 40);
+		c.lastChild.replaceWith(h('div', { class: 'hist' }, list.map((cm, i) => h('div', { class: 'h' },
+			h('img', { src: cm.author?.avatar_url || '../images/brand/icon-32.png', alt: '' }),
+			h('div', {}, h('b', { text: cm.commit.message.split('\n')[0] }), h('small', { text: `${new Date(cm.commit.author.date).toLocaleString('pl-PL')} · ${cm.author?.login || cm.commit.author.name}${i === 0 ? ' · obecna wersja' : ''}` })),
+			h('div', { class: 'row-inline' },
+				h('a', { class: 'btn small ghost', href: cm.html_url, target: '_blank', rel: 'noopener', title: 'Szczegóły na GitHubie' }, 'Szczegóły'),
+				i === 0 ? null : h('button', { class: 'btn small', onclick: () => restore(cm) }, svgEl('undo'), 'Wczytaj tę wersję'))))));
+	} catch (e) { c.lastChild.replaceWith(h('div', { class: 'banner warn' }, h('span', { text: e.message }))); }
+}
+async function restore(cm) {
+	if (!(await confirmBox('Wczytać tę wersję?', `Wersja z ${new Date(cm.commit.author.date).toLocaleString('pl-PL')} zastąpi Twój obecny szkic. Na stronę trafi dopiero po kliknięciu „Opublikuj”.`, { ok: 'Wczytaj' }))) return;
+	try {
+		const site = await S.gh.readText('content/site.json', cm.sha);
+		let images = S.draft.images;
+		try { images = JSON.parse((await S.gh.readText('content/images.json', cm.sha)).text); } catch (_) { /* starsza wersja bez rejestru */ }
+		S.draft = { site: JSON.parse(site.text), images: { images: { ...(S.base.images.images || {}), ...(images.images || {}) } } };
+		saveDraft(); go('mods');
+		toast('Wczytano wcześniejszą wersję. Sprawdź ją w podglądzie i kliknij „Opublikuj”, żeby ją przywrócić.', 'ok');
+	} catch (e) { toast(e.message, 'err'); }
+}
+
+/* ================================================================ pomoc */
+function helpView(c) {
+	const P = (...k) => h('p', {}, ...k), B = t => h('b', { text: t }), C = t => h('code', { text: t });
+	c.replaceChildren(h('div', { class: 'help' },
+		h('h1', { text: 'Pomoc' }),
+		h('p', { class: 'desc', text: 'Krótka instrukcja dla całego zespołu Dodos Company.' }),
+		h('h2', { text: 'Jak to działa w 3 krokach' }),
+		h('ol', {}, h('li', {}, B('Wybierz sekcję'), ' z menu po lewej (np. „Mody”).'), h('li', {}, B('Dodaj, edytuj albo usuń'), ' — zmiany zapisują się automatycznie jako szkic na tym komputerze.'), h('li', {}, B('Kliknij „Opublikuj”'), ' (niebieski przycisk na górze). Po 1–2 minutach zmiany są na dodoscompany.com.')),
+		h('div', { class: 'tipbox' }, '💡 Zanim opublikujesz, kliknij ', B('Podgląd'), ' — zobaczysz stronę dokładnie tak, jak będzie wyglądać (też na telefonie i po angielsku).'),
+		h('h2', { text: 'Dodawanie nowego moda' }),
+		h('ol', {}, h('li', {}, 'Sekcja ', B('Mody'), ' → ', B('Dodaj mod'), '.'), h('li', {}, 'Wklej ', B('link do moda'), ' z KingMods — nazwa uzupełni się sama (sprawdź ją).'), h('li', {}, B('Miniaturka'), ': na KingMods kliknij prawym przyciskiem na obrazek moda → „Kopiuj adres obrazu” i wklej w pole linku. Możesz też wgrać zdjęcie z komputera.'), h('li', {}, 'Wybierz kategorię, wpisz liczbę pobrań i krótki opis po polsku. Angielski opis jest mile widziany, ale nieobowiązkowy.'), h('li', {}, B('Dodaj'), ', potem ', B('Opublikuj'), '.')),
+		P('Kolejność modów na stronie = kolejność na liście. Przeciągnij za ', C('⋮⋮'), ' albo użyj strzałek. Możesz też posortować od najnowszych.'),
+		P('Suma pobrań i liczba modów liczą się same. Gdy aktualizujesz liczby pobrań, ustaw też datę „Stan na…” w sekcji ', B('Statystyki i teksty'), ' (przycisk „Dziś”).'),
+		h('h2', { text: 'Zdjęcia' }),
+		P('Przeciągnij zdjęcie na pole albo kliknij ', B('Wgraj z komputera'), '. Panel sam je zmniejszy i przygotuje lekkie wersje dla telefonów — nie musisz niczego obrabiać. W galerii możesz wgrać kilka zdjęć naraz.'),
+		h('h2', { text: 'Formatowanie tekstu' }),
+		h('ul', {}, h('li', {}, C('**tekst**'), ' → ', B('pogrubienie')), h('li', {}, C('*tekst*'), ' w tytułach → kolorowy gradient'), h('li', {}, B('Enter'), ' w tytule → nowa linia'), h('li', {}, 'W opisach modów i projektów: ', C('{mody}'), ' i ', C('{pobrania}'), ' wstawią aktualne liczby.')),
+		h('h2', { text: 'Pomyłka? Nic się nie stało' }),
+		h('ul', {}, h('li', {}, 'Przed publikacją: ', B('Odrzuć zmiany'), ' (na górze) przywraca wersję ze strony.'), h('li', {}, 'Po usunięciu czegoś pojawia się przycisk ', B('Cofnij'), '.'), h('li', {}, 'Po publikacji: ', B('Historia zmian'), ' → „Wczytaj tę wersję” → „Opublikuj”.')),
+		h('h2', { text: 'Dwie osoby edytują jednocześnie' }),
+		P('Nic się nie zepsuje. Jeśli ktoś opublikuje przed Tobą, panel zaproponuje połączenie zmian. Konflikt może wystąpić tylko, gdy obie osoby zmieniły tę samą sekcję — wtedy panel zapyta, czyją wersję zostawić.'),
+		h('h2', { text: 'Dla właściciela: jak dodać osobę do zespołu' }),
+		h('ol', {}, h('li', {}, 'Osoba zakłada darmowe konto na ', h('a', { href: 'https://github.com/signup', target: '_blank', rel: 'noopener' }, 'github.com'), ' i podaje Ci swoją nazwę użytkownika.'), h('li', {}, 'Wejdź na ', h('a', { href: `https://github.com/${REPO.owner}/${REPO.repo}/settings/access`, target: '_blank', rel: 'noopener' }, `GitHub → ${REPO.owner}/${REPO.repo} → Settings → Collaborators`), ' → ', B('Add people'), ' → wpisz jej nazwę.'), h('li', {}, 'Osoba akceptuje zaproszenie (przyjdzie mailem), tworzy klucz dostępu według instrukcji na ekranie logowania i może działać.'), h('li', {}, 'Żeby odebrać dostęp — usuń ją z listy Collaborators.')),
+		h('h2', { text: 'Bezpieczeństwo' }),
+		h('ul', {}, h('li', {}, 'Klucz dostępu jest jak hasło — nie wysyłaj go nikomu. Zostaje tylko w Twojej przeglądarce.'), h('li', {}, 'Na cudzym komputerze odznacz „Zapamiętaj mnie” i wyloguj się po pracy.'), h('li', {}, 'Klucz wygasa po czasie, który wybrałeś. Wtedy po prostu utwórz nowy (instrukcja na ekranie logowania).'), h('li', {}, 'Zgubiony klucz unieważnisz na ', h('a', { href: 'https://github.com/settings/tokens', target: '_blank', rel: 'noopener' }, 'github.com/settings/tokens'), '.'))));
+}
+
+/* ================================================================ start */
+window.addEventListener('beforeunload', e => { if (S.base && changedSections().length) { e.preventDefault(); e.returnValue = ''; } });
+(async () => {
+	const t = localStorage.getItem(LS.token) || sessionStorage.getItem(LS.token);
+	if (!t) return loginView();
+	try { await start(t, !!localStorage.getItem(LS.token)); }
+	catch (e) { localStorage.removeItem(LS.token); sessionStorage.removeItem(LS.token); loginView(e.message); }
+})();

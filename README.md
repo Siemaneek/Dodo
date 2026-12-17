@@ -1,8 +1,25 @@
-# Dodos Company
+# Dodos Company — strona dodoscompany.com
 
-Strona https://dodoscompany.com (GitHub Pages).
+Strona jest hostowana na GitHub Pages z tego repozytorium.
 
-- PL: `/`, `/oferta.html`, `/modding-fs25.html`, `/detailing.html`
-- EN: `/en/`, `/en/services.html`, `/en/fs25-modding.html`, `/en/detailing.html`
-- Krótki link do modów: `/fs25/` (EN), `/fs25/pl/` (PL)
-- Stare adresy (`Farming1.html`, `generic.html`, `index_en.html`…) przekierowują na nowe.
+## Edycja treści — panel dla zespołu
+
+**https://dodoscompany.com/admin/**
+
+W panelu można dodawać, edytować, usuwać i układać: mody FS25, najnowsze projekty, galerię, statystyki,
+teksty strony głównej, oferty i detailingu oraz dane kontaktowe. Przycisk **Opublikuj** zapisuje zmiany
+i po 1–2 minutach są one na stronie. Pełna instrukcja jest w zakładce **Pomoc** w panelu.
+
+Dostęp: konto GitHub dodane jako współpracownik repozytorium (Settings → Collaborators) + klucz dostępu
+(instrukcja na ekranie logowania panelu).
+
+## Jak to działa (dla programistów)
+
+- `content/site.json` — cała treść strony (PL/EN). Edytowana przez panel.
+- `content/images.json` — rejestr zdjęć (rozmiary i wersje WebP), uzupełniany automatycznie przy wgrywaniu.
+- `admin/engine/render.js` — generator: z treści tworzy wszystkie strony HTML. Ten sam kod działa w panelu i w Node.
+- `node admin/engine/build.mjs` — ręczne przebudowanie stron po edycji `content/*.json` w edytorze.
+- `assets/` — wygląd (CSS), animacje i efekt Liquid Glass.
+- Wygenerowane pliki (`*.html`, `en/*.html`, `sitemap.xml`) nie powinny być edytowane ręcznie — zostaną nadpisane przy następnej publikacji.
+
+Adresy: PL `/`, `/oferta.html`, `/modding-fs25.html`, `/detailing.html`; EN `/en/…`; krótki link do modów `/fs25/` (EN) i `/fs25/pl/` (PL).

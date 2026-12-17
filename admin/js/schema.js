@@ -1,0 +1,210 @@
+/* Opis sekcji panelu: co da się edytować, jak nazywają się pola i jakie mają podpowiedzi.
+   Typy pól: text, area, i18n (PL+EN), i18nArea, i18nTitle, number, date, url, image, select, check, i18nList, list, modCategory, icon, color */
+
+export const ICON_CHOICES = [
+	['bolt', 'Błyskawica (automatyzacja)'], ['play', 'Odtwarzacz (video)'], ['globe', 'Glob (strony WWW)'], ['cart', 'Koszyk (sklep)'],
+	['code', 'Kod (programowanie)'], ['tractor', 'Ciągnik'], ['cube', 'Kostka (3D)'], ['pen', 'Pióro (grafika)'], ['camera', 'Aparat (foto)'],
+	['car', 'Samochód'], ['spark', 'Iskra (ogólne)'], ['users', 'Ludzie (zespół)'], ['map', 'Mapa'], ['mail', 'Koperta'],
+];
+export const COLOR_CHOICES = [['blue', 'Niebieski'], ['violet', 'Fioletowy'], ['pink', 'Różowy'], ['orange', 'Pomarańczowy'], ['green', 'Zielony'], ['teal', 'Turkusowy']];
+export const BADGES = [['', 'Brak'], ['new', '🟢 Nowość'], ['upd', '🔵 Aktualizacja']];
+export const STATUSES = [['new', '🟢 Nowe / wydane'], ['upd', '🔵 Aktualizacja'], ['soon', '🟠 W trakcie prac / wkrótce']];
+export const MOD_CATEGORIES = [
+	{ pl: 'Małe ciągniki', en: 'Small tractors', filter: 'tractor' },
+	{ pl: 'Średnie ciągniki', en: 'Medium tractors', filter: 'tractor' },
+	{ pl: 'Duże ciągniki', en: 'Large tractors', filter: 'tractor' },
+	{ pl: 'Małe i średnie ciągniki', en: 'Small & medium tractors', filter: 'tractor' },
+	{ pl: 'Kombajny', en: 'Combines', filter: 'tractor' },
+	{ pl: 'Maszyny i narzędzia', en: 'Implements', filter: 'tractor' },
+	{ pl: 'Przyczepy', en: 'Trailers', filter: 'tractor' },
+	{ pl: 'Obciążniki', en: 'Weights', filter: 'tractor' },
+	{ pl: 'Skrypty', en: 'Scripts', filter: 'script' },
+	{ pl: 'Narzędzia i3D', en: 'i3D tools', filter: 'script' },
+	{ pl: 'Mapy', en: 'Maps', filter: 'map' },
+	{ pl: 'Budynki', en: 'Buildings', filter: 'map' },
+	{ pl: 'Dekoracje', en: 'Decorations', filter: 'map' },
+];
+export const FILTERS = [['tractor', 'Ciągniki i maszyny'], ['script', 'Skrypty i narzędzia'], ['map', 'Budynki, mapy i dekoracje']];
+
+const today = () => new Date().toISOString().slice(0, 10);
+const T = (pl = '', en = '') => ({ pl, en });
+
+/* ---------------------------------------------------------------- sekcje */
+export const SECTIONS = [
+	{
+		id: 'mods', icon: 'tractor', group: 'Modding FS25', label: 'Mody', path: 'modding.mods', kind: 'list',
+		desc: 'Lista modów na stronie „Modding FS25”. Kolejność tutaj = kolejność na stronie (najnowsze na górze).',
+		page: 'modding-fs25.html', addLabel: 'Dodaj mod', searchable: true,
+		itemTitle: m => m.title || '(bez nazwy)', itemThumb: m => m.image,
+		itemMeta: m => [m.category?.pl, fmtDate(m.date), `⬇ ${fmtNum(m.downloads)}`, m.badge === 'new' ? '🟢 Nowość' : m.badge === 'upd' ? '🔵 Aktualizacja' : '', m.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
+		newItem: () => ({ title: '', category: T('Średnie ciągniki', 'Medium tractors'), filter: 'tractor', date: today(), downloads: 0, url: '', image: '', description: T(), badge: 'new', visible: true }),
+		sorters: [['date', 'Sortuj od najnowszych', (a, b) => String(b.date).localeCompare(String(a.date))], ['downloads', 'Sortuj wg pobrań', (a, b) => (b.downloads || 0) - (a.downloads || 0)]],
+		fields: [
+			{ k: 'title', t: 'text', label: 'Nazwa moda', required: true, placeholder: 'np. Ursus 1614', hint: 'Tak jak na KingMods. Nazwa jest ta sama w obu językach.' },
+			{ k: 'url', t: 'url', label: 'Link do moda', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…', hint: 'Skopiuj adres strony moda z KingMods (albo ModsFire).' },
+			{ k: 'image', t: 'image', label: 'Miniaturka', required: true, hint: 'Wgraj zdjęcie z komputera albo wklej link do obrazka z KingMods (prawy przycisk na obrazku → „Kopiuj adres obrazu”).' },
+			{ k: '_cat', t: 'modCategory', label: 'Kategoria', hint: 'Decyduje też, pod którym filtrem mod się pokaże.' },
+			{ k: 'date', t: 'date', label: 'Data dodania / aktualizacji', required: true },
+			{ k: 'downloads', t: 'number', label: 'Liczba pobrań', min: 0, hint: 'Z KingMods. Suma pobrań na stronie liczy się sama.' },
+			{ k: 'badge', t: 'select', label: 'Oznaczenie na miniaturce', options: BADGES },
+			{ k: 'description', t: 'i18nArea', label: 'Krótki opis (1–2 zdania)', required: 'pl', hint: 'Wersja angielska jest opcjonalna — jeśli ją pominiesz, na angielskiej stronie pokaże się polski opis.' },
+			{ k: 'visible', t: 'check', label: 'Widoczny na stronie', hint: 'Odznacz, żeby ukryć mod bez usuwania.' },
+		],
+	},
+	{
+		id: 'projects', icon: 'spark', group: 'Modding FS25', label: 'Najnowsze projekty', path: 'modding.projects', kind: 'list',
+		desc: 'Duże wyróżnione kafelki w sekcji „Co nowego na farmie” (np. nowa mapa, paczka, zapowiedź).',
+		page: 'modding-fs25.html', addLabel: 'Dodaj projekt',
+		itemTitle: p => p.title?.pl || '(bez nazwy)', itemThumb: p => p.image,
+		itemMeta: p => [STATUSES.find(s => s[0] === p.status)?.[1], p.tag?.pl, p.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
+		newItem: () => ({ status: 'new', tag: T(), title: T(), text: T(), image: '', imageLabel: T(), chip: T(), button: T('Zobacz', 'View'), url: '', primary: true, visible: true }),
+		fields: [
+			{ k: 'title', t: 'i18n', label: 'Tytuł', required: 'pl', placeholder: 'np. Mapa Bjornholm' },
+			{ k: 'status', t: 'select', label: 'Status (kolor oznaczenia)', options: STATUSES },
+			{ k: 'tag', t: 'i18n', label: 'Napis nad tytułem', placeholder: 'np. 17.12.2026 · ModsFire', hint: 'Krótka informacja: data, platforma albo „W trakcie prac”.' },
+			{ k: 'text', t: 'i18nArea', label: 'Opis', required: 'pl' },
+			{ k: 'image', t: 'image', label: 'Zdjęcie', required: true },
+			{ k: 'chip', t: 'i18n', label: 'Szklana etykieta na zdjęciu (lewy górny róg)', placeholder: 'np. v2.0.0.0', hint: 'Zostaw puste, żeby nie pokazywać.' },
+			{ k: 'imageLabel', t: 'i18n', label: 'Podpis na zdjęciu (lewy dolny róg)', placeholder: 'np. Ursus 1224' },
+			{ k: 'url', t: 'url', label: 'Link przycisku', placeholder: 'https://modsfire.com/…', hint: 'Zostaw puste, jeśli nie ma jeszcze gdzie odesłać.' },
+			{ k: 'button', t: 'i18n', label: 'Napis na przycisku', placeholder: 'np. Pobierz z ModsFire' },
+			{ k: 'primary', t: 'check', label: 'Przycisk wyróżniony (biały)' },
+			{ k: 'visible', t: 'check', label: 'Widoczny na stronie' },
+		],
+	},
+	{
+		id: 'gallery', icon: 'camera', group: 'Modding FS25', label: 'Galeria', path: 'modding.gallery', kind: 'list', grid: true,
+		desc: 'Zdjęcia w sekcji „Prosto z gry”. Po kliknięciu otwierają się w powiększeniu.',
+		page: 'modding-fs25.html', addLabel: 'Dodaj zdjęcie', multiUpload: true,
+		itemTitle: g => g.caption || '(bez podpisu)', itemThumb: g => g.image, itemMeta: () => [],
+		newItem: () => ({ image: '', caption: '' }),
+		fields: [
+			{ k: 'image', t: 'image', label: 'Zdjęcie', required: true },
+			{ k: 'caption', t: 'text', label: 'Podpis', required: true, placeholder: 'np. Ursus 1614', hint: 'Pokazuje się na zdjęciu i w powiększeniu.' },
+		],
+	},
+	{
+		id: 'modsettings', icon: 'map', group: 'Modding FS25', label: 'Statystyki i teksty', path: 'modding', kind: 'object',
+		desc: 'Liczby i teksty na stronie „Modding FS25”. Liczba modów i suma pobrań z KingMods liczą się same z listy modów.',
+		page: 'modding-fs25.html',
+		fields: [
+			{ k: '_stats', t: 'statsInfo', label: 'Liczone automatycznie' },
+			{ k: 'modsfireDownloads', t: 'text', label: 'Pobrania na ModsFire', placeholder: 'np. 29K', hint: 'Możesz wpisać liczbę (np. 29000) albo skrót (np. 29K).' },
+			{ k: 'subscribers', t: 'number', label: 'Subskrybenci na KingMods', min: 0 },
+			{ k: 'updated', t: 'date', label: 'Data „Stan na…” pod listą modów', hint: 'Ustaw na dzisiaj, gdy aktualizujesz liczby pobrań.', today: true },
+			{ k: 'lead', t: 'i18nArea', label: 'Opis pod logo Siemanek × Dodos', required: 'pl', hint: '**tekst** = pogrubienie.' },
+			{ k: 'subline', t: 'text', label: 'Mały napis pod przyciskami', placeholder: 'Farming Simulator 25 · Modding · 2026' },
+			{ k: 'projectsTitle', t: 'i18nTitle', label: 'Nagłówek sekcji projektów' },
+			{ k: 'galleryTitle', t: 'i18nTitle', label: 'Nagłówek galerii' },
+			{ k: 'seoDescription', t: 'i18nArea', label: 'Opis dla Google i podglądu linku', hint: '{mody} i {pobrania} wstawią się same.' },
+		],
+	},
+	{
+		id: 'home', icon: 'globe', group: 'Strony', label: 'Strona główna', path: 'home', kind: 'object', page: 'index.html',
+		desc: 'Teksty i kafelki strony głównej.',
+		fields: [
+			{ k: 'eyebrow', t: 'i18n', label: 'Mały napis nad tytułem' },
+			{ k: 'title', t: 'i18nTitle', label: 'Główny tytuł', required: 'pl' },
+			{ k: 'lead', t: 'i18nArea', label: 'Tekst pod tytułem' },
+			{ k: 'buttonPrimary', t: 'i18n', label: 'Przycisk 1 (do oferty)' },
+			{ k: 'buttonSecondary', t: 'i18n', label: 'Przycisk 2 (do kontaktu)' },
+			{ k: 'marquee', t: 'i18nList', label: 'Przewijany pasek haseł', addLabel: 'Dodaj hasło' },
+			{ k: 'servicesEyebrow', t: 'i18n', label: 'Usługi — mały napis' },
+			{ k: 'servicesTitle', t: 'i18nTitle', label: 'Usługi — nagłówek' },
+			{ k: 'servicesLead', t: 'i18nArea', label: 'Usługi — tekst pod nagłówkiem' },
+			{ k: 'services', t: 'list', label: 'Kafelki usług', addLabel: 'Dodaj kafelek', itemTitle: s => s.title?.pl, newItem: () => ({ icon: 'spark', color: 'blue', size: 'small', title: T(), text: T() }), fields: [
+				{ k: 'title', t: 'i18n', label: 'Tytuł', required: 'pl' }, { k: 'text', t: 'i18nArea', label: 'Opis' },
+				{ k: 'icon', t: 'icon', label: 'Ikona' }, { k: 'color', t: 'color', label: 'Kolor ikony' },
+				{ k: 'size', t: 'select', label: 'Rozmiar', options: [['large', 'Duży (2 w rzędzie)'], ['small', 'Mały (3 w rzędzie)']] }] },
+			{ k: 'studioTitle', t: 'i18nTitle', label: 'Studio — nagłówek' },
+			{ k: 'moddingCard', t: 'group', label: 'Duży kafelek „Modding FS25”', fields: [
+				{ k: 'tag', t: 'i18n', label: 'Oznaczenie (np. data aktualizacji)' }, { k: 'title', t: 'i18n', label: 'Tytuł' },
+				{ k: 'text', t: 'i18nArea', label: 'Opis', hint: '{mody} i {pobrania} wstawią się same.' }, { k: 'image', t: 'image', label: 'Zdjęcie' }] },
+			{ k: 'studio', t: 'list', label: 'Kafelki studia (3D, grafika, foto…)', addLabel: 'Dodaj kafelek', itemTitle: s => s.title?.pl, newItem: () => ({ image: '', icon: 'spark', color: 'blue', title: T(), text: T(), tag: '', link: '' }), fields: [
+				{ k: 'title', t: 'i18n', label: 'Tytuł', required: 'pl' }, { k: 'text', t: 'i18nArea', label: 'Opis' },
+				{ k: 'image', t: 'image', label: 'Zdjęcie', hint: 'Bez zdjęcia pokaże się ikona.' }, { k: 'icon', t: 'icon', label: 'Ikona (gdy brak zdjęcia)' }, { k: 'color', t: 'color', label: 'Kolor ikony' },
+				{ k: 'tag', t: 'select', label: 'Oznaczenie', options: [['', 'Brak'], ['new', 'Nowość'], ['soon', 'Wkrótce']] },
+				{ k: 'link', t: 'select', label: 'Po kliknięciu prowadzi do', options: [['', 'Nigdzie'], ['oferta', 'Oferty'], ['modding', 'Moddingu FS25'], ['detailing', 'Detailingu']] }] },
+			{ k: 'cta', t: 'group', label: 'Sekcja „Nie wiesz, czego potrzebujesz?”', fields: [
+				{ k: 'title', t: 'i18nTitle', label: 'Nagłówek' }, { k: 'text', t: 'i18nArea', label: 'Tekst' }, { k: 'button', t: 'i18n', label: 'Przycisk' }] },
+			{ k: 'seoTitle', t: 'i18n', label: 'Tytuł w Google / na karcie przeglądarki' },
+			{ k: 'seoDescription', t: 'i18nArea', label: 'Opis dla Google i podglądu linku' },
+		],
+	},
+	{
+		id: 'offer', icon: 'bolt', group: 'Strony', label: 'Oferta', path: 'offer', kind: 'object', page: 'oferta.html',
+		desc: 'Strona „Oferta”: usługi dla firm, proces współpracy i zespół.',
+		fields: [
+			{ k: 'title', t: 'i18nTitle', label: 'Tytuł strony', required: 'pl' },
+			{ k: 'lead', t: 'i18nArea', label: 'Tekst pod tytułem' },
+			{ k: 'services', t: 'list', label: 'Usługi', addLabel: 'Dodaj usługę', itemTitle: s => s.title?.pl, newItem: () => ({ icon: 'spark', color: 'blue', size: 'small', title: T(), text: T(), chips: [], bullets: [] }), fields: [
+				{ k: 'title', t: 'i18n', label: 'Nazwa usługi', required: 'pl' }, { k: 'text', t: 'i18nArea', label: 'Opis' },
+				{ k: 'bullets', t: 'i18nList', label: 'Lista punktów (opcjonalnie)', addLabel: 'Dodaj punkt' },
+				{ k: 'chips', t: 'i18nList', label: 'Plakietki (opcjonalnie)', addLabel: 'Dodaj plakietkę' },
+				{ k: 'icon', t: 'icon', label: 'Ikona' }, { k: 'color', t: 'color', label: 'Kolor' },
+				{ k: 'size', t: 'select', label: 'Rozmiar', options: [['large', 'Duży (2 w rzędzie)'], ['small', 'Mały (3 w rzędzie)']] }] },
+			{ k: 'stepsTitle', t: 'i18nTitle', label: 'Proces — nagłówek' },
+			{ k: 'steps', t: 'list', label: 'Kroki współpracy (numerują się same)', addLabel: 'Dodaj krok', itemTitle: s => s.title?.pl, newItem: () => ({ title: T(), text: T() }), fields: [
+				{ k: 'title', t: 'i18n', label: 'Nazwa kroku', required: 'pl' }, { k: 'text', t: 'i18nArea', label: 'Opis' }] },
+			{ k: 'ctaTitle', t: 'i18nTitle', label: 'Ramka „Nie wiesz…” — nagłówek' },
+			{ k: 'ctaText', t: 'i18nArea', label: 'Ramka — tekst' },
+			{ k: 'quotes', t: 'i18nList', label: 'Ramka — przykładowe wypowiedzi klientów', addLabel: 'Dodaj wypowiedź' },
+			{ k: 'ctaAfter', t: 'i18nArea', label: 'Ramka — tekst pod wypowiedziami' },
+			{ k: 'teamTitle', t: 'i18nTitle', label: 'Zespół — nagłówek' },
+			{ k: 'teamText', t: 'i18nArea', label: 'Zespół — tekst' },
+			{ k: 'teamSkills', t: 'i18nList', label: 'Zespół — kompetencje', addLabel: 'Dodaj kompetencję' },
+			{ k: 'seoDescription', t: 'i18nArea', label: 'Opis dla Google i podglądu linku' },
+		],
+	},
+	{
+		id: 'detailing', icon: 'car', group: 'Strony', label: 'Detailing', path: 'detailing', kind: 'object', page: 'detailing.html',
+		desc: 'Strona „Detailing samochodowy”.',
+		fields: [
+			{ k: 'status', t: 'i18n', label: 'Mały napis nad tytułem', placeholder: 'np. Wkrótce' },
+			{ k: 'title', t: 'i18nTitle', label: 'Tytuł', required: 'pl' },
+			{ k: 'lead', t: 'i18nArea', label: 'Tekst pod tytułem' },
+			{ k: 'button', t: 'i18n', label: 'Przycisk' },
+			{ k: 'services', t: 'list', label: 'Usługi detailingu', addLabel: 'Dodaj usługę', itemTitle: s => s.title?.pl, newItem: () => ({ icon: 'car', color: 'blue', title: T(), text: T() }), fields: [
+				{ k: 'title', t: 'i18n', label: 'Nazwa', required: 'pl' }, { k: 'text', t: 'i18nArea', label: 'Opis' }, { k: 'icon', t: 'icon', label: 'Ikona' }, { k: 'color', t: 'color', label: 'Kolor' }] },
+			{ k: 'seoDescription', t: 'i18nArea', label: 'Opis dla Google i podglądu linku' },
+		],
+	},
+	{
+		id: 'settings', icon: 'mail', group: 'Ustawienia', label: 'Kontakt i linki', path: 'settings', kind: 'object', page: 'index.html',
+		desc: 'Dane kontaktowe (stopka każdej strony) i linki do profili.',
+		fields: [
+			{ k: 'email', t: 'text', label: 'E-mail', required: true, type: 'email' },
+			{ k: 'phone', t: 'text', label: 'Telefon', required: true, placeholder: '+48 …' },
+			{ k: 'address', t: 'text', label: 'Adres', required: true },
+			{ k: 'instagram', t: 'url', label: 'Instagram' },
+			{ k: 'github', t: 'url', label: 'GitHub' },
+			{ k: 'kingmodsProfile', t: 'url', label: 'Profil KingMods' },
+			{ k: 'modsfireProfile', t: 'url', label: 'Profil ModsFire' },
+			{ k: 'formspree', t: 'url', label: 'Adres formularza kontaktowego (Formspree)', hint: 'Nie zmieniaj, jeśli nie wiesz, co to jest — tu trafiają wiadomości z formularza.' },
+		],
+	},
+];
+
+/* ---------------------------------------------------------------- formaty */
+export const fmtNum = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+export const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : (iso || ''); };
+export const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+export const setPath = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => (a[k] ??= {}), o); t[last] = v; };
+
+/* walidacja pojedynczego obiektu wg pól; zwraca listę { k, msg } */
+export function validate(obj, fields) {
+	const errs = [];
+	for (const f of fields) {
+		const v = f.k.startsWith('_') ? null : obj[f.k];
+		if (f.required) {
+			const empty = f.t.startsWith('i18n') ? !(v && (f.required === 'pl' ? (v.pl || '').trim() : ((v.pl || '').trim() || (v.en || '').trim()))) : (v == null || String(v).trim() === '');
+			if (empty) errs.push({ k: f.k, msg: f.required === 'pl' && f.t.startsWith('i18n') ? 'Uzupełnij wersję polską.' : 'To pole jest wymagane.' });
+		}
+		if ((f.t === 'url') && v && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(v)) errs.push({ k: f.k, msg: 'Link musi zaczynać się od https:// (skopiuj go z paska adresu).' });
+		if (f.t === 'image' && v && !/^(https?:\/\/|images\/)/i.test(v)) errs.push({ k: f.k, msg: 'Wgraj zdjęcie albo wklej link zaczynający się od https://' });
+		if (f.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) errs.push({ k: f.k, msg: 'To nie wygląda na adres e-mail.' });
+		if (f.t === 'number' && v !== '' && v != null && (isNaN(Number(v)) || Number(v) < (f.min ?? -Infinity))) errs.push({ k: f.k, msg: 'Wpisz liczbę (bez spacji).' });
+		if (f.t === 'date' && v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) errs.push({ k: f.k, msg: 'Wybierz datę z kalendarza.' });
+	}
+	return errs;
+}

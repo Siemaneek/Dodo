@@ -1,0 +1,1005 @@
+{
+ "_info": "Plik z treścią strony Dodos Company. Edytuj przez panel: https://dodoscompany.com/admin/",
+ "settings": {
+  "email": "dodo@dodoscompany.com",
+  "phone": "+48 571 359 094",
+  "address": "Leśna 40G, Nowe Chechło, Polska",
+  "instagram": "https://www.instagram.com/oliwier.dodoscompany/",
+  "github": "https://github.com/Siemaneek",
+  "formspree": "https://formspree.io/f/xqpaqoqg",
+  "kingmodsProfile": "https://www.kingmods.net/en/profile/siemanek",
+  "modsfireProfile": "https://modsfire.com/authors/siemanek"
+ },
+ "home": {
+  "eyebrow": {
+   "pl": "Dodos Company · Nowe Chechło",
+   "en": "Dodos Company · Poland"
+  },
+  "title": {
+   "pl": "Zamieniamy pomysły firm w *działające rozwiązania.*",
+   "en": "We turn business ideas into *working solutions.*"
+  },
+  "lead": {
+   "pl": "Pomagamy firmom sprzedawać więcej, działać szybciej i ograniczać pracę, którą można zautomatyzować.",
+   "en": "We help businesses sell more, move faster and cut out the work that can be automated."
+  },
+  "buttonPrimary": {
+   "pl": "Co dla Was robimy",
+   "en": "What we do"
+  },
+  "buttonSecondary": {
+   "pl": "Napisz do nas",
+   "en": "Get in touch"
+  },
+  "marquee": [
+   {
+    "pl": "AI",
+    "en": "AI"
+   },
+   {
+    "pl": "Automatyzacja",
+    "en": "Automation"
+   },
+   {
+    "pl": "Content",
+    "en": "Content"
+   },
+   {
+    "pl": "E-commerce",
+    "en": "E-commerce"
+   },
+   {
+    "pl": "Strony WWW",
+    "en": "Websites"
+   },
+   {
+    "pl": "Modding FS25",
+    "en": "FS25 Modding"
+   },
+   {
+    "pl": "Modele 3D",
+    "en": "3D Models"
+   },
+   {
+    "pl": "Grafika",
+    "en": "Design"
+   }
+  ],
+  "servicesEyebrow": {
+   "pl": "Dla firm",
+   "en": "For business"
+  },
+  "servicesTitle": {
+   "pl": "Szukamy miejsc, w których\nTwoja firma może przyspieszyć.",
+   "en": "We find where\nyour business can speed up."
+  },
+  "servicesLead": {
+   "pl": "zautomatyzować • uprościć • stworzyć • zoptymalizować • sprzedać",
+   "en": "automate • simplify • build • optimize • sell"
+  },
+  "services": [
+   {
+    "icon": "bolt",
+    "color": "blue",
+    "size": "large",
+    "title": {
+     "pl": "Automatyzacje i AI",
+     "en": "Automation & AI"
+    },
+    "text": {
+     "pl": "Znajdujemy powtarzalne czynności, które zabierają czas Twojemu zespołowi, i sprawdzamy, co da się zautomatyzować.",
+     "en": "We find the repetitive tasks eating your team’s time and work out what can be automated."
+    }
+   },
+   {
+    "icon": "play",
+    "color": "pink",
+    "size": "large",
+    "title": {
+     "pl": "Short-form video",
+     "en": "Short-form video"
+    },
+    "text": {
+     "pl": "Reels, TikTok, Shorts, reklamy i materiały produktowe — z Twoich nagrań albo od zera.",
+     "en": "Reels, TikTok, Shorts, ads and product videos — from your footage or from scratch."
+    }
+   },
+   {
+    "icon": "globe",
+    "color": "teal",
+    "size": "small",
+    "title": {
+     "pl": "Strony internetowe",
+     "en": "Websites"
+    },
+    "text": {
+     "pl": "Strona ma przedstawiać ofertę, budować zaufanie i generować kontakt.",
+     "en": "A site should showcase your offer, build trust and bring in leads."
+    }
+   },
+   {
+    "icon": "cart",
+    "color": "orange",
+    "size": "small",
+    "title": {
+     "pl": "E-commerce & Allegro",
+     "en": "E-commerce & Allegro"
+    },
+    "text": {
+     "pl": "Sprzedaż, dane i automatyzacja w jednym procesie.",
+     "en": "Sales, data and automation in one process."
+    }
+   },
+   {
+    "icon": "code",
+    "color": "violet",
+    "size": "small",
+    "title": {
+     "pl": "Rozwiązania szyte na miarę",
+     "en": "Custom solutions"
+    },
+    "text": {
+     "pl": "Od prostego skryptu po większą aplikację.",
+     "en": "From a simple script to a full app."
+    }
+   }
+  ],
+  "studioTitle": {
+   "pl": "Tworzymy też\nrzeczy, które się ogląda.",
+   "en": "We also make\nthings people look at."
+  },
+  "moddingCard": {
+   "tag": {
+    "pl": "Aktualizacja 17.12.2026",
+    "en": "Updated 17.12.2026"
+   },
+   "title": {
+    "pl": "Modding Farming Simulator 25",
+    "en": "Farming Simulator 25 modding"
+   },
+   "text": {
+    "pl": "Razem z **Siemankiem** tworzymy mody do FS25 — {mody} modów, ponad {pobrania} pobrań na KingMods. Najnowsze: Ursus 6 Unofficial Pack 2.0, FS15 Trees i Buildings, a w drodze mapa Bjornholm.",
+    "en": "Together with **Siemanek** we make FS25 mods — {mody} mods and over {pobrania} downloads on KingMods. Latest: Ursus 6 Unofficial Pack 2.0, FS15 Trees and Buildings, with the Bjornholm map on the way."
+   },
+   "image": "images/collab/siemanek-x-dodos.jpg"
+  },
+  "studio": [
+   {
+    "image": "images/brand/render-3d.jpg",
+    "title": {
+     "pl": "Modelowanie i animacja 3D",
+     "en": "3D modeling & animation"
+    },
+    "text": {
+     "pl": "Własne modele, rendery produktowe i animacje.",
+     "en": "Our own models, product renders and animation."
+    },
+    "tag": "",
+    "link": ""
+   },
+   {
+    "image": "images/e23f318545d4f417.jpg",
+    "title": {
+     "pl": "Grafika bez AI",
+     "en": "Design without AI"
+    },
+    "text": {
+     "pl": "Nasi graficy narysują Twoją wizję lepiej niż jakiekolwiek AI.",
+     "en": "Our designers draw your vision better than any AI."
+    },
+    "tag": "",
+    "link": ""
+   },
+   {
+    "image": "images/mods/deutz-7ttv.jpg",
+    "title": {
+     "pl": "Fotografia",
+     "en": "Photography"
+    },
+    "text": {
+     "pl": "Zdjęcia i kadry, które pokażą Twój produkt z najlepszej strony.",
+     "en": "Photos and shots that show your product at its best."
+    },
+    "tag": "",
+    "link": ""
+   },
+   {
+    "image": "",
+    "icon": "car",
+    "color": "orange",
+    "title": {
+     "pl": "Detailing samochodowy",
+     "en": "Car detailing"
+    },
+    "text": {
+     "pl": "Polerowanie lakieru i drobne naprawy — Twoje auto odzyska blask.",
+     "en": "Paint polishing and small repairs — bring the shine back to your car."
+    },
+    "tag": "soon",
+    "link": "detailing"
+   }
+  ],
+  "cta": {
+   "title": {
+    "pl": "Nie wiesz jeszcze,\nczego potrzebujesz?",
+    "en": "Not sure yet\nwhat you need?"
+   },
+   "text": {
+    "pl": "To też jest OK. Opisz nam problem — sprawdzimy, czy możemy coś z tym zrobić.",
+    "en": "That's totally fine. Describe the problem — we'll check if there's a smarter way."
+   },
+   "button": {
+    "pl": "Opisz swoją potrzebę",
+    "en": "Tell us your challenge"
+   }
+  },
+  "seoTitle": {
+   "pl": "Dodos Company — AI, automatyzacja, content, e-commerce",
+   "en": "Dodos Company — AI, automation, content, e-commerce"
+  },
+  "seoDescription": {
+   "pl": "Zamieniamy pomysły firm w działające rozwiązania: AI, automatyzacje, short-form video, strony, e-commerce, modding FS25 i grafika.",
+   "en": "We turn business ideas into working solutions: AI, automation, short-form video, websites, e-commerce, FS25 modding and design."
+  }
+ },
+ "offer": {
+  "title": {
+   "pl": "Nie przychodzimy z *gotowym pakietem.*",
+   "en": "No *one-size-fits-all* packages."
+  },
+  "lead": {
+   "pl": "Najpierw poznajemy Twój proces, problem albo cel. Potem sprawdzamy, co możemy zautomatyzować, uprościć, stworzyć, zoptymalizować i sprzedać.",
+   "en": "First we get to know your process, problem or goal. Then we work out what we can automate, simplify, build, optimize and sell."
+  },
+  "services": [
+   {
+    "icon": "play",
+    "color": "pink",
+    "size": "large",
+    "title": {
+     "pl": "Short-form video",
+     "en": "Short-form video"
+    },
+    "text": {
+     "pl": "Materiały do social mediów. Możemy pracować na Twoich nagraniach albo przygotować cały proces produkcji.",
+     "en": "Content for social media. We can work with your footage or handle the whole production."
+    },
+    "chips": [
+     {
+      "pl": "Reels",
+      "en": "Reels"
+     },
+     {
+      "pl": "TikTok",
+      "en": "TikTok"
+     },
+     {
+      "pl": "Shorts",
+      "en": "Shorts"
+     },
+     {
+      "pl": "reklamy",
+      "en": "ads"
+     },
+     {
+      "pl": "produkty",
+      "en": "products"
+     }
+    ],
+    "bullets": []
+   },
+   {
+    "icon": "bolt",
+    "color": "blue",
+    "size": "large",
+    "title": {
+     "pl": "Automatyzacje i AI",
+     "en": "Automation & AI"
+    },
+    "text": {
+     "pl": "Masz proces, który codziennie wykonujesz ręcznie? Pokaż nam go.",
+     "en": "Got a process you do manually every day? Show it to us."
+    },
+    "chips": [],
+    "bullets": [
+     {
+      "pl": "automatyczne przetwarzanie danych",
+      "en": "automated data processing"
+     },
+     {
+      "pl": "generowanie dokumentów i treści",
+      "en": "document & content generation"
+     },
+     {
+      "pl": "obsługa powtarzalnych zadań",
+      "en": "handling routine tasks"
+     },
+     {
+      "pl": "integracje między narzędziami",
+      "en": "tool integrations"
+     },
+     {
+      "pl": "wewnętrzne narzędzia AI",
+      "en": "internal AI tools"
+     },
+     {
+      "pl": "automatyzacja procesów sprzedażowych",
+      "en": "sales process automation"
+     }
+    ]
+   },
+   {
+    "icon": "globe",
+    "color": "teal",
+    "size": "small",
+    "title": {
+     "pl": "Strony internetowe",
+     "en": "Websites"
+    },
+    "text": {
+     "pl": "Nie chodzi tylko o wygląd. Strona ma przedstawiać ofertę → budować zaufanie → generować kontakt → pomagać sprzedawać.",
+     "en": "It's not just about looks. A site should showcase → build trust → generate leads → drive sales."
+    },
+    "chips": [],
+    "bullets": []
+   },
+   {
+    "icon": "cart",
+    "color": "orange",
+    "size": "small",
+    "title": {
+     "pl": "E-commerce & Allegro",
+     "en": "E-commerce & Allegro"
+    },
+    "text": {
+     "pl": "Łączymy doświadczenie w sprzedaży internetowej z analizą danych i automatyzacją. Pomagamy:",
+     "en": "We combine e-commerce experience with data and automation. We help you:"
+    },
+    "chips": [],
+    "bullets": [
+     {
+      "pl": "poprawić proces sprzedaży",
+      "en": "improve the sales process"
+     },
+     {
+      "pl": "ograniczyć ręczną pracę",
+      "en": "cut manual work"
+     },
+     {
+      "pl": "lepiej wykorzystać dane",
+      "en": "use data better"
+     },
+     {
+      "pl": "usprawnić obsługę",
+      "en": "streamline customer service"
+     },
+     {
+      "pl": "automatyzować powtarzalne działania",
+      "en": "automate repetitive actions"
+     }
+    ]
+   },
+   {
+    "icon": "code",
+    "color": "violet",
+    "size": "small",
+    "title": {
+     "pl": "Rozwiązania szyte pod firmę",
+     "en": "Custom-tailored solutions"
+    },
+    "text": {
+     "pl": "Czasem gotowe narzędzie nie wystarcza. Projektujemy rozwiązanie pod konkretny proces — od prostego skryptu po większą aplikację.",
+     "en": "Sometimes off-the-shelf tools don't cut it. We design for your exact workflow — from a simple script to a full app."
+    },
+    "chips": [],
+    "bullets": []
+   }
+  ],
+  "stepsTitle": {
+   "pl": "Jak pracujemy?",
+   "en": "How we work"
+  },
+  "steps": [
+   {
+    "title": {
+     "pl": "Rozmowa",
+     "en": "Discovery"
+    },
+    "text": {
+     "pl": "Opowiadasz, czym zajmuje się Twoja firma i gdzie pojawia się problem.",
+     "en": "You tell us what your business does and where the bottlenecks are."
+    }
+   },
+   {
+    "title": {
+     "pl": "Analiza",
+     "en": "Analysis"
+    },
+    "text": {
+     "pl": "Sprawdzamy, co faktycznie warto poprawić. Bez automatyzacji tylko dlatego, że brzmi modnie.",
+     "en": "We figure out what's actually worth improving — no AI just because it sounds cool."
+    }
+   },
+   {
+    "title": {
+     "pl": "Konkretny plan",
+     "en": "Action plan"
+    },
+    "text": {
+     "pl": "Dostajesz propozycję rozwiązania, zakres prac i koszt.",
+     "en": "You get a proposed solution, scope of work and pricing."
+    }
+   },
+   {
+    "title": {
+     "pl": "Realizacja",
+     "en": "Execution"
+    },
+    "text": {
+     "pl": "Budujemy, wdrażamy i testujemy rozwiązanie.",
+     "en": "We build, implement and test the solution."
+    }
+   },
+   {
+    "title": {
+     "pl": "Rozwój",
+     "en": "Growth"
+    },
+    "text": {
+     "pl": "Jeżeli działa — rozwijamy je razem z Twoją firmą.",
+     "en": "If it works, we develop it alongside your business."
+    }
+   }
+  ],
+  "ctaTitle": {
+   "pl": "Nie wiesz jeszcze, czego potrzebujesz?",
+   "en": "Not sure what you need yet?"
+  },
+  "ctaText": {
+   "pl": "To też jest OK. Możesz po prostu opisać nam problem:",
+   "en": "That's totally fine. Just tell us what's holding you back:"
+  },
+  "quotes": [
+   {
+    "pl": "„Robimy to ręcznie i zajmuje nam to 10 godzin tygodniowo.”",
+    "en": "“We do this manually and it takes 10 hours a week.”"
+   },
+   {
+    "pl": "„Chcemy zacząć publikować, ale nie mamy czasu na video.”",
+    "en": "“We want to post content, but have no time for video.”"
+   },
+   {
+    "pl": "„Mamy dane, ale nie potrafimy ich dobrze wykorzystać.”",
+    "en": "“We have data, but don't know how to use it.”"
+   },
+   {
+    "pl": "„Nasz zespół codziennie wykonuje te same czynności.”",
+    "en": "“Our team does the exact same tasks every day.”"
+   }
+  ],
+  "ctaAfter": {
+   "pl": "My sprawdzimy, czy możemy coś z tym zrobić.",
+   "en": "We'll check if there's a smarter way to do it."
+  },
+  "teamTitle": {
+   "pl": "Tworzymy zespół wokół projektu.",
+   "en": "We build a team around your project."
+  },
+  "teamText": {
+   "pl": "Nie ograniczamy się do jednej specjalizacji. Jeżeli projekt wymaga dodatkowych kompetencji, dobieramy odpowiednich specjalistów.",
+   "en": "We don't limit ourselves to one field. If your project needs extra firepower, we bring in the right experts."
+  },
+  "teamSkills": [
+   {
+    "pl": "AI",
+    "en": "AI"
+   },
+   {
+    "pl": "automatyzacja",
+    "en": "automation"
+   },
+   {
+    "pl": "analityka",
+    "en": "analytics"
+   },
+   {
+    "pl": "e-commerce",
+    "en": "e-commerce"
+   },
+   {
+    "pl": "video",
+    "en": "video"
+   },
+   {
+    "pl": "web",
+    "en": "web"
+   },
+   {
+    "pl": "design",
+    "en": "design"
+   },
+   {
+    "pl": "technologia",
+    "en": "tech"
+   }
+  ],
+  "seoDescription": {
+   "pl": "Short-form video, automatyzacje i AI, strony internetowe, e-commerce i Allegro oraz rozwiązania szyte na miarę.",
+   "en": "Short-form video, automation & AI, websites, e-commerce & Allegro and custom-built solutions."
+  }
+ },
+ "modding": {
+  "lead": {
+   "pl": "Tworzymy i konwertujemy mody do **Farming Simulator 25** — ciągniki, budynki, mapy i skrypty. Publikujemy je jako **Siemanek** na KingMods i ModsFire.",
+   "en": "We create and convert mods for **Farming Simulator 25** — tractors, buildings, maps and scripts. We publish them as **Siemanek** on KingMods and ModsFire."
+  },
+  "subline": "Farming Simulator 25 · Modding · 2026",
+  "modsfireDownloads": "29K",
+  "subscribers": 241,
+  "updated": "2026-12-17",
+  "projectsTitle": {
+   "pl": "Co nowego na farmie.",
+   "en": "What's new on the farm."
+  },
+  "projects": [
+   {
+    "status": "soon",
+    "tag": {
+     "pl": "W trakcie prac",
+     "en": "Work in progress"
+    },
+    "title": {
+     "pl": "Mapa Bjornholm",
+     "en": "Bjornholm map"
+    },
+    "text": {
+     "pl": "Nasz największy projekt — autorska mapa do FS25. Prace trwają, a paczka plików jest już przygotowywana na ModsFire.",
+     "en": "Our biggest project yet — an original FS25 map. Work is ongoing and the file pack is already being prepared on ModsFire."
+    },
+    "image": "images/mods/bjornholm-1.jpg",
+    "imageLabel": {
+     "pl": "Mapa · Bjornholm",
+     "en": "Map · Bjornholm"
+    },
+    "chip": {
+     "pl": "W trakcie prac",
+     "en": "Work in progress"
+    },
+    "button": {
+     "pl": "Bjornholm na ModsFire",
+     "en": "Bjornholm on ModsFire"
+    },
+    "url": "https://modsfire.com/modpacks/Bjornholm",
+    "primary": false,
+    "visible": true
+   },
+   {
+    "status": "new",
+    "tag": {
+     "pl": "17.12.2026 · ModsFire",
+     "en": "17.12.2026 · ModsFire"
+    },
+    "title": {
+     "pl": "FS25 Ursus 6 — Unofficial Pack v2.0.0.0",
+     "en": "FS25 Ursus 6 — Unofficial Pack v2.0.0.0"
+    },
+    "text": {
+     "pl": "Nowa wersja paczki sześciocylindrowych Ursusów (1201, 1224, 1614 i inne).",
+     "en": "A new version of the six-cylinder Ursus pack (1201, 1224, 1614 and more)."
+    },
+    "image": "images/mods/ursus6-1224.jpg",
+    "imageLabel": {
+     "pl": "Ursus 1224",
+     "en": "Ursus 1224"
+    },
+    "chip": {
+     "pl": "v2.0.0.0",
+     "en": "v2.0.0.0"
+    },
+    "button": {
+     "pl": "Pobierz z ModsFire",
+     "en": "Download from ModsFire"
+    },
+    "url": "https://modsfire.com/projects/Ursus6",
+    "primary": true,
+    "visible": true
+   }
+  ],
+  "mods": [
+   {
+    "title": "FS15 Trees",
+    "category": {
+     "pl": "Dekoracje",
+     "en": "Decorations"
+    },
+    "filter": "map",
+    "date": "2026-12-17",
+    "downloads": 320,
+    "url": "https://www.kingmods.net/en/fs25/mods/86030/fs15-trees",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-trees-fs25-aoO95.jpg",
+    "description": {
+     "pl": "Klasyczne drzewa z Farming Simulator 15 przeniesione do FS25.",
+     "en": "Classic Farming Simulator 15 trees brought over to FS25."
+    },
+    "badge": "new",
+    "visible": true
+   },
+   {
+    "title": "FS15 Buildings",
+    "category": {
+     "pl": "Budynki",
+     "en": "Buildings"
+    },
+    "filter": "map",
+    "date": "2026-12-17",
+    "downloads": 310,
+    "url": "https://www.kingmods.net/en/fs25/mods/86029/fs15-buildings",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg",
+    "description": {
+     "pl": "Zestaw budynków z FS15 dostosowany do FS25.",
+     "en": "A set of FS15 buildings converted for FS25."
+    },
+    "badge": "new",
+    "visible": true
+   },
+   {
+    "title": "Perf Profiler",
+    "category": {
+     "pl": "Skrypty",
+     "en": "Scripts"
+    },
+    "filter": "script",
+    "date": "2026-12-17",
+    "downloads": 1524,
+    "url": "https://www.kingmods.net/en/fs25/mods/83383/perf-profiler",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/perf-profiler-fs25-VQA5H.jpg",
+    "description": {
+     "pl": "Skrypt do mierzenia wydajności – pokazuje, co obciąża grę (v1.2.3.0).",
+     "en": "Performance profiling script that shows what slows the game down (v1.2.3.0)."
+    },
+    "badge": "upd",
+    "visible": true
+   },
+   {
+    "title": "Ursus 6 Cylinder Pack",
+    "category": {
+     "pl": "Małe ciągniki",
+     "en": "Small tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-12-14",
+    "downloads": 23229,
+    "url": "https://www.kingmods.net/en/fs25/mods/78705/ursus-6-cylinder-pack",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/ursus-6-cylinder-pack-fs25-SmwVL.jpg",
+    "description": {
+     "pl": "Paczka sześciocylindrowych Ursusów – nasz najpopularniejszy mod.",
+     "en": "A pack of six-cylinder Ursus tractors – our most downloaded mod."
+    },
+    "badge": "upd",
+    "visible": true
+   },
+   {
+    "title": "SDF Series 7 – 7 TTV, R6 VRT, Mach VRT, Audax",
+    "category": {
+     "pl": "Średnie ciągniki",
+     "en": "Medium tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-11-30",
+    "downloads": 4723,
+    "url": "https://www.kingmods.net/en/fs25/mods/85095/sdf-series-7-7-ttv-r6-vrt-mach-vrt-audax",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/sdf-series-7-7-ttv-r6-vrt-mach-vrt-audax-fs25-kBGUy.jpg",
+    "description": {
+     "pl": "Deutz-Fahr 7 TTV, SAME Audax i Lamborghini R6/Mach VRT w jednym pakiecie.",
+     "en": "Deutz-Fahr 7 TTV, SAME Audax and Lamborghini R6/Mach VRT in one pack."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "Shop Seat Info",
+    "category": {
+     "pl": "Skrypty",
+     "en": "Scripts"
+    },
+    "filter": "script",
+    "date": "2026-11-23",
+    "downloads": 2011,
+    "url": "https://www.kingmods.net/en/fs25/mods/84823/shop-seat-info",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/shop-seat-info-fs25-PNXIW.jpg",
+    "description": {
+     "pl": "Dodatkowe informacje o kabinie i fotelu w sklepie.",
+     "en": "Extra cab and seat information in the shop."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "FS 2011 / 2013 / 15 / 17, Modern & Arcade HUD",
+    "category": {
+     "pl": "Skrypty",
+     "en": "Scripts"
+    },
+    "filter": "script",
+    "date": "2026-11-23",
+    "downloads": 7675,
+    "url": "https://www.kingmods.net/en/fs25/mods/83764/fs-2011-2013-15-17-modern-arcade-hud",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/fs-2011-2013-15-17-modern-arcade-hud-fs25-gOzYx.jpg",
+    "description": {
+     "pl": "Klasyczne HUD-y ze starszych Farmingów oraz style Modern i Arcade (v3.0.0.0).",
+     "en": "Classic HUDs from older Farming Simulators plus Modern and Arcade styles (v3.0.0.0)."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "Ursus 1674 Forte",
+    "category": {
+     "pl": "Średnie ciągniki",
+     "en": "Medium tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-11-23",
+    "downloads": 6638,
+    "url": "https://www.kingmods.net/en/fs25/mods/84373/ursus-1674-forte",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/ursus-1674-forte-fs25-IAmcW.jpg",
+    "description": {
+     "pl": "Ursus 1674 Forte przeniesiony do FS25.",
+     "en": "Ursus 1674 Forte brought to FS25."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "CLAAS XERION TERRA TRAC Prototype",
+    "category": {
+     "pl": "Duże ciągniki",
+     "en": "Large tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-11-16",
+    "downloads": 5889,
+    "url": "https://www.kingmods.net/en/fs25/mods/84530/claas-xerion-terra-trac-prototype",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/claas-xerion-terra-trac-prototype-fs25-TzbHX.jpg",
+    "description": {
+     "pl": "Prototyp Xeriona na gąsienicach Terra Trac.",
+     "en": "The Xerion prototype on Terra Trac tracks."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "CLAAS Xerion 4500/5000 Trac/Trac VC",
+    "category": {
+     "pl": "Duże ciągniki",
+     "en": "Large tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-11-16",
+    "downloads": 7488,
+    "url": "https://www.kingmods.net/en/fs25/mods/84297/claas-xerion-45005000-tractrac-vc",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/claas-xerion-45005000-tractrac-vc-fs25-LIhh5.jpg",
+    "description": {
+     "pl": "Xerion 4500 i 5000 w wersjach Trac i Trac VC.",
+     "en": "Xerion 4500 and 5000 in Trac and Trac VC versions."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "SDF Series M4 – Agrotron, Iron, R6, XL",
+    "category": {
+     "pl": "Średnie ciągniki",
+     "en": "Medium tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-11-11",
+    "downloads": 8427,
+    "url": "https://www.kingmods.net/en/fs25/mods/84225/sdf-series-m4-agrotron-iron-r6-xl",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/sdf-series-m4-agrotron-iron-r6-xl-fs25-f1Tlu.jpg",
+    "description": {
+     "pl": "Seria M4 grupy SDF: Deutz-Fahr Agrotron, SAME Iron, Lamborghini R6 i Hürlimann XL.",
+     "en": "SDF M4 series: Deutz-Fahr Agrotron, SAME Iron, Lamborghini R6 and Hürlimann XL."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "Ursus 1x34 Series",
+    "category": {
+     "pl": "Małe i średnie ciągniki",
+     "en": "Small & medium tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-11-09",
+    "downloads": 18697,
+    "url": "https://www.kingmods.net/en/fs25/mods/75918/ursus-1x34-series",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/ursus-1x34-series-fs25-vE6dJ.jpg",
+    "description": {
+     "pl": "Seria Ursusów 1x34 (v1.24).",
+     "en": "The Ursus 1x34 series (v1.24)."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "SDF Weights – Deutz, SAME, Lamborghini",
+    "category": {
+     "pl": "Obciążniki",
+     "en": "Weights"
+    },
+    "filter": "tractor",
+    "date": "2026-11-08",
+    "downloads": 3489,
+    "url": "https://www.kingmods.net/en/fs25/mods/84171/sdf-weights-deutz-same-lamborghini",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-4kASM.jpg",
+    "description": {
+     "pl": "Fabryczne obciążniki Deutz-Fahr, SAME i Lamborghini.",
+     "en": "Factory weights for Deutz-Fahr, SAME and Lamborghini."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "Ursus C-3120/3130",
+    "category": {
+     "pl": "Małe ciągniki",
+     "en": "Small tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-11-07",
+    "downloads": 4235,
+    "url": "https://www.kingmods.net/en/fs25/mods/83758/ursus-c-31203130",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-srPFZ.jpg",
+    "description": {
+     "pl": "Ursus C-3120 i C-3130.",
+     "en": "Ursus C-3120 and C-3130."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "SDF Series 6 – Agrotron 6, Fortis, Spark, XL T4i",
+    "category": {
+     "pl": "Średnie ciągniki",
+     "en": "Medium tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-11-06",
+    "downloads": 9047,
+    "url": "https://www.kingmods.net/en/fs25/mods/84124/sdf-series-6-agrotron-6-fortis-spark-xl-t4i",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-KX3S7.jpg",
+    "description": {
+     "pl": "Deutz-Fahr Agrotron 6, SAME Fortis, Lamborghini Spark i Hürlimann XL T4i.",
+     "en": "Deutz-Fahr Agrotron 6, SAME Fortis, Lamborghini Spark and Hürlimann XL T4i."
+    },
+    "badge": "",
+    "visible": true
+   },
+   {
+    "title": "Icon generator",
+    "category": {
+     "pl": "Narzędzia i3D",
+     "en": "i3D tools"
+    },
+    "filter": "script",
+    "date": "2026-10-31",
+    "downloads": 1605,
+    "url": "https://www.kingmods.net/en/fs25/mods/83877/icon-generator",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-KQGAH.jpg",
+    "description": {
+     "pl": "Narzędzie dla modderów do generowania ikon sklepu.",
+     "en": "A modder tool for generating shop icons."
+    },
+    "badge": "",
+    "visible": true
+   }
+  ],
+  "galleryTitle": {
+   "pl": "Prosto z gry.",
+   "en": "Straight from the game."
+  },
+  "gallery": [
+   {
+    "image": "images/mods/bjornholm-2.jpg",
+    "caption": "Bjornholm"
+   },
+   {
+    "image": "images/mods/ursus6-1224.jpg",
+    "caption": "Ursus 1224"
+   },
+   {
+    "image": "images/mods/bjornholm-3.jpg",
+    "caption": "Bjornholm"
+   },
+   {
+    "image": "images/mods/lamborghini-r6-vrt.jpg",
+    "caption": "SDF Series 7"
+   },
+   {
+    "image": "images/mods/ursus6-1201.jpg",
+    "caption": "Ursus 1201"
+   },
+   {
+    "image": "images/mods/bjornholm-4.jpg",
+    "caption": "Bjornholm"
+   },
+   {
+    "image": "images/mods/deutz-7ttv.jpg",
+    "caption": "Deutz-Fahr 7 TTV"
+   },
+   {
+    "image": "images/mods/ursus6-1614.jpg",
+    "caption": "Ursus 1614"
+   },
+   {
+    "image": "images/mods/ursus-1604-1614.jpg",
+    "caption": "Ursus 1604 / 1614"
+   }
+  ],
+  "seoDescription": {
+   "pl": "Mody do Farming Simulator 25 od Siemanek × Dodos Company: {mody} modów, ponad {pobrania} pobrań. Ursus, SDF, CLAAS Xerion, skrypty i mapa Bjornholm.",
+   "en": "Farming Simulator 25 mods by Siemanek × Dodos Company: {mody} mods, {pobrania}+ downloads. Ursus, SDF, CLAAS Xerion, scripts and the Bjornholm map."
+  }
+ },
+ "detailing": {
+  "status": {
+   "pl": "Wkrótce",
+   "en": "Coming soon"
+  },
+  "title": {
+   "pl": "Detailing *samochodowy.*",
+   "en": "Car *detailing.*"
+  },
+  "lead": {
+   "pl": "Już niedługo: profesjonalny detailing, polerowanie lakieru i drobne naprawy, dzięki którym Twoje auto odzyska blask, świeżość i doskonały wygląd.",
+   "en": "Coming soon: professional detailing, paint polishing and small repairs to bring back your car’s shine and fresh look."
+  },
+  "button": {
+   "pl": "Zapytaj o termin",
+   "en": "Ask about availability"
+  },
+  "services": [
+   {
+    "icon": "car",
+    "color": "blue",
+    "title": {
+     "pl": "Detailing",
+     "en": "Detailing"
+    },
+    "text": {
+     "pl": "Dokładne mycie i pielęgnacja wnętrza oraz karoserii.",
+     "en": "Thorough cleaning and care, inside and out."
+    }
+   },
+   {
+    "icon": "spark",
+    "color": "violet",
+    "title": {
+     "pl": "Polerowanie lakieru",
+     "en": "Paint polishing"
+    },
+    "text": {
+     "pl": "Usuwanie zarysowań i przywracanie głębi koloru.",
+     "en": "Removing swirls and restoring color depth."
+    }
+   },
+   {
+    "icon": "pen",
+    "color": "green",
+    "title": {
+     "pl": "Drobne naprawy",
+     "en": "Small repairs"
+    },
+    "text": {
+     "pl": "Poprawki, które robią dużą różnicę.",
+     "en": "Small fixes that make a big difference."
+    }
+   }
+  ],
+  "seoDescription": {
+   "pl": "Detailing samochodowy, polerowanie lakieru i drobne naprawy — wkrótce w Dodos Company.",
+   "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
+  }
+ }
+}

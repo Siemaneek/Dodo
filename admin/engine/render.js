@@ -1,0 +1,508 @@
+/* Dodos Company — generator stron.
+   Z danych (content/site.json + content/images.json) tworzy gotowe pliki HTML strony.
+   Działa w przeglądarce (panel /admin) i w Node (testy). Nie wymaga żadnych bibliotek. */
+import { ICONS as I } from './icons.js';
+
+const SITE = 'https://dodoscompany.com/';
+const K = 'https://www.kingmods.net';
+
+/* ------------------------------------------------------------------ pomocnicze */
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// tekst: **pogrubienie**, nowa linia -> <br>
+export const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+// tytuł: dodatkowo *tekst* -> gradient
+export const title = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<span class="grad">$1</span>').replace(/\n/g, '<br>');
+const plain = s => String(s ?? '').replace(/\*\*?/g, '').replace(/\n/g, ' ');
+const num = (n, lang) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'pl' ? ' ' : ',');
+export const dateFmt = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : esc(iso || ''); };
+const tr = (v, lang) => (v && typeof v === 'object') ? (v[lang] || v.pl || v.en || '') : (v ?? '');
+const ic = (name, color = '') => `<div class="icon ${esc(color)}">${I[name] || I.spark}</div>`;
+const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${cls}"` : ''} target="_blank" rel="noopener noreferrer">${inner}</a>`;
+const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
+
+/* ------------------------------------------------------------------ adresy */
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html' };
+for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
+const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : f);
+function rel(from, to) {
+	const up = from.includes('/') ? '../' : '';
+	const to2 = to.endsWith('index.html') ? to.slice(0, -10) : to;
+	if (from.includes('/') && to.startsWith('en/')) return to2.slice(3) || './';
+	return (up + to2) || './';
+}
+const PAGES = {
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
+};
+const UI = {
+	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
+	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
+};
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
+
+/* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
+function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-width: 1180px) 50vw, 640px', lazy = false, extra = '', high = false, IMG = {} } = {}) {
+	const a = [`src="${esc(src)}"`];
+	const d = IMG[src];
+	if (d && d.variants && d.variants.length) {
+		const v = d.variants;
+		const best = (v.find(x => x[0] >= 960) || v[v.length - 1])[1];
+		a[0] = `src="${esc(best)}"`;
+		a.push(`srcset="${v.map(([w, p]) => `${esc(p)} ${w}w`).join(', ')}"`, `sizes="${sizes}"`, `width="${d.w}"`, `height="${d.h}"`);
+		if (!high) a.push('decoding="async"');
+	} else if (/^https?:/i.test(src)) a.push('referrerpolicy="no-referrer"');
+	if (cls) a.unshift(`class="${cls}"`);
+	if (extra) a.unshift(extra);
+	a.push(`alt="${esc(alt)}"`);
+	if (lazy) a.push('loading="lazy"');
+	if (high) a.push('fetchpriority="high"');
+	return `<img ${a.join(' ')}>`;
+}
+
+/* ------------------------------------------------------------------ szkielet strony */
+function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mods/bjornholm-1.jpg', extraHead = '') {
+	const p = PAGES[lang], u = UI[lang], S = C.settings;
+	const pre = fname.includes('/') ? 'en/' : '';
+	const hrefs = [p.home, p.plan, p.mod, '#kontakt'];
+	const links = hrefs.map((h, i) => `<a href="${h}"${i === active ? ' class="active" aria-current="page"' : ''}>${p.nav[i]}</a>`).join('');
+	const other = rel(fname, PAIR[fname]);
+	const plF = lang === 'pl' ? fname : PAIR[fname], enF = lang === 'en' ? fname : PAIR[fname];
+	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Dodos Company', url: SITE, logo: SITE + 'images/brand/apple-touch-icon.png', email: S.email, telephone: S.phone.replace(/\s/g, ''), address: { '@type': 'PostalAddress', streetAddress: S.address.split(',')[0], addressCountry: 'PL' }, sameAs: [S.instagram, S.kingmodsProfile, S.modsfireProfile, S.github].filter(Boolean) }).replace(/</g, '\\u003c');
+	return `<!DOCTYPE html>
+<html lang="${lang}" class="no-js">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta http-equiv="Content-Security-Policy" content="${CSP}">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#05060a">
+	<title>${esc(pageTitle)}</title>
+	<meta name="description" content="${esc(desc)}">
+	<link rel="canonical" href="${urlOf(fname)}">
+	<link rel="alternate" hreflang="pl" href="${urlOf(plF)}">
+	<link rel="alternate" hreflang="en" href="${urlOf(enF)}">
+	<link rel="alternate" hreflang="x-default" href="${urlOf(plF)}">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="${esc(pageTitle)}">
+	<meta property="og:description" content="${esc(desc)}">
+	<meta property="og:image" content="${/^https?:/.test(ogImg) ? esc(ogImg) : SITE + esc(ogImg)}">
+	<meta property="og:url" content="${urlOf(fname)}">
+	<link rel="icon" href="favicon.ico" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="32x32" href="images/brand/icon-32.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="images/brand/icon-192.png">
+	<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+	<link rel="manifest" href="site.webmanifest">
+	<meta property="og:site_name" content="Dodos Company">
+	<meta property="og:locale" content="${lang === 'pl' ? 'pl_PL' : 'en_US'}">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="${/^https?:/.test(ogImg) ? esc(ogImg) : SITE + esc(ogImg)}">${extraHead}
+	<script type="application/ld+json">${ld}</script>
+	<script src="assets/boot.js"></script>
+	<link rel="stylesheet" href="assets/site.css">
+	<script src="assets/site.js" defer></script>
+	<script src="assets/glass.js" defer></script>
+</head>
+<body>
+	<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+	<div class="grain" aria-hidden="true"></div>
+
+	<header class="nav glass">
+		<a class="brand" href="${p.home}"><img src="images/brand/dodo-logo.png" alt="" width="30" height="30">Dodos Company</a>
+		<nav class="nav-links" aria-label="Menu"><span class="nav-pill" aria-hidden="true"></span>${links}</nav>
+		<div class="nav-actions">
+			<a class="lang" href="${other}" hreflang="${lang === 'pl' ? 'en' : 'pl'}">${lang === 'pl' ? 'EN' : 'PL'}</a>
+			<button class="menu-btn" aria-label="${u.menu}" aria-expanded="false"><span></span><span></span><span></span></button>
+		</div>
+	</header>
+
+	<main>
+${body}
+${contact(C, lang)}
+	</main>
+
+	<footer class="site">
+		<div class="wrap">
+			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
+			<nav>${hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}</nav>
+			<div class="social">
+				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
+				${S.github ? `<a href="${esc(S.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${I.github}</a>` : ''}
+			</div>
+		</div>
+	</footer>
+
+	<div class="lightbox" inert><button aria-label="${u.close}">&times;</button><img alt=""></div>
+</body>
+</html>
+`;
+}
+
+function contact(C, lang) {
+	const u = UI[lang], S = C.settings, p = PAGES[lang];
+	return `		<section id="kontakt">
+			<div class="wrap contact">
+				<div class="glass contact-info reveal">
+					<span class="eyebrow glass"><i></i>${p.nav[3]}</span>
+					<h2>${u.contactH}</h2>
+					<p class="muted">${u.contactP}</p>
+					<div class="info-row">${ic('pin', 'blue')}<div><small>${u.addr}</small>${esc(S.address)}</div></div>
+					<div class="info-row">${ic('phone', 'green')}<div><small>${u.phone}</small><a href="tel:${esc(S.phone.replace(/[^+\d]/g, ''))}">${esc(S.phone)}</a></div></div>
+					<div class="info-row">${ic('mail', 'violet')}<div><small>${u.email}</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>
+				</div>
+				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(u.fOk)}" data-err="${esc(u.fErr + S.email + '.')}">
+					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="name"><label for="f-name">${u.fName}</label></div>
+					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
+					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${u.fMsg}</label></div>
+					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
+					<p class="form-status" role="status" aria-live="polite"></p>
+					<p class="form-note">🔒 ${u.fNote}</p>
+				</form>
+			</div>
+		</section>`;
+}
+
+const card = (cls, icon, color, t, text, { href, more, tag, extra = '' } = {}) => {
+	const tg = tag ? `<span class="tag ${tag[0]}">${tag[1]}</span>` : '';
+	const m = more ? `<span class="more">${more} ${I.arrow}</span>` : '';
+	const inner = `${ic(icon, color)}${tg}<h3>${fmt(t)}</h3><p>${fmt(text)}</p>${extra}${m}`;
+	return href ? `\t\t\t\t<a class="glass card reveal ${cls}" href="${href}">${inner}</a>\n` : `\t\t\t\t<div class="glass card reveal ${cls}">${inner}</div>\n`;
+};
+const TAGS = { new: ['new', { pl: 'Nowość', en: 'New' }], upd: ['upd', { pl: 'Aktualizacja', en: 'Updated' }], soon: ['soon', { pl: 'Wkrótce', en: 'Coming soon' }] };
+
+/* ------------------------------------------------------------------ statystyki modów */
+export function modStats(C) {
+	const mods = (C.modding.mods || []).filter(m => m.visible !== false);
+	return { count: mods.length, downloads: mods.reduce((a, m) => a + (Number(m.downloads) || 0), 0) };
+}
+const fill = (s, C, lang) => { const st = modStats(C); return String(s).replace(/\{mody\}/g, st.count).replace(/\{pobrania\}/g, num(st.downloads, lang)); };
+
+/* ------------------------------------------------------------------ strona główna */
+function home(C, lang, IMG) {
+	const p = PAGES[lang], H = C.home, T = v => tr(v, lang), pl = lang === 'pl';
+	const mq = (H.marquee || []).map(w => `<span><b>${esc(T(w))}</b> ·</span>`).join('');
+	const sizes = { large: 'span-3', small: 'span-2' };
+	const services = (H.services || []).map(s => card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), { href: p.plan, more: s.size === 'large' ? (pl ? 'Dowiedz się więcej' : 'Learn more') : (pl ? 'Więcej' : 'More') })).join('');
+	const studio = (H.studio || []).map(s => {
+		const tag = s.tag && TAGS[s.tag] ? `<span class="tag ${TAGS[s.tag][0]}">${T(TAGS[s.tag][1])}</span>` : '';
+		const href = s.link === 'detailing' ? p.det : s.link === 'modding' ? p.mod : s.link === 'oferta' ? p.plan : (s.link ? safeUrl(s.link) : '');
+		if (s.image) {
+			const inner = `<div class="media">${imgTag(s.image, plain(T(s.title)), { IMG })}</div><div class="body">${tag}<h3>${fmt(T(s.title))}</h3><p>${fmt(T(s.text))}</p></div>`;
+			return href ? `<a class="glass card media-card reveal" href="${esc(href)}">${inner}</a>` : `<div class="glass card media-card reveal">${inner}</div>`;
+		}
+		const inner = `${ic(s.icon || 'spark', s.color || 'blue')}${tag}<h3>${fmt(T(s.title))}</h3><p>${fmt(T(s.text))}</p>${href ? `<span class="more">${pl ? 'Więcej' : 'More'} ${I.arrow}</span>` : ''}`;
+		return href ? `<a class="glass card reveal" href="${esc(href)}">${inner}</a>` : `<div class="glass card reveal">${inner}</div>`;
+	}).join('\n\t\t\t\t\t');
+	const MC = H.moddingCard;
+	const body = `		<section class="hero">
+			<div class="wrap hero-inner">
+				<div>
+					<span class="eyebrow glass reveal"><i></i>${esc(T(H.eyebrow))}</span>
+					<h1 data-split>${title(T(H.title))}</h1>
+					<p class="lead reveal">${fmt(T(H.lead))}</p>
+					<div class="actions reveal">
+						<a class="btn primary" href="${p.plan}">${esc(T(H.buttonPrimary))} ${I.arrow}</a>
+						<a class="btn" href="#kontakt">${esc(T(H.buttonSecondary))}</a>
+					</div>
+				</div>
+				<div class="orb-wrap reveal" aria-hidden="true">
+					<div class="orb glass">${imgTag('images/brand/dodo-logo.png', '', { IMG })}</div>
+					<div class="orb-ring"></div>
+				</div>
+			</div>
+			<div class="scroll-hint" aria-hidden="true"></div>
+		</section>
+
+		<div class="marquee" aria-hidden="true"><div class="marquee-track">${mq}${mq}</div></div>
+
+		<section id="uslugi">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${esc(T(H.servicesEyebrow))}</span>
+					<h2>${title(T(H.servicesTitle))}</h2>
+					<p class="lead">${fmt(T(H.servicesLead))}</p>
+				</div>
+				<div class="bento">
+${services}				</div>
+			</div>
+		</section>
+
+		<section id="studio">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>Studio</span>
+					<h2>${title(T(H.studioTitle))}</h2>
+				</div>
+				<a class="glass card feature media-card reveal" href="${p.mod}">
+					<div class="media">${imgTag(MC.image, 'Siemanek × Dodos Company', { IMG })}</div>
+					<div class="body">
+						<span class="tag new">${esc(T(MC.tag))}</span>
+						<h3>${fmt(T(MC.title))}</h3>
+						<p>${fmt(fill(T(MC.text), C, lang))}</p>
+						<span class="more">${pl ? 'Zobacz projekty' : 'See the projects'} ${I.arrow}</span>
+					</div>
+				</a>
+				<div class="mods" id="studio-grid">
+					${studio}
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="glass cta reveal">
+					<h2>${title(T(H.cta.title))}</h2>
+					<p class="lead">${fmt(T(H.cta.text))}</p>
+					<div class="actions"><a class="btn primary" href="#kontakt">${esc(T(H.cta.button))} ${I.arrow}</a></div>
+				</div>
+			</div>
+		</section>
+`;
+	const fname = (pl ? '' : 'en/') + p.home;
+	return [fname, shell(C, lang, fname, 0, T(H.seoTitle), T(H.seoDescription), body, MC.image)];
+}
+
+/* ------------------------------------------------------------------ oferta */
+function offer(C, lang) {
+	const p = PAGES[lang], O = C.offer, T = v => tr(v, lang), pl = lang === 'pl';
+	const sizes = { large: 'span-3', small: 'span-2' };
+	const services = (O.services || []).map(s => {
+		let extra = '';
+		if ((s.chips || []).length) extra += `<div class="chips">${s.chips.map(c => `<span>${esc(T(c))}</span>`).join('')}</div>`;
+		if ((s.bullets || []).length) extra += `<ul class="clean">${s.bullets.map(b => `<li>${fmt(T(b))}</li>`).join('')}</ul>`;
+		return card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), { extra });
+	}).join('');
+	const steps = (O.steps || []).map((s, i) => `<div class="glass step reveal"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${fmt(T(s.title))}</h3><p>${fmt(T(s.text))}</p></div>`).join('');
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>${p.nav[1]}</span>
+				<h1 data-split>${title(T(O.title))}</h1>
+				<p class="lead reveal">${fmt(T(O.lead))}</p>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<h2 class="sr-only">${pl ? 'Usługi' : 'Services'}</h2>
+				<div class="bento">
+${services}				</div>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${pl ? 'Proces' : 'Process'}</span>
+					<h2>${title(T(O.stepsTitle))}</h2>
+				</div>
+				<div class="steps">${steps}</div>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="glass cta reveal">
+					<h2>${title(T(O.ctaTitle))}</h2>
+					<p class="lead">${fmt(T(O.ctaText))}</p>
+					<div class="quotes">${(O.quotes || []).map(q => `<div class="glass quote">${fmt(T(q))}</div>`).join('')}</div>
+					<p class="muted">${fmt(T(O.ctaAfter))}</p>
+					<div class="actions"><a class="btn primary" href="#kontakt">${pl ? 'Opisz swoją potrzebę' : 'Tell us your challenge'} ${I.arrow}</a></div>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap center">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${pl ? 'Zespół' : 'Team'}</span>
+					<h2>${title(T(O.teamTitle))}</h2>
+					<p class="lead">${fmt(T(O.teamText))}</p>
+					<div class="chips reveal center-chips">${(O.teamSkills || []).map(c => `<span>${esc(T(c))}</span>`).join('')}</div>
+				</div>
+			</div>
+		</section>
+`;
+	const fname = (pl ? '' : 'en/') + p.plan;
+	return [fname, shell(C, lang, fname, 1, pl ? 'Oferta — Dodos Company' : 'Services — Dodos Company', T(O.seoDescription), body)];
+}
+
+/* ------------------------------------------------------------------ modding */
+function modding(C, lang, IMG) {
+	const p = PAGES[lang], M = C.modding, S = C.settings, T = v => tr(v, lang), pl = lang === 'pl';
+	const st = modStats(C), sep = pl ? ' ' : ',';
+	const mods = (M.mods || []).filter(m => m.visible !== false).map(m => {
+		const chip = m.badge && TAGS[m.badge] ? `<span class="chip tl ${m.badge}"><i></i>${T(TAGS[m.badge][1])}</span>` : '';
+		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">
+						<div class="media">${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}${chip}<span class="chip bl">⬇ ${num(m.downloads, lang)}</span></div>
+						<div class="body">
+							<div class="meta"><span>${esc(T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span></div>
+							<h3>${esc(m.title)}</h3>
+							<p>${fmt(T(m.description))}</p>
+							<div class="meta"><span>${num(m.downloads, lang)} ${pl ? 'pobrań' : 'downloads'}</span><span class="more">${/kingmods/i.test(m.url) ? 'KingMods' : (pl ? 'Zobacz' : 'View')} ${I.ext}</span></div>
+						</div>
+					</a>
+`;
+	}).join('');
+	const projects = (M.projects || []).filter(x => x.visible !== false).map((x, i) => {
+		const k = TAGS[x.status] ? x.status : 'new';
+		const media = `<div class="media">${imgTag(x.image, plain(T(x.title)), { IMG })}${T(x.chip) ? `<span class="chip lens tl ${k}"><i></i>${esc(T(x.chip))}</span>` : ''}${T(x.imageLabel) ? `<span class="chip lens bl">${esc(T(x.imageLabel))}</span>` : ''}</div>`;
+		const bodyH = `<div class="body">
+						<span class="tag ${k}">${esc(T(x.tag))}</span>
+						<h3>${fmt(T(x.title))}</h3>
+						<p>${fmt(T(x.text))}</p>
+						${x.url ? `<div class="actions">${ext(safeUrl(x.url), esc(T(x.button) || (pl ? 'Zobacz' : 'View')) + ' ' + I.ext, x.primary ? 'btn primary' : 'btn')}</div>` : ''}
+					</div>`;
+		return i % 2 === 0
+			? `				<div class="glass card feature media-card reveal">\n					${media}\n					${bodyH}\n				</div>`
+			: `				<div class="glass card feature media-card reveal flip">\n					${bodyH}\n					${media}\n				</div>`;
+	}).join('\n');
+	const gal = (M.gallery || []).map(g => `<a class="reveal" href="${esc(g.image)}" data-lightbox="${esc(g.caption)}">${imgTag(g.image, g.caption, { lazy: true, IMG, extra: 'data-g', sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}<span class="chip bl" aria-hidden="true">${esc(g.caption)}</span></a>`).join('');
+	const body = `		<section class="page-hero">
+			<div class="wrap">
+				<div class="glass collab">
+					<span class="eyebrow glass"><i></i>${pl ? 'Oficjalna współpraca' : 'Official collab'}</span>
+					<div class="collab-logos">
+						${imgTag('images/brand/siemanek-logo.png', 'Siemanek', { cls: 'siem', IMG, sizes: '(max-width: 760px) 80vw, 440px', high: true })}
+						<span class="x" aria-hidden="true">×</span>
+						<div class="dodo"><img src="images/brand/dodo-logo.png" alt=""><b>DODOS COMPANY</b></div>
+					</div>
+					<h1 class="sr-only">${pl ? 'Modding gier — Siemanek × Dodos Company' : 'Game modding — Siemanek × Dodos Company'}</h1>
+					<p class="lead">${fmt(T(M.lead))}</p>
+					<div class="actions">
+						${ext(S.kingmodsProfile, 'KingMods ' + I.ext, 'btn primary')}
+						${ext(S.modsfireProfile, 'ModsFire ' + I.ext, 'btn')}
+					</div>
+					<p class="sub">${esc(M.subline)}</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="tight">
+			<div class="wrap">
+				<div class="stats">
+					<div class="glass stat reveal"><b data-count="${st.count}">${st.count}</b><span>${pl ? 'modów na KingMods' : 'mods on KingMods'}</span></div>
+					<div class="glass stat reveal"><b data-count="${st.downloads}" data-sep="${sep}">${num(st.downloads, lang)}</b><span>${pl ? 'pobrań na KingMods' : 'downloads on KingMods'}</span></div>
+					${statCell(M.modsfireDownloads, pl ? 'pobrań na ModsFire' : 'downloads on ModsFire', lang)}
+					${statCell(M.subscribers, pl ? 'subskrybentów' : 'subscribers', lang)}
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${pl ? 'Najnowsze projekty' : 'Latest projects'}</span>
+					<h2>${title(T(M.projectsTitle))}</h2>
+				</div>
+${projects}
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>KingMods</span>
+					<h2>${pl ? 'Wszystkie mody' : 'All mods'}</h2>
+				</div>
+				<div class="filters glass reveal" role="group">
+					<button class="on" data-f="all">${pl ? 'Wszystkie' : 'All'}</button>
+					<button data-f="tractor">${pl ? 'Ciągniki' : 'Tractors'}</button>
+					<button data-f="script">${pl ? 'Skrypty i narzędzia' : 'Scripts & tools'}</button>
+					<button data-f="map">${pl ? 'Budynki i dekoracje' : 'Buildings & decor'}</button>
+				</div>
+				<div class="mods">
+${mods}				</div>
+				<p class="form-note center">${pl ? 'Stan na' : 'As of'} ${dateFmt(M.updated)}</p>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${pl ? 'Galeria' : 'Gallery'}</span>
+					<h2>${title(T(M.galleryTitle))}</h2>
+				</div>
+				<div class="gallery">${gal}</div>
+			</div>
+		</section>
+`;
+	const fname = (pl ? '' : 'en/') + p.mod;
+	const L = IMG['images/brand/siemanek-logo.png'];
+	const head = `
+	<link rel="preconnect" href="${K}">` + (L ? `
+	<link rel="preload" as="image" href="${L.variants[L.variants.length - 1][1]}" imagesrcset="${L.variants.map(([w, f]) => `${f} ${w}w`).join(', ')}" imagesizes="(max-width: 760px) 80vw, 440px" fetchpriority="high">` : '');
+	const desc = fill(plain(T(M.seoDescription)), C, lang);
+	return [fname, shell(C, lang, fname, 2, pl ? 'Modding FS25 — Siemanek × Dodos Company' : 'FS25 Modding — Siemanek × Dodos Company', desc, body, 'images/collab/siemanek-x-dodos.jpg', head)];
+}
+function statCell(v, label, lang) {
+	const s = String(v ?? ''), m = /^([\d\s.,]+)([^\d]*)$/.exec(s.trim());
+	if (m) {
+		const n = Number(m[1].replace(/[\s,]/g, '').replace(/\.(?=\d{3}\b)/g, ''));
+		if (!isNaN(n)) return `<div class="glass stat reveal"><b data-count="${n}"${m[2] ? ` data-suffix="${esc(m[2])}"` : ''}${m[2] ? '' : ` data-sep="${lang === 'pl' ? ' ' : ','}"`}>${m[2] ? esc(s) : num(n, lang)}</b><span>${label}</span></div>`;
+	}
+	return `<div class="glass stat reveal"><b>${esc(s)}</b><span>${label}</span></div>`;
+}
+
+/* ------------------------------------------------------------------ detailing */
+function detailing(C, lang) {
+	const p = PAGES[lang], D = C.detailing, T = v => tr(v, lang), pl = lang === 'pl';
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>${esc(T(D.status))}</span>
+				<h1 data-split>${title(T(D.title))}</h1>
+				<p class="lead reveal">${fmt(T(D.lead))}</p>
+				<div class="actions reveal"><a class="btn primary" href="#kontakt">${esc(T(D.button))} ${I.arrow}</a><a class="btn" href="${p.home}">${pl ? 'Strona główna' : 'Home'}</a></div>
+			</div>
+		</section>
+		<section>
+			<div class="wrap">
+				<div class="bento">
+${(D.services || []).map(s => card('span-2', s.icon, s.color, T(s.title), T(s.text))).join('')}				</div>
+			</div>
+		</section>
+`;
+	const fname = (pl ? '' : 'en/') + p.det;
+	return [fname, shell(C, lang, fname, -1, pl ? 'Detailing samochodowy — Dodos Company' : 'Car detailing — Dodos Company', plain(T(D.seoDescription || D.lead)).slice(0, 200), body)];
+}
+
+function notFound(C) {
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>404</span>
+				<h1 data-split>Ups — <span class="grad">tej strony nie ma.</span></h1>
+				<p class="lead reveal">Strona mogła zostać przeniesiona. Page not found — it may have moved.</p>
+				<div class="actions reveal"><a class="btn primary" href="/">Strona główna ${I.arrow}</a><a class="btn" href="/modding-fs25.html">Modding FS25</a><a class="btn" href="/en/">English</a></div>
+			</div>
+		</section>
+`;
+	let h = shell(C, 'pl', 'index.html', -1, '404 — Dodos Company', 'Nie znaleziono strony.', body);
+	h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n\t<base href="/">\n\t<meta name="robots" content="noindex">').replace(`\t<link rel="canonical" href="${SITE}">\n`, '');
+	return h;
+}
+
+/* ------------------------------------------------------------------ strony w podfolderze en/: zasoby o poziom wyżej */
+function fixPaths(fname, html) {
+	if (!fname.includes('/')) return html;
+	return html
+		.replace(/(src|href|srcset)="(images|assets)\//g, '$1="../$2/')
+		.replace(/(, )(images\/)/g, '$1../$2')
+		.replace(/imagesrcset="images\//g, 'imagesrcset="../images/')
+		.replace('href="site.webmanifest"', 'href="../site.webmanifest"')
+		.replace('href="favicon.ico"', 'href="../favicon.ico"');
+}
+
+/* ------------------------------------------------------------------ wszystko naraz */
+export function renderSite(C, images = {}) {
+	const IMG = images.images || images;
+	const out = {};
+	for (const lang of ['pl', 'en']) {
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), detailing(C, lang)]) out[f] = fixPaths(f, h);
+	}
+	out['404.html'] = notFound(C);
+	const pages = ['', 'oferta.html', 'modding-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/detailing.html'];
+	const today = new Date().toISOString().slice(0, 10);
+	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') + '</urlset>\n';
+	return out;
+}

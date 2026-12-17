@@ -1,0 +1,251 @@
+{
+ "_info": "Rejestr zdjęć (rozmiary i wersje WebP). Uzupełniany automatycznie przez panel przy wgrywaniu.",
+ "images": {
+  "images/mods/bjornholm-4.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/bjornholm-4-480.webp"
+    ],
+    [
+     960,
+     "images/mods/bjornholm-4-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/bjornholm-4-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/bjornholm-2.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/bjornholm-2-480.webp"
+    ],
+    [
+     960,
+     "images/mods/bjornholm-2-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/bjornholm-2-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/ursus-1604-1614.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/ursus-1604-1614-480.webp"
+    ],
+    [
+     960,
+     "images/mods/ursus-1604-1614-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/ursus-1604-1614-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/ursus6-1201.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/ursus6-1201-480.webp"
+    ],
+    [
+     960,
+     "images/mods/ursus6-1201-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/ursus6-1201-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/bjornholm-3.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/bjornholm-3-480.webp"
+    ],
+    [
+     960,
+     "images/mods/bjornholm-3-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/bjornholm-3-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/bjornholm-1.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/bjornholm-1-480.webp"
+    ],
+    [
+     960,
+     "images/mods/bjornholm-1-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/bjornholm-1-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/ursus6-1614.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/ursus6-1614-480.webp"
+    ],
+    [
+     960,
+     "images/mods/ursus6-1614-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/ursus6-1614-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/lamborghini-r6-vrt.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/lamborghini-r6-vrt-480.webp"
+    ],
+    [
+     960,
+     "images/mods/lamborghini-r6-vrt-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/lamborghini-r6-vrt-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/ursus6-1224.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/ursus6-1224-480.webp"
+    ],
+    [
+     960,
+     "images/mods/ursus6-1224-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/ursus6-1224-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/deutz-7ttv.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/deutz-7ttv-480.webp"
+    ],
+    [
+     960,
+     "images/mods/deutz-7ttv-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/deutz-7ttv-1600.webp"
+    ]
+   ]
+  },
+  "images/collab/siemanek-x-dodos.jpg": {
+   "w": 1920,
+   "h": 1080,
+   "variants": [
+    [
+     480,
+     "images/collab/siemanek-x-dodos-480.webp"
+    ],
+    [
+     960,
+     "images/collab/siemanek-x-dodos-960.webp"
+    ],
+    [
+     1600,
+     "images/collab/siemanek-x-dodos-1600.webp"
+    ]
+   ]
+  },
+  "images/brand/render-3d.jpg": {
+   "w": 1064,
+   "h": 1200,
+   "variants": [
+    [
+     480,
+     "images/brand/render-3d-480.webp"
+    ],
+    [
+     960,
+     "images/brand/render-3d-960.webp"
+    ]
+   ]
+  },
+  "images/brand/dodo-logo.png": {
+   "w": 392,
+   "h": 392,
+   "variants": [
+    [
+     392,
+     "images/brand/dodo-logo-392.webp"
+    ]
+   ]
+  },
+  "images/e23f318545d4f417.jpg": {
+   "w": 415,
+   "h": 415,
+   "variants": [
+    [
+     415,
+     "images/e23f318545d4f417-415.webp"
+    ]
+   ]
+  },
+  "images/brand/siemanek-logo.png": {
+   "w": 671,
+   "h": 353,
+   "variants": [
+    [
+     480,
+     "images/brand/siemanek-logo-480.webp"
+    ],
+    [
+     671,
+     "images/brand/siemanek-logo-671.webp"
+    ]
+   ]
+  }
+ }
+}
