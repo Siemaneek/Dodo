@@ -13,6 +13,7 @@
      timeout --user <id> --minutes N [--reason]                      (0 = zdejmij wyciszenie)
      purge --channel <nazwa> --count N                               (usuwa ostatnie N wiadomości, max 100)
      say   --channel <nazwa> --text "…"
+     announce --old <mods-index.json> --new <mods-index.json>       (nowe mody i aktualizacje → #new-mods; uruchamia bot KingMods)
    Opcja --dry pokazuje, co by się zmieniło, bez zmieniania. Bot niczego nie kasuje przy sync. */
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -152,6 +153,35 @@ async function post() {
 	}
 }
 
+/* ------------------------------------------------------------------ ogłoszenia: nowe mody i aktualizacje (porównanie indeksu modów przed i po synchronizacji z KingMods) */
+const SITE = 'https://dodoscompany.com/';
+async function announce() {
+	const read = f => { try { return JSON.parse(readFileSync(f, 'utf8')).mods || []; } catch (_) { return null; } };
+	const before = read(need('old', 'stary indeks')), after = read(need('new', 'nowy indeks'));
+	if (!before || !after) return log('Brak indeksu modów — nic nie ogłaszam.');
+	const prev = new Map(before.filter(m => m.id).map(m => [String(m.id), m]));
+	const fresh = m => m.date && Date.now() - Date.parse(m.date) < 36 * 36e5; // tylko z ostatnich 36 godzin (bez zalewu przy dodaniu starszych modów)
+	const news = [];
+	for (const m of after) {
+		if (!m.id || !fresh(m)) continue;
+		const o = prev.get(String(m.id));
+		if (!o) news.push({ m, kind: m.upd ? 'upd' : 'new' });
+		else if (o.version !== m.version && m.version) news.push({ m, kind: 'upd', from: o.version });
+	}
+	if (!news.length) return log('Brak nowych modów ani aktualizacji.');
+	const ch = await channelByName('new-mods');
+	news.sort((a, b) => String(a.m.date).localeCompare(String(b.m.date)));
+	for (const { m, kind, from } of news.slice(-5)) { // najwyżej 5 naraz
+		const head = kind === 'new' ? '🆕 **New mod**' : '🔄 **Update**';
+		const line2 = [m.cat?.en, m.brand?.name, m.version ? (from ? `v${from} → v${m.version}` : `v${m.version}`) : ''].filter(Boolean).join(' · ');
+		const content = `${head} — **${m.title}** by ${m.author}\n${line2}\n${SITE}en/mod-${m.id}`;
+		await api('POST', `/channels/${ch.id}/messages`, { content, allowed_mentions: { parse: [] } });
+		log(`#${ch.name}: ${kind} ${m.title}`);
+		await sleep(1200);
+	}
+	if (news.length > 5) log(`(pominięto ${news.length - 5} starszych)`);
+}
+
 /* ------------------------------------------------------------------ moderacja */
 async function status() {
 	const [roles, chs, members] = await Promise.all([api('GET', `/guilds/${G}/roles`), api('GET', `/guilds/${G}/channels`), api('GET', `/guilds/${G}/members?limit=1000`)]);
@@ -168,6 +198,7 @@ async function main() {
 		case 'sync': return sync();
 		case 'post': return post();
 		case 'status': return status();
+		case 'announce': return announce();
 		case 'role-add': case 'role-remove': { const u = need('user', 'ID użytkownika'), r = await roleByName(need('role', 'nazwa roli')); await api(action === 'role-add' ? 'PUT' : 'DELETE', `/guilds/${G}/members/${u}/roles/${r.id}`); return log(`${action === 'role-add' ? 'Dodano' : 'Zabrano'} rolę ${r.name} użytkownikowi ${u}`); }
 		case 'kick': { const u = need('user', 'ID użytkownika'); await api('DELETE', `/guilds/${G}/members/${u}`); return log(`Wyrzucono ${u}`); }
 		case 'ban': { const u = need('user', 'ID użytkownika'); await api('PUT', `/guilds/${G}/bans/${u}`, { ...(opt.reason ? { reason: String(opt.reason) } : {}), delete_message_seconds: Math.min(604800, (+opt['delete-hours'] || 0) * 3600), ban_duration_seconds: opt.hours ? Math.max(60, +opt.hours * 3600) : 0 }); return log(`Zbanowano ${u}${opt.hours ? ` na ${opt.hours} h` : ' na stałe'}`); }

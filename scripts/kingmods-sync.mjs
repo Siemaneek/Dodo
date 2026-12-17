@@ -161,6 +161,20 @@ const next = {
 	partners,
 	notMine: [...notMine].sort(),
 };
+// historia pobrań: jedna wartość dziennie dla każdego moda (ostatni odczyt danego dnia), do wykresów w panelu
+{
+	const HP = join(dirname(OUT), 'stats-history.json');
+	const H = readJson(HP) || { _info: 'Dzienna liczba pobrań modów (zapisuje bot KingMods). Nie edytuj ręcznie.', days: [], mods: {} };
+	const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' }); // RRRR-MM-DD
+	if (H.days.at(-1) !== today) { H.days.push(today); for (const k of Object.keys(H.mods)) H.mods[k].push(null); }
+	const i = H.days.length - 1;
+	const put = (id, n, who) => { if (n == null) return; const k = String(id); if (!H.mods[k]) H.mods[k] = Array(H.days.length).fill(null); H.mods[k][i] = n; (H.who ||= {})[k] = who; };
+	for (const m of Object.values(mods)) put(m.id, m.downloads, 'siemanek');
+	for (const [slug, pt] of Object.entries(partners)) for (const m of Object.values(pt.mods || {})) put(m.id, m.downloads, slug);
+	const KEEP = 400; // ok. 13 miesięcy
+	if (H.days.length > KEEP) { const cut = H.days.length - KEEP; H.days = H.days.slice(cut); for (const k of Object.keys(H.mods)) H.mods[k] = H.mods[k].slice(cut); }
+	writeFileSync(HP, JSON.stringify(H) + '\n');
+}
 // zapis tylko przy realnej zmianie danych (bez pustych commitów co 30 min)
 const sig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, w: o.partners || {} });
 if (sig(next) === sig(prev)) { console.log(detailsChanged ? `Zaktualizowano szczegóły ${detailsChanged} modów.` : 'Bez zmian.'); process.exit(0); }

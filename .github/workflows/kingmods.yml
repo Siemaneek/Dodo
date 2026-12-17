@@ -31,7 +31,9 @@ jobs:
           node-version: 22
 
       - name: Pobierz dane z KingMods
-        run: node scripts/kingmods-sync.mjs
+        run: |
+          cp content/mods-index.json /tmp/old-index.json 2>/dev/null || true
+          node scripts/kingmods-sync.mjs
 
       - name: Przebuduj strony
         run: node admin/engine/build.mjs
@@ -41,7 +43,7 @@ jobs:
         run: |
           git config user.name "dodos-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A content/kingmods.json content/mods content/mods-index.json '*.html' en sitemap.xml
+          git add -A content/kingmods.json content/mods content/mods-index.json content/stats-history.json '*.html' en sitemap.xml
           if git diff --cached --quiet; then
             echo "Bez zmian."; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -49,11 +51,11 @@ jobs:
           for i in 1 2 3; do
             if git push origin HEAD:main; then echo "changed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
             # ktoś w międzyczasie opublikował zmiany z panelu → weź je i zbuduj strony jeszcze raz
-            cp content/kingmods.json /tmp/kingmods.json; cp -r content/mods /tmp/mods
+            cp content/kingmods.json /tmp/kingmods.json; cp content/stats-history.json /tmp/stats-history.json 2>/dev/null || true; cp -r content/mods /tmp/mods
             git fetch origin main && git reset --hard origin/main
-            cp /tmp/kingmods.json content/kingmods.json; cp -r /tmp/mods/. content/mods/
+            cp /tmp/kingmods.json content/kingmods.json; cp /tmp/stats-history.json content/ 2>/dev/null || true; cp -r /tmp/mods/. content/mods/
             node admin/engine/build.mjs
-            git add -A content/kingmods.json content/mods content/mods-index.json '*.html' en sitemap.xml
+            git add -A content/kingmods.json content/mods content/mods-index.json content/stats-history.json '*.html' en sitemap.xml
             git diff --cached --quiet && { echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; }
             git commit -m "KingMods: aktualizacja statystyk modów"
             sleep 5
@@ -66,3 +68,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages zbuduje się samo."
+
+      # nowe mody i aktualizacje → kanał #new-mods na serwerze Fluxer (gdy jest token bota)
+      - name: Ogłoś nowe mody na Fluxerze
+        if: steps.commit.outputs.changed == '1'
+        env:
+          FLUXER_BOT_TOKEN: ${{ secrets.FLUXER_BOT_TOKEN }}
+        run: |
+          if [ -z "$FLUXER_BOT_TOKEN" ]; then echo "Brak FLUXER_BOT_TOKEN — pomijam ogłoszenia."; exit 0; fi
+          node fluxer-bot/bot.mjs announce --old /tmp/old-index.json --new content/mods-index.json || echo "Ogłoszenia: błąd (strona zaktualizowana normalnie)."

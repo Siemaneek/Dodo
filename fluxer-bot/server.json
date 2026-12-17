@@ -9,6 +9,7 @@
  "categories": [
   { "name": "📢 Information", "aliases": ["📢 Informacje", "Informacje"], "readOnly": true, "channels": [
    { "name": "announcements", "aliases": ["ogloszenia", "ogłoszenia"], "type": "announcement", "topic": "News from the Dodos Company Modding Team." },
+   { "name": "new-mods", "aliases": ["nowe-mody"], "topic": "New mods and updates from Siemanek and our collaborators — posted automatically from dodoscompany.com." },
    { "name": "rules", "aliases": ["zasady"], "topic": "Server rules — please read before posting." },
    { "name": "links-and-resources", "aliases": ["linki-i-materialy"], "topic": "Our website, KingMods, ModsFire and useful modding resources." }
   ] },

@@ -25,7 +25,7 @@ function h(tag, props = {}, ...kids) {
 }
 const icoBtn = (name, label, on, cls = 'btn ghost icon') => h('button', { class: cls, type: 'button', title: label, 'aria-label': label, onclick: on }, svgEl(name));
 function svgEl(name) {
-	const extra = { up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>' };
+	const extra = { up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>', chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-6"/></svg>' };
 	const wrap = document.createElement('span');
 	wrap.innerHTML = extra[name] || ICONS[name] || '';
 	const s = wrap.firstChild || document.createTextNode('');
@@ -290,6 +290,7 @@ function appView() {
 		h('div', { class: 'brand' }, h('img', { src: '../images/brand/icon-192.png', alt: '' }), h('div', {}, 'Dodos Company', h('small', { text: 'Panel administracyjny' }))),
 		groups.map(g => [h('h4', { text: g }), SECTIONS.filter(s => s.group === g).map(s => h('button', { class: 'nav-item', 'data-id': s.id, onclick: () => go(s.id) }, svgEl(s.icon), h('span', { text: s.label }), h('span', { class: 'count' })))]),
 		h('h4', { text: 'Inne' }),
+		h('button', { class: 'nav-item', 'data-id': 'downloads', onclick: () => go('downloads') }, svgEl('chart'), h('span', { text: 'Statystyki pobrań' })),
 		h('button', { class: 'nav-item', 'data-id': 'history', onclick: () => go('history') }, svgEl('clock'), h('span', { text: 'Historia zmian' })),
 		h('button', { class: 'nav-item', 'data-id': 'help', onclick: () => go('help') }, svgEl('help'), h('span', { text: 'Pomoc' })),
 		h('a', { class: 'nav-item', href: '../', target: '_blank', rel: 'noopener' }, svgEl('globe'), h('span', { text: 'Otwórz stronę' })));
@@ -327,6 +328,7 @@ function go(id) {
 	$('#side')?.classList.remove('on');
 	const c = $('#content');
 	if (id === 'history') historyView(c);
+	else if (id === 'downloads') downloadsView(c);
 	else if (id === 'help') helpView(c);
 	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'list' ? listView(c, s) : s.kind === 'vehicles' ? vehiclesView(c, s) : objectView(c, s); }
 	refreshChrome();
@@ -1088,6 +1090,68 @@ async function restore(cm) {
 		saveDraft(); go('mods');
 		toast('Wczytano wcześniejszą wersję. Sprawdź ją w podglądzie i kliknij „Opublikuj”, żeby ją przywrócić.', 'ok');
 	} catch (e) { toast(e.message, 'err'); }
+}
+
+
+/* ================================================================ statystyki pobrań (content/stats-history.json zapisuje bot KingMods raz dziennie) */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v); for (const k of kids.flat()) if (k) e.append(k); return e; };
+async function downloadsView(c) {
+	c.replaceChildren(h('h1', { text: 'Statystyki pobrań' }), h('p', { class: 'desc', text: 'Pobrania modów z KingMods dzień po dniu — Twoje i współtwórców. Bot zapisuje stan raz dziennie (ostatni odczyt dnia).' }), h('div', { class: 'empty', text: 'Wczytywanie…' }));
+	let H;
+	try { H = JSON.parse((await S.gh.readText('content/stats-history.json')).text); S.live = (await loadLive()) || S.live; }
+	catch (_) { c.lastChild.replaceWith(h('div', { class: 'banner info' }, h('span', { text: 'Historia pobrań jeszcze się nie zapisała — bot KingMods zrobi to przy najbliższym przebiegu (co 30 minut). Zajrzyj tu za chwilę.' }))); return; }
+	const days = H.days || [], N = days.length;
+	const names = { siemanek: 'Siemanek' }; for (const p of S.draft.site.modding.partners || []) { const sl = ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(p.profile || '') || [])[1] || '').toLowerCase(); if (sl) names[sl] = p.name; }
+	const titleOf = id => S.live?.mods?.[id]?.title || Object.values(S.live?.partners || {}).map(p => p.mods?.[id]?.title).find(Boolean) || `Mod ${id}`;
+	// wartość moda w dniu i (brak odczytu = ostatnia znana wartość wcześniej)
+	const at = (arr, i) => { for (let j = Math.min(i, arr.length - 1); j >= 0; j--) if (arr[j] != null) return arr[j]; return null; };
+	const ranges = [[7, '7 dni'], [30, '30 dni'], [90, '3 miesiące'], [N, 'Wszystko']];
+	let range = Math.min(30, N), who = 'all', mode = 'day';
+	const box = h('div');
+	c.lastChild.replaceWith(box);
+	const draw = () => {
+		const ids = Object.keys(H.mods || {}).filter(id => who === 'all' || (H.who || {})[id] === who);
+		const i1 = N - 1, i0 = Math.max(0, N - range);
+		const total = i => ids.reduce((s, id) => s + (at(H.mods[id], i) || 0), 0);
+		const now = total(i1), then = total(i0), gain = now - then;
+		const rows = ids.map(id => { const a = at(H.mods[id], i1) || 0, b = at(H.mods[id], i0); return { id, a, d: b == null ? null : a - b, who: (H.who || {})[id] }; }).sort((x, y) => (y.d ?? -1) - (x.d ?? -1) || y.a - x.a);
+		const sumAt = (k, i) => ids.filter(id => (H.who || {})[id] === k).reduce((s, id) => s + (at(H.mods[id], i) || 0), 0);
+		// „dziennie”: ile pobrań przybyło każdego dnia (dzień 0 = różnica do poprzedniego zapisanego dnia)
+		const series = Object.keys(names).filter(k => who === 'all' || k === who).map(k => ({ k, name: names[k], pts: Array.from({ length: i1 - i0 + 1 }, (_, n) => mode === 'day' ? (i0 + n > 0 ? Math.max(0, sumAt(k, i0 + n) - sumAt(k, i0 + n - 1)) : 0) : sumAt(k, i0 + n)) })).filter(x => x.pts.some(Boolean));
+		box.replaceChildren(
+			h('div', { class: 'toolbar' },
+				h('div', { class: 'seg' }, ranges.filter(([n], k) => k === ranges.length - 1 || n < N).map(([n, l]) => h('button', { class: 'btn small' + (n === range ? ' primary' : ''), onclick: () => { range = n; draw(); } }, l))),
+				h('div', { class: 'seg' }, [['day', 'Przyrost dzienny'], ['sum', 'Łącznie']].map(([m, l]) => h('button', { class: 'btn small' + (m === mode ? ' primary' : ''), onclick: () => { mode = m; draw(); } }, l))),
+				h('select', { 'aria-label': 'Twórca', onchange: e => { who = e.target.value; draw(); } }, h('option', { value: 'all', text: 'Wszyscy twórcy' }), Object.entries(names).map(([k, n]) => h('option', { value: k, text: n, selected: k === who ? 'selected' : null })))),
+			h('div', { class: 'stat-cards' },
+				h('div', { class: 'stat-card' }, h('small', { text: 'Łącznie pobrań' }), h('b', { text: fmtNum(now) })),
+				h('div', { class: 'stat-card' }, h('small', { text: N > 1 ? `Przyrost (${days[i0]} → ${days[i1]})` : 'Przyrost' }), h('b', { text: N > 1 ? `+${fmtNum(gain)}` : '—' })),
+				h('div', { class: 'stat-card' }, h('small', { text: 'Średnio dziennie' }), h('b', { text: N > 1 && i1 > i0 ? fmtNum(gain / (i1 - i0)) : '—' })),
+				h('div', { class: 'stat-card' }, h('small', { text: 'Mody' }), h('b', { text: String(ids.length) }))),
+			N > 1 ? chart(series, days.slice(i0, i1 + 1)) : h('div', { class: 'banner info' }, h('span', { text: `Historia zbiera się od ${days[0] || 'dziś'}. Wykres i przyrosty pojawią się od jutra.` })),
+			h('h2', { text: N > 1 ? 'Mody — przyrost w wybranym okresie' : 'Mody — liczba pobrań' }),
+			h('div', { class: 'dl-table' }, h('div', { class: 'dl-row head' }, h('span', { text: 'Mod' }), h('span', { text: 'Twórca' }), h('span', { text: 'Przyrost' }), h('span', { text: 'Razem' })),
+				rows.slice(0, 50).map(r => h('div', { class: 'dl-row' }, h('a', { href: `../mod-${r.id}`, target: '_blank', rel: 'noopener', text: titleOf(r.id) }), h('span', { text: names[r.who] || r.who || '' }), h('b', { class: r.d > 0 ? 'up' : '', text: r.d == null ? 'nowy' : (r.d > 0 ? '+' : '') + fmtNum(r.d) }), h('span', { text: fmtNum(r.a) })))));
+	};
+	draw();
+}
+// wykres liniowy (SVG): łączne pobrania każdego twórcy dzień po dniu
+function chart(series, labels) {
+	const W = 900, Hh = 300, L = 70, R = 16, T = 16, B = 34, n = labels.length;
+	const max = Math.max(1, ...series.flatMap(s => s.pts)), min = Math.min(...series.flatMap(s => s.pts));
+	const lo = min < max * .3 ? 0 : Math.max(0, min - (max - min) * .1), hi = max + (max - lo) * .05;
+	const x = i => L + (n > 1 ? i * (W - L - R) / (n - 1) : 0), y = v => T + (Hh - T - B) * (1 - (v - lo) / (hi - lo || 1));
+	const COL = ['#5ac8fa', '#30d158', '#ff9f0a', '#bf5af2', '#ff375f'];
+	const svg = sv('svg', { viewBox: `0 0 ${W} ${Hh}`, class: 'dl-chart', role: 'img', 'aria-label': 'Wykres pobrań' });
+	for (let g = 0; g <= 4; g++) { const v = lo + (hi - lo) * g / 4; svg.append(sv('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }), sv('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, document.createTextNode(fmtNum(v)))); }
+	const step = Math.max(1, Math.ceil(n / 8));
+	labels.forEach((d, i) => { if (i % step === 0 || i === n - 1) svg.append(sv('text', { x: x(i), y: Hh - 10, 'text-anchor': 'middle' }, document.createTextNode(d.slice(5).split('-').reverse().join('.')))); });
+	series.forEach((s, k) => {
+		svg.append(sv('polyline', { points: s.pts.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: COL[k % COL.length], 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+		s.pts.forEach((v, i) => svg.append(sv('circle', { cx: x(i), cy: y(v), r: 3, fill: COL[k % COL.length] }, sv('title', {}, document.createTextNode(`${s.name} · ${labels[i]}: ${fmtNum(v)}`)))));
+	});
+	return h('div', { class: 'card dl-chart-box' }, svg, h('div', { class: 'dl-legend' }, series.map((s, k) => h('span', {}, h('i', { class: `c${k % COL.length}` }), s.name))));
 }
 
 /* ================================================================ pomoc */
