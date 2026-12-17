@@ -1,0 +1,93 @@
+{
+ "id": "79171",
+ "title": "Lamborghini R6 190 DCR",
+ "url": "https://www.kingmods.net/en/fs25/mods/79171/lamborghini-r6-190-dcr",
+ "download": null,
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/lamborghini-r6-190-dcr-fs25-A8aI0.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lamborghini-r6-190-dcr-fs25-aHZu8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lamborghini-r6-190-dcr-fs25-N2TgY.jpg"
+ ],
+ "rating": 3.8,
+ "version": "1.0.0.1",
+ "date": "2026-11-15T16:03:58Z",
+ "downloads": 8809,
+ "categoryEn": "Medium Tractors",
+ "credits": [
+  "Dor Jannik"
+ ],
+ "description": {
+  "en": "The Lamborghini R6.190 DCR brings pure Italian elegance, paired with brutal power, directly to your yard! Equipped with a modern Deutz common rail engine (DCR) and continuously variable VRT transmission, this large tractor masters every challenge in the field and during heavy transport work. The unmistakable silver design makes it a real eye-catcher.\n\n⚙️ Technical data\n\nPower: 190 HP / 140 kW\n\nMaximum speed: 53 km/h\n\nPrice (base): €85.000\n\nCategory: Medium Tractors\n\n🔧 Configuration options\n\nTire manufacturers: Trelleborg, Michelin, Continental, Vredestein, Mitas and BKT.\n\nTire variant: standard, wide tires, dual tires (rear/full).\n\n\n\nDesign options: Change rim color\n\n✨ Features & Animations\n\nInteractive Control (IC): Doors and rear windows can be opened realistically\n\nRealistic sound: Sound can be improved with the More Motor Sound mod",
+  "pl": "Lamborghini R6.190 DCR wnosi czystą włoską elegancję połączoną z brutalną mocą prosto na Twoje podwórko! Wyposażony w nowoczesny silnik Deutz z układem Common Rail (DCR) oraz bezstopniową przekładnię VRT, ten duży ciągnik sprosta każdemu wyzwaniu w polu i podczas ciężkich prac transportowych. Jego charakterystyczny srebrny design sprawia, że naprawdę przyciąga wzrok.\n\n⚙️ Dane techniczne\n\nMoc: 190 KM / 140 kW\n\nMaksymalna prędkość: 53 km/h\n\nCena (bazowa): 85 000 €\n\nKategoria: Ciągniki średnie\n\n🔧 Opcje konfiguracji\n\nProducenci opon: Trelleborg, Michelin, Continental, Vredestein, Mitas i BKT.\n\nWarianty opon: standardowe, szerokie, bliźniacze (tylne/pełne).\n\n\n\nOpcje wyglądu: zmiana koloru felg\n\n✨ Funkcje i animacje\n\nInteractive Control (IC): drzwi i tylne szyby można otwierać realistycznie\n\nRealistyczny dźwięk: dźwięk można poprawić za pomocą moda More Motor Sound"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-11-15T16:03:58Z",
+    "text": "-complete model overhaul\n\n-less hp"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-06-29T07:24:35Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-11-15T16:03:58Z",
+    "text": "-kompletna przebudowa modelu\n\n-mniej KM"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-06-29T07:24:35Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 18,
+ "comments": [
+  {
+   "id": "278671",
+   "author": "AgriculturesDu02",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-69597-77x2vLl4SC.jpg",
+   "date": "2026-11-16T13:49:57Z",
+   "text": "Une version Deutz M650 Profiline à venir ? J'attend ce tracteur en mods depuis FARMING 2011 🙏🏻",
+   "likes": 0,
+   "version": null,
+   "replies": 4
+  },
+  {
+   "id": "248541",
+   "author": "MATUS231",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-06-29T10:12:13Z",
+   "text": "Hi. Is it enough to move the whole folder to the mods folder ? Because there are 2 more rar files inside...",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "248529",
+   "author": "harmakhis",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-06-29T09:01:54Z",
+   "text": "Hi idk if its only me but i can see indoor behind the big Wheels but nice mods thanks for making it",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 3
+  },
+  {
+   "id": "248503",
+   "author": "DeerePoWr7",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-36628-2lmTSdPMoG.jpg",
+   "date": "2026-06-29T07:28:45Z",
+   "text": "R7.220...",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 6
+  }
+ ],
+ "updated": "2026-12-17T21:08:32.902Z"
+}
