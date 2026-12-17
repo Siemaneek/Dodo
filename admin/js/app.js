@@ -384,7 +384,7 @@ function vehiclesView(c, sec) {
 		const files = h('input', { type: 'file', multiple: true, hidden: true, accept: '.png,.webp,.json', onchange: e => { importSpin(v, [...e.target.files]); e.target.value = ''; } });
 		const hp = (v.models || []).map(x => x.hp).filter(Boolean);
 		const src = vehSrc(v);
-		return h('div', { class: 'item veh-item' + (v.hidden ? ' hidden-item' : '') },
+		return h('div', { class: 'item veh-item' + (v.hidden ? ' hidden-item' : ''), 'data-key': v.key },
 			h('span'),
 			h('div', { class: 'th' }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', { text: 'brak' })),
 			h('div', { class: 'tt' }, h('div', { class: 'row-inline' }, h('span', { class: 'muted', text: v.brand }), name),
@@ -415,7 +415,7 @@ function vehiclesView(c, sec) {
 			const { logo } = await wmAssets();
 			for (const [i, a] of angles.entries()) {
 				const bm = await createImageBitmap(byAngle.get(a));
-				const k = Math.min(1, 1024 / Math.max(bm.width, bm.height));
+				const k = Math.min(1, 1200 / Math.max(bm.width, bm.height));
 				const cv = document.createElement('canvas'); cv.width = Math.round(bm.width * k); cv.height = Math.round(bm.height * k);
 				const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bm, 0, 0, cv.width, cv.height); bm.close && bm.close();
 				const lw = Math.round(cv.width * .15), lh = Math.round(logo.height * lw / logo.width), mg = Math.round(cv.width * .02);

@@ -704,6 +704,7 @@ export function vehiclesData(C) {
 			groups.push({ key: v.key, brands: [v.brand], name: v.name, category: v.category, power: v.power ?? null, maxSpeed: v.maxSpeed ?? null,
 				models: v.models || [], thumb: v.thumb || null, spin: v.spin && v.spin.angles?.length ? v.spin : null });
 		}
+		groups.sort((a, b) => (b.spin ? 1 : 0) - (a.spin ? 1 : 0)); // pojazdy z podglądem 3D na początku listy
 		if (groups.length) out[id] = groups;
 	}
 	return out;

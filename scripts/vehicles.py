@@ -77,7 +77,7 @@ def import_mods(folder):
 
 # ---------- podgląd 3D: klatki obrotu (przezroczyste PNG) → WebP z małym logo ----------
 LOGO = Image.open(os.path.join(ROOT, 'images/brand/siemanek-logo.png')).convert('RGBA')
-def spin_frame(im, size=1024):
+def spin_frame(im, size=1200):
     im = im.convert('RGBA'); im.thumbnail((size, size), Image.LANCZOS)
     W, H = im.size; lw = round(W * .15); lh = round(LOGO.height * lw / LOGO.width); lg = LOGO.resize((lw, lh), Image.LANCZOS)
     a = lg.split()[3].point(lambda v: int(v * .85)); lg.putalpha(a)
