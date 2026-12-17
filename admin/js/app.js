@@ -1,7 +1,7 @@
 /* Panel administracyjny Dodos Company */
 import { GitHub, GitHubError, REPO } from './github.js';
 import { processImage } from './images.js';
-import { SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum } from './schema.js';
+import { SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
 import { renderSite, modStats, kmId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 
@@ -292,9 +292,13 @@ function listView(c, sec) {
 		const q = S.search.trim().toLowerCase();
 		if (!items.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Jeszcze nic tu nie ma. Kliknij „', sec.addLabel, '”.')); return; }
 		if (sec.grid) {
-			listEl.replaceChildren(h('div', { class: 'grid-items' }, items.map((it, i) => h('div', { class: 'tile' + (baseSet.has(JSON.stringify(it)) ? '' : ' new-item') },
+			// galeria: ta sama kolejność co na stronie (od najnowszego pliku), więc bez ręcznego przesuwania
+			const byDate = sec.id === 'gallery';
+			const order = items.map((it, i) => i);
+			if (byDate) order.sort((a, b) => (items[b].taken || '').localeCompare(items[a].taken || '') || a - b);
+			listEl.replaceChildren(h('div', { class: 'grid-items' }, order.map(i => { const it = items[i]; return h('div', { class: 'tile' + (baseSet.has(JSON.stringify(it)) ? '' : ' new-item') },
 				h('button', { class: 'th tile-btn', onclick: () => editItem(sec, i), 'aria-label': 'Edytuj' }, thumb(it.image, 'th')),
-				h('div', { class: 'bot' }, h('span', { text: sec.itemTitle(it) }), icoBtn('up', 'Przesuń wcześniej', () => move(i, -1), 'btn ghost icon small'), icoBtn('edit', 'Edytuj', () => editItem(sec, i), 'btn ghost icon small'), icoBtn('trash', 'Usuń', () => removeItem(sec, i), 'btn ghost icon small'))))));
+				h('div', { class: 'bot' }, h('span', { text: sec.itemTitle(it), title: (sec.itemMeta(it) || []).join(' · ') }), byDate ? null : icoBtn('up', 'Przesuń wcześniej', () => move(i, -1), 'btn ghost icon small'), icoBtn('edit', 'Edytuj', () => editItem(sec, i), 'btn ghost icon small'), icoBtn('trash', 'Usuń', () => removeItem(sec, i), 'btn ghost icon small'))); })));
 			return;
 		}
 		listEl.replaceChildren(h('div', { class: 'items' }, items.map((it, i) => {
@@ -339,7 +343,7 @@ async function multiUpload(sec, files) {
 		try {
 			toast(`Przygotowywanie zdjęcia ${++n}/${files.length}…`);
 			const path = await addUpload(f);
-			items.push({ image: path, caption: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) });
+			items.push({ image: path, caption: niceCaption(f.name), ...(f.lastModified ? { taken: new Date(f.lastModified).toISOString() } : {}) });
 		} catch (e) { toast(`${f.name}: ${e.message}`, 'err'); }
 	}
 	saveDraft(); listView.redraw?.();
@@ -525,7 +529,7 @@ function imageField(f, obj, ctx, set) {
 	url.addEventListener('input', () => { if (/^https?:\/\/\S+\.\S+/.test(url.value.trim())) { set(url.value.trim()); show(); } });
 	async function take(fl) {
 		drop.classList.add('busy'); info.textContent = 'Przygotowywanie zdjęcia (zmniejszanie i optymalizacja)…';
-		try { const p = await addUpload(fl); set(p); url.value = ''; show(); drop.dispatchEvent(new Event('change', { bubbles: true })); toast('Zdjęcie gotowe.', 'ok'); }
+		try { const p = await addUpload(fl); set(p); if (ctx.sec?.id === 'gallery' && fl.lastModified) obj.taken = new Date(fl.lastModified).toISOString(); url.value = ''; show(); drop.dispatchEvent(new Event('change', { bubbles: true })); toast('Zdjęcie gotowe.', 'ok'); }
 		catch (e) { info.textContent = '⚠ ' + e.message; toast(e.message, 'err'); }
 		finally { drop.classList.remove('busy'); }
 	}

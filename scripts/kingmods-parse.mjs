@@ -52,7 +52,8 @@ export function parseModDetail(html) {
 		const p = /<p[^>]*>([\s\S]*?)<\/p>/i.exec(m[3]);
 		changelog.push({ version: m[1], date: m[2], text: p ? textOf(p[1]) : '' });
 	}
-	const cr = html.indexOf('<ul class="flex flex-wrap -ml-10 -mt-10">');
+	// autorzy: lista <ul> zaraz po nagłówku „Credits” (wcześniej na stronie jest podobna lista wymaganych modów)
+	const ch = html.search(/>\s*(?:Credits|Autorzy)\s*<\/div>/), cr = ch > -1 ? html.indexOf('<ul', ch) : -1;
 	const credits = cr > -1 ? [...new Set([...html.slice(cr, html.indexOf('</ul>', cr)).matchAll(/title="([^"]+)"/g)].map(m => decode(m[1])))] : [];
 	const dl = /<a href="(https:\/\/modsfire\.com\/[A-Za-z0-9]+)"[^>]*class="btn/i.exec(html) || /href="(https:\/\/modsfire\.com\/[A-Za-z0-9]+)"/i.exec(html);
 	const cc = />\s*(?:Comments|Komentarze)\s*<\/div>\s*<div[^>]*>\s*(\d+)\s*</i.exec(html);

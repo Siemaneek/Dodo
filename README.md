@@ -31,3 +31,10 @@ liczby pobrań, oceny, wersje i daty modów Siemanka, liczbę subskrybentów ora
 Wynik trafia do `content/kingmods.json` (nie edytuj ręcznie), po czym strony są przebudowywane i publikowane.
 Treść z panelu (nazwy, opisy, kolejność) ma pierwszeństwo; nowe mody pojawiają się na stronie same,
 a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie: Actions → „Aktualizacja z KingMods” → Run workflow.
+
+### Podgląd moda i galeria
+- Kliknięcie moda na stronie „Modding FS25” otwiera podgląd (`assets/mod-sheet.js`) z danymi z `content/mods/<id>.json`
+  (zdjęcia, opis PL/EN, ocena, wersja, historia zmian, komentarze, link do pobrania z ModsFire i strona na KingMods).
+  Link bezpośredni: `modding-fs25.html#mod-<id>`. Pliki uzupełnia bot co ~30 min.
+- Galeria: na stronie modów 9 najnowszych zdjęć, wszystkie na `galeria-fs25.html` / `en/fs25-gallery.html`.
+  Kolejność wg pola `taken` (data modyfikacji pliku, zapisywana przez panel przy wgrywaniu).

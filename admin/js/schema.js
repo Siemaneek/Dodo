@@ -74,13 +74,14 @@ export const SECTIONS = [
 	},
 	{
 		id: 'gallery', icon: 'camera', group: 'Modding FS25', label: 'Galeria', path: 'modding.gallery', kind: 'list', grid: true,
-		desc: 'Zdjęcia w sekcji „Prosto z gry”. Po kliknięciu otwierają się w powiększeniu.',
+		desc: 'Zdjęcia galerii. Na stronie „Modding FS25” widać 9 najnowszych, a wszystkie są na podstronie „Galeria”. Kolejność ustala się sama: od najnowszego pliku (data modyfikacji zdjęcia na komputerze).',
 		page: 'modding-fs25.html', addLabel: 'Dodaj zdjęcie', multiUpload: true,
-		itemTitle: g => g.caption || '(bez podpisu)', itemThumb: g => g.image, itemMeta: () => [],
+		itemTitle: g => g.caption || '(bez podpisu)', itemThumb: g => g.image, itemMeta: g => [g.taken ? fmtDate(g.taken.slice(0, 10)) : 'bez daty pliku'],
 		newItem: () => ({ image: '', caption: '' }),
 		fields: [
 			{ k: 'image', t: 'image', label: 'Zdjęcie', required: true },
 			{ k: 'caption', t: 'text', label: 'Podpis', required: true, placeholder: 'np. Ursus 1614', hint: 'Pokazuje się na zdjęciu i w powiększeniu.' },
+			{ k: 'taken', t: 'text', label: 'Data zdjęcia (do sortowania)', placeholder: '2026-12-17T14:00:00Z', hint: 'Uzupełnia się sama z daty modyfikacji pliku przy wgrywaniu. Nowsze zdjęcia są wyżej.' },
 		],
 	},
 	{
@@ -207,4 +208,17 @@ export function validate(obj, fields) {
 		if (f.t === 'date' && v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) errs.push({ k: f.k, msg: 'Wybierz datę z kalendarza.' });
 	}
 	return errs;
+}
+
+/* czytelny podpis zdjęcia z nazwy pliku (np. „fsScreen_2026_11_16_05_11_38_ScreenshotMode_CLAAS-XERION-4500” → „CLAAS Xerion 4500”) */
+const KNOWN = [[/bjornholm/i, 'Bjornholm'], [/lamborghini\s*r6\s*vrt/i, 'Lamborghini R6 VRT'], [/deutz\s*fahr\s*7\s*ttv/i, 'Deutz-Fahr 7 TTV'], [/xerion\s*12\s*590/i, 'CLAAS Xerion 12.590'], [/xerion\s*(\d{4})/i, m => `CLAAS Xerion ${m[1]}`], [/perkins|\bp10\b/i, 'Ursus'], [/\b(1[0-9]{3})\b/, m => `Ursus ${m[1]}`]];
+export const looksLikeFileName = s => /\d{4}[ _-]\d{2}[ _-]\d{2}|\d{6}|screenshot|fsscreen|kadr|_/i.test(String(s || ''));
+export function niceCaption(name) {
+	let s = String(name || '').replace(/\.[a-z0-9]{2,4}$/i, '').replace(/[_-]+/g, ' ')
+		.replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+	const raw = s;
+	s = s.replace(/\b20\d{2}\s?\d{2}\s?\d{2}\b/g, ' ').replace(/\b20\d{2} \d{1,2} \d{1,2}\b/g, ' ').replace(/\b\d{1,2} \d{2} \d{2}\b/g, ' ').replace(/\b\d{6}\b/g, ' ')
+		.replace(/\b(fs ?screen|screenshot ?mode|cycles|bodycam|promo|mapa|kadr ?\d*|rzut ?\d*|przod|tyl|lewy|prawy|bok|P\d+|RCS)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+	for (const [re, out] of KNOWN) { const m = re.exec(raw); if (m) return typeof out === 'function' ? out(m) : out; }
+	return s && !/^\d+$/.test(s) ? s.slice(0, 60) : 'Farming Simulator 25';
 }

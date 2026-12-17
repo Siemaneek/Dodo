@@ -143,17 +143,57 @@
 		});
 	});
 
-	/* Lightbox */
+	/* Lightbox — przewijanie strzałkami (klawiatura, przyciski, przesunięcie palcem) */
 	const lb = $('.lightbox');
 	if (lb) {
-		const img = $('img', lb);
-		const close = () => { lb.classList.remove('on'); lb.inert = true; };
-		$$('[data-lightbox]').forEach(a => a.addEventListener('click', e => {
-			e.preventDefault(); img.src = a.href; img.alt = a.dataset.lightbox || '';
-			lb.inert = false; lb.classList.add('on'); $('button', lb).focus();
-		}));
-		lb.addEventListener('click', e => { if (e.target !== img) close(); });
-		addEventListener('keydown', e => e.key === 'Escape' && close());
+		const img = $('img', lb), cap = $('figcaption b', lb), meta = $('figcaption span', lb);
+		let list = [], idx = 0, opener = null;
+		const show = (i, dir = 0) => {
+			idx = (i + list.length) % list.length;
+			const a = list[idx];
+			lb.dataset.dir = dir;
+			img.classList.remove('in'); void img.offsetWidth;
+			img.src = a.href; img.alt = a.dataset.lightbox || '';
+			cap.textContent = a.dataset.lightbox || '';
+			meta.textContent = [a.dataset.date, list.length > 1 ? `${idx + 1} / ${list.length}` : ''].filter(Boolean).join(' · ');
+			img.classList.add('in');
+			lb.classList.toggle('single', list.length < 2);
+			[1, -1].forEach(d => { const n = list[(idx + d + list.length) % list.length]; if (n) { const p = new Image(); p.src = n.href; } }); // wczytaj sąsiednie z wyprzedzeniem
+		};
+		const open = (a) => {
+			const group = a.closest('[data-group]');
+			list = group ? $$('[data-lightbox]', group) : [a];
+			opener = a;
+			lb.inert = false; lb.classList.add('on'); document.documentElement.classList.add('lb-open');
+			show(list.indexOf(a));
+			$('.lb-close', lb).focus();
+		};
+		const close = () => {
+			if (!lb.classList.contains('on')) return;
+			lb.classList.remove('on'); lb.inert = true; document.documentElement.classList.remove('lb-open');
+			opener && opener.focus({ preventScroll: true });
+		};
+		document.addEventListener('click', e => {
+			const a = e.target.closest('[data-lightbox]');
+			if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+			e.preventDefault(); open(a);
+		});
+		$('.lb-close', lb).addEventListener('click', close);
+		$('.lb-nav.prev', lb).addEventListener('click', e => { e.stopPropagation(); show(idx - 1, -1); });
+		$('.lb-nav.next', lb).addEventListener('click', e => { e.stopPropagation(); show(idx + 1, 1); });
+		lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+		addEventListener('keydown', e => {
+			if (!lb.classList.contains('on')) return;
+			if (e.key === 'Escape') close();
+			else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1, 1); }
+			else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1, -1); }
+		});
+		let sx = null;
+		lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+		lb.addEventListener('touchend', e => {
+			if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+			if (Math.abs(dx) > 45 && list.length > 1) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+		});
 	}
 
 	/* Contact form — sent in the background */
