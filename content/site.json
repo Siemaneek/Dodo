@@ -2555,7 +2555,8 @@
        {
         "key": "claas-xerion-4500-5000-renault-nostalgia",
         "name": "Renault Nostalgia",
-        "spin": null
+        "spin": null,
+        "thumb": "images/vehicles/claas-xerion-4500-5000-renault-nostalgia-rjokj.webp"
        }
       ],
       "hidden": false,
@@ -2853,5 +2854,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-17T18:18:22.042Z Siemaneek"
+ "_version": "2026-12-17T18:23:31.289Z Siemaneek"
 }
