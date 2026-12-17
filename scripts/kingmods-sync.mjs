@@ -42,7 +42,7 @@ const notMine = new Set(prev.notMine || []);
 // 1) profil: subskrybenci + mody z kanału aktywności (tu pojawiają się nowe)
 console.log('Profil:', PROFILE);
 let profile = { subscribers: prev.profile?.subscribers ?? null, candidates: [] };
-try { profile = parseProfile(await get(PROFILE)); } catch (e) { console.warn('  ' + e.message); }
+try { const ph = await get(PROFILE); profile = { ...parseProfile(ph), avatar: parseProfileMeta(ph).avatar }; } catch (e) { console.warn('  ' + e.message); }
 
 // 2) lista do sprawdzenia: znane z panelu + znane z poprzednich przebiegów + nowe z profilu
 const ids = new Map();
@@ -138,7 +138,7 @@ if (!ok && ids.size) { console.error('Nie udało się pobrać żadnego moda — 
 
 const next = {
 	_info: 'Dane pobierane automatycznie z KingMods (GitHub Actions co 30 min). Nie edytuj ręcznie.',
-	profile: { url: PROFILE, subscribers: profile.subscribers ?? prev.profile?.subscribers ?? null },
+	profile: { url: PROFILE, subscribers: profile.subscribers ?? prev.profile?.subscribers ?? null, avatar: profile.avatar ?? prev.profile?.avatar ?? null },
 	mods,
 	partners,
 	notMine: [...notMine].sort(),

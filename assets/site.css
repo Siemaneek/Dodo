@@ -799,7 +799,7 @@ img[width] { height: auto; }
 .km-card picture, .km-card .km-img, .km-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .km-card:hover .km-img, .km-card:hover > img { transform: scale(1.03); }
 .km-card .km-img img { width: 100%; height: 100%; object-fit: cover; }
-.km-fs { position: absolute; top: 14px; right: 14px; padding: 3px 7px; border-radius: 7px; font-size: 11px; font-weight: 800; letter-spacing: .02em; color: #0b1a05; background: linear-gradient(135deg, #b5f26b, #7ac143); transform: skewX(-8deg); }
+.km-fs { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .5)); }
 .km-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .km-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; }
 .km-badge.upd { background: rgba(10, 132, 255, .85); }
@@ -889,7 +889,11 @@ img[width] { height: auto; }
 	.km-title { font-size: 17px; }
 }
 
-.km-suggest .km-fs { flex: 0 0 auto; transform: skewX(-8deg); }
+.km-suggest .km-fs { flex: 0 0 auto; width: 22px; height: 22px; }
+.km-row-body > b .km-fs { position: static; display: inline-block; width: 22px; height: 22px; vertical-align: -3px; margin-left: 4px; }
+.km-suggest img.logo, .km-pic.logo { border-radius: 8px; background: #fff; object-fit: contain; }
+.km-pic { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.filters.authors button img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; margin: -2px 7px -2px -4px; vertical-align: middle; }
 .km-active .btn svg, .km-row svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .km-filters > summary { display: none; list-style: none; }
 .km-filters > summary::-webkit-details-marker { display: none; }

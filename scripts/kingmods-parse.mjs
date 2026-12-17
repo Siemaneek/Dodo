@@ -41,7 +41,8 @@ export function parseMod(html) {
 		const txt = strip(b[2]);
 		if (!/\d\s*mods?\b/i.test(txt)) continue;
 		const name = txt.replace(/[\d\s,.]+mods?\s*$/i, '').replace(/^[\d\s,.]+mods?\s*/i, '').trim();
-		brand = { slug: b[1].toLowerCase(), name: name || b[1].replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) };
+		const logo = (/<img[^>]+src="(https:\/\/www\.kingmods\.net\/uploads\/brands\/[^"]+)"/i.exec(b[2]) || [])[1] || null;
+		brand = { slug: b[1].toLowerCase(), name: name || b[1].replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), ...(logo ? { logo } : {}) };
 		break;
 	}
 	return {

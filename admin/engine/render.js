@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261217-km2';
+export const ASSET_V = '20261217-km3';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -227,6 +227,7 @@ export function applyLive(C, K) {
 	});
 	M.mods = [...autos, ...(M.mods || [])];
 	if (K.profile?.subscribers != null) M.subscribers = K.profile.subscribers;
+	if (K.profile?.avatar) M.ownAvatar = K.profile.avatar;
 	// współpracujący twórcy: dane z ich profilu i wybranych modów
 	for (const pt of M.partners || []) {
 		const slug = profSlug(pt.profile), L = K.partners?.[slug];
@@ -399,11 +400,13 @@ ${services}				</div>
 
 /* ------------------------------------------------------------------ modding */
 /* ------------------------------------------------------------------ wszystkie mody na stronie (Siemanek + współprace) — jak ogłoszenia z KingMods */
+export const FS25_LOGO = 'https://www.kingmods.net/uploads/games/farming-simulator-25/fs25-logo-small.png';
+const fsBadge = `<img class="km-fs" src="${FS25_LOGO}" alt="FS25" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">`;
 const brandName = b => String(b?.name || '').replace(/^[\d\s,.]+mods?\s*/i, '').replace(/[\d\s,.]+mods?\s*$/i, '').trim() || b?.slug || '';
 const titleOf = m => m.title || ((/\/mods\/\d+\/([a-z0-9-]+)/i.exec(m.url || '') || [])[1] || 'Mod').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 export function allMods(C, details = {}) {
 	const M = C.modding, partners = (M.partners || []).filter(x => x.visible !== false && x.name);
-	const own = (M.mods || []).filter(m => m.visible !== false).map(m => ({ ...m, author: 'Siemanek', authorKey: 'siemanek', avatar: null }));
+	const own = (M.mods || []).filter(m => m.visible !== false).map(m => ({ ...m, author: 'Siemanek', authorKey: 'siemanek', avatar: M.ownAvatar || null }));
 	const seen = new Set(own.map(m => kmId(m.url)).filter(Boolean));
 	const theirs = partners.flatMap(x => (x.mods || []).filter(m => m.visible !== false && m.url && m.image && !seen.has(kmId(m.url)))
 		.map(m => ({ ...m, author: x.name, authorKey: profSlug(x.profile) || 'partner', avatar: x.live?.avatar || x.avatar || null, partner: true })));
@@ -417,7 +420,7 @@ export function allMods(C, details = {}) {
 		const desc = { pl: tr(m.description, 'pl') || d.pl || '', en: tr(m.description, 'en') || d.en || tr(m.description, 'pl') || '' };
 		return { id, url: m.url, title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
 			cat, ck: String(m.categoryEn || cat.en || '').toLowerCase().trim(), type: m.filter || (c ? c[1] : catOf(cat.en)[1]),
-			brand: m.brand?.slug ? { slug: m.brand.slug, name: brandName(m.brand) } : null,
+			brand: m.brand?.slug ? { slug: m.brand.slug, name: brandName(m.brand), ...(/^https:\/\/www\.kingmods\.net\/uploads\//.test(m.brand.logo || '') ? { logo: m.brand.logo } : {}) } : null,
 			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew,
 			desc: { pl: plain(desc.pl).slice(0, 240), en: plain(desc.en).slice(0, 240) } };
 	}).sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -437,7 +440,7 @@ function kmCard(m, lang, IMG) {
 	const pl = lang === 'pl';
 	return `<a class="km-card" href="${esc(safeUrl(m.url))}"${m.id ? ` data-mod="${m.id}"` : ''} target="_blank" rel="noopener noreferrer" data-a="${esc(m.a)}">
 						${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, 560px', cls: 'km-img' })}
-						<span class="km-fs">FS25</span>
+						${fsBadge}
 						<span class="km-shade">
 							<span class="km-tags">${m.upd ? `<span class="km-badge upd">${I.refresh} ${pl ? 'Zaktualizowano' : 'Updated'}</span>` : m.isNew ? `<span class="km-badge new">${pl ? 'Nowość' : 'New'}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span>
 							<b class="km-title">${esc(m.title)}</b>
@@ -455,8 +458,8 @@ const searchBox = (lang, cls = '') => `<form class="km-search ${cls}" action="${
 const creatorChips = (C, lang, active = 'all') => {
 	const pl = lang === 'pl', partners = (C.modding.partners || []).filter(x => x.visible !== false && x.name);
 	if (!partners.length) return '';
-	const list = [['all', pl ? 'Wszyscy twórcy' : 'All creators'], ['siemanek', 'Siemanek'], ...partners.map(x => [profSlug(x.profile) || 'partner', x.name])];
-	return `<div class="filters authors glass reveal" role="group" aria-label="${pl ? 'Twórca' : 'Creator'}">${list.map(([k, n]) => `<button type="button" data-a="${esc(k)}"${k === active ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${esc(n)}</button>`).join('')}</div>`;
+	const list = [['all', pl ? 'Wszyscy twórcy' : 'All creators', null], ['siemanek', 'Siemanek', C.modding.ownAvatar], ...partners.map(x => [profSlug(x.profile) || 'partner', x.name, x.live?.avatar || x.avatar])];
+	return `<div class="filters authors glass reveal" role="group" aria-label="${pl ? 'Twórca' : 'Creator'}">${list.map(([k, n, av]) => `<button type="button" data-a="${esc(k)}"${k === active ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${/^https:\/\//.test(av || '') ? `<img src="${esc(av)}" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(n)}</button>`).join('')}</div>`;
 };
 
 function modCard(m, lang, IMG) {
@@ -635,11 +638,14 @@ function modsPage(C, lang, IMG) {
 	const p = PAGES[lang], pl = lang === 'pl', all = allMods(C, DETAILS), PER = 12, pages = Math.max(1, Math.ceil(all.length / PER));
 	const top = [...all].sort((a, b) => b.dl - a.dl).slice(0, 6);
 	const tally = (key, name) => { const mp = new Map(); for (const m of all) { const k = key(m); if (!k) continue; const e = mp.get(k) || { k, name: name(m), n: 0 }; e.n++; mp.set(k, e); } return [...mp.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, lang)); };
+	const pics = {};
+	for (const m of all) { if (m.avatar) pics['a:' + m.a] = m.avatar; if (m.brand?.logo) pics['b:' + m.brand.slug] = m.brand.logo; }
 	const groups = [
 		['a', pl ? 'Twórcy' : 'Creators', tally(m => m.a, m => m.author)],
 		['k', pl ? 'Kategorie' : 'Categories', tally(m => m.ck, m => pl ? (CAT_EN[m.ck]?.[0] || m.cat.pl) : (m.cat.en || m.ck))],
 		['b', pl ? 'Marki' : 'Brands', tally(m => m.brand?.slug, m => m.brand?.name)],
 	].filter(g => g[2].length > 1);
+	const pic = (k, v) => pics[k + ':' + v] ? `<img class="km-pic${k === 'b' ? ' logo' : ''}" src="${esc(pics[k + ':' + v])}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : '';
 	const pagination = n => `<nav class="km-pages" aria-label="${pl ? 'Strony' : 'Pages'}">${Array.from({ length: Math.min(pages, 7) }, (_, i) => i + 1).map(i => i === n ? `<span aria-current="page">${i}</span>` : `<a href="${p.mods}?page=${i}" data-page="${i}">${i}</a>`).join('')}${pages > 7 ? `<span class="dots">…</span><a href="${p.mods}?page=${pages}" data-page="${pages}">${pages}</a>` : ''}${n < pages ? `<a class="next" href="${p.mods}?page=${n + 1}" data-page="${n + 1}" aria-label="${pl ? 'Następna strona' : 'Next page'}">${I.chevR}</a>` : ''}</nav>`;
 	const body = `		<section class="km-page" data-catalog data-per="${PER}">
 			<div class="wrap">
@@ -673,7 +679,7 @@ function modsPage(C, lang, IMG) {
 						</div>
 						${groups.map(([k, label, list]) => `<div class="km-box glass">
 							<h2>${label}</h2>
-							<ul class="km-checks">${list.map(x => `<li><label><input type="checkbox" data-f="${k}" value="${esc(x.k)}"><span>${esc(x.name)}</span><em>${x.n}</em></label></li>`).join('')}</ul>
+							<ul class="km-checks">${list.map(x => `<li><label><input type="checkbox" data-f="${k}" value="${esc(x.k)}">${pic(k, x.k)}<span>${esc(x.name)}</span><em>${x.n}</em></label></li>`).join('')}</ul>
 						</div>`).join('\n\t\t\t\t\t\t')}
 						</div></details>
 						<div class="km-box glass km-popular">
