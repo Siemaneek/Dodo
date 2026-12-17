@@ -154,6 +154,7 @@
 			lb.dataset.dir = dir;
 			img.classList.remove('in'); void img.offsetWidth;
 			img.src = a.href; img.alt = a.dataset.lightbox || '';
+			lb.classList.toggle('wm-on', a.dataset.wm === '0'); // brak wtopionego znaku → logo Siemanek nad zdjęciem
 			cap.textContent = a.dataset.lightbox || '';
 			meta.textContent = [a.dataset.date, list.length > 1 ? `${idx + 1} / ${list.length}` : ''].filter(Boolean).join(' · ');
 			img.classList.add('in');
@@ -195,6 +196,19 @@
 			if (Math.abs(dx) > 45 && list.length > 1) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
 		});
 	}
+
+	/* Ochrona zdjęć: bez menu „Zapisz obraz”, przeciągania i długiego przytrzymania (znak wodny jest i tak wtopiony) */
+	const PROT = '.protected img, .lightbox img, .lightbox .lb-frame, .sheet-stage, .sheet-thumbs img';
+	let noteT = 0;
+	const note = () => {
+		let t = $('.copy-toast');
+		if (!t) { t = document.createElement('div'); t.className = 'copy-toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+		t.textContent = document.documentElement.lang === 'pl' ? '© Siemanek × Dodos Company — zdjęcia są chronione prawem autorskim.' : '© Siemanek × Dodos Company — photos are protected by copyright.';
+		t.classList.add('on'); clearTimeout(noteT); noteT = setTimeout(() => t.classList.remove('on'), 2600);
+	};
+	document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest(PROT + ', .protected a')) { e.preventDefault(); note(); } });
+	document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest(PROT + ', .protected a')) e.preventDefault(); });
+	$$('.protected img').forEach(i => i.setAttribute('draggable', 'false'));
 
 	/* Contact form — sent in the background */
 	$$('form[data-ajax]').forEach(form => {

@@ -38,3 +38,10 @@ a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie
   Link bezpośredni: `modding-fs25.html#mod-<id>`. Pliki uzupełnia bot co ~30 min.
 - Galeria: na stronie modów 9 najnowszych zdjęć, wszystkie na `galeria-fs25.html` / `en/fs25-gallery.html`.
   Kolejność wg pola `taken` (data modyfikacji pliku, zapisywana przez panel przy wgrywaniu).
+
+### Ochrona zdjęć galerii
+- Każde zdjęcie galerii ma wtopiony znak wodny (logo Siemanek w rogu, wzór „dodoscompany.com”, dodo na środku).
+  Panel nakłada go sam przy wgrywaniu (`admin/js/images.js`), a `python3 scripts/watermark.py` oznacza zdjęcia, które go jeszcze nie mają.
+  Pliki ze znakiem leżą w `images/gallery/`, w rejestrze mają `"wm": 1`. Zdjęcia bez wtopionego znaku dostają logo nad zdjęciem.
+- Blokady: brak menu „Zapisz obraz”, przeciągania i długiego przytrzymania; przezroczysta warstwa w podglądzie; informacja o prawach;
+  zakaz dla botów AI w robots.txt; dane o autorze i zastrzeżeniu praw (JSON-LD) dla wyszukiwarek.

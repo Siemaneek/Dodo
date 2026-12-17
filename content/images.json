@@ -1,96 +1,6 @@
 {
  "_info": "Rejestr zdjęć (rozmiary i wersje WebP). Uzupełniany automatycznie przez panel przy wgrywaniu.",
  "images": {
-  "images/mods/bjornholm-4.jpg": {
-   "w": 1600,
-   "h": 900,
-   "variants": [
-    [
-     480,
-     "images/mods/bjornholm-4-480.webp"
-    ],
-    [
-     960,
-     "images/mods/bjornholm-4-960.webp"
-    ],
-    [
-     1600,
-     "images/mods/bjornholm-4-1600.webp"
-    ]
-   ]
-  },
-  "images/mods/bjornholm-2.jpg": {
-   "w": 1600,
-   "h": 900,
-   "variants": [
-    [
-     480,
-     "images/mods/bjornholm-2-480.webp"
-    ],
-    [
-     960,
-     "images/mods/bjornholm-2-960.webp"
-    ],
-    [
-     1600,
-     "images/mods/bjornholm-2-1600.webp"
-    ]
-   ]
-  },
-  "images/mods/ursus-1604-1614.jpg": {
-   "w": 1600,
-   "h": 900,
-   "variants": [
-    [
-     480,
-     "images/mods/ursus-1604-1614-480.webp"
-    ],
-    [
-     960,
-     "images/mods/ursus-1604-1614-960.webp"
-    ],
-    [
-     1600,
-     "images/mods/ursus-1604-1614-1600.webp"
-    ]
-   ]
-  },
-  "images/mods/ursus6-1201.jpg": {
-   "w": 1600,
-   "h": 900,
-   "variants": [
-    [
-     480,
-     "images/mods/ursus6-1201-480.webp"
-    ],
-    [
-     960,
-     "images/mods/ursus6-1201-960.webp"
-    ],
-    [
-     1600,
-     "images/mods/ursus6-1201-1600.webp"
-    ]
-   ]
-  },
-  "images/mods/bjornholm-3.jpg": {
-   "w": 1600,
-   "h": 900,
-   "variants": [
-    [
-     480,
-     "images/mods/bjornholm-3-480.webp"
-    ],
-    [
-     960,
-     "images/mods/bjornholm-3-960.webp"
-    ],
-    [
-     1600,
-     "images/mods/bjornholm-3-1600.webp"
-    ]
-   ]
-  },
   "images/mods/bjornholm-1.jpg": {
    "w": 1600,
    "h": 900,
@@ -106,42 +16,6 @@
     [
      1600,
      "images/mods/bjornholm-1-1600.webp"
-    ]
-   ]
-  },
-  "images/mods/ursus6-1614.jpg": {
-   "w": 1600,
-   "h": 900,
-   "variants": [
-    [
-     480,
-     "images/mods/ursus6-1614-480.webp"
-    ],
-    [
-     960,
-     "images/mods/ursus6-1614-960.webp"
-    ],
-    [
-     1600,
-     "images/mods/ursus6-1614-1600.webp"
-    ]
-   ]
-  },
-  "images/mods/lamborghini-r6-vrt.jpg": {
-   "w": 1600,
-   "h": 900,
-   "variants": [
-    [
-     480,
-     "images/mods/lamborghini-r6-vrt-480.webp"
-    ],
-    [
-     960,
-     "images/mods/lamborghini-r6-vrt-960.webp"
-    ],
-    [
-     1600,
-     "images/mods/lamborghini-r6-vrt-1600.webp"
     ]
    ]
   },
@@ -247,885 +121,1106 @@
     ]
    ]
   },
-  "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya.png": {
+  "images/gallery/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg.jpg": {
    "w": 1920,
    "h": 1080,
    "variants": [
     [
      480,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya-480.webp"
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya-960.webp"
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya-1600.webp"
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/1614-rzut-1-przod-cycles-2026-12-17-1007-bo1se.png": {
+  "images/gallery/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya.jpg": {
+   "w": 1920,
+   "h": 1080,
+   "variants": [
+    [
+     480,
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/bjornholm-2.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/bjornholm-2-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/bjornholm-2-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/bjornholm-2-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/ursus6-1224.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/ursus6-1224-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/ursus6-1224-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/ursus6-1224-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/bjornholm-3.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/bjornholm-3-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/bjornholm-3-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/bjornholm-3-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/lamborghini-r6-vrt.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/lamborghini-r6-vrt-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/lamborghini-r6-vrt-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/lamborghini-r6-vrt-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/ursus6-1201.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/ursus6-1201-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/ursus6-1201-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/ursus6-1201-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/bjornholm-4.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/bjornholm-4-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/bjornholm-4-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/bjornholm-4-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/deutz-7ttv.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/deutz-7ttv-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/deutz-7ttv-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/deutz-7ttv-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/ursus6-1614.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/ursus6-1614-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/ursus6-1614-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/ursus6-1614-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/ursus-1604-1614.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/gallery/ursus-1604-1614-480.webp"
+    ],
+    [
+     960,
+     "images/gallery/ursus-1604-1614-960.webp"
+    ],
+    [
+     1600,
+     "images/gallery/ursus-1604-1614-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/gallery/1614-rzut-1-przod-cycles-2026-12-17-1007-bo1se.png": {
    "w": 1024,
    "h": 1024,
    "variants": [
     [
      480,
-     "images/uploads/2026/1614-rzut-1-przod-cycles-2026-12-17-1007-bo1se-480.webp"
+     "images/gallery/1614-rzut-1-przod-cycles-2026-12-17-1007-bo1se-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/1614-rzut-1-przod-cycles-2026-12-17-1007-bo1se-960.webp"
+     "images/gallery/1614-rzut-1-przod-cycles-2026-12-17-1007-bo1se-960.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/1614-rzut-2-lewy-przod-cycles-2026-12-17-r8xh0.png": {
+  "images/gallery/1614-rzut-2-lewy-przod-cycles-2026-12-17-r8xh0.png": {
    "w": 1024,
    "h": 1024,
    "variants": [
     [
      480,
-     "images/uploads/2026/1614-rzut-2-lewy-przod-cycles-2026-12-17-r8xh0-480.webp"
+     "images/gallery/1614-rzut-2-lewy-przod-cycles-2026-12-17-r8xh0-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/1614-rzut-2-lewy-przod-cycles-2026-12-17-r8xh0-960.webp"
+     "images/gallery/1614-rzut-2-lewy-przod-cycles-2026-12-17-r8xh0-960.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/1614-rzut-3-lewy-bok-cycles-2026-12-17-1-fmdet.png": {
+  "images/gallery/1614-rzut-3-lewy-bok-cycles-2026-12-17-1-fmdet.png": {
    "w": 1024,
    "h": 1024,
    "variants": [
     [
      480,
-     "images/uploads/2026/1614-rzut-3-lewy-bok-cycles-2026-12-17-1-fmdet-480.webp"
+     "images/gallery/1614-rzut-3-lewy-bok-cycles-2026-12-17-1-fmdet-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/1614-rzut-3-lewy-bok-cycles-2026-12-17-1-fmdet-960.webp"
+     "images/gallery/1614-rzut-3-lewy-bok-cycles-2026-12-17-1-fmdet-960.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/1614-rzut-4-lewy-tyl-cycles-2026-12-17-1-oo0ke.png": {
+  "images/gallery/1614-rzut-4-lewy-tyl-cycles-2026-12-17-1-oo0ke.png": {
    "w": 1024,
    "h": 1024,
    "variants": [
     [
      480,
-     "images/uploads/2026/1614-rzut-4-lewy-tyl-cycles-2026-12-17-1-oo0ke-480.webp"
+     "images/gallery/1614-rzut-4-lewy-tyl-cycles-2026-12-17-1-oo0ke-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/1614-rzut-4-lewy-tyl-cycles-2026-12-17-1-oo0ke-960.webp"
+     "images/gallery/1614-rzut-4-lewy-tyl-cycles-2026-12-17-1-oo0ke-960.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/1614-rzut-5-tyl-cycles-2026-12-17-100806-twrzu.png": {
+  "images/gallery/1614-rzut-5-tyl-cycles-2026-12-17-100806-twrzu.png": {
    "w": 1024,
    "h": 1024,
    "variants": [
     [
      480,
-     "images/uploads/2026/1614-rzut-5-tyl-cycles-2026-12-17-100806-twrzu-480.webp"
+     "images/gallery/1614-rzut-5-tyl-cycles-2026-12-17-100806-twrzu-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/1614-rzut-5-tyl-cycles-2026-12-17-100806-twrzu-960.webp"
+     "images/gallery/1614-rzut-5-tyl-cycles-2026-12-17-100806-twrzu-960.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/20261129-promo-lamborghinir6vrt-cycles-jcctu.jpg": {
+  "images/gallery/20261129-promo-lamborghinir6vrt-cycles-jcctu.jpg": {
    "w": 1920,
    "h": 1080,
    "variants": [
     [
      480,
-     "images/uploads/2026/20261129-promo-lamborghinir6vrt-cycles-jcctu-480.webp"
+     "images/gallery/20261129-promo-lamborghinir6vrt-cycles-jcctu-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/20261129-promo-lamborghinir6vrt-cycles-jcctu-960.webp"
+     "images/gallery/20261129-promo-lamborghinir6vrt-cycles-jcctu-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/20261129-promo-lamborghinir6vrt-cycles-jcctu-1600.webp"
+     "images/gallery/20261129-promo-lamborghinir6vrt-cycles-jcctu-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2.jpg": {
+  "images/gallery/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2-480.webp"
+     "images/gallery/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2-960.webp"
+     "images/gallery/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2-1600.webp"
+     "images/gallery/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr.png": {
+  "images/gallery/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr-480.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr-960.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr-1600.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3.png": {
+  "images/gallery/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3-480.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3-960.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3-1600.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p.png": {
+  "images/gallery/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p-480.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p-960.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p-1600.webp"
+     "images/gallery/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s.png": {
+  "images/gallery/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s-480.webp"
+     "images/gallery/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s-960.webp"
+     "images/gallery/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr14-2026-12-17-091900-piboq.png": {
+  "images/gallery/mapa-bjornholm-kadr14-2026-12-17-091900-piboq.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr14-2026-12-17-091900-piboq-480.webp"
+     "images/gallery/mapa-bjornholm-kadr14-2026-12-17-091900-piboq-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr14-2026-12-17-091900-piboq-960.webp"
+     "images/gallery/mapa-bjornholm-kadr14-2026-12-17-091900-piboq-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr14-2026-12-17-091900-piboq-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr14-2026-12-17-091900-piboq-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6.png": {
+  "images/gallery/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6-480.webp"
+     "images/gallery/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6-960.webp"
+     "images/gallery/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr17-2026-12-17-093952-lp399.png": {
+  "images/gallery/mapa-bjornholm-kadr17-2026-12-17-093952-lp399.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr17-2026-12-17-093952-lp399-480.webp"
+     "images/gallery/mapa-bjornholm-kadr17-2026-12-17-093952-lp399-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr17-2026-12-17-093952-lp399-960.webp"
+     "images/gallery/mapa-bjornholm-kadr17-2026-12-17-093952-lp399-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr17-2026-12-17-093952-lp399-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr17-2026-12-17-093952-lp399-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr18-2026-12-17-095253-ai634.png": {
+  "images/gallery/mapa-bjornholm-kadr18-2026-12-17-095253-ai634.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr18-2026-12-17-095253-ai634-480.webp"
+     "images/gallery/mapa-bjornholm-kadr18-2026-12-17-095253-ai634-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr18-2026-12-17-095253-ai634-960.webp"
+     "images/gallery/mapa-bjornholm-kadr18-2026-12-17-095253-ai634-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr18-2026-12-17-095253-ai634-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr18-2026-12-17-095253-ai634-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk.png": {
+  "images/gallery/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk-480.webp"
+     "images/gallery/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk-960.webp"
+     "images/gallery/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x.png": {
+  "images/gallery/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x-480.webp"
+     "images/gallery/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x-960.webp"
+     "images/gallery/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-102428-743bb.png": {
+  "images/gallery/mapa-bjornholm-kadr22-2026-12-17-102428-743bb.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-102428-743bb-480.webp"
+     "images/gallery/mapa-bjornholm-kadr22-2026-12-17-102428-743bb-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-102428-743bb-960.webp"
+     "images/gallery/mapa-bjornholm-kadr22-2026-12-17-102428-743bb-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-102428-743bb-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr22-2026-12-17-102428-743bb-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-133157-iodun.png": {
+  "images/gallery/mapa-bjornholm-kadr22-2026-12-17-133157-iodun.jpg": {
    "w": 1920,
    "h": 1080,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-133157-iodun-480.webp"
+     "images/gallery/mapa-bjornholm-kadr22-2026-12-17-133157-iodun-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-133157-iodun-960.webp"
+     "images/gallery/mapa-bjornholm-kadr22-2026-12-17-133157-iodun-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-133157-iodun-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr22-2026-12-17-133157-iodun-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb.png": {
+  "images/gallery/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb.jpg": {
    "w": 1920,
    "h": 1080,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb-480.webp"
+     "images/gallery/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb-960.webp"
+     "images/gallery/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t.png": {
+  "images/gallery/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t-480.webp"
+     "images/gallery/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t-960.webp"
+     "images/gallery/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6.png": {
+  "images/gallery/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6.jpg": {
    "w": 1920,
    "h": 1080,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6-480.webp"
+     "images/gallery/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6-960.webp"
+     "images/gallery/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e.png": {
+  "images/gallery/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e.jpg": {
    "w": 1920,
    "h": 1080,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e-480.webp"
+     "images/gallery/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e-960.webp"
+     "images/gallery/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu.png": {
+  "images/gallery/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu-480.webp"
+     "images/gallery/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu-960.webp"
+     "images/gallery/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr3-2026-12-17-080051-85els.png": {
+  "images/gallery/mapa-bjornholm-kadr3-2026-12-17-080051-85els.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr3-2026-12-17-080051-85els-480.webp"
+     "images/gallery/mapa-bjornholm-kadr3-2026-12-17-080051-85els-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr3-2026-12-17-080051-85els-960.webp"
+     "images/gallery/mapa-bjornholm-kadr3-2026-12-17-080051-85els-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr3-2026-12-17-080051-85els-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr3-2026-12-17-080051-85els-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz.png": {
+  "images/gallery/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz-480.webp"
+     "images/gallery/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz-960.webp"
+     "images/gallery/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0.png": {
+  "images/gallery/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0-480.webp"
+     "images/gallery/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0-960.webp"
+     "images/gallery/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw.png": {
+  "images/gallery/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw-480.webp"
+     "images/gallery/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw-960.webp"
+     "images/gallery/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka.png": {
+  "images/gallery/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka-480.webp"
+     "images/gallery/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka-960.webp"
+     "images/gallery/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38.png": {
+  "images/gallery/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38-480.webp"
+     "images/gallery/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38-960.webp"
+     "images/gallery/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38-1600.webp"
+     "images/gallery/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/promo-1201-cycles-bodycam-2026-12-17-142-on8i3.png": {
+  "images/gallery/promo-1201-cycles-bodycam-2026-12-17-142-on8i3.jpg": {
    "w": 1920,
    "h": 1080,
    "variants": [
     [
      480,
-     "images/uploads/2026/promo-1201-cycles-bodycam-2026-12-17-142-on8i3-480.webp"
+     "images/gallery/promo-1201-cycles-bodycam-2026-12-17-142-on8i3-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/promo-1201-cycles-bodycam-2026-12-17-142-on8i3-960.webp"
+     "images/gallery/promo-1201-cycles-bodycam-2026-12-17-142-on8i3-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/promo-1201-cycles-bodycam-2026-12-17-142-on8i3-1600.webp"
+     "images/gallery/promo-1201-cycles-bodycam-2026-12-17-142-on8i3-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl.png": {
+  "images/gallery/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl.jpg": {
    "w": 1920,
    "h": 1080,
    "variants": [
     [
      480,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl-480.webp"
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl-960.webp"
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl-1600.webp"
+     "images/gallery/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j.png": {
+  "images/gallery/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j-480.webp"
+     "images/gallery/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j-960.webp"
+     "images/gallery/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j-1600.webp"
+     "images/gallery/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8.png": {
+  "images/gallery/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8-480.webp"
+     "images/gallery/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8-960.webp"
+     "images/gallery/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8-1600.webp"
+     "images/gallery/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn.png": {
+  "images/gallery/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn-480.webp"
+     "images/gallery/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn-960.webp"
+     "images/gallery/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn-1600.webp"
+     "images/gallery/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi.png": {
+  "images/gallery/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi-480.webp"
+     "images/gallery/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi-960.webp"
+     "images/gallery/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi-1600.webp"
+     "images/gallery/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1.png": {
+  "images/gallery/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1-480.webp"
+     "images/gallery/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1-960.webp"
+     "images/gallery/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1-1600.webp"
+     "images/gallery/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr.png": {
+  "images/gallery/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe.png": {
+  "images/gallery/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16.png": {
+  "images/gallery/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb.png": {
+  "images/gallery/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v.png": {
+  "images/gallery/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47.png": {
+  "images/gallery/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro.png": {
+  "images/gallery/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36.png": {
+  "images/gallery/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e.png": {
+  "images/gallery/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-43-48-screenshotm-irj39.png": {
+  "images/gallery/fsscreen-2026-11-17-03-43-48-screenshotm-irj39.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-43-48-screenshotm-irj39-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-43-48-screenshotm-irj39-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-43-48-screenshotm-irj39-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-43-48-screenshotm-irj39-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-43-48-screenshotm-irj39-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-43-48-screenshotm-irj39-1600.webp"
     ]
-   ]
+   ],
+   "wm": 1
   },
-  "images/uploads/2026/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm.png": {
+  "images/gallery/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm.jpg": {
    "w": 2000,
    "h": 1125,
    "variants": [
     [
      480,
-     "images/uploads/2026/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm-480.webp"
+     "images/gallery/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm-480.webp"
     ],
     [
      960,
-     "images/uploads/2026/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm-960.webp"
+     "images/gallery/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm-960.webp"
     ],
     [
      1600,
-     "images/uploads/2026/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm-1600.webp"
+     "images/gallery/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm-1600.webp"
     ]
-   ]
-  },
-  "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg.png": {
-   "w": 1920,
-   "h": 1080,
-   "variants": [
-    [
-     480,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-480.webp"
-    ],
-    [
-     960,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-960.webp"
-    ],
-    [
-     1600,
-     "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg-1600.webp"
-    ]
-   ]
+   ],
+   "wm": 1
   }
  }
 }

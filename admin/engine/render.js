@@ -135,7 +135,7 @@ ${contact(C, lang)}
 	<div class="lightbox" inert role="dialog" aria-modal="true" aria-label="${lang === 'pl' ? 'Podgląd zdjęcia' : 'Photo viewer'}">
 		<button class="lb-close" aria-label="${u.close}">&times;</button>
 		<button class="lb-nav prev" aria-label="${lang === 'pl' ? 'Poprzednie zdjęcie' : 'Previous photo'}">${I.chevL}</button>
-		<figure><img alt=""><figcaption><b></b><span></span></figcaption></figure>
+		<figure><div class="lb-frame"><img alt="" draggable="false"><span class="lb-shield" aria-hidden="true"></span><span class="lb-wm" aria-hidden="true"></span></div><figcaption><b></b><span></span></figcaption></figure>
 		<button class="lb-nav next" aria-label="${lang === 'pl' ? 'Następne zdjęcie' : 'Next photo'}">${I.chevR}</button>
 	</div>
 </body>
@@ -469,7 +469,8 @@ ${mods}				</div>
 					<span class="eyebrow glass"><i></i>${pl ? 'Galeria' : 'Gallery'}</span>
 					<h2>${title(T(M.galleryTitle))}</h2>
 				</div>
-				<div class="gallery" data-group>${gal}</div>
+				<div class="gallery protected" data-group>${gal}</div>
+				<p class="form-note center copy-note">${copyNote(lang)}</p>
 				${all.length > 9 ? `<div class="actions center reveal"><a class="btn primary" href="${p.gal}">${pl ? `Zobacz całą galerię (${all.length})` : `See the full gallery (${all.length})`} ${I.arrow}</a></div>` : ''}
 			</div>
 		</section>
@@ -493,7 +494,9 @@ function galItem(g, IMG, lang, i = 99) {
 	const v = IMG[g.image]?.variants;
 	const big = v && v.length ? v[v.length - 1][1] : g.image; // do podglądu największy wariant WebP zamiast ciężkiego oryginału
 	const when = g.taken ? dateFmt(g.taken.slice(0, 10)) : '';
-	return `<a${i > 2 ? ' class="reveal"' : ''} href="${esc(big)}" data-lightbox="${esc(g.caption || '')}"${when ? ` data-date="${esc(when)}"` : ''}>${imgTag(g.image, g.caption || '', { lazy: i > 2, high: i === 0, IMG, extra: 'data-g', sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 400px' })}<span class="chip bl" aria-hidden="true">${esc(g.caption || '')}</span></a>`;
+	const wm = !!IMG[g.image]?.wm; // znak wodny wtopiony w plik; bez niego logo Siemanek leży nad zdjęciem
+	const cls = [i > 2 ? 'reveal' : '', wm ? '' : 'wm-over'].filter(Boolean).join(' ');
+	return `<a${cls ? ` class="${cls}"` : ''} href="${esc(big)}" data-lightbox="${esc(g.caption || '')}"${when ? ` data-date="${esc(when)}"` : ''}${wm ? '' : ' data-wm="0"'}>${imgTag(g.image, g.caption || '', { lazy: i > 2, high: i === 0, IMG, extra: 'data-g', sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 400px' })}<span class="chip bl" aria-hidden="true">${esc(g.caption || '')}</span></a>`;
 }
 function galleryPage(C, lang, IMG) {
 	const p = PAGES[lang], M = C.modding, T = v => tr(v, lang), pl = lang === 'pl';
@@ -508,13 +511,25 @@ function galleryPage(C, lang, IMG) {
 		</section>
 		<section class="tight">
 			<div class="wrap">
-				<div class="gallery full" data-group>${all.map((g, i) => galItem(g, IMG, lang, i)).join('')}</div>
+				<div class="gallery full protected" data-group>${all.map((g, i) => galItem(g, IMG, lang, i)).join('')}</div>
+				<p class="form-note center copy-note">${copyNote(lang)}</p>
 			</div>
 		</section>
 `;
 	const fname = (pl ? '' : 'en/') + p.gal;
-	return [fname, shell(C, lang, fname, 2, pl ? 'Galeria FS25 — Siemanek × Dodos Company' : 'FS25 gallery — Siemanek × Dodos Company', pl ? `Galeria zdjęć z modów Farming Simulator 25 od Siemanka i Dodos Company — ${all.length} zdjęć.` : `Screenshots from Siemanek × Dodos Company Farming Simulator 25 mods — ${all.length} photos.`, body, all[0]?.image || 'images/collab/siemanek-x-dodos.jpg')];
+	// informacja o prawach autorskich dla wyszukiwarek (Google Grafika pokazuje autora i zastrzeżenie)
+	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ImageGallery', name: pl ? 'Galeria FS25' : 'FS25 gallery', url: urlOf(fname),
+		image: all.slice(0, 30).map(g => ({ '@type': 'ImageObject', contentUrl: SITE + (IMG[g.image]?.variants?.slice(-1)[0]?.[1] || g.image), caption: g.caption || '', creditText: 'Siemanek × Dodos Company',
+			creator: { '@type': 'Organization', name: 'Siemanek × Dodos Company' }, copyrightNotice: '© Siemanek × Dodos Company', ...(g.taken ? { dateCreated: g.taken } : {}) })) }).replace(/</g, '\\u003c');
+	const head = `
+	<meta name="robots" content="index, follow, noai, noimageai">
+	<script type="application/ld+json">${ld}</script>`;
+	return [fname, shell(C, lang, fname, 2, pl ? 'Galeria FS25 — Siemanek × Dodos Company' : 'FS25 gallery — Siemanek × Dodos Company', pl ? `Galeria zdjęć z modów Farming Simulator 25 od Siemanka i Dodos Company — ${all.length} zdjęć.` : `Screenshots from Siemanek × Dodos Company Farming Simulator 25 mods — ${all.length} photos.`, body, all[0]?.image || 'images/collab/siemanek-x-dodos.jpg', head)];
 }
+
+const copyNote = lang => lang === 'pl'
+	? '© Siemanek × Dodos Company. Zdjęcia są chronione prawem autorskim — kopiowanie i publikowanie bez naszej zgody jest zabronione.'
+	: '© Siemanek × Dodos Company. Photos are protected by copyright — copying or republishing without our permission is prohibited.';
 
 /* ------------------------------------------------------------------ podgląd moda (wypełniany w przeglądarce danymi z content/mods/<id>.json) */
 function modSheet(lang) {

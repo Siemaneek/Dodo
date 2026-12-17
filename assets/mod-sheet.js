@@ -151,7 +151,7 @@
 	async function open(id, card, push = true) {
 		openId = id; opener = card || null;
 		sheet.inert = false; sheet.classList.add('on'); document.documentElement.classList.add('sheet-open');
-		sheet.querySelector('.sheet-panel').scrollTop = 0;
+		body.scrollTop = 0;
 		body.replaceChildren(h('div', { class: 'sheet-loading', text: L.loading }));
 		sheet.querySelector('.sheet-close').focus({ preventScroll: true });
 		if (push && location.hash !== '#mod-' + id) history.pushState({ mod: id }, '', '#mod-' + id);

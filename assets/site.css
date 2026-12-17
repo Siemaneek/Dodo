@@ -313,14 +313,15 @@ html.lb-open, html.sheet-open { overflow: hidden; }
 .sheet[inert] { pointer-events: none; }
 .sheet-scrim { position: absolute; inset: 0; background: rgba(3, 4, 8, .6); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); }
 .sheet-panel {
-	position: relative; width: min(1040px, 100%); max-height: calc(100vh - 56px); overflow: auto; overscroll-behavior: contain;
+	position: relative; width: min(1040px, 100%); max-height: calc(100vh - 56px); overflow: hidden; display: flex; flex-direction: column;
 	border-radius: 30px; padding: 0; background: linear-gradient(to bottom, rgba(30, 32, 44, .86), rgba(14, 15, 22, .92));
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 50px 140px -30px rgba(0, 0, 0, .85);
 	transform: translateY(26px) scale(.97); transition: transform .7s var(--bubble);
-	scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent;
 }
+/* przewija się tylko treść — szklane tło, ramka i przycisk zamknięcia stoją w miejscu */
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; border-radius: inherit; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
 .sheet.on .sheet-panel { transform: none; }
-.sheet-close { position: sticky; top: 16px; float: right; margin: 16px 16px -64px 0; z-index: 5; width: 44px; height: 44px; border-radius: 50%; color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+.sheet-close { position: absolute; top: 16px; right: 16px; margin: 0; z-index: 5; width: 44px; height: 44px; border-radius: 50%; color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
 	border: 1px solid rgba(255, 255, 255, .18); border-top-color: rgba(255, 255, 255, .4); background: linear-gradient(to bottom, rgba(255, 255, 255, .22), rgba(255, 255, 255, .06)), rgba(16, 18, 26, .55);
 	-webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .6); transition: transform .5s var(--jelly); }
 .sheet-close:hover { transform: scale(1.08); }
@@ -607,3 +608,21 @@ img[width] { height: auto; }
 .nav.lg-on .nav-links a.active, .nav.lg-on .nav-links a:hover { color: #fff; }
 /* etykiety z prawdziwą soczewką (tylko kilka dużych, w sekcji „Najnowsze projekty”) */
 .chip.lens { background: linear-gradient(to bottom, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05)), rgba(16, 18, 26, .2); -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(.82); backdrop-filter: blur(12px) saturate(180%) brightness(.82); }
+
+/* ---------- Ochrona zdjęć galerii ---------- */
+.protected img, .lightbox img, .sheet-stage img, .sheet-thumbs img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.protected a { -webkit-touch-callout: none; }
+/* zdjęcie bez wtopionego znaku (np. link z innej strony): logo Siemanek leży nad zdjęciem */
+.gallery a.wm-over::after { content: ''; position: absolute; right: 3%; bottom: 4%; width: 26%; aspect-ratio: 671 / 353; z-index: 2; pointer-events: none;
+	background: url("../images/brand/siemanek-logo-480.webp") center / contain no-repeat; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .5)); }
+.lb-frame { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.lb-shield { position: absolute; inset: 0; z-index: 1; } /* „Zapisz obraz” trafia w przezroczystą warstwę, nie w zdjęcie */
+.lb-wm { display: none; position: absolute; right: 2.5%; bottom: 3%; width: 22%; aspect-ratio: 671 / 353; z-index: 2; pointer-events: none;
+	background: url("../images/brand/siemanek-logo-480.webp") center / contain no-repeat; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .5)); }
+.lightbox.wm-on .lb-wm { display: block; }
+.copy-note { max-width: 640px; margin: 26px auto 0; }
+.copy-toast { position: fixed; left: 50%; bottom: 28px; z-index: 200; translate: -50% 20px; opacity: 0; pointer-events: none; max-width: calc(100vw - 32px);
+	padding: 12px 18px; border-radius: 999px; font-size: 14px; color: #fff; text-align: center;
+	background: linear-gradient(to bottom, rgba(255, 255, 255, .18), rgba(255, 255, 255, .05)), rgba(16, 18, 26, .78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 40px -10px rgba(0, 0, 0, .7); transition: opacity .35s var(--ease), translate .6s var(--bubble); }
+.copy-toast.on { opacity: 1; translate: -50% 0; }

@@ -342,15 +342,15 @@ async function multiUpload(sec, files) {
 	for (const f of files) {
 		try {
 			toast(`Przygotowywanie zdjęcia ${++n}/${files.length}…`);
-			const path = await addUpload(f);
+			const path = await addUpload(f, { watermark: sec.id === 'gallery' });
 			items.push({ image: path, caption: niceCaption(f.name), ...(f.lastModified ? { taken: new Date(f.lastModified).toISOString() } : {}) });
 		} catch (e) { toast(`${f.name}: ${e.message}`, 'err'); }
 	}
 	saveDraft(); listView.redraw?.();
 	toast('Dodano zdjęcia. Popraw podpisy (kliknij zdjęcie), a potem opublikuj.', 'ok');
 }
-async function addUpload(file) {
-	const r = await processImage(file);
+async function addUpload(file, opts = {}) {
+	const r = await processImage(file, opts);
 	S.uploads.set(r.path, { files: r.files, preview: r.preview });
 	await idb.put(r.path, { files: r.files, preview: r.preview });
 	(S.draft.images.images ||= {})[r.path] = r.entry;
@@ -528,8 +528,8 @@ function imageField(f, obj, ctx, set) {
 	url.addEventListener('change', () => { set(url.value.trim()); show(); });
 	url.addEventListener('input', () => { if (/^https?:\/\/\S+\.\S+/.test(url.value.trim())) { set(url.value.trim()); show(); } });
 	async function take(fl) {
-		drop.classList.add('busy'); info.textContent = 'Przygotowywanie zdjęcia (zmniejszanie i optymalizacja)…';
-		try { const p = await addUpload(fl); set(p); if (ctx.sec?.id === 'gallery' && fl.lastModified) obj.taken = new Date(fl.lastModified).toISOString(); url.value = ''; show(); drop.dispatchEvent(new Event('change', { bubbles: true })); toast('Zdjęcie gotowe.', 'ok'); }
+		drop.classList.add('busy'); info.textContent = ctx.sec?.id === 'gallery' ? 'Przygotowywanie zdjęcia (zmniejszanie, znak wodny Siemanek × Dodos Company)…' : 'Przygotowywanie zdjęcia (zmniejszanie i optymalizacja)…';
+		try { const p = await addUpload(fl, { watermark: ctx.sec?.id === 'gallery' }); set(p); if (ctx.sec?.id === 'gallery' && fl.lastModified) obj.taken = new Date(fl.lastModified).toISOString(); url.value = ''; show(); drop.dispatchEvent(new Event('change', { bubbles: true })); toast('Zdjęcie gotowe.', 'ok'); }
 		catch (e) { info.textContent = '⚠ ' + e.message; toast(e.message, 'err'); }
 		finally { drop.classList.remove('busy'); }
 	}
@@ -620,7 +620,7 @@ async function publish() {
 			// zdjęcia: tylko te wgrane, które są faktycznie używane
 			const used = JSON.stringify(site);
 			const images = clone(S.draft.images);
-			for (const p of Object.keys(images.images || {})) if (/^images\/uploads\//.test(p) && !used.includes(p)) delete images.images[p];
+			for (const p of Object.keys(images.images || {})) if (/^images\/(uploads|gallery)\//.test(p) && !used.includes(p)) delete images.images[p];
 			S.live = (await loadLive()) || S.live; // najświeższe dane z KingMods
 			const pages = renderSite(site, images, S.live);
 			const files = [
