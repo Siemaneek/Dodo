@@ -171,7 +171,7 @@ function saveDraft() {
 }
 function sectionSig(sec, site) {
 	const v = getPath(site, sec.path);
-	if (sec.id === 'modsettings') { const { mods, projects, gallery, ...rest } = v || {}; return JSON.stringify(rest); }
+	if (sec.id === 'modsettings') { const { mods, projects, gallery, vehicles, ...rest } = v || {}; return JSON.stringify(rest); }
 	return JSON.stringify(v);
 }
 const changedSections = () => SECTIONS.filter(s => sectionSig(s, S.base.site) !== sectionSig(s, S.draft.site));
@@ -327,7 +327,7 @@ function go(id) {
 	const c = $('#content');
 	if (id === 'history') historyView(c);
 	else if (id === 'help') helpView(c);
-	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'list' ? listView(c, s) : objectView(c, s); }
+	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'list' ? listView(c, s) : s.kind === 'vehicles' ? vehiclesView(c, s) : objectView(c, s); }
 	refreshChrome();
 	window.scrollTo({ top: 0 });
 }
@@ -348,6 +348,157 @@ function srcFor(p) {
 function thumb(p, cls = 'th') {
 	const s = srcFor(p);
 	return h('div', { class: cls }, s ? h('img', { src: s, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : h('span', { text: 'brak zdjęcia' }));
+}
+
+/* ================================================================ pojazdy i obroty 3D */
+const BRANDS = { DEUTZFAHR: 'Deutz-Fahr', HUERLIMANN: 'Hürlimann', LAMBORGHINI: 'Lamborghini', SAME: 'SAME', URSUS: 'Ursus', CLAAS: 'CLAAS', FENDT: 'Fendt', JOHNDEERE: 'John Deere', CASEIH: 'Case IH', NEWHOLLAND: 'New Holland', MASSEYFERGUSON: 'Massey Ferguson', VALTRA: 'Valtra', ZETOR: 'Zetor' };
+const vslug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const angleOf = n => { const m = /_(\d{3})(?:_(\d+))?\.(png|webp)$/i.exec(n); return m ? (+m[1] + (m[2] ? +m[2] / 10 ** m[2].length : 0)) % 360 : null; };
+const angleName = a => { const w = Math.floor(a), f = Math.round((a - w) * 1000) / 1000; return String(w).padStart(3, '0') + (f ? '_' + String(f).slice(2) : ''); };
+const nearestAngle = (angles, a) => angles.reduce((b, x) => Math.abs(x - a) < Math.abs(b - a) ? x : b, angles[0]);
+function vehSrc(v) {
+	if (v.spin?.angles?.length) { const u = S.uploads.get(v.spin.path); if (u) return u.preview; return '../' + v.spin.path + angleName(nearestAngle(v.spin.angles, 45)) + '.webp'; }
+	return v.thumb ? '../' + v.thumb : '';
+}
+const modTitle = id => (S.draft.site.modding.mods || []).find(m => (/\/mods\/(\d+)/.exec(m.url || '') || [])[1] === id)?.title || S.live?.mods?.[id]?.title || `Mod ${id}`;
+
+function vehiclesView(c, sec) {
+	const all = () => (S.draft.site.modding.vehicles ||= {});
+	const zipIn = h('input', { type: 'file', accept: '.zip,.xml', multiple: true, hidden: true, onchange: e => { importModFiles([...e.target.files]); e.target.value = ''; } });
+	const head = [h('h1', { text: sec.label }), h('p', { class: 'desc', text: sec.desc }),
+		h('div', { class: 'banner info' }, h('span', {}, 'Obrót 3D: kliknij „Wgraj obrót 3D” przy pojeździe i wskaż cały folder z renderami (np. ', h('code', { text: 'galeria_dodos\\ursus-1614' }), '), z plikami ', h('code', { text: 'nazwa_000.png … nazwa_345.png' }), ' i plikiem ', h('code', { text: 'nazwa.json' }), '. Panel sam doda małe logo Siemanek i zmniejszy klatki.')),
+		h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: () => zipIn.click() }, svgEl('upload'), 'Dodaj pojazdy z pliku moda (.zip lub .xml)'), zipIn)];
+	const listEl = h('div');
+	c.replaceChildren(...head, listEl);
+	function draw() {
+		const mods = Object.entries(all());
+		if (!mods.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Brak pojazdów. Dodaj je z pliku moda (.zip).')); return; }
+		listEl.replaceChildren(...mods.map(([id, m]) => h('div', { class: 'veh-mod card' },
+			h('div', { class: 'veh-mod-head' }, h('b', { text: modTitle(id) }), h('small', { class: 'muted', text: m.zip || '' }),
+				h('button', { class: 'btn ghost small', onclick: async () => { if (await confirmBox(`Usunąć listę pojazdów moda „${modTitle(id)}”?`, 'Pojazdy znikną z podglądu moda na stronie po opublikowaniu.', { ok: 'Usuń', danger: true })) { delete all()[id]; saveDraft(); draw(); } } }, svgEl('trash'), 'Usuń listę')),
+			h('div', { class: 'items' }, (m.vehicles || []).map(v => vehicleRow(v))))));
+	}
+	function vehicleRow(v) {
+		const name = h('input', { type: 'text', value: v.name, 'aria-label': 'Nazwa pojazdu', onchange: e => { v.name = e.target.value.trim() || v.name; saveDraft(); } });
+		const folder = h('input', { type: 'file', multiple: true, hidden: true, webkitdirectory: true, onchange: e => { importSpin(v, [...e.target.files]); e.target.value = ''; } });
+		const files = h('input', { type: 'file', multiple: true, hidden: true, accept: '.png,.webp,.json', onchange: e => { importSpin(v, [...e.target.files]); e.target.value = ''; } });
+		const hp = (v.models || []).map(x => x.hp).filter(Boolean);
+		const src = vehSrc(v);
+		return h('div', { class: 'item veh-item' + (v.hidden ? ' hidden-item' : '') },
+			h('span'),
+			h('div', { class: 'th' }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', { text: 'brak' })),
+			h('div', { class: 'tt' }, h('div', { class: 'row-inline' }, h('span', { class: 'muted', text: v.brand }), name),
+				h('div', { class: 'meta' }, hp.length ? h('span', { text: `${Math.min(...hp)}–${Math.max(...hp)} KM` }) : v.power ? h('span', { text: `${v.power} KM` }) : null,
+					(v.models || []).length > 1 ? h('span', { text: `${v.models.length} wersji` }) : null,
+					v.spin ? h('span', { class: 'ok-txt', text: `✓ 3D: ${v.spin.angles.length} klatek co ${v.spin.angles.length > 1 ? +(v.spin.angles[1] - v.spin.angles[0]).toFixed(2) : 360}°` }) : h('span', { text: 'bez 3D' }),
+					v.hidden ? h('span', { text: '🙈 ukryty' }) : null)),
+			h('div', { class: 'acts' },
+				h('button', { class: 'btn small primary', onclick: () => folder.click(), title: 'Wskaż folder z renderami obrotu' }, svgEl('upload'), v.spin ? 'Zmień obrót 3D' : 'Wgraj obrót 3D'),
+				h('button', { class: 'btn ghost small', onclick: () => files.click(), title: 'Albo zaznacz same pliki klatek' }, 'pliki…'),
+				v.spin ? h('button', { class: 'btn ghost small', title: 'Jeśli przeciąganie obraca w złą stronę', onclick: () => { v.spin.reverse = !v.spin.reverse; saveDraft(); toast(v.spin.reverse ? 'Kierunek obrotu odwrócony.' : 'Kierunek obrotu przywrócony.'); } }, '⇄ kierunek') : null,
+				v.spin ? icoBtn('trash', 'Usuń obrót 3D', async () => { if (await confirmBox('Usunąć obrót 3D?', `${v.brand} ${v.name} wróci do zwykłej miniatury.`, { ok: 'Usuń', danger: true })) { v.spin = null; saveDraft(); draw(); } }) : null,
+				h('button', { class: 'btn ghost small', onclick: () => { v.hidden = !v.hidden; saveDraft(); draw(); } }, v.hidden ? 'Pokaż' : 'Ukryj'),
+				folder, files));
+	}
+	async function importSpin(v, list) {
+		const json = list.find(f => /\.json$/i.test(f.name));
+		let meta = {}; if (json) { try { meta = JSON.parse(await json.text()); } catch (_) { /* bez pliku opisu */ } }
+		const byAngle = new Map();
+		for (const f of list) { const a = angleOf(f.name); if (a == null) continue; if (!byAngle.has(a) || /\.png$/i.test(f.name)) byAngle.set(a, f); }
+		const angles = [...byAngle.keys()].sort((a, b) => a - b);
+		if (angles.length < 4) { toast('Nie znaleziono klatek obrotu. Pliki muszą się kończyć na _000.png, _015.png … (np. ursus-1614_000.png).', 'err'); return; }
+		if (meta && (meta.frames || meta.klatki) && +(meta.frames || meta.klatki) !== angles.length) toast(`Uwaga: w pliku .json jest ${meta.frames || meta.klatki} klatek, a w folderze ${angles.length}.`, 'warn');
+		const path = `images/vehicles/spin/${v.key}-${Math.random().toString(36).slice(2, 7)}/`;
+		const out = []; let preview = '';
+		const m = openModal([h('h2', { text: 'Przygotowywanie obrotu 3D' }), h('p', { class: 'wm-progress', text: `0 / ${angles.length}` })]);
+		try {
+			const { logo } = await wmAssets();
+			for (const [i, a] of angles.entries()) {
+				const bm = await createImageBitmap(byAngle.get(a));
+				const k = Math.min(1, 1024 / Math.max(bm.width, bm.height));
+				const cv = document.createElement('canvas'); cv.width = Math.round(bm.width * k); cv.height = Math.round(bm.height * k);
+				const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bm, 0, 0, cv.width, cv.height); bm.close && bm.close();
+				const lw = Math.round(cv.width * .15), lh = Math.round(logo.height * lw / logo.width), mg = Math.round(cv.width * .02);
+				ctx.globalAlpha = .85; ctx.drawImage(logo, cv.width - lw - mg, cv.height - lh - mg, lw, lh); ctx.globalAlpha = 1;
+				const blob = await new Promise(r => cv.toBlob(r, 'image/webp', .84));
+				const buf = new Uint8Array(await blob.arrayBuffer()); let bin = ''; for (let j = 0; j < buf.length; j += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(j, j + 0x8000));
+				out.push({ path: path + angleName(a) + '.webp', base64: btoa(bin) });
+				if (a === nearestAngle(angles, 45)) preview = cv.toDataURL('image/webp', .8);
+				m.el.querySelector('.wm-progress').textContent = `${i + 1} / ${angles.length}`;
+			}
+		} catch (e) { m.close(); toast('Nie udało się przetworzyć klatek: ' + e.message, 'err'); return; }
+		m.close();
+		const dir = String(meta.direction ?? meta.kierunek ?? '').toLowerCase();
+		S.uploads.set(path, { files: out, preview }); await idb.put(path, { files: out, preview });
+		v.spin = { path, angles, reverse: ['cw', 'clockwise', 'zgodnie', 'right', 'prawo', '-1'].includes(dir) };
+		saveDraft(); draw();
+		toast(`Obrót 3D gotowy: ${angles.length} klatek. Sprawdź w podglądzie i opublikuj.`, 'ok');
+	}
+	async function importModFiles(list) {
+		let parsed;
+		try { parsed = await readModVehicles(list); } catch (e) { toast(e.message, 'err'); return; }
+		if (!parsed.vehicles.length) { toast('W tych plikach nie ma pojazdów (szukam plików XML z <vehicle> i <storeData>).', 'err'); return; }
+		const mods = (S.draft.site.modding.mods || []).map(x => [(/\/mods\/(\d+)/.exec(x.url || '') || [])[1], x.title]).filter(x => x[0]);
+		const sel = h('select', {}, mods.map(([id, t]) => h('option', { value: id, text: t })));
+		const guess = mods.find(([, t]) => parsed.vehicles.some(v => t.toLowerCase().includes(v.name.toLowerCase()))); if (guess) sel.value = guess[0];
+		const ok = await new Promise(res => { let done = false; const mm = openModal([h('h2', { text: `Znaleziono ${parsed.vehicles.length} pojazdów` }),
+			h('p', { text: parsed.vehicles.map(v => `${v.brand} ${v.name}`).join(', ') }), h('div', { class: 'field' }, h('label', { text: 'Do którego moda na stronie należą?' }), sel),
+			h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => { done = true; mm.close(); res(false); } }, 'Anuluj'), h('button', { class: 'btn primary', onclick: () => { done = true; mm.close(); res(true); } }, 'Dodaj'))], { onClose: () => { if (!done) res(false); } }); });
+		if (!ok) return;
+		const old = Object.fromEntries((all()[sel.value]?.vehicles || []).map(v => [v.key, v]));
+		for (const v of parsed.vehicles) { const o = old[v.key]; if (o) { v.spin = o.spin; v.thumb = o.thumb; v.name = o.name; v.hidden = o.hidden; } }
+		all()[sel.value] = { zip: parsed.zip || all()[sel.value]?.zip || '', vehicles: parsed.vehicles };
+		saveDraft(); draw(); toast('Dodano pojazdy. Miniatury pojawią się po wgraniu obrotu 3D.', 'ok');
+	}
+	draw();
+}
+
+/* czytanie modów w przeglądarce: ZIP (bez bibliotek, DecompressionStream) albo luźne pliki XML */
+async function unzip(file) {
+	const b = new Uint8Array(await file.arrayBuffer()), dv = new DataView(b.buffer);
+	let e = b.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+	if (e < 0) throw new Error('To nie jest poprawny plik .zip.');
+	const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const out = new Map();
+	for (let i = 0; i < n; i++) {
+		const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+		const name = new TextDecoder().decode(b.subarray(p + 46, p + 46 + nlen));
+		if (/\.xml$/i.test(name)) out.set(name.toLowerCase(), async () => {
+			const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), data = b.subarray(start, start + csize);
+			if (method === 0) return new TextDecoder().decode(data);
+			const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+			return await new Response(ds).text();
+		});
+		p += 46 + nlen + xlen + clen;
+	}
+	return out;
+}
+async function readModVehicles(list) {
+	const files = new Map(); let zipName = '';
+	for (const f of list) {
+		if (/\.zip$/i.test(f.name)) { zipName = f.name; for (const [k, fn] of await unzip(f)) files.set(k, fn); }
+		else if (/\.xml$/i.test(f.name)) files.set((f.webkitRelativePath || f.name).toLowerCase().split('/').slice(-1)[0], () => f.text());
+	}
+	const xml = t => new DOMParser().parseFromString(t.replace(/^\uFEFF/, ''), 'application/xml');
+	const md = files.get('moddesc.xml') ? xml(await files.get('moddesc.xml')()) : null;
+	const l10n = {}; md?.querySelectorAll('l10n text').forEach(t => { l10n[t.getAttribute('name')] = t.querySelector('en')?.textContent?.trim() || t.textContent.trim(); });
+	const tr = s => (s || '').startsWith('$l10n_') ? (l10n[s.slice(6)] || s) : (s || '');
+	let names = md ? [...md.querySelectorAll('storeItems storeItem')].map(si => (si.getAttribute('xmlFilename') || '').replace(/\\/g, '/').toLowerCase()) : [];
+	const find = n => files.get(n) || files.get(n.split('/').slice(-1)[0]);
+	if (!names.length) names = [...files.keys()].filter(k => k !== 'moddesc.xml');
+	const vehicles = [];
+	for (const n of names) {
+		const get = find(n); if (!get) continue;
+		const doc = xml(await get()); const root = doc.documentElement;
+		if (!root || root.nodeName !== 'vehicle') continue;
+		const sd = root.querySelector(':scope > storeData'); if (!sd) continue;
+		const q = s => sd.querySelector(s)?.textContent?.trim() || '';
+		const brandRaw = q(':scope > brand'), brand = BRANDS[brandRaw] || (brandRaw ? brandRaw[0] + brandRaw.slice(1).toLowerCase() : '');
+		const name = tr(q(':scope > name'));
+		const models = [];
+		root.querySelectorAll('motorized > motorConfigurations > motorConfiguration').forEach(c => { const nm = tr(c.getAttribute('name') || ''); const hp = c.getAttribute('hp'); if (nm && !models.some(x => x.name === nm)) models.push({ name: nm, ...(hp ? { hp: Math.round(+hp) } : {}) }); });
+		vehicles.push({ key: vslug(`${brand} ${name}`), brand, name, category: q(':scope > category'), power: +q('specs > power') || null, maxSpeed: +q('specs > maxSpeed') || null, models, thumb: null, spin: null });
+	}
+	return { zip: zipName, vehicles };
 }
 
 /* ================================================================ widok listy */
@@ -766,7 +917,7 @@ async function mergeRemote() {
 	return true;
 }
 function copySection(s, from, to) {
-	if (s.id === 'modsettings') { const src = getPath(from, 'modding'); const dst = getPath(to, 'modding'); for (const k of Object.keys(src)) if (!['mods', 'projects', 'gallery'].includes(k)) dst[k] = clone(src[k]); return; }
+	if (s.id === 'modsettings') { const src = getPath(from, 'modding'); const dst = getPath(to, 'modding'); for (const k of Object.keys(src)) if (!['mods', 'projects', 'gallery', 'vehicles'].includes(k)) dst[k] = clone(src[k]); return; }
 	setPath(to, s.path, clone(getPath(from, s.path)));
 }
 

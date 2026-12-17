@@ -109,7 +109,7 @@
 	const vName = v => `${v.brands.join(' / ')} ${v.name}`;
 
 	function vehicleRow(list) {
-		return h('section', { class: 'veh-sec', 'aria-label': L.vehicles(list.length) },
+		return h('div', { class: 'veh-sec', role: 'group', 'aria-label': L.vehicles(list.length) },
 			h('div', { class: 'veh-label', text: L.vehicles(list.length) }),
 			h('div', { class: 'veh-row' }, list.map(v => {
 				const src = v.spin ? frameUrl(v.spin, nearest(v.spin.angles, 45)) : v.thumb ? ROOT + v.thumb : null;

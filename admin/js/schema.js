@@ -85,6 +85,11 @@ export const SECTIONS = [
 		],
 	},
 	{
+		id: 'vehicles', icon: 'tractor', group: 'Modding FS25', label: 'Pojazdy i 3D', path: 'modding.vehicles', kind: 'vehicles', fields: [],
+		desc: 'Pojazdy w modach (odczytane z plików XML modów) pokazują się w podglądzie moda na stronie. Tu zmienisz nazwę, ukryjesz pojazd, wgrasz obrót 3D albo dodasz pojazdy z nowego moda.',
+		page: 'modding-fs25.html',
+	},
+	{
 		id: 'modsettings', icon: 'map', group: 'Modding FS25', label: 'Statystyki i teksty', path: 'modding', kind: 'object',
 		desc: 'Liczby i teksty na stronie „Modding FS25”. Liczba modów i suma pobrań z KingMods liczą się same z listy modów.',
 		page: 'modding-fs25.html',
