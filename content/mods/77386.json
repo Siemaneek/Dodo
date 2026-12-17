@@ -1,0 +1,53 @@
+{
+ "id": "77386",
+ "title": "Unia Agregat 2.1",
+ "url": "https://www.kingmods.net/en/fs25/mods/77386/unia-agregat-21",
+ "download": "https://modsfire.com/Xrz39P52h06bS0c",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/unia-agregat-21-fs25-MpzE7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-agregat-21-fs25-MGBdZ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-agregat-21-fs25-aME6B.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-agregat-21-fs25-nVjI6.jpg"
+ ],
+ "rating": 2.3,
+ "version": "1.0.0.1",
+ "date": "2026-06-05T19:18:39Z",
+ "downloads": 4106,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "width 2.1M\n\nprice 2500\n\ncolor configuration",
+  "pl": "szerokość 2.1M\n\nprice 2500\n\nkonfiguracja koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-06-05T19:18:39Z",
+    "text": "all errors in the log have been corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-01T07:37:43Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-06-05T19:18:39Z",
+    "text": "poprawiono wszelkie blędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-01T07:37:43Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:45:30.230Z"
+}

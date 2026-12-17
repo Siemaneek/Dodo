@@ -1,0 +1,65 @@
+{
+ "id": "75573",
+ "title": "ZTR 165",
+ "url": "https://www.kingmods.net/en/fs25/mods/75573/ztr-165",
+ "download": "https://modsfire.com/kmLmi5X5ssJ2b0y",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/ztr-165-fs25-qlCBA.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ztr-165-fs25-XeKdS.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ztr-165-fs25-XY4Fc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ztr-165-fs25-6cCuX.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ztr-165-fs25-1n2YQ.jpg"
+ ],
+ "rating": 1.6,
+ "version": "1.1.0.0",
+ "date": "2026-07-07T19:34:02Z",
+ "downloads": 8102,
+ "categoryEn": "Mowers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 1500\n\n-working width 1.4M\n\n-working speed 15KM/H\n\n- required power 15 HP\n\nconfiguration\n\n-tarpaulin and cover\n\n- sticker on the cover\n\n-color",
+  "pl": "-koszt 1500\n\n-szerokość robocza 1,4M\n\n-prędkość robocza 15KM/H\n\n-wymagana moc 15KM\n\nkonfiguracja\n\n-plandeka i osłona\n\n-naklejka na osłonie\n\n-koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-07-07T19:34:02Z",
+    "text": "corrected all errors in the log\n\nthe mower is made of materials from FS25\n\nadded color config"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:22:15Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-07-07T19:34:02Z",
+    "text": "poprawiono wszystkie blędy w logu\n\nkosiarka jest na materialach z fs25\n\ndodano konfig koloru"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:22:15Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234424",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:54Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:04.117Z"
+}

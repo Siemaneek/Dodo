@@ -1,0 +1,55 @@
+{
+ "id": "79642",
+ "title": "2PTS-4",
+ "url": "https://www.kingmods.net/en/fs25/mods/79642/2pts-4",
+ "download": "https://modsfire.com/2uvpV4c96X9VNi4",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/2pts-4-fs25-t48Hc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/2pts-4-fs25-GsYEL.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/2pts-4-fs25-FmMhg.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/2pts-4-fs25-kFdvA.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/2pts-4-fs25-rvEV6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/2pts-4-fs25-ewzvx.jpg"
+ ],
+ "rating": 1.8,
+ "version": "1.1.0.0",
+ "date": "2026-08-24T09:28:49Z",
+ "downloads": 5124,
+ "categoryEn": "Trailers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Cost: €25,600;\n\n- Body color selection\n\n- Frame color selection\n\n- Rim color selection\n\nConfiguration\n\n- triangle\n\n- bucket\n\n- wheels\n\n\n\nclean log",
+  "pl": "Koszt: 25 600 €;\n\n- Wybór koloru nadwozia\n\n- Wybór koloru ramy\n\n- Wybór koloru felgi\n\nKonfiguracja\n\n-trojkąta\n\n-wiaderka\n\n-kól\n\n\n\nczysty log"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-08-24T09:28:49Z",
+    "text": "New configurations added"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-13T05:31:42Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-08-24T09:28:49Z",
+    "text": "dodano nowe konfiguracje"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-13T05:31:42Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:42:52.763Z"
+}

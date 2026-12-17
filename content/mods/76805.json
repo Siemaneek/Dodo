@@ -1,0 +1,74 @@
+{
+ "id": "76805",
+ "title": "Mesko Z-133",
+ "url": "https://www.kingmods.net/en/fs25/mods/76805/mesko-z-133",
+ "download": "https://modsfire.com/36O6xewE1327GvQ",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/mesko-z-133-fs25-aAryV.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mesko-z-133-fs25-e0WJw.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mesko-z-133-fs25-dKDy6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mesko-z-133-fs25-Wu0oR.jpg"
+ ],
+ "rating": 1.8,
+ "version": "1.0.0.1",
+ "date": "2026-07-08T11:27:55Z",
+ "downloads": 9144,
+ "categoryEn": "Mowers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Mesko Z-133\n\nPrice: €2,500\n\nWorking width 1400 mm\n\nWorking speed 15 km/h\n\nMin. Power requirement 15 HP\n\ncolor config",
+  "pl": "Mesko Z-133\n\nCena: 2500 €\n\nSzerokość robocza 1400 mm\n\nPrędkość robocza 15 km/h\n\nMin. Zapotrzebowanie na moc 15 KM\n\nkonfig koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-07-08T11:27:55Z",
+    "text": "corrected all errors in the log"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-15T08:56:49Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-07-08T11:27:55Z",
+    "text": "poprawiono wszyskie blędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-15T08:56:49Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 5,
+ "comments": [
+  {
+   "id": "250420",
+   "author": "HB_Malone",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-07-08T13:04:40Z",
+   "text": "The problems wit this mod are MANY. PTO doesnt show, drums are inside frame. BAD BAD",
+   "likes": 0,
+   "version": null,
+   "replies": 2
+  },
+  {
+   "id": "234398",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:34:39Z",
+   "text": "I wouldn't recommend Czerowno in the logo for the life of me – that bloke just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T22:45:53.650Z"
+}

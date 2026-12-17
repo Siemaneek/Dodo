@@ -1,0 +1,56 @@
+{
+ "id": "76774",
+ "title": "PTK-9.35",
+ "url": "https://www.kingmods.net/en/fs25/mods/76774/ptk-935",
+ "download": "https://modsfire.com/BNLfFvtMIfSq2Xz",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-HnVip.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-3D5Ay.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-KAJps.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-vtbNR.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-Q5c6b.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-Td3GH.jpg"
+ ],
+ "rating": 2.2,
+ "version": "1.0.0.0",
+ "date": "2026-04-14T07:19:19Z",
+ "downloads": 5611,
+ "categoryEn": "Plows",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "PTK plow that allows you to create and plow fields with ease.\n\n– Cost: 5,500 euros;\n\n– Required power: 221 kW / 300 HP;\n\n– Working width: 3.2 m;\n\n– Working speed: 12 km/h;\n\n– Selection of the main color;\n\n– Choice of rim color;",
+  "pl": "Pług PTK, który pozwala z łatwością tworzyć i orać pola.\n\n– Koszt: 5500 euro;\n\n– Wymagana moc: 221 kW / 300 KM;\n\n– Szerokość robocza: 3,2 m;\n\n– Prędkość robocza: 12 km/h;\n\n– Wybór koloru głównego;\n\n– Wybór koloru felgi;"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-14T07:19:19Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-14T07:19:19Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234400",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:34:46Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:00.322Z"
+}

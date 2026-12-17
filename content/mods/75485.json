@@ -1,0 +1,55 @@
+{
+ "id": "75485",
+ "title": "T051/1",
+ "url": "https://www.kingmods.net/en/fs25/mods/75485/t0511",
+ "download": null,
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/t0511-fs25-5cuX7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/t0511-fs25-K3lSe.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/t0511-fs25-9P2FV.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/t0511-fs25-tmQlg.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/t0511-fs25-nNAEN.jpg"
+ ],
+ "rating": 2.4,
+ "version": "1.0.0.0",
+ "date": "2026-03-07T16:55:00Z",
+ "downloads": 3731,
+ "categoryEn": "Bale Flatbed Trailers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 1600\n\n-capacity 5 bales 125 cm\n\n-weight 1.1T\n\nconfigurations\n\n-rim color",
+  "pl": "-koszt 1600\n\n-pojemność 5 bel 125cm\n\n-waga 1,1T\n\nkonfiguracje\n\n-kolor obręczy"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-07T16:55:00Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-07T16:55:00Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234435",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:37:28Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:44.860Z"
+}

@@ -1,0 +1,86 @@
+{
+ "id": "75587",
+ "title": "GrassRol 600L",
+ "url": "https://www.kingmods.net/en/fs25/mods/75587/grassrol-600l",
+ "download": "https://modsfire.com/N1Hfd9FWpE7mQ7r",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/grassrol-600l-fs25-3oxGg.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grassrol-600l-fs25-GklPl.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grassrol-600l-fs25-p81kG.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grassrol-600l-fs25-S0vJz.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grassrol-600l-fs25-nU9o6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grassrol-600l-fs25-Cinfo.jpg"
+ ],
+ "rating": 1.6,
+ "version": "2.0.0.0",
+ "date": "2026-10-15T06:12:15Z",
+ "downloads": 5216,
+ "categoryEn": "Fertilizer Spreaders",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 4500\n\n-working width 18M\n\nconfigurations\n\n-capacity\n\n-color",
+  "pl": "-koszt 4500\n\n-szerokość robocza 18M\n\nkonfigurcje\n\n-pojemność\n\n-koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-15T06:12:15Z",
+    "text": "The spreader now uses FS25 materials\n\nThe fertilizer inside has been improved\n\nColor configurations have been added"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2026-06-05T07:46:26Z",
+    "text": "corrected all errors in the log"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:51:01Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-15T06:12:15Z",
+    "text": "rozsiewacz jest teraz na materiałach z fs25\n\npoprawiono nawóz w środku\n\ndodano konfiguracje koloru"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2026-06-05T07:46:26Z",
+    "text": "poprawiono wszystkie blędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:51:01Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "244340",
+   "author": "Kacperfarm2013v8",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-06-05T09:19:56Z",
+   "text": "Może wrzuć te twoje stare mody na nowy link iprzekonwertuj proszę bizona sampo.",
+   "likes": 1,
+   "version": "1.0.0.2",
+   "replies": 0
+  },
+  {
+   "id": "234420",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:41Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:43.954Z"
+}

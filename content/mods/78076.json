@@ -1,0 +1,116 @@
+{
+ "id": "78076",
+ "title": "New Holland T7 Series",
+ "url": "https://www.kingmods.net/en/fs25/mods/78076/new-holland-t7-series",
+ "download": "https://modsfire.com/qO3jOLU1364N6cL",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-series-fs25-ygMFa.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-series-fs25-v8lmv.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-series-fs25-ZN48U.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-series-fs25-JnVc7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-series-fs25-oVRLB.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-series-fs25-xxhTx.jpg"
+ ],
+ "rating": 2.2,
+ "version": "1.0.0.1",
+ "date": "2026-05-25T06:38:55Z",
+ "downloads": 11528,
+ "categoryEn": "Medium Tractors",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "power 205km\n\nspeed 53km/h\n\n300L fuel tank\n\nweight 13.7T\n\nconfigurations:\n\n-engine\n\n-wheel brands\n\n-wheel configuration\n\n- cabin accessories\n\n-lamps\n\n-a little extra\n\n-stickers\n\n-gps\n\n-telephone\n\n-tuz/weight\n\n-wheel color\n\n- license plates",
+  "pl": "moc 205km\n\nprędkość 53km/h\n\nbak paliwa 300L\n\nwaga 13,7T\n\nkonfiguracje:\n\n-silnika\n\n-marki kól\n\n-konfiguracji kól\n\n-dodatków na kabinie\n\n-lamp\n\n-dokladek\n\n-naklejek\n\n-gps\n\n-telefon\n\n-tuz/obciążnik\n\n-kolor kól\n\n-tablic rejestracyjnych"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-05-25T06:38:55Z",
+    "text": "sounds added\n\nthe farmer is now sitting on the seat and levitating in the air"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-24T10:12:58Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-05-25T06:38:55Z",
+    "text": "dodano dźwięki\n\nrolnik teraz siedzi na siedzeniu na nie lewituje w powietrzu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-24T10:12:58Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 7,
+ "comments": [
+  {
+   "id": "247565",
+   "author": "xxxwer2",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-06-23T21:25:41Z",
+   "text": "dodaj lepsze dzwięki do tego new holland'a  bo tak nie brzmi t7",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "242383",
+   "author": "CodeBarn",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-26T04:05:32Z",
+   "text": "The physics are way too bouncy. In real life, the cab and hood don’t bounce like that on every incline. The mounts aren’t made of jelly. Broken configuration translations and missing localization strings for them. Faulty engine tuning that shifts the dec ls incorrectly. Too many errors in the log.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "242108",
+   "author": "Bvrtek1998",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-05-24T20:06:23Z",
+   "text": "Popraw tekstury, nie widziałem w new hollandach żeby silnik był biały i monitor od nawigacji , po co takie coś wydawać co wygląda niezbyt dobrze",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "242024",
+   "author": "thom59",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-191578-vI6pHyjvDl.jpg",
+   "date": "2026-05-24T10:30:54Z",
+   "text": "pas de sons moteur et ont vois a travers la calandre",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "242020",
+   "author": "barti567",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-24T10:19:19Z",
+   "text": "jeszcze widziałem new Holland 8360 do konwertu z 22",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "242017",
+   "author": "barti567",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-24T10:14:16Z",
+   "text": "zrobisz talerzowke na wale oponowym 3m polzawieszana z hydropakiem?",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:44:16.709Z"
+}

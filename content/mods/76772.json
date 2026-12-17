@@ -1,0 +1,54 @@
+{
+ "id": "76772",
+ "title": "Stara ST Max 150",
+ "url": "https://www.kingmods.net/en/fs25/mods/76772/stara-st-max-150",
+ "download": "https://modsfire.com/k3n2O2l5z76daNR",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/stara-st-max-150-fs25-YIwrG.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/stara-st-max-150-fs25-yU0qO.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/stara-st-max-150-fs25-MIbz1.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/stara-st-max-150-fs25-lqWcc.jpg"
+ ],
+ "rating": 3.9,
+ "version": "1.0.0.0",
+ "date": "2026-04-14T07:16:51Z",
+ "downloads": 1730,
+ "categoryEn": "Medium Tractors",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Old ST Max 150\n\nwheel configurations\n\npower 180 HP",
+  "pl": "Stara ST Max 150\n\nkonfiguracje kól\n\nmoc 180 KM"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-14T07:16:51Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-14T07:16:51Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234402",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:34:51Z",
+   "text": "I wouldn't recommend Czerowno in the logo for the life of me – that bloke just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:07.043Z"
+}

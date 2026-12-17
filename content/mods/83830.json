@@ -1,0 +1,146 @@
+{
+ "id": "83830",
+ "title": "Ursus C-362",
+ "url": "https://www.kingmods.net/en/fs25/mods/83830/ursus-c-362",
+ "download": "https://modsfire.com/lHfcesJ0MygrX4n",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-362-fs25-fCbbm.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-362-fs25-4G3ju.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-362-fs25-Wgl41.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-362-fs25-ZsaH6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-362-fs25-iEgDE.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-362-fs25-RVn8c.jpg"
+ ],
+ "rating": 2.3,
+ "version": "1.0.0.2",
+ "date": "2026-11-11T08:58:38Z",
+ "downloads": 4783,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "cost 18 000\n\nspeed 28km/h\n\npower 52 hp\n\nweight 3.4 T\n\n\n\nconfigurations:\n\n-wheels\n\n-front/rear mudguards\n\n-seat\n\n-front grille\n\n-hood\n\n-mirrors\n\n-decals\n\n-driver\n\n-loader console\n\n\n\ncolor configurations:\n\n-body\n\n-front fenders\n\n-panels\n\n-counterweight\n\n-roof\n\n-wheels\n\n\n\nmod features interactive controls\n\n!!CLEAN LOG!!\n\n!!The lights work; if they do not work for you, reinstall the game!!",
+  "pl": "koszt 18 000\n\nprędkość 28km/h\n\nmoc 52km\n\nwaga 3,4 T\n\n\n\nkonfiguracje:\n\n-koła\n\n-chlapacze przód/tył\n\n-siedzenie\n\n-atrapa przednia\n\n-maska\n\n-lusterka\n\n-naklejki\n\n-kierowca\n\n-konsola ładowacza\n\n\n\nkonfiguracje koloru:\n\n-korpus\n\n-przednie błotniki\n\n-blachy\n\n-obciążnik\n\n-dach\n\n-koła\n\n\n\nmod posiada interaktywne sterowanie\n\n!!CZYSTY LOG!!\n\n!!Światła działają jeżeli u ciebie nie działają reinstaluj grę!!"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.2",
+    "date": "2026-11-11T08:58:38Z",
+    "text": "AI worker and GPS added\n\nBallast configuration added\n\nRegistrations added"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2026-10-31T13:25:36Z",
+    "text": "Added mud mesh to the wheels"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-30T09:32:58Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.2",
+    "date": "2026-11-11T08:58:38Z",
+    "text": "dodano pracownika AI i gps\n\ndodano konfig obciążnika\n\ndodano rejestracje"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2026-10-31T13:25:36Z",
+    "text": "dodano mud mesh na kołach"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-30T09:32:58Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 15,
+ "comments": [
+  {
+   "id": "277460",
+   "author": "Dotarcik",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-11T09:00:09Z",
+   "text": "móglbys jeszcze dodac do pronara 82 pracownika gps'a i mozliwosc zatankowania bo nie dziala",
+   "likes": 0,
+   "version": null,
+   "replies": 3
+  },
+  {
+   "id": "277428",
+   "author": "Monford",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-10T23:17:57Z",
+   "text": "Jak byś dodał rejestracje było by spoko",
+   "likes": 0,
+   "version": "1.0.0.1",
+   "replies": 1
+  },
+  {
+   "id": "274942",
+   "author": "Mac1As3k",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-279410-vGX3117gev.jpg",
+   "date": "2026-10-31T16:22:44Z",
+   "text": "zrobił to ja nmg <3 WIĘCEJ TAKICH NIESTANDARDOWYCH URSUSÓW",
+   "likes": 2,
+   "version": "1.0.0.1",
+   "replies": 0
+  },
+  {
+   "id": "274895",
+   "author": "creepy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-43724-bVp4nFAk2z.jpg",
+   "date": "2026-10-31T13:55:04Z",
+   "text": "perfection",
+   "likes": 1,
+   "version": "1.0.0.1",
+   "replies": 0
+  },
+  {
+   "id": "274767",
+   "author": "creepy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-43724-bVp4nFAk2z.jpg",
+   "date": "2026-10-30T17:26:48Z",
+   "text": "add pls mud mesh and its perfectionn",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 2
+  },
+  {
+   "id": "274739",
+   "author": "JackSparrow22",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-10-30T15:56:49Z",
+   "text": "can you make a Long Manufacturing tractor??",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "274712",
+   "author": "TheMateusz169",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-328968-B8UslXTBUL.jpg",
+   "date": "2026-10-30T13:23:07Z",
+   "text": "światła nie działają kierunkowskazy też sypie żółtymi błędami w logu a po za tym fajny mod ale trzeba go poprawić i będzie bardzo fajny modzik. pozdrawiam i czekam na aktualizację.",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "274649",
+   "author": "Siemanek",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-168785-8X4BMBac1u.jpg",
+   "date": "2026-10-30T09:36:04Z",
+   "text": "banger",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:40:52.450Z"
+}

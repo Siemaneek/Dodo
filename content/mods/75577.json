@@ -1,0 +1,64 @@
+{
+ "id": "75577",
+ "title": "S041/3 Gama5",
+ "url": "https://www.kingmods.net/en/fs25/mods/75577/s0413-gama5",
+ "download": "https://modsfire.com/FYmjAR4oA74OKi5",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/s0413-gama5-fs25-CPY4n.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/s0413-gama5-fs25-XDqht.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/s0413-gama5-fs25-SR4JJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/s0413-gama5-fs25-Dj5B8.jpg"
+ ],
+ "rating": 1.6,
+ "version": "1.0.0.1",
+ "date": "2026-07-07T19:32:02Z",
+ "downloads": 7532,
+ "categoryEn": "Planters",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 4500\n\n-working width 2.7M\n\n-weight 955KG\n\n-capacity 240L\n\n- required power 40 HP\n\nconfiguration\n\n-covers\n\n-colors",
+  "pl": "-koszt 4500\n\n-szerokość robocza 2,7M\n\n-waga 955KG\n\n-pojemność 240L\n\n- wymagana moc 40KM\n\nkonfigurację\n\n-osłony\n\n-kolorów"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-07-07T19:32:02Z",
+    "text": "corrected all errors in the log\n\nadded color configuration"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:27:51Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-07-07T19:32:02Z",
+    "text": "poprawiono wszystkie blędy w logu\n\ndodano konfigurację kolorów"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:27:51Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234423",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:50Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:57.285Z"
+}

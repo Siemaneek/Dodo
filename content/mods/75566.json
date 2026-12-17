@@ -1,0 +1,54 @@
+{
+ "id": "75566",
+ "title": "Fliegl DPW Pack",
+ "url": "https://www.kingmods.net/en/fs25/mods/75566/fliegl-dpw-pack",
+ "download": "https://modsfire.com/8y6PmMB0fs72lrn",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/fliegl-dpw-pack-fs25-3cD87.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fliegl-dpw-pack-fs25-oTpGy.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fliegl-dpw-pack-fs25-Ev64a.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fliegl-dpw-pack-fs25-0kHjG.jpg"
+ ],
+ "rating": 1.7,
+ "version": "1.0.0.0",
+ "date": "2026-03-10T07:54:46Z",
+ "downloads": 2928,
+ "categoryEn": "Bale Flatbed Trailers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Price: DPW120 €10,000 & DPW180 €16,000\n\nConfiguration\n\nconstruction: extension and no extension",
+  "pl": "Cena: DPW120 10.000€ & DPW180 16.000€\n\nKonfiguracja\n\nkonstrukcyjna: rozszerzenie i brak rozszerzenia"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T07:54:46Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T07:54:46Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234429",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:37:11Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:21.000Z"
+}

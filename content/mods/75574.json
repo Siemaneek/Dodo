@@ -1,0 +1,95 @@
+{
+ "id": "75574",
+ "title": "Lizard N035 RNW3",
+ "url": "https://www.kingmods.net/en/fs25/mods/75574/lizard-n035-rnw3",
+ "download": "https://modsfire.com/fX895u0G5T3l309",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-n035-rnw3-fs25-ziY4V.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-n035-rnw3-fs25-tO7DC.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-n035-rnw3-fs25-sADW2.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-n035-rnw3-fs25-2JVUZ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-n035-rnw3-fs25-4Ips1.jpg"
+ ],
+ "rating": 1.5,
+ "version": "1.0.0.2",
+ "date": "2026-05-12T07:19:27Z",
+ "downloads": 3777,
+ "categoryEn": "Fertilizer Spreaders",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 9500\n\n- capacity 3020L\n\n-working width 4M\n\nconfiguration\n\n-capacity\n\n-wheels\n\n-designation\n\n-lighting\n\n-color configuration\n\n-wheel color configuration",
+  "pl": "-koszt 9500\n\n- pojemność 3020L\n\n-szerokość robocza 4M\n\nkonfigurację\n\n-pojemność\n\n-kół\n\n-oznaczenie\n\n-oświetlenie\n\n-konfiguracja koloru\n\n-konfiguracja koloru kół"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.2",
+    "date": "2026-05-12T07:19:27Z",
+    "text": "rear lights improved"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-11T19:33:55Z",
+    "text": "added color configurations\n\nthe spreader uses materials from FS25"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:22:41Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.2",
+    "date": "2026-05-12T07:19:27Z",
+    "text": "poprawiono tylne światla"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-11T19:33:55Z",
+    "text": "dodano konfiguracje kolorów\n\nrozsiewacz jest na materiałach z fs25"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:22:41Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 4,
+ "comments": [
+  {
+   "id": "234417",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:31Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.1.0.0",
+   "replies": 0
+  },
+  {
+   "id": "227640",
+   "author": "agrojakubekxd",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-11T17:55:35Z",
+   "text": "jest tylko 1 minus to ze jest 1 kolorowy",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "227500",
+   "author": "Keewee",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-03-10T17:50:47Z",
+   "text": "original mod is nice but conversion is lazy and full of mistakes",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:00.696Z"
+}

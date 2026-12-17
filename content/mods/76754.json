@@ -1,0 +1,65 @@
+{
+ "id": "76754",
+ "title": "Unia Max 4",
+ "url": "https://www.kingmods.net/en/fs25/mods/76754/unia-max-4",
+ "download": "https://modsfire.com/qkm1YDH0D2ko5kZ",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/unia-max-4-fs25-tm0Tw.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-max-4-fs25-P02WS.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-max-4-fs25-e4q18.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-max-4-fs25-QCkFV.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-max-4-fs25-LRujK.jpg"
+ ],
+ "rating": 1.8,
+ "version": "1.0.0.1",
+ "date": "2026-07-26T18:30:59Z",
+ "downloads": 6688,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Price: €11,500\n\nMax. working speed: 15 km/h\n\nRequired power: 120 HP\n\nWorking width: 4.0 m\n\ncolor configuration",
+  "pl": "Cena: 11.500 €\n\nMaks. prędkość robocza: 15 km/h\n\nWymagana moc: 120 KM\n\nSzerokość robocza: 4,0 m\n\nkonfiguracja koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-07-26T18:30:59Z",
+    "text": "added color configuration\n\nthe cultivator is now based on materials from fs25\n\nall errors in the log have been corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-13T06:41:13Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-07-26T18:30:59Z",
+    "text": "dodano konfigurację koloru\n\nkultywator jest teraz na materialach z fs25\n\npoprawiono wszystkie blędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-13T06:41:13Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234403",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:34:55Z",
+   "text": "I wouldn't recommend Czerowno in the logo for the life of me – that bloke just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:10.378Z"
+}

@@ -1,0 +1,56 @@
+{
+ "id": "76985",
+ "title": "Beet Machines",
+ "url": "https://www.kingmods.net/en/fs25/mods/76985/beet-machines",
+ "download": "https://modsfire.com/36qt8CL065xgLTK",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/beet-machines-fs25-UzE0z.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/beet-machines-fs25-LHKIt.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/beet-machines-fs25-zr0Ry.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/beet-machines-fs25-xYrq5.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/beet-machines-fs25-DbkBn.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/beet-machines-fs25-Pff0L.jpg"
+ ],
+ "rating": 1.6,
+ "version": "1.0.0.0",
+ "date": "2026-04-19T10:57:37Z",
+ "downloads": 5664,
+ "categoryEn": "Beet Harvesters",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Beet harvester\n\nA machine used for lifting beets\n\nPower requirement: 25 HP\n\nWidth: 1.2 m\n\nPrice: €500\n\nBeet topper\n\nA machine for removing beet leaves\n\nPower requirement: 25 HP\n\nWidth: 1.2 m\n\nPrice: €500",
+  "pl": "Wyorywacz do buraków\n\nMaszyna służąca do wyorywania buraków\n\nZapotrzebowanie na moc:25KM\n\nSzerokosc:1,2m\n\nCena:500€\n\nOgławiacz do buraków\n\nMaszyna służąca do usuwania liści buraków\n\nZapotrzebowanie na moc:25KM\n\nSzerokosc:1,2m\n\nCena:500€"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-19T10:57:37Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-19T10:57:37Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "270805",
+   "author": "darogere",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-10-11T21:31:58Z",
+   "text": "👎️(-) mod nie do użytku. zbugowane. usuwacz łęcin po włączeniu wału zaczyna irracjonalnie obracać się o 360 stopnii. Mod do poprawki",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:45:40.288Z"
+}

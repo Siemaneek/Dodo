@@ -1,0 +1,56 @@
+{
+ "id": "76296",
+ "title": "Lizard 1250",
+ "url": "https://www.kingmods.net/en/fs25/mods/76296/lizard-1250",
+ "download": null,
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-1250-fs25-CZrsK.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-1250-fs25-hjahY.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-1250-fs25-2GJPx.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-1250-fs25-hOyrR.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-1250-fs25-gBuqo.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lizard-1250-fs25-RrNvo.jpg"
+ ],
+ "rating": 1.5,
+ "version": "1.0.0.0",
+ "date": "2026-03-29T10:23:37Z",
+ "downloads": 5321,
+ "categoryEn": "Weights",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "sinker\n\n-cost 2100\n\n-weight 1250kg/1750kg\n\n-color configuration",
+  "pl": "obciążnik\n\n-koszt 2100\n\n-waga 1250kg/1750kg\n\n-konfiguracja kolorów"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-29T10:23:37Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-29T10:23:37Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234407",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:35:54Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:23.885Z"
+}

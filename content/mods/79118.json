@@ -1,0 +1,54 @@
+{
+ "id": "79118",
+ "title": "House",
+ "url": "https://www.kingmods.net/en/fs25/mods/79118/house",
+ "download": "https://modsfire.com/z2nHM1Qdxz7hfq5",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/house-fs25-2Ts6K.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/house-fs25-MWG5e.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/house-fs25-ExYmK.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/house-fs25-U6bE0.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/house-fs25-9pX36.jpg"
+ ],
+ "rating": 2.3,
+ "version": "1.2.3.4",
+ "date": "2026-11-13T06:58:41Z",
+ "downloads": 3659,
+ "categoryEn": "Houses",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "cost 25000\n\nyou can sleep",
+  "pl": "koszt 25000\n\nmożna spać"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.2.3.4",
+    "date": "2026-11-13T06:58:41Z",
+    "text": "Added a height map to the roof and boards\n\nupdated the modDesc version"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-06-27T11:02:35Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.2.3.4",
+    "date": "2026-11-13T06:58:41Z",
+    "text": "Dodano height mapy do dachu i desek\n\nzaaktualizowano wersję moddesc"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-06-27T11:02:35Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:43:56.491Z"
+}

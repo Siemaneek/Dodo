@@ -1,0 +1,66 @@
+{
+ "id": "76750",
+ "title": "Kuhn FA 367",
+ "url": "https://www.kingmods.net/en/fs25/mods/76750/kuhn-fa-367",
+ "download": "https://modsfire.com/1G6IpAHOit3Li7r",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-fa-367-fs25-Dnmwv.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-fa-367-fs25-226pv.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-fa-367-fs25-U1CQ1.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-fa-367-fs25-bUvJU.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-fa-367-fs25-6L5Oa.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-fa-367-fs25-19VCs.jpg"
+ ],
+ "rating": 2.2,
+ "version": "1.0.1.0",
+ "date": "2026-08-05T08:31:53Z",
+ "downloads": 7780,
+ "categoryEn": "Mowers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Price: 3500 €\n\nRequired power: 10 hp\n\nWorking width: 2.0 m",
+  "pl": "Cena: 3500 €\n\nWymagana moc: 10 KM\n\nSzerokość robocza: 2,0 m"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-08-05T08:31:53Z",
+    "text": "improved sounds\n\ncolors improved\n\nall errors in the log have been corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-12T13:58:47Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-08-05T08:31:53Z",
+    "text": "poprawiono dzwięki\n\nulepszono kolory\n\npoprawiono wszystkie blendy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-12T13:58:47Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234404",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:35:42Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:13.732Z"
+}

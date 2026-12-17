@@ -1,0 +1,97 @@
+{
+ "id": "83886",
+ "title": "Swed Trac Gen 1",
+ "url": "https://www.kingmods.net/en/fs25/mods/83886/swed-trac-gen-1",
+ "download": "https://modsfire.com/2J36zl72eNkU2J3",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/swed-trac-gen-1-fs25-U7bTb.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/swed-trac-gen-1-fs25-5BhKS.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/swed-trac-gen-1-fs25-womGt.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/swed-trac-gen-1-fs25-asNoZ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/swed-trac-gen-1-fs25-yorn9.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/swed-trac-gen-1-fs25-Ov6jv.jpg"
+ ],
+ "rating": 2.3,
+ "version": "1.1.0.0",
+ "date": "2026-11-13T06:54:10Z",
+ "downloads": 3356,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "kasztan18m",
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "cost: 32 000\n\npower: 270/300 hp\n\nspeed: 25 km/h\n\nconfigurations:\n\n-wheels\n\n-wheel color\n\n-front weight\n\n-engine\n\n-fenders\n\n-GPS Matrix 430\n\n-front grille\n\n-LED bar\n\n-cab lights\n\n-John Deere navigation\n\n-roof horns\n\n-triangle on the rear window\n\n-add-ons for the front weight\n\n-loader console\n\n\n\nmod has interactive control\n\n!Clean LOG!!",
+  "pl": "koszt: 32 000\n\nmoc: 270/300km\n\nprędkość: 25km/h\n\nkonfiguracje:\n\n-koła\n\n-kolor kół\n\n-obciąznik przedni\n\n-silnik\n\n-błotniki\n\n-Gps matrix 430\n\n-przednia kratka\n\n-led bar\n\n-lampy na kabinie\n\n-nawigacja john deere\n\n-trąbki na dachu\n\n-trójkąt na tylnej szybie\n\n-dodatki na przednim obciążniku\n\n-konsola ładowacza\n\n\n\nmod posiada ineractive control\n\n!Czysty LOG!!"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-11-13T06:54:10Z",
+    "text": "new configurations added:\n\n-GPS Matrix 430\n\n-front grille\n\n-LED bar\n\n-cab lights\n\n-John Deere navigation\n\n-roof horns\n\n-triangle on the rear window\n\n-add-ons for the front weight\n\ncorrected the normal and specular maps of the cab lights"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-31T16:08:13Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-11-13T06:54:10Z",
+    "text": "dodano nowe konfiguracje :\n\n-Gps matrix 430\n\n-przednia kratka\n\n-led bar\n\n-lampy na kabinie\n\n-nawigacja john deere\n\n-trąbki na dachu\n\n-trójkąt na tylnej szybie\n\n-dodatki na przednim obciążniku\n\npoprawiono normalki i speculary lamp na kabinie"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-31T16:08:13Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 5,
+ "comments": [
+  {
+   "id": "278028",
+   "author": "Adriano12345678911",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-13T10:39:38Z",
+   "text": "blow off poprawiłeś bo powtarza się ten dzwięk",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "275395",
+   "author": "CrYpT0",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-02T04:25:37Z",
+   "text": "Excellent! I never thought anyone would know or take the time to make this!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "275098",
+   "author": "Mystical Pickle",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-29099-VaWNzmh6wo.jpg",
+   "date": "2026-11-01T05:08:54Z",
+   "text": "wow, amazing work. I have this too but didn't know it was public.",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "274944",
+   "author": "zaapamman",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-10-31T16:27:39Z",
+   "text": "boże za jakie grzechy ten smród konwertowac",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T22:40:48.983Z"
+}

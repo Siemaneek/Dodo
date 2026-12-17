@@ -1,0 +1,75 @@
+{
+ "id": "75510",
+ "title": "Steyr Multi Series",
+ "url": "https://www.kingmods.net/en/fs25/mods/75510/steyr-multi-series",
+ "download": "https://modsfire.com/6d6M306S4LG4g0q",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/steyr-multi-series-fs25-GHyZG.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/steyr-multi-series-fs25-OJXlE.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/steyr-multi-series-fs25-6GH0s.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/steyr-multi-series-fs25-0643k.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/steyr-multi-series-fs25-lisRN.jpg"
+ ],
+ "rating": 2.1,
+ "version": "1.0.1.0",
+ "date": "2026-05-25T06:38:12Z",
+ "downloads": 9927,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Steyr Multi series\n\nPrice: $70,500\n\nPower: 99-114 HP\n\nMax speed: 40 km/h\n\n\n\nConfigurations:\n\n- Signals (left, right)\n\n- The Great Triangle\n\n- Side guards\n\n- Front/mounting weight 3 points",
+  "pl": "Seria Steyr Multi\n\nCena: 70.500 $\n\nMoc: 99-114 KM\n\nMaks. prędkość: 40 km/h\n\n\n\nKonfiguracje:\n\n- Sygnalizatory (lewy, prawy)\n\n- Wielki Trójkąt\n\n- Strażnicy boczni\n\n- Obciążnik przedni/mocujący 3 punkty"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-05-25T06:38:12Z",
+    "text": "sounds added"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-09T09:36:07Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-05-25T06:38:12Z",
+    "text": "dodano dźwięki"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-09T09:36:07Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "242182",
+   "author": "naz",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-05-25T06:44:43Z",
+   "text": "please console",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "234432",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:37:18Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:34.600Z"
+}

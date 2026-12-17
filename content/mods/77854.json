@@ -1,0 +1,87 @@
+{
+ "id": "77854",
+ "title": "Zetor Crystal 16045 Edit",
+ "url": "https://www.kingmods.net/en/fs25/mods/77854/zetor-crystal-16045-edit",
+ "download": "https://modsfire.com/PS074289qiUeHa4",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/zetor-crystal-16045-edit-fs25-AEEAh.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/zetor-crystal-16045-edit-fs25-A59xZ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/zetor-crystal-16045-edit-fs25-We6D8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/zetor-crystal-16045-edit-fs25-aQp6g.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/zetor-crystal-16045-edit-fs25-NGphq.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/zetor-crystal-16045-edit-fs25-Txuqw.jpg"
+ ],
+ "rating": 1.9,
+ "version": "1.0.0.1",
+ "date": "2026-06-23T07:23:12Z",
+ "downloads": 5085,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "Agro Kamilos",
+  "GIANTS Software"
+ ],
+ "description": {
+  "en": "Zetor Crystal 16045 Edit\n\npower 155 HP\n\nspeed 25KM/H\n\nadded:\n\n-air filter\n\n- mud flaps front/rear\n\n- thick roof\n\n- fire extinguishers\n\n-reflective triangles",
+  "pl": "Zetor_Crystal16045_Edit\n\nmoc 155KM\n\nprędkość 25KM/H\n\ndodano:\n\n-filtr powietrza\n\n-chlapacze przód/tyl\n\n- gruby dach\n\n- gaśnice\n\n-trójkąty odblaskowe"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-06-23T07:23:12Z",
+    "text": "mod icons improved\n\nmoddesc updated"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-17T06:52:39Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-06-23T07:23:12Z",
+    "text": "poprawiono icony moda\n\nzaaktualizowano moddesc"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-17T06:52:39Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 4,
+ "comments": [
+  {
+   "id": "251265",
+   "author": "D3ff0",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-108401-c3aEK36E1P.jpg",
+   "date": "2026-07-13T13:29:15Z",
+   "text": "Just a piece of advice. Whenever you add something to an i3D file, always place it at the end of the existing shapes. I had a look at the i3D for this Zetor, and I'm actually surprised it works at all. For example, the beer you added inside the cab was inserted higher up in the hierarchy, which isn't the right way to do it. By doing that, you shifted the indices of everything below it. You also completely removed the placeholder for the front license plate, which is why it's showing up incorrectly. Its index now points to the drive belt instead.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "241100",
+   "author": "Jencek",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-05-19T16:06:47Z",
+   "text": "Přední SPZ  je pod traktorem ,chtělo by to  prosím opravit  . Děkuji",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "240683",
+   "author": "bartekrolnik4",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-17T10:57:44Z",
+   "text": "zrób takiego ursusa 1614 pliss",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:44:49.905Z"
+}

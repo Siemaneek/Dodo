@@ -1,0 +1,45 @@
+{
+ "id": "77708",
+ "title": "Lemtech Colter",
+ "url": "https://www.kingmods.net/en/fs25/mods/77708/lemtech-colter",
+ "download": "https://modsfire.com/52AtwThEM51jSsr",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-colter-fs25-3on8G.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-colter-fs25-W4MAx.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-colter-fs25-9gIe0.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-colter-fs25-QDtoe.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-colter-fs25-6MiEn.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-colter-fs25-lMAeK.jpg"
+ ],
+ "rating": 2,
+ "version": "1.0.0.0",
+ "date": "2026-05-12T07:31:14Z",
+ "downloads": 2370,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "required power 80km\n\nwidth 3m\n\nconfiguration:\n\nhydropack\n\nrear shaft",
+  "pl": "wymagana moc 80km\n\nszerokość 3m\n\nkonfigurację:\n\nhydropack\n\nwal tylny"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-12T07:31:14Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-12T07:31:14Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:45:16.801Z"
+}

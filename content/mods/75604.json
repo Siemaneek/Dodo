@@ -1,0 +1,96 @@
+{
+ "id": "75604",
+ "title": "Polonez Cargo",
+ "url": "https://www.kingmods.net/en/fs25/mods/75604/polonez-cargo",
+ "download": "https://modsfire.com/6K8mOpWchXZ2ubd",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-Jy3Fc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-VgVQL.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-SFkr2.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-0yvJm.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-e8neI.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-ay6QB.jpg"
+ ],
+ "rating": 2,
+ "version": "2.0.0.0",
+ "date": "2026-10-28T10:01:45Z",
+ "downloads": 6725,
+ "categoryEn": "Cars",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 8000\n\n-speed 105 km/h\n\n-engine power 81 HP\n\n-weight 2.1 t\n\n-fuel tank 60 l\n\n-manual gearbox\n\nconfiguration\n\n-engine\n\n-rims\n\n-superstructures\n\n-license plates\n\nInteractive control",
+  "pl": "-koszt 8000\n\n-prędkość 105KM/H\n\n-moc silnika 81KM\n\n-waga 2,1 T\n\n-bak paliwa 60L\n\n-skrzynia biegów manualna\n\nkonfigurację\n\n-silnik\n\n-felgi\n\n-nadbudowy\n\n-tablice rejestracyjne\n\nInteractive control"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-28T10:01:45Z",
+    "text": "the car now uses FS25 materials\n\nall log errors have been fixed\n\n\n\ninteractive controls added\n\n-doors\n\n-hood\n\n-rear hatch\n\n-rear hatch disappearance\n\n\n\ncolor configuration added\n\nlogo added to the front of the car\n\nsounds fixed\n\nvehicle interior improved\n\nstickers added to the inside of the car\n\nradio improved"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T09:49:53Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-28T10:01:45Z",
+    "text": "samochód jest teraz na materiałach z fs25\n\nnaprawiono wszystkie błędy w logu\n\n\n\ndodano interaktywne sterowanie\n\n-drzwi\n\n-maska\n\n-tylna klapa\n\n-znikanie tylnej klapy\n\n\n\ndodano konfigurację koloru\n\ndodano logo na przodzie samochodu\n\nnaprawiono dźwięki\n\npoprawiono środek pojazdu\n\ndodano naklejki w środku samochodu\n\npoprawiono radio"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T09:49:53Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 4,
+ "comments": [
+  {
+   "id": "274213",
+   "author": "Siemanek",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-168785-8X4BMBac1u.jpg",
+   "date": "2026-10-28T10:44:57Z",
+   "text": "co chodzi o model sprobuj uzyc tych dostepnych jako mody do assetto corsy sa o wiele bardziej dopracowane",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "234418",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:35Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "227465",
+   "author": "Chytrus",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-131623-5q4yXKpnRF.jpg",
+   "date": "2026-03-10T15:19:50Z",
+   "text": "Troche szkoda,bo mod działa czyli widać że coś było kminione ale nie ma świateł i dźwięków...błędy idzie przeżyć",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "227461",
+   "author": "Keewee",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-03-10T15:10:32Z",
+   "text": "full of errors, poor conversion",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:37.219Z"
+}

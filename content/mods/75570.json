@@ -1,0 +1,66 @@
+{
+ "id": "75570",
+ "title": "Bomet Carina Pack",
+ "url": "https://www.kingmods.net/en/fs25/mods/75570/bomet-carina-pack",
+ "download": "https://modsfire.com/IxJ0SA01TBq59hi",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/bomet-carina-pack-fs25-y5mnz.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bomet-carina-pack-fs25-I8IiB.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bomet-carina-pack-fs25-wjk6d.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bomet-carina-pack-fs25-qYHff.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bomet-carina-pack-fs25-6O6S3.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bomet-carina-pack-fs25-tXdG7.jpg"
+ ],
+ "rating": 1.7,
+ "version": "1.0.0.1",
+ "date": "2026-05-12T11:29:48Z",
+ "downloads": 4085,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Bomet Carina Pack\n\n-cost 2M 8000\n\n-cost 2.5M 6400\n\n-cost 3M 9400\n\nconfiguration\n\nshaft\n\nstickers",
+  "pl": "Bomet Carina Pack\n\n-koszt 2M 8000\n\n-koszt 2,5M 6400\n\n-koszt 3M 9400\n\nkonfigurację\n\nwału\n\nnaklejek"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-05-12T11:29:48Z",
+    "text": "bugs corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:07:11Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-05-12T11:29:48Z",
+    "text": "poprawiono błędy"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:07:11Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234427",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:37:02Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:14.279Z"
+}

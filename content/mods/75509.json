@@ -1,0 +1,116 @@
+{
+ "id": "75509",
+ "title": "Joskin 12000B",
+ "url": "https://www.kingmods.net/en/fs25/mods/75509/joskin-12000b",
+ "download": "https://modsfire.com/7phb3IeM6pF1Gq5",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/joskin-12000b-fs25-UOVRs.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/joskin-12000b-fs25-nElUj.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/joskin-12000b-fs25-9QGCF.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/joskin-12000b-fs25-r1v8H.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/joskin-12000b-fs25-oeLhd.jpg"
+ ],
+ "rating": 2.4,
+ "version": "1.0.0.2",
+ "date": "2026-05-25T06:34:36Z",
+ "downloads": 10059,
+ "categoryEn": "Trailers",
+ "credits": [
+  "Agro Kamilos",
+  "26leonidas"
+ ],
+ "description": {
+  "en": "Joskina 12000B\n\n\n\nPrice: $22,500\n\nCapacity: 12000, 12700, 14000, 18000, 23000 liters\n\nWheel color configurations\n\nWheel configurations",
+  "pl": "Joskina 12000B\n\n\n\nCena: 22.500 dolarów\n\nPojemność: 12000, 12700, 14000, 18000, 23000 litrów\n\nKonfiguracje kolorów kól\n\nKonfiguracje kół"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.2",
+    "date": "2026-05-25T06:34:36Z",
+    "text": "all bugs corrected and sounds added\n\nthanks 26leonidas"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2026-05-24T08:15:51Z",
+    "text": "bugs corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-09T09:35:28Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.2",
+    "date": "2026-05-25T06:34:36Z",
+    "text": "poprawiono wszelkie blędy i dodano dźwięki\n\ndzięki 26leonidas"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2026-05-24T08:15:51Z",
+    "text": "poprawiono błędy"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-09T09:35:28Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 9,
+ "comments": [
+  {
+   "id": "242042",
+   "author": "26leonidas",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-24T12:30:20Z",
+   "text": "Just replace the xml in the Joskin zip file and let it overwrite. It's not perfect, but no Error or Warning and the sounds work.  https://sharemods.com/zapvxu79aome/joskin.xml.html",
+   "likes": 1,
+   "version": "1.0.0.1",
+   "replies": 1
+  },
+  {
+   "id": "234433",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:37:22Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "229279",
+   "author": "ludovic lagri 16",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-161369-iaLtxN2bXE.jpg",
+   "date": "2026-03-19T17:39:46Z",
+   "text": "a l'achat quand on passe en roue BKT pour la configuration sa fait planté le jeux",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "227399",
+   "author": "vincgasoil",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-10T08:21:40Z",
+   "text": "Super mod, mais beaucoup trop d'erreur dans le log... fait crasher la partie au moment de la sauvegarde. Dommage",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "227252",
+   "author": "SylvainAgri51",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-03-09T10:39:06Z",
+   "text": "bonjour, une fois dézziper, la benne n 'est pas dans les parties",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 3
+  }
+ ],
+ "updated": "2026-12-17T22:47:38.113Z"
+}

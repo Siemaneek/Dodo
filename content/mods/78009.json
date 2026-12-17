@@ -1,0 +1,53 @@
+{
+ "id": "78009",
+ "title": "Grass-Rol Oskar",
+ "url": "https://www.kingmods.net/en/fs25/mods/78009/grass-rol-oskar",
+ "download": "https://modsfire.com/YAA50IkXBcuJ5F3",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/grass-rol-oskar-fs25-OaUBb.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grass-rol-oskar-fs25-yRUMW.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grass-rol-oskar-fs25-0MCIV.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grass-rol-oskar-fs25-0LX2R.jpg"
+ ],
+ "rating": 1.9,
+ "version": "1.0.1.0",
+ "date": "2026-07-14T04:51:01Z",
+ "downloads": 3355,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "cost 3,800\n\nworking width 2.1\n\nrequired power 55km\n\nconfigurations\n\n-wal\n\n-addition\n\n-plates",
+  "pl": "koszt 3,800\n\nszerokość robocza 2,1\n\nwymagana moc 55km\n\nkonfiguracje\n\n-wal\n\n-dociążenie\n\n-talerze"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-07-14T04:51:01Z",
+    "text": "corrected all errors in the log"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-22T12:07:25Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-07-14T04:51:01Z",
+    "text": "poprawiono wszystkie blędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-22T12:07:25Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:44:36.582Z"
+}

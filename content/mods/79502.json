@@ -1,0 +1,54 @@
+{
+ "id": "79502",
+ "title": "RZS 160",
+ "url": "https://www.kingmods.net/en/fs25/mods/79502/rzs-160",
+ "download": "https://modsfire.com/HO3008N8IiblQDt",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/rzs-160-fs25-b1Af0.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/rzs-160-fs25-R8dCd.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/rzs-160-fs25-n1G2E.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/rzs-160-fs25-44agk.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/rzs-160-fs25-IxFQ9.jpg"
+ ],
+ "rating": 1.6,
+ "version": "1.0.0.1",
+ "date": "2026-09-03T06:54:27Z",
+ "downloads": 8857,
+ "categoryEn": "Mowers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "cost 1500\n\nwidth 1.4 m\n\ncolor config",
+  "pl": "koszt 1500\n\nszerokość 1,4m\n\nkonfig kolorów"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-09-03T06:54:27Z",
+    "text": "configurations have been rewritten\n\nmoddesc updated"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-08T07:51:59Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-09-03T06:54:27Z",
+    "text": "konfiguracje zostaly napisane na nowo\n\nzaaktualizowano moddesc"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-08T07:51:59Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:43:02.954Z"
+}

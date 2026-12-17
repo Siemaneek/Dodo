@@ -1,0 +1,54 @@
+{
+ "id": "77747",
+ "title": "Famarol 180/280 Pack",
+ "url": "https://www.kingmods.net/en/fs25/mods/77747/famarol-180280-pack",
+ "download": "https://modsfire.com/W081zBUcG1aHVw1",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/famarol-180280-pack-fs25-NJUs8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/famarol-180280-pack-fs25-1pIRo.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/famarol-180280-pack-fs25-rdRZ4.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/famarol-180280-pack-fs25-6I9dY.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/famarol-180280-pack-fs25-oNFPE.jpg"
+ ],
+ "rating": 1.7,
+ "version": "1.2.0.0",
+ "date": "2026-08-24T09:19:32Z",
+ "downloads": 4172,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Famarol table top 180/280\n\n\n\nPrice: 2400 / 3600 €\n\nRequired power: 30/80 HP\n\nWidth: 1.8/2.8m",
+  "pl": "Tależówka Famarol 180/280\n\n\n\nCena: 2400 / 3600 €\n\nWymagana moc: 30/80 KM\n\nSzerokość: 1,8/2,8m"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.2.0.0",
+    "date": "2026-08-24T09:19:32Z",
+    "text": "Added configurations for the Famarol 280:\n\nballast and reflectors\n\nFixed all errors in the log\n\nCorrected the brand; it is now Famarol instead of Lizard"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-12T16:55:12Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.2.0.0",
+    "date": "2026-08-24T09:19:32Z",
+    "text": "dodano konfigurację do famarol 280\n\ndociążenie odblaski\n\nPoprawiono wszystkie blędy w logu\n\npoprawiono markę teraz jest famarol a nie lizard"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-12T16:55:12Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:45:10.107Z"
+}

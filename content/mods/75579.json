@@ -1,0 +1,54 @@
+{
+ "id": "75579",
+ "title": "KKZ 6 - 9.2",
+ "url": "https://www.kingmods.net/en/fs25/mods/75579/kkz-6-92",
+ "download": null,
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/kkz-6-92-fs25-nOG52.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kkz-6-92-fs25-JCnlD.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kkz-6-92-fs25-9UV25.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kkz-6-92-fs25-W76Mr.jpg"
+ ],
+ "rating": 1.4,
+ "version": "1.0.0.0",
+ "date": "2026-03-10T08:30:06Z",
+ "downloads": 5367,
+ "categoryEn": "Rollers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "KKZ 6\n\n-cost 8000\n\n-width 6M\n\nKK9.2\n\n-cost 11,000\n\n-width 9M",
+  "pl": "KKZ 6\n\n-koszt 8000\n\n-szerokość 6M\n\nKK9.2\n\n-koszt 11000\n\n-szerokość 9M"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:30:06Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:30:06Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234422",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:47Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:53.965Z"
+}

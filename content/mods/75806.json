@@ -1,0 +1,55 @@
+{
+ "id": "75806",
+ "title": "Unia PZ 1",
+ "url": "https://www.kingmods.net/en/fs25/mods/75806/unia-pz-1",
+ "download": null,
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/unia-pz-1-fs25-LAgDk.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-pz-1-fs25-paKCT.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-pz-1-fs25-WIH6p.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-pz-1-fs25-kXfup.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-pz-1-fs25-uboA9.jpg"
+ ],
+ "rating": 2.5,
+ "version": "1.0.0.0",
+ "date": "2026-03-13T17:27:07Z",
+ "downloads": 2435,
+ "categoryEn": "Plows",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-Working width: 1m\n\n-Price: $500\n\ncolor configuration",
+  "pl": "-Szerokość robocza: 1m\n\n-Cena: 500 dolarów\n\nkonfiguracja kolorów"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-13T17:27:07Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-13T17:27:07Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234412",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:17Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:33.960Z"
+}

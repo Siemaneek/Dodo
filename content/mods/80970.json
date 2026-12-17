@@ -1,0 +1,43 @@
+{
+ "id": "80970",
+ "title": "Disc Harrow 1.6m",
+ "url": "https://www.kingmods.net/en/fs25/mods/80970/disc-harrow-16m",
+ "download": "https://modsfire.com/nPOj1y4hJWK1z5d",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/disc-harrow-16m-fs25-4nYoz.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/disc-harrow-16m-fs25-MNPcc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/disc-harrow-16m-fs25-u99yC.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/disc-harrow-16m-fs25-iiWne.jpg"
+ ],
+ "rating": 3,
+ "version": "1.0.0.0",
+ "date": "2026-08-20T07:15:49Z",
+ "downloads": 1456,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "- Price: 2000€\n\n- Required power: 20 HP\n\n- Working width: 1.6m\n\n- Max. working speed: 15 kph\n\ncrankshaft configuration",
+  "pl": "- Cena: 2000€\n\n- Wymagana moc: 20 KM\n\n- Szerokość robocza: 1,6m\n\n- Maks. prędkość robocza: 15 km/h\n\nkonfiguracja wału korbowego"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-08-20T07:15:49Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-08-20T07:15:49Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:42:06.438Z"
+}

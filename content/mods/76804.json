@@ -1,0 +1,54 @@
+{
+ "id": "76804",
+ "title": "BDT-3",
+ "url": "https://www.kingmods.net/en/fs25/mods/76804/bdt-3",
+ "download": "https://modsfire.com/ji7QcnsFjOUKCGQ",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/bdt-3-fs25-8AJuq.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bdt-3-fs25-JoeZq.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bdt-3-fs25-21Xu9.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bdt-3-fs25-pr9lj.jpg"
+ ],
+ "rating": 1.5,
+ "version": "1.0.0.0",
+ "date": "2026-04-15T08:56:20Z",
+ "downloads": 2609,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "The disk trailer harrow BDT-3 is designed for the development of primary plowing layers raised by shrub-swamp plows on mineral and peat soils",
+  "pl": "Brona talerzowa przyczepiona BDT-3 przeznaczona jest do zagospodarowania podstawowych warstw ornych unoszonych przez pługi krzewiasto-błotne na glebach mineralnych i torfowych"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-15T08:56:20Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-15T08:56:20Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "234399",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:34:42Z",
+   "text": "I wouldn't recommend Czerowno in the logo for the life of me – that bloke just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T22:45:56.932Z"
+}

@@ -1,0 +1,76 @@
+{
+ "id": "75572",
+ "title": "Agro-Factory II Caro",
+ "url": "https://www.kingmods.net/en/fs25/mods/75572/agro-factory-ii-caro",
+ "download": "https://modsfire.com/PoK7XVl283Mm479",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/agro-factory-ii-caro-fs25-xLb3d.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agro-factory-ii-caro-fs25-lkKlx.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agro-factory-ii-caro-fs25-9njY9.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agro-factory-ii-caro-fs25-pTbq5.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agro-factory-ii-caro-fs25-7Za9X.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agro-factory-ii-caro-fs25-3pXze.jpg"
+ ],
+ "rating": 2.4,
+ "version": "1.0.1.1",
+ "date": "2026-08-05T08:10:40Z",
+ "downloads": 5097,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 6500\n\n-working width 2.4M\n\n- required power 50 HP",
+  "pl": "-koszt 6500\n\n-szerokość robocza 2,4M\n\n-wymagana moc 50KM"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.1.1",
+    "date": "2026-08-05T08:10:40Z",
+    "text": "icons improved"
+   },
+   {
+    "version": "1.0.1.0",
+    "date": "2026-06-05T13:21:22Z",
+    "text": "all blurs in the log have been corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:21:51Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.1.1",
+    "date": "2026-08-05T08:10:40Z",
+    "text": "poprawiono ikony"
+   },
+   {
+    "version": "1.0.1.0",
+    "date": "2026-06-05T13:21:22Z",
+    "text": "poprawiono wszystkie blendy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:21:51Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234425",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:56Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:07.498Z"
+}

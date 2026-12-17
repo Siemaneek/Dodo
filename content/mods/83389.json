@@ -1,0 +1,66 @@
+{
+ "id": "83389",
+ "title": "Czech Barrel",
+ "url": "https://www.kingmods.net/en/fs25/mods/83389/czech-barrel",
+ "download": "https://modsfire.com/bRIpbC7XeszH1S4",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/czech-barrel-fs25-6017K.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/czech-barrel-fs25-CR2X8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/czech-barrel-fs25-LMwnW.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/czech-barrel-fs25-Ub7SX.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/czech-barrel-fs25-QaMBs.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/czech-barrel-fs25-mRbEM.jpg"
+ ],
+ "rating": 2.1,
+ "version": "1.0.0.0",
+ "date": "2026-10-22T07:09:39Z",
+ "downloads": 3396,
+ "categoryEn": "Slurry Tanks",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "cost: 4,350\n\nworking width 6m\n\ncapacity 4.5M3\n\nhose and color configuration",
+  "pl": "koszt: 4,350\n\nszerokość robocza 6m\n\npojemność 4.5M3\n\nkonfiguracja węży i koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-22T07:09:39Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-22T07:09:39Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 4,
+ "comments": [
+  {
+   "id": "273087",
+   "author": "ticho",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-10-23T14:01:53Z",
+   "text": "what on this barrel is \"czech\" please? :-D",
+   "likes": 0,
+   "version": null,
+   "replies": 2
+  },
+  {
+   "id": "272797",
+   "author": "Gogih",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-10-22T07:20:51Z",
+   "text": "What types of liquids can the tank transport? Can it carry herbicides?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:41:02.612Z"
+}

@@ -1,0 +1,86 @@
+{
+ "id": "79283",
+ "title": "Berthoud Major",
+ "url": "https://www.kingmods.net/en/fs25/mods/79283/berthoud-major",
+ "download": "https://modsfire.com/O0A4Tq9yzg28OBq",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/berthoud-major-fs25-ebTO0.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/berthoud-major-fs25-XKkNS.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/berthoud-major-fs25-XgR6S.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/berthoud-major-fs25-P9uje.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/berthoud-major-fs25-FF5nl.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/berthoud-major-fs25-60N5N.jpg"
+ ],
+ "rating": 2.3,
+ "version": "3.0.0.0",
+ "date": "2026-10-09T06:27:02Z",
+ "downloads": 13087,
+ "categoryEn": "Sprayers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "cost 27,500\n\ncapacity 1800\n\nwidth 18m\n\nTriangle configuration",
+  "pl": "koszt 27,500\n\npojemność 1800\n\nszerokość 18m\n\nKonfiguracja trójkąta"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "3.0.0.0",
+    "date": "2026-10-09T06:27:02Z",
+    "text": "Added triangle configurations\n\nAdded new rear reflectors\n\nAdded a fire extinguisher\n\nImproved the stickers\n\nNew rear reflector textures\n\nNew stickers in English"
+   },
+   {
+    "version": "2.0.0.1",
+    "date": "2026-09-29T07:23:06Z",
+    "text": "All errors in the log have been fixed"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-02T07:23:09Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "3.0.0.0",
+    "date": "2026-10-09T06:27:02Z",
+    "text": "Dodano konfiguracje trójkąta\n\ndodano nowe odblaski tylnie\n\ndodano gaśnicę\n\npoprawiono naklejki\n\nnowe tekstury odblasków tylnych\n\nnowe naklejki w języku angielskim"
+   },
+   {
+    "version": "2.0.0.1",
+    "date": "2026-09-29T07:23:06Z",
+    "text": "poprawiono wszystkie błędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-02T07:23:09Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 5,
+ "comments": [
+  {
+   "id": "282523",
+   "author": "Nohane2020",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-70501-IWlLMK5f1j.jpg",
+   "date": "2026-12-05T11:04:38Z",
+   "text": "dommage qu'il n'est pas en 28 mètre",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "268248",
+   "author": "Fredthefarmer",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-09-29T12:49:14Z",
+   "text": "dodał byś trójkąt ostrzegawczy z tyłu?",
+   "likes": 1,
+   "version": "2.0.0.1",
+   "replies": 3
+  }
+ ],
+ "updated": "2026-12-17T22:43:29.728Z"
+}

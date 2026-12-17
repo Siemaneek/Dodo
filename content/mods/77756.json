@@ -1,0 +1,53 @@
+{
+ "id": "77756",
+ "title": "Lemtech Duro 3",
+ "url": "https://www.kingmods.net/en/fs25/mods/77756/lemtech-duro-3",
+ "download": "https://modsfire.com/GiFU82a1wUq2eph",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-duro-3-fs25-jJjhr.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-duro-3-fs25-wojtp.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-duro-3-fs25-FNKwb.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/lemtech-duro-3-fs25-8c3Kk.jpg"
+ ],
+ "rating": 1.6,
+ "version": "1.0.1.0",
+ "date": "2026-08-19T07:50:01Z",
+ "downloads": 4777,
+ "categoryEn": "Plows",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "shaft configuration\n\ncolor configuration\n\nLEMTECH Price: $1,800\n\nWorking width: 1.8M\n\nRequired power: 80 HP",
+  "pl": "konfiguracja walu\n\nkonfiguracja koloru\n\nLEMTECH Price: $1.800\n\nWorking width: 1.8 M\n\nRequired power: 80 HP"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-08-19T07:50:01Z",
+    "text": "all errors in the log have been corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-13T07:18:09Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-08-19T07:50:01Z",
+    "text": "poprawiono wszystkie bledy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-13T07:18:09Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:45:03.421Z"
+}

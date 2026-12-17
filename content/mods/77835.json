@@ -1,0 +1,65 @@
+{
+ "id": "77835",
+ "title": "Unia Kos 3S",
+ "url": "https://www.kingmods.net/en/fs25/mods/77835/unia-kos-3s",
+ "download": "https://modsfire.com/Ri1LQ5SBs40W47s",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/unia-kos-3s-fs25-VNhT8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-kos-3s-fs25-jNGCi.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-kos-3s-fs25-O2QqF.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-kos-3s-fs25-HrEKm.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-kos-3s-fs25-0lVaw.jpg"
+ ],
+ "rating": 2.7,
+ "version": "1.0.0.1",
+ "date": "2026-08-20T06:50:15Z",
+ "downloads": 5261,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Price: €10,500\n\nMaximum working speed: 15 km/h\n\nRequired power: 115 HP\n\nWorking width: 3.0 m",
+  "pl": "Cena: 10500 €\n\nMaksymalna prędkość pracy: 15 km/h\n\nWymagana moc: 115 KM\n\nSzerokość pracy: 3,0 m"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-08-20T06:50:15Z",
+    "text": "Corrected all errors in the log"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-16T07:07:19Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-08-20T06:50:15Z",
+    "text": "Poprawiono wszystkie blędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-16T07:07:19Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "240502",
+   "author": "barti567",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-16T12:08:19Z",
+   "text": "spoko unia ale napraw akpile nie mają bruzdy",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:44:53.279Z"
+}

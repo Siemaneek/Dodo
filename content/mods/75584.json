@@ -1,0 +1,74 @@
+{
+ "id": "75584",
+ "title": "Pz 5 \"pelikan\"",
+ "url": "https://www.kingmods.net/en/fs25/mods/75584/pz-5-pelikan",
+ "download": "https://modsfire.com/WhYGxq9LxB2a5no",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/pz-5-pelikan-fs25-7fdOl.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pz-5-pelikan-fs25-c7EWU.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pz-5-pelikan-fs25-NtbEk.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pz-5-pelikan-fs25-JLga1.jpg"
+ ],
+ "rating": 1.5,
+ "version": "1.2.0.0",
+ "date": "2026-05-18T07:02:27Z",
+ "downloads": 7270,
+ "categoryEn": "Plows",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Pz5 Pelikan stubble plow\n\n-cost 1300\n\n- width 1.5M\n\n-working speed 12KM/H\n\nconfiguration\n\n-color",
+  "pl": "pług podorywkowy Pz5 pelikan\n\n-koszt 1300\n\n-szerokość 1,5M\n\n-prędkość robocza 12KM/H\n\nkonfiguracja\n\n-koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.2.0.0",
+    "date": "2026-05-18T07:02:27Z",
+    "text": "more realistic colors added\n\nCorrected collision"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-12T08:02:54Z",
+    "text": "added color configurations\n\nthe plow is now on materials from fs25"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:35:36Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.2.0.0",
+    "date": "2026-05-18T07:02:27Z",
+    "text": "dodano realistyczniejsze kolory\n\nPoprawiono kolizję"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-12T08:02:54Z",
+    "text": "dodano konfiguracje koloru\n\npług jest teraz na materiałach z fs25"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:35:36Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234416",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:28Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.1.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:47.252Z"
+}

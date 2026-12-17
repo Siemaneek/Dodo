@@ -1,0 +1,86 @@
+{
+ "id": "78087",
+ "title": "Mandam KUS 3.0",
+ "url": "https://www.kingmods.net/en/fs25/mods/78087/mandam-kus-30",
+ "download": "https://modsfire.com/A8n0m7e565V8AE7",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-Gp2FY.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-nOlht.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-47wKH.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-49MKJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-uV2TS.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-TDYRJ.jpg"
+ ],
+ "rating": 1.2,
+ "version": "2.0.0.0",
+ "date": "2026-10-10T07:49:03Z",
+ "downloads": 6222,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "working width 3 m\n\nrequired power 75 hp\n\nworking speed 15 km/h\n\ncolor configurations\n\ndecal configurations",
+  "pl": "szerokość robocza 3m\n\nwymagana moc 75km\n\nprędkość robocza 15km/h\n\nkonfiguracje koloru\n\nkonfiguracje naklejek"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-10T07:49:03Z",
+    "text": "added sticker color configurations\n\nadded old/new sticker configurations"
+   },
+   {
+    "version": "1.2.0.0",
+    "date": "2026-07-14T04:51:30Z",
+    "text": "corrected all errors in the log"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-25T06:50:49Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-10T07:49:03Z",
+    "text": "dodano konfiguracje koloru naklejek\n\ndodano konfiguracje naklejek stare/nowe"
+   },
+   {
+    "version": "1.2.0.0",
+    "date": "2026-07-14T04:51:30Z",
+    "text": "poprawiono wszystkie blędy w logu"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-25T06:50:49Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "251468",
+   "author": "Davmil5",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-07-14T12:08:31Z",
+   "text": "Can you covert class consul for fs25",
+   "likes": 0,
+   "version": "1.2.0.0",
+   "replies": 0
+  },
+  {
+   "id": "245320",
+   "author": "Fredthefarmer",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-06-11T12:11:26Z",
+   "text": "kolizje trochę do poprawy, bo się zapada w ziemię gdy nie powinien",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:44:06.557Z"
+}

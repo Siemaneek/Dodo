@@ -1,0 +1,74 @@
+{
+ "id": "75571",
+ "title": "Grano Shark 3.0",
+ "url": "https://www.kingmods.net/en/fs25/mods/75571/grano-shark-30",
+ "download": "https://modsfire.com/9tK5I7ku9kTHFK2",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/grano-shark-30-fs25-U9YXs.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grano-shark-30-fs25-C0gp7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grano-shark-30-fs25-OuKR8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/grano-shark-30-fs25-wXWUf.jpg"
+ ],
+ "rating": 1.4,
+ "version": "1.0.0.1",
+ "date": "2026-05-25T06:39:02Z",
+ "downloads": 3265,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 10,500\n\n-working width 3M\n\n-required power 80 HP",
+  "pl": "-koszt 10500\n\n-szerokość robocza 3M\n\n-wymagana moc 80KM"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-05-25T06:39:02Z",
+    "text": "bugs corrected\n\nbrand corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:19:14Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-05-25T06:39:02Z",
+    "text": "poprawiono blędy\n\npoprawiono markę"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:19:14Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 7,
+ "comments": [
+  {
+   "id": "242280",
+   "author": "barti567",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-25T15:15:43Z",
+   "text": "zrobisz na wale oponowym?",
+   "likes": 0,
+   "version": null,
+   "replies": 5
+  },
+  {
+   "id": "234426",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:59Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:10.904Z"
+}

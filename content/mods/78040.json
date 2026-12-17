@@ -1,0 +1,84 @@
+{
+ "id": "78040",
+ "title": "Unia 2.7",
+ "url": "https://www.kingmods.net/en/fs25/mods/78040/unia-27",
+ "download": "https://modsfire.com/6MBp8LV3mGcjzt3",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/unia-27-fs25-qeIYb.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-27-fs25-p9P9D.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-27-fs25-PR98J.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-27-fs25-cqER4.jpg"
+ ],
+ "rating": 2.1,
+ "version": "2.0.0.0",
+ "date": "2026-10-17T07:28:05Z",
+ "downloads": 5337,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "color configurations\n\ncost 7,200\n\nwidth 2.7m\n\n\n\nhydropack",
+  "pl": "konfiguracje koloru\n\nkoszt 7,200\n\nszerokość 2,7m\n\n\n\nhydropack"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-17T07:28:05Z",
+    "text": "fixed all errors in the log\n\nmade new icons\n\nfixed the colors"
+   },
+   {
+    "version": "1.0.1.0",
+    "date": "2026-05-23T06:52:38Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-17T07:28:05Z",
+    "text": "poprawiono wszystkie błędy w logu\n\nzrobiono nowe ikony\n\npoprawiono kolory"
+   },
+   {
+    "version": "1.0.1.0",
+    "date": "2026-05-23T06:52:38Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 5,
+ "comments": [
+  {
+   "id": "242080",
+   "author": "amadeo97",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-05-24T17:09:23Z",
+   "text": "Na nowym Vmasku ?",
+   "likes": 0,
+   "version": "1.0.1.0",
+   "replies": 0
+  },
+  {
+   "id": "241787",
+   "author": "lisek1",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-05-23T11:23:33Z",
+   "text": "Witam, świetny mod takich brakuje tylko mam pytanko czy dałbyś rade zrobić taki sam tylko 3m?",
+   "likes": 0,
+   "version": "1.0.1.0",
+   "replies": 2
+  },
+  {
+   "id": "241776",
+   "author": "barti567",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-23T10:37:21Z",
+   "text": "zrobisz bronę talerzowa na wale oponym z hydropakiem 3m?",
+   "likes": 0,
+   "version": "1.0.1.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:44:23.401Z"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "83214",
+ "title": "Meprozet S107",
+ "url": "https://www.kingmods.net/en/fs25/mods/83214/meprozet-s107",
+ "download": "https://modsfire.com/2TWP2qgemtIbvIv",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/meprozet-s107-fs25-yobjR.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/meprozet-s107-fs25-dLyf7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/meprozet-s107-fs25-x9KDo.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/meprozet-s107-fs25-lyPG0.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/meprozet-s107-fs25-k3YBH.jpg"
+ ],
+ "rating": 2.3,
+ "version": "1.0.0.0",
+ "date": "2026-10-17T16:22:25Z",
+ "downloads": 3840,
+ "categoryEn": "Seeders",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Meprozet S107\n\n-cost 15000\n\n-width 3 m\n\n-capacity 550 L\n\n-required power 50 hp\n\nconfiguration\n\n-markers",
+  "pl": "Meprozet S107\n\n-koszt 15000\n\n-szerokość 3M\n\n-pojemność 550 L\n\n-wymagana moc 50km\n\nkonfiguracja\n\n-znacznikow"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-17T16:22:25Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-17T16:22:25Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:41:16.010Z"
+}

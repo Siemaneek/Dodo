@@ -1,0 +1,55 @@
+{
+ "id": "79470",
+ "title": "Unia Brzeg MS",
+ "url": "https://www.kingmods.net/en/fs25/mods/79470/unia-brzeg-ms",
+ "download": "https://modsfire.com/23j12BYNQOe0DZI",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/unia-brzeg-ms-fs25-dp5HA.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-brzeg-ms-fs25-uChgF.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-brzeg-ms-fs25-RBfa7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-brzeg-ms-fs25-Gmxle.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-brzeg-ms-fs25-XnPyc.jpg"
+ ],
+ "rating": 2.1,
+ "version": "1.0.0.0",
+ "date": "2026-07-07T07:28:03Z",
+ "downloads": 5298,
+ "categoryEn": "Fertilizer Spreaders",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "configuration of:\n\ncolors\n\ncapacities\n\nstickers\n\n\n\nworkingWidth 15.0\n\nspeed Limit 20\n\nprice 11000",
+  "pl": "konfiguracja:\n\nkolory\n\npojemności\n\nnaklejki\n\n\n\nSzerokość robocza 15,0\n\nOgraniczenie prędkości 20\n\ncena 11000"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-07T07:28:03Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-07T07:28:03Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "250225",
+   "author": "Farmerric",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-07-07T14:07:25Z",
+   "text": "Could you make the pallet functional?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:43:19.709Z"
+}

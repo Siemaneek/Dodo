@@ -1,0 +1,94 @@
+{
+ "id": "75568",
+ "title": "Seat Leon MK1",
+ "url": "https://www.kingmods.net/en/fs25/mods/75568/seat-leon-mk1",
+ "download": "https://modsfire.com/hFjI4Vp6eDo0wzB",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/seat-leon-mk1-fs25-qw99O.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/seat-leon-mk1-fs25-X4BsX.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/seat-leon-mk1-fs25-WfJOh.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/seat-leon-mk1-fs25-cKRuj.jpg"
+ ],
+ "rating": 2.1,
+ "version": "1.2.0.0",
+ "date": "2026-05-25T06:38:33Z",
+ "downloads": 10051,
+ "categoryEn": "Cars",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Seat Leon MK1\n\n-cost 23,000\n\n-speed 220KM/H\n\n- power 90 HP\n\nconfiguration\n\n-engine\n\n-wheels\n\n-hook\n\n-color of rims\n\n-color",
+  "pl": "Seat Leon MK1\n\n-koszt 23000\n\n-prędkość 220KM/H\n\n-moc 90KM\n\nkonfigurację\n\n-silnika\n\n-kół\n\n-hak\n\n-kolor felg\n\n-koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.2.0.0",
+    "date": "2026-05-25T06:38:33Z",
+    "text": "added color configuration\n\n-main\n\n-sides\n\n-mask\n\n-front bumper\n\nseat is now on materials from fs25\n\nbitches added"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:06:04Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.2.0.0",
+    "date": "2026-05-25T06:38:33Z",
+    "text": "dodano konfigurację koloru\n\n-glowna\n\n-boki\n\n-maska\n\n-przedni zderzak\n\nseat jest teraz na materialach z fs25\n\ndodano dziwęki"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:06:04Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 4,
+ "comments": [
+  {
+   "id": "242181",
+   "author": "naz",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-05-25T06:43:07Z",
+   "text": "please console",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "234428",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:37:06Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "233853",
+   "author": "FarminkEntuzjasta123",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-12T09:31:02Z",
+   "text": "i missed it more than FS22...",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "232123",
+   "author": "M4neR",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-203613-ctKbqmQcMB.jpg",
+   "date": "2026-04-03T08:57:08Z",
+   "text": "vehicle noise doesn't work",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:17.629Z"
+}

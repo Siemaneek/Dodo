@@ -1,0 +1,65 @@
+{
+ "id": "81522",
+ "title": "Agromet Z-234",
+ "url": "https://www.kingmods.net/en/fs25/mods/81522/agromet-z-234",
+ "download": "https://modsfire.com/6W39MXM211TxoE2",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/agromet-z-234-fs25-RvT2y.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agromet-z-234-fs25-xlWVL.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agromet-z-234-fs25-YcjR8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agromet-z-234-fs25-yFN02.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/agromet-z-234-fs25-CGuPJ.jpg"
+ ],
+ "rating": 4,
+ "version": "1.0.1.0",
+ "date": "2026-09-29T07:24:36Z",
+ "downloads": 4596,
+ "categoryEn": "Windrowers",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "A belt rake from the Polish company Agromet with two rows of rake tines.\n\n\n\nIt features:\n\n- Working width: 2.1 metres\n\n- Power requirement: 30 HP\n\n- Colour configuration for the frame and guards\n\n- PTO guard configuration\n\n\n\nPrice:\n\n- Agromet Z-234: $1,100\n\n- Limiting flap: $100\n\n\n\nTo rake into windrows, you need to purchase and attach the flap, which can be found in the “rakes” section.",
+  "pl": "Zgrabiarka taśmowa od polskiej firmy Agromet z dwoma rzędami palców grabi.\n\n\n\nPosiada:\n\n- Szerokość robocza: 2,1 metra\n\n- Wymagania mocy: 30 KM\n\n- Konfigurację kolorystyczną ramy i osłon\n\n- Konfigurację osłony WOM\n\n\n\nCena:\n\n- Agromet Z-234: 1100 $\n\n- Klapka ograniczająca: 100 $\n\n\n\nDo zgrabiania w pokosy należy kupić i podłączyć klapkę, która znajduje się w sekcji „zgrabiarki”."
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-09-29T07:24:36Z",
+    "text": "sticker configuration added\n\nsticker color configuration added"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-09-02T07:46:56Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-09-29T07:24:36Z",
+    "text": "dodano konfigurację naklejek\n\ndodano konfigurację koloru nakelejek"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-09-02T07:46:56Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "275425",
+   "author": "Sumikovvv",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-11-02T10:03:07Z",
+   "text": "klasa mod wreszcie ktoś zrobił tego Agrometa 👍️",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:41:53.055Z"
+}

@@ -1,0 +1,64 @@
+{
+ "id": "75581",
+ "title": "Kuhn Accord DL",
+ "url": "https://www.kingmods.net/en/fs25/mods/75581/kuhn-accord-dl",
+ "download": null,
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-KGu5a.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-SR5UA.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-QzzQt.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-4BzdY.jpg"
+ ],
+ "rating": 1.8,
+ "version": "1.0.0.0",
+ "date": "2026-03-10T08:32:43Z",
+ "downloads": 6321,
+ "categoryEn": "Seeders",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 24,000\n\n-working width 3M\n\n-capacity 750L\n\nconfiguration\n\n-tags\n\n-shaft",
+  "pl": "-koszt 24000\n\n-szerokość robocza 3M\n\n-pojemność 750L\n\nkonfigurację\n\n-znaczniki\n\n-wał"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:32:43Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T08:32:43Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 3,
+ "comments": [
+  {
+   "id": "234421",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:44Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "227478",
+   "author": "Kacpervvs",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-10T16:04:41Z",
+   "text": "Zrobisz wersję 4 metrową?",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T22:46:50.600Z"
+}

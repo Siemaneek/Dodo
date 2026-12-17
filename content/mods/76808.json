@@ -1,0 +1,56 @@
+{
+ "id": "76808",
+ "title": "Expom Orlik 3m",
+ "url": "https://www.kingmods.net/en/fs25/mods/76808/expom-orlik-3m",
+ "download": "https://modsfire.com/19KR0L7oeXxn6b1",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/expom-orlik-3m-fs25-gNmGP.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/expom-orlik-3m-fs25-m32Cf.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/expom-orlik-3m-fs25-q3QQ7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/expom-orlik-3m-fs25-kHBOX.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/expom-orlik-3m-fs25-Lz2QS.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/expom-orlik-3m-fs25-xexRv.jpg"
+ ],
+ "rating": 1.7,
+ "version": "1.0.0.0",
+ "date": "2026-04-15T08:58:51Z",
+ "downloads": 2194,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Cultivator version:\n\nPrice: 9200 €\n\nMax. working speed: 15 kph\n\nRequired power: 100 hp\n\nWorking width: 3.0 m\n\n\n\nDisc version:\n\nPrice: 10400 €\n\nMax. working speed: 15 kph\n\nRequired power: 100 hp\n\nWorking width: 3.0 m",
+  "pl": "Wersja kultywatora:\n\nCena: 9200 €\n\nMaks. prędkość robocza: 15 km/h\n\nWymagana moc: 100 KM\n\nSzerokość robocza: 3,0 m\n\n\n\nWersja płytowa:\n\nCena: 10400 €\n\nMaks. prędkość robocza: 15 km/h\n\nWymagana moc: 100 KM\n\nSzerokość robocza: 3,0 m"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-15T08:58:51Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-15T08:58:51Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234397",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:34:35Z",
+   "text": "I wouldn't recommend Czerowno in the logo for the life of me – that bloke just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:45:50.349Z"
+}

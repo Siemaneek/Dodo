@@ -1,0 +1,94 @@
+{
+ "id": "75563",
+ "title": "BCT U202/0 \"sawa\"",
+ "url": "https://www.kingmods.net/en/fs25/mods/75563/bct-u2020-sawa",
+ "download": "https://modsfire.com/r7ki77CfS6r8105",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/bct-u2020-sawa-fs25-sH1vg.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bct-u2020-sawa-fs25-DO0UC.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bct-u2020-sawa-fs25-GnIVz.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bct-u2020-sawa-fs25-qEhki.jpg"
+ ],
+ "rating": 1.6,
+ "version": "1.2.0.0",
+ "date": "2026-05-24T08:15:12Z",
+ "downloads": 4987,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "BCT 2.5 Sawa U202/0\n\nPrice: $2,800\n\nRequired power: 40 HP\n\nWorking width: 2.5 m\n\nMaximum working speed: 15 km/h\n\ncolor configuration",
+  "pl": "BCT 2,5 Sawa U202/0\n\nCena: 2.800 $\n\nWymagana moc: 40 KM\n\nSzerokość pracy: 2,5 m\n\nMaksymalna prędkość pracy: 15 km/h\n\nkonfiguracja koloru"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.2.0.0",
+    "date": "2026-05-24T08:15:12Z",
+    "text": "Reflections have been improved"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-13T17:22:13Z",
+    "text": "added color configuration\n\nstone texture added"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T07:53:26Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.2.0.0",
+    "date": "2026-05-24T08:15:12Z",
+    "text": "poprawiono odblaski"
+   },
+   {
+    "version": "1.1.0.0",
+    "date": "2026-03-13T17:22:13Z",
+    "text": "dodano konfigurację koloru\n\ndodano teksturę kamieni"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-10T07:53:26Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 3,
+ "comments": [
+  {
+   "id": "242033",
+   "author": "kamilll",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-05-24T11:03:40Z",
+   "text": "git ale koło do poprawy bo opona odstaje od felgi nawet na zdj to widać",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "242016",
+   "author": "barti567",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-05-24T10:13:57Z",
+   "text": "zrobisz talerzowke na wale oponowym 3m polzawieszana z hydropakiem?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "234413",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:36:20Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.1.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:47:31.159Z"
+}

@@ -1,0 +1,53 @@
+{
+ "id": "79877",
+ "title": "Small Tedder",
+ "url": "https://www.kingmods.net/en/fs25/mods/79877/small-tedder",
+ "download": "https://modsfire.com/95u15ha7QldbH9n",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/small-tedder-fs25-dI0Ef.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/small-tedder-fs25-Sfiah.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/small-tedder-fs25-LpNXS.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/small-tedder-fs25-5odmQ.jpg"
+ ],
+ "rating": 2.3,
+ "version": "1.0.0.2",
+ "date": "2026-09-29T07:21:17Z",
+ "downloads": 4408,
+ "categoryEn": "Tedders",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "cost 2000\n\nrequired power 34 hp\n\nworking width 2.7 m\n\ncategory tedders",
+  "pl": "koszt 2000\n\nwymagana moc 34 KM\n\nszerokość robocza 2.7 m\n\nkategoria przetrząsacze"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.2",
+    "date": "2026-09-29T07:21:17Z",
+    "text": "Fixed and added new icons\n\nUpdated modDesc"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-20T08:57:39Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.2",
+    "date": "2026-09-29T07:21:17Z",
+    "text": "poprawiono i dodano nowe ikony\n\nzaaktualizowano moddesc"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-20T08:57:39Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:42:42.676Z"
+}

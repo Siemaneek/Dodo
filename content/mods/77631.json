@@ -1,0 +1,64 @@
+{
+ "id": "77631",
+ "title": "Fortschritt B231 \"Mokrzyn\"",
+ "url": "https://www.kingmods.net/en/fs25/mods/77631/fortschritt-b231-mokrzyn",
+ "download": "https://modsfire.com/Q6Ufq95Byn3AdFK",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/fortschritt-b231-mokrzyn-fs25-1BPnr.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fortschritt-b231-mokrzyn-fs25-XEQsp.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fortschritt-b231-mokrzyn-fs25-NgDnL.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fortschritt-b231-mokrzyn-fs25-5Us8b.jpg"
+ ],
+ "rating": 2,
+ "version": "2.0.0.0",
+ "date": "2026-09-29T07:27:41Z",
+ "downloads": 10335,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "width: 7m\n\nPower requirement of 90 hp\n\nconfiguration\n\n-warning plates left/right/all/none\n\n-warning stickers\n\n-warning triangle old/new",
+  "pl": "szerokość: 7 m\n\nZapotrzebowanie mocy: 90 KM\n\nkonfigurację\n\n-tabliczek ostrzegawczych lewych/prawych/wszystkich/brak\n\n-naklejek ostrzegawczych\n\n-trójkąta ostrzegawczego starego/nowego"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-09-29T07:27:41Z",
+    "text": "fixed all errors in the log\n\nfixed the colors\n\nadded configuration for\n\n-warning plates\n\n-warning stickers\n\n-warning triangle"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-10T08:18:19Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-09-29T07:27:41Z",
+    "text": "poprawiono wszystkie błędy w logu\n\npoprawiono kolory\n\ndodano konfigurację\n\n-tabliczek ostrzegawczych\n\n-naklejek ostrzegawczych\n\n-trójkąta ostrzegawczego"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-10T08:18:19Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "268987",
+   "author": "fredo FTKT",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-6074-o61MB8GQDV.jpg",
+   "date": "2026-10-03T10:16:52Z",
+   "text": "Bonjour, pourquoi ne pas avoir refait le moddesc et xml avec les bonnes infos sur l'outil, car il s'agit des infos de la version en 5,2m alors que l'outil fait 7m",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  }
+ ],
+ "updated": "2026-12-17T22:45:26.893Z"
+}

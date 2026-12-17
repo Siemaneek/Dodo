@@ -1,0 +1,44 @@
+{
+ "id": "80968",
+ "title": "MarTech P315",
+ "url": "https://www.kingmods.net/en/fs25/mods/80968/martech-p315",
+ "download": "https://modsfire.com/Qt2LF3Nht2M9lso",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/martech-p315-fs25-hkNWY.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/martech-p315-fs25-bFSb8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/martech-p315-fs25-6gCoX.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/martech-p315-fs25-QkZqJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/martech-p315-fs25-UJCXL.jpg"
+ ],
+ "rating": 4,
+ "version": "1.0.0.0",
+ "date": "2026-08-20T07:15:05Z",
+ "downloads": 2949,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "MarTech disc harrow.\n\n\n\nManufacturer: MarTech\n\nModel: P-315\n\nPrice: €6,500\n\nWorking width: 3.15 m\n\nRequired power: 90 hp\n\nWorking speed: 17 km/h",
+  "pl": "Brona talerzowa MarTech.\n\n\n\nProducent: MarTech\n\nModel: P-315\n\nCena: 6500 euro\n\nSzerokość robocza: 3,15 m\n\nWymagana moc: 90 KM\n\nPrędkość robocza: 17 km/h"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-08-20T07:15:05Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-08-20T07:15:05Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-17T22:42:13.087Z"
+}

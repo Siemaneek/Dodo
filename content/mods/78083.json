@@ -1,0 +1,66 @@
+{
+ "id": "78083",
+ "title": "Nysa 522",
+ "url": "https://www.kingmods.net/en/fs25/mods/78083/nysa-522",
+ "download": "https://modsfire.com/VC6q85AVD3pA63y",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-J6fLs.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-Tzzf5.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-BeIj6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-EMP1o.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-fj2o8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-xtMwB.jpg"
+ ],
+ "rating": 1.9,
+ "version": "2.0.0.0",
+ "date": "2026-10-27T08:10:08Z",
+ "downloads": 5344,
+ "categoryEn": "Cars",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "Nysa 522 is one of the most recognizable Polish delivery vans of the PRL era — a model that served the militia, emergency services, administration, agriculture and ordinary people for years.\n\ncost 5400\n\npower 70km\n\nspeed 80km/h\n\ninteractive control",
+  "pl": "Nysa 522 to jeden z najbardziej rozpoznawalnych polskich samochodów dostawczych epoki PRL — model, który przez lata służył milicji, pogotowiu, administracji, rolnictwu i zwykłym ludziom.\n\nkoszt 5400\n\nmoc 70km\n\nprędkość 80km/h\n\ninteracive control"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-27T08:10:08Z",
+    "text": "Added interactive controls\n\n-doors\n\n-warning triangle\n\n-oil can\n\nFixed all errors in the log\n\nImproved the driver's seat"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-25T06:45:51Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-10-27T08:10:08Z",
+    "text": "Dodano interaktywne sterowanie\n\n-drzwi\n\n-trójkat ostrzegawczy\n\n-bańka z olejem\n\nNaprawiono wszystkie błędy w logu\n\npoprawiono siedzienie kirowcy"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-05-25T06:45:51Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "255134",
+   "author": "Noeone",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-07-31T23:33:36Z",
+   "text": "i love silly polish things",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:44:13.279Z"
+}

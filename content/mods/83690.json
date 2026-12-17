@@ -1,0 +1,76 @@
+{
+ "id": "83690",
+ "title": "Pronar 1025A",
+ "url": "https://www.kingmods.net/en/fs25/mods/83690/pronar-1025a",
+ "download": "https://modsfire.com/AAgziGJ404Yy2qv",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/pronar-1025a-fs25-bJQNk.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pronar-1025a-fs25-RG5Pw.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pronar-1025a-fs25-D87ba.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pronar-1025a-fs25-bV0QU.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pronar-1025a-fs25-BSfTc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pronar-1025a-fs25-0wh3h.jpg"
+ ],
+ "rating": 2,
+ "version": "1.0.2.0",
+ "date": "2026-11-11T21:23:35Z",
+ "downloads": 4441,
+ "categoryEn": "Small Tractors",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 27,000\n\n-engine power 82/105\n\n-speed 35 km/h\n\nconfigurations:\n\n-front axle\n\n-engine power\n\n-wheel weights\n\n-warning beacon\n\n-front loader console\n\n-colors\n\n-horns on the cab\n\n-warning triangle\n\n\n\nClean Log\n\nmod has Interactive control",
+  "pl": "-koszt 27.000\n\n-moc silnika 82/105\n\n-prędkość 35km/h\n\nkonfiguracje:\n\n-przedni most\n\n-moc silnika\n\n-obciążniki kół\n\n-kogut ostrzegawczy\n\n-konsola ładowacza\n\n-koloru\n\n-trąbek na kabinie\n\n-trójkąta ostrzegawczego\n\n\n\nCzysty Log\n\nmod posiada Interactive control"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.2.0",
+    "date": "2026-11-11T21:23:35Z",
+    "text": "added AI worker and GPS\n\nadded triangle and horn configurations on the cab\n\nadded a license plate\n\nfixed the rear linkage, it now works correctly\n\nadded a beacon on the right side in the beacon configuration\n\nadded a better horn\n\nfixed the stickers on the engine"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-28T10:41:29Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.2.0",
+    "date": "2026-11-11T21:23:35Z",
+    "text": "dodano pracownika AI oraz gps\n\ndodano konfiguracje trójkąta i trąbek na kabinie\n\ndodano tablicę rejestracyjną\n\npoprawiono tylne cięgno teraz działa poprawnie\n\nprzy konfiguracji koguta dodano kogut po prawej stronie\n\ndodano lepszy klakson\n\npoprawiono naklejki na silniku"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-10-28T10:41:29Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "277824",
+   "author": "Dotarcik",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-12T13:38:45Z",
+   "text": "dziekuje",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "274212",
+   "author": "Siemanek",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-168785-8X4BMBac1u.jpg",
+   "date": "2026-10-28T10:44:15Z",
+   "text": "Mega dobry pronar, szczegolnie gdy jest ich tak malo na rynku do fs25 doceniam bardzo",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:40:55.870Z"
+}

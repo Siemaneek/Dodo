@@ -1,0 +1,75 @@
+{
+ "id": "76749",
+ "title": "Kverneland CLC PRO",
+ "url": "https://www.kingmods.net/en/fs25/mods/76749/kverneland-clc-pro",
+ "download": "https://modsfire.com/0ZKRz045Seq8Q8g",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/kverneland-clc-pro-fs25-ec2JP.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kverneland-clc-pro-fs25-sReyC.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kverneland-clc-pro-fs25-lTJkC.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kverneland-clc-pro-fs25-RWLdc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kverneland-clc-pro-fs25-xvQvx.jpg"
+ ],
+ "rating": 1.6,
+ "version": "1.0.1.0",
+ "date": "2026-05-25T06:35:36Z",
+ "downloads": 8136,
+ "categoryEn": "Cultivators",
+ "credits": [
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "- Price: 43000\n\n- Power range: 160 HP\n\n- Working width: 4m\n\n- Working speed: 17 kph",
+  "pl": "- Cena: 43000\n\n- Zakres mocy: 160 KM\n\n- Szerokość robocza: 4m\n\n- Prędkość robocza: 17 km/h"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-05-25T06:35:36Z",
+    "text": "bugs corrected"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-12T13:57:34Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.1.0",
+    "date": "2026-05-25T06:35:36Z",
+    "text": "poprawiono blędy"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-04-12T13:57:34Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "234405",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:35:47Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "233966",
+   "author": "fredo FTKT",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-6074-o61MB8GQDV.jpg",
+   "date": "2026-04-12T16:12:48Z",
+   "text": "utilisation du shaders FS17 ??",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-17T22:46:17.086Z"
+}
