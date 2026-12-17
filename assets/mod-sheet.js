@@ -12,13 +12,13 @@
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
 		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
-		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
+		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
 		dl: 'Download from ModsFire', km: 'View on KingMods', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
 		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
-		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
+		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', photos: 'Photos', fullscreen: 'Full screen', tapFull: 'Click to open full screen', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
 	};
 	const fmtNum = n => Number(n || 0).toLocaleString(PL ? 'pl-PL' : 'en-GB');
 	const fmtDate = d => d ? new Date(d).toLocaleDateString(PL ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -66,6 +66,8 @@
 		return el;
 	}
 	const ICON = {
+		full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+		photos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>',
 		dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
 		ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
 		heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4.1 4.5 7.4C19.5 16.4 12 21 12 21z"/></svg>',
@@ -95,14 +97,14 @@
 			[...thumbs.children].forEach((t, k) => t.setAttribute('aria-selected', k === i));
 			thumbs.children[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
 		};
-		images.forEach((src, k) => thumbs.append(h('button', { role: 'tab', 'aria-label': `${k + 1}`, onclick: () => go(k) }, h('img', { src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }))));
+		images.forEach((src, k) => thumbs.append(h('button', { role: 'tab', 'aria-label': `${k + 1}`, onclick: () => { hideInline(); go(k); } }, h('img', { src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }))));
 		const stage = h('div', { class: 'sheet-stage' + (n > 1 ? ' draggable' : '') }, track,
 			n > 1 ? h('button', { class: 'lb-nav prev', 'aria-label': L.prev, onclick: () => go(i - 1, 'wrap') }, icon('chevL')) : null,
 			n > 1 ? h('button', { class: 'lb-nav next', 'aria-label': L.next, onclick: () => go(i + 1, 'wrap') }, icon('chevR')) : null,
 			n > 1 ? counter : null);
 		if (n > 1) {
 			stage.addEventListener('pointerdown', e => {
-				if (e.button !== 0 || e.target.closest('button')) return;
+				if (e.button !== 0 || e.target.closest('button, .sheet-inline')) return;
 				drag = { sx: e.clientX, sy: e.clientY, x0: x, t: performance.now(), id: e.pointerId, axis: null }; moved = false;
 			});
 			stage.addEventListener('pointermove', e => {
@@ -134,6 +136,17 @@
 	/* ---------- pojazdy w modzie + podgląd 3D (obrót z klatek renderu) ---------- */
 	let VEH = null;
 	const LOGO = new Image(); // logo Siemanek na przyciętym kadrze 3D (ładowane przy pierwszym otwarciu)
+	// indeks wszystkich modów (kategoria, marka, twórca) — do chipów prowadzących do katalogu z filtrem
+	let IDX = null;
+	const loadIndex = () => IDX ||= fetch(`${ROOT}content/mods-index.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : { mods: [] }).then(j => new Map((j.mods || []).map(m => [String(m.id), m]))).catch(() => new Map());
+	const CAT_URL = ROOT + (PL ? 'mody-fs25.html' : 'en/fs25-mods.html'), PRM = PL ? { a: 'tworca', k: 'kategoria', b: 'marka' } : { a: 'creator', k: 'category', b: 'brand' };
+	function tagRow(m) {
+		const link = (k, v, pic, text, cls) => h('a', { class: 'sheet-tag glass' + (cls ? ' ' + cls : ''), href: `${CAT_URL}?${PRM[k]}=${encodeURIComponent(v)}` }, pic ? h('img', { src: pic, alt: '', width: 20, height: 20, loading: 'lazy', referrerpolicy: 'no-referrer' }) : null, text);
+		return h('div', { class: 'sheet-tags' },
+			m.ck ? link('k', m.ck, safe(m.ci), PL ? (m.cat?.pl || m.cat?.en) : (m.cat?.en || m.cat?.pl), 'cat') : null,
+			m.brand?.slug ? link('b', m.brand.slug, safe(m.brand.logo), m.brand.name, 'brand') : null,
+			m.a ? link('a', m.a, safe(m.avatar), m.author, 'who') : null);
+	}
 	const loadVehicles = () => VEH ||= fetch(`${ROOT}content/vehicles.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 	const angleName = a => { const w = Math.floor(a), f = Math.round((a - w) * 1000) / 1000; return String(w).padStart(3, '0') + (f ? '_' + String(f).slice(2) : ''); };
 	const frameUrl = (spin, a) => `${ROOT}${spin.path}${angleName(a)}.webp`;
@@ -155,7 +168,7 @@
 								const chips = vs.length > 1 && img ? h('span', { class: 'veh-cfgs', 'aria-hidden': 'true' }, vs.map((x, i) => h('span', { class: 'veh-cfg' + (i ? '' : ' on'), title: x.name,
 					onpointerenter: e => { pick = i; img.src = i === 0 ? src : viewIcon(x); e.currentTarget.parentNode.querySelectorAll('.veh-cfg').forEach((c, k) => c.classList.toggle('on', k === i)); } },
 					h('img', { src: i === 0 ? src : viewIcon(x), alt: '', loading: 'lazy', draggable: 'false' })))) : null;
-				const card = h('button', { type: 'button', class: 'veh' + (vs.length ? ' has3d' : ''), 'aria-label': vName(v) + (vs.length ? ' — ' + L.open3d : ''), onclick: () => openVehicle(v, pick),
+				const card = h('button', { type: 'button', class: 'veh' + (vs.length ? ' has3d' : ''), 'aria-label': vName(v) + (vs.length ? ' — ' + L.open3d : ''), 'aria-pressed': 'false', onclick: e => showInline(v, pick, e.currentTarget),
 					onpointerleave: () => { if (!chips) return; pick = 0; img.src = src; chips.querySelectorAll('.veh-cfg').forEach((c, k) => c.classList.toggle('on', !k)); } },
 					h('span', { class: 'veh-img' }, img, vs.length ? h('span', { class: 'b3d', text: vs.length > 1 ? `3D ×${vs.length}` : '3D' }) : null, chips),
 					h('span', { class: 'veh-brand', text: v.brands.join(' · ') }),
@@ -299,10 +312,10 @@
 		vehLayer.viewer && vehLayer.viewer.stop(); vehLayer.el.remove(); const back = vehLayer.from; vehLayer = null;
 		back && back.focus({ preventScroll: true });
 	}
-	function openVehicle(v, start = 0) {
+	function openVehicle(v, start = 0, init = {}) {
 		closeVehicle();
 		const vs = views(v); start = vs[start] ? start : 0;
-		let viewer = vs.length ? spinViewer(vs[start].spin) : null;
+		let viewer = vs.length ? spinViewer(vs[start].spin, init) : null;
 		const stage = h('div', { class: 'veh-stage' }, viewer ? viewer.el : (v.thumb ? h('div', { class: 'spin' }, h('img', { class: 'veh-big', src: ROOT + v.thumb, alt: vName(v), draggable: 'false' })) : null));
 		// kilka konfiguracji (np. CLAAS / Renault Nostalgia): przełącznik nad obrotem, kąt i obracanie zostają
 		const tabs = vs.length > 1 ? h('div', { class: 'veh-tabs', role: 'tablist' }, vs.map((x, i) => h('button', { type: 'button', role: 'tab', 'aria-selected': i === start ? 'true' : 'false', onclick: e => {
@@ -330,9 +343,49 @@
 		(el.querySelector('.spin-canvas') || el.querySelector('.sheet-close')).focus({ preventScroll: true });
 	}
 
+	/* ---------- pojazd w miejscu zdjęć: klik w kafelek pojazdu pokazuje go na górze podglądu (obrót 3D albo zdjęcie),
+	   dopiero klik w ten obszar albo „Pełny ekran” otwiera dotychczasowy widok na cały ekran ---------- */
+	let inline = null;
+	function hideInline() {
+		if (!inline) return;
+		inline.viewer?.stop(); inline.el.remove(); inline.card?.setAttribute('aria-pressed', 'false'); inline.card?.classList.remove('on');
+		inline.stage.classList.remove('has-inline'); inline = null;
+	}
+	function showInline(v, start, card) {
+		const stage = body.querySelector('.sheet-stage');
+		if (!stage) { openVehicle(v, start); return; } // mod bez zdjęć — od razu pełny ekran
+		if (inline && inline.v === v && inline.start === start) { openFull(); return; } // drugi klik w ten sam pojazd = pełny ekran
+		hideInline();
+		const vs = views(v); start = vs[start] ? start : 0;
+		let viewer = vs.length ? spinViewer(vs[start].spin) : null, pick = start;
+		const area = h('div', { class: 'si-area', title: L.tapFull }, viewer ? viewer.el : (v.thumb ? h('img', { class: 'si-img', src: ROOT + v.thumb, alt: vName(v), draggable: 'false' }) : null));
+		function openFull() { const st = inline?.viewer?.state?.(), p = inline?.pick ?? pick; openVehicle(inline.v, p, st ? { angle: st.angle, spinning: st.spinning } : {}); }
+		// klik bez przeciągania = pełny ekran (przeciąganie obraca model)
+		let down = null;
+		area.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; }, true);
+		area.addEventListener('click', e => { if (e.target.closest('button')) return; if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; openFull(); });
+		const tabs = vs.length > 1 ? h('div', { class: 'si-tabs' }, vs.map((x, i) => h('button', { type: 'button', class: i === start ? 'on' : '', title: x.name, 'aria-label': x.name, onclick: e => {
+			e.stopPropagation(); if (i === pick) return;
+			const st = viewer.state(); viewer.stop(); viewer = spinViewer(x.spin, st); inline.viewer = viewer; pick = inline.pick = i;
+			area.querySelector('.spin').replaceWith(viewer.el);
+			tabs.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+		} }, h('img', { src: viewIcon(x), alt: '', draggable: 'false' })))) : null;
+		const bar = h('div', { class: 'si-bar' },
+			h('button', { type: 'button', class: 'si-btn glass', onclick: e => { e.stopPropagation(); hideInline(); } }, icon('photos'), L.photos),
+			h('span', { class: 'si-name glass' }, h('small', { text: v.brands.join(' · ') }), h('b', { text: v.name }), powerText(v) ? h('em', { text: powerText(v) }) : null),
+			h('button', { type: 'button', class: 'si-btn glass', onclick: e => { e.stopPropagation(); openFull(); } }, icon('full'), L.fullscreen));
+		const el = h('div', { class: 'sheet-inline' }, area, tabs, bar);
+		stage.append(el); stage.classList.add('has-inline');
+		body.querySelectorAll('.veh[aria-pressed="true"]').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.classList.remove('on'); });
+		card?.setAttribute('aria-pressed', 'true'); card?.classList.add('on');
+		inline = { el, stage, v, start, pick, card, get viewer() { return viewer; }, set viewer(x) { viewer = x; } };
+		stage.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+	}
+
 	/* ---------- treść ---------- */
 	let car = null;
 	function render(d, card) {
+		if (inline) { inline.viewer?.stop(); inline = null; }
 		const title = d.title || card?.querySelector('h3')?.textContent || '';
 		const desc = (PL ? d.description?.pl : d.description?.en) || d.description?.en || d.description?.pl || '';
 		const changes = (PL && d.changelog?.pl?.length ? d.changelog.pl : d.changelog?.en) || [];
@@ -355,6 +408,7 @@
 			car ? car.el : null,
 			h('header', { class: 'sheet-head' },
 				cat ? h('span', { class: 'eyebrow glass' }, h('i'), cat) : null,
+				h('div', { class: 'tag-slot' }),
 				h('h2', { id: 'sheet-title', text: title }),
 				h('div', { class: 'veh-slot' }),
 				h('div', { class: 'sheet-facts' },
@@ -375,6 +429,7 @@
 				h('h3', {}, L.comments, d.commentCount ? h('span', { class: 'count', text: String(d.commentCount) }) : null),
 				comments.length ? h('ul', { class: 'comments' }, comments) : h('p', { class: 'muted', text: L.noComments }),
 				h('p', { class: 'sheet-src' }, h('small', { text: L.fromKm + ' · ' }), safe(d.url) ? h('a', { href: d.url + '#comments', target: '_blank', rel: 'noopener noreferrer', text: d.commentCount > comments.length ? L.allComments(d.commentCount) : 'KingMods' }) : null))].filter(Boolean));
+		loadIndex().then(ix => { const m = ix.get(String(d.id)), slot = body.querySelector('.tag-slot'); if (m && slot && openId === String(d.id)) { slot.replaceWith(tagRow(m)); body.querySelector('.sheet-head .eyebrow')?.remove(); } });
 		loadVehicles().then(all => { const list = all[d.id]; const slot = body.querySelector('.veh-slot'); if (list && list.length && slot && openId === String(d.id)) slot.replaceWith(vehicleRow(list)); });
 		// po wyrenderowaniu: przycisk „Pokaż więcej” tylko gdy opis jest naprawdę obcięty
 		requestAnimationFrame(() => { if (descBox.scrollHeight <= descBox.clientHeight + 4) { descBox.classList.remove('clamp'); moreBtn.remove(); } });
@@ -407,7 +462,7 @@
 		if (!sheet.classList.contains('on')) return;
 		closeVehicle();
 		sheet.classList.remove('on'); sheet.inert = true; document.documentElement.classList.remove('sheet-open');
-		openId = null; car = null;
+		openId = null; car = null; if (inline) { inline.viewer?.stop(); inline = null; }
 		if (back && history.state && history.state.mod) history.back();
 		else if (location.hash.startsWith('#mod-')) history.replaceState(null, '', location.pathname + location.search);
 		opener && opener.focus({ preventScroll: true });

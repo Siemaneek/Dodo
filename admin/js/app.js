@@ -369,7 +369,9 @@ function modChoices() {
 	const groups = [['Siemanek', (S.draft.site.modding.mods || []).map(m => [idOf(m.url), m.title || S.live?.mods?.[idOf(m.url)]?.title || pretty(m.url)]).filter(x => x[0])]];
 	for (const p of S.draft.site.modding.partners || []) {
 		const slug = ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(p.profile || '') || [])[1] || '').toLowerCase(), L = S.live?.partners?.[slug]?.mods || {};
-		groups.push([p.name, (p.mods || []).map(m => { const id = idOf(m.url); return [id, m.title || L[id]?.title || pretty(m.url)]; }).filter(x => x[0])]);
+		const have = new Set((p.mods || []).map(m => idOf(m.url))), hid = new Set((p.hiddenMods || []).map(String));
+		const autos = Object.values(L).filter(x => x.auto && !have.has(x.id) && !hid.has(x.id)).map(x => [x.id, x.title, 'auto']);
+		groups.push([p.name, [...(p.mods || []).map(m => { const id = idOf(m.url); return [id, m.title || L[id]?.title || pretty(m.url)]; }).filter(x => x[0]), ...autos], p]);
 	}
 	return groups.filter(g => g[1].length);
 }
@@ -390,11 +392,14 @@ function partnerModsBox() {
 	const groups = modChoices().slice(1);
 	if (!groups.length) return '';
 	return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }),
-		h('p', { class: 'desc', text: 'Te mody pobierają się same z KingMods. Tutaj dodasz do nich pojazdy, ikony i podgląd 3D. Linki do modów zmienisz w sekcji „Współpraca”.' }),
-		groups.map(([author, list]) => h('div', { class: 'veh-mod card' }, h('div', { class: 'veh-mod-head' }, h('b', { text: author }), h('small', { class: 'muted', text: `${list.length} mod${list.length === 1 ? '' : list.length < 5 ? 'y' : 'ów'}` }), h('button', { class: 'btn ghost small', onclick: () => go('partners') }, svgEl('edit'), 'Edytuj listę')),
-			h('div', { class: 'items' }, list.map(([id, t]) => { const L = Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean); return h('div', { class: 'item' }, h('span'), thumb(L?.image),
+		h('p', { class: 'desc', text: 'Dane tych modów pobierają się same z KingMods, a nowe mody z profilu twórcy dochodzą automatycznie (oznaczone „nowy z KingMods” — możesz je ukryć). Tutaj dodasz do nich pojazdy, ikony i podgląd 3D. Stałą listę linków zmienisz w sekcji „Współpraca”.' }),
+		groups.map(([author, list, pt]) => h('div', { class: 'veh-mod card' }, h('div', { class: 'veh-mod-head' }, h('b', { text: author }), h('small', { class: 'muted', text: `${list.length} mod${list.length === 1 ? '' : list.length < 5 ? 'y' : 'ów'}` }), pt.hiddenMods?.length ? h('button', { class: 'btn ghost small', title: 'Ukryte mody nowe z KingMods znowu pojawią się na stronie', onclick: () => { pt.hiddenMods = []; saveDraft(); go('mods'); toast('Przywrócono ukryte mody. Kliknij „Opublikuj”.', 'ok'); } }, `Przywróć ukryte (${pt.hiddenMods.length})`) : null,
+			h('button', { class: 'btn ghost small', onclick: () => go('partners') }, svgEl('edit'), 'Edytuj listę')),
+			h('div', { class: 'items' }, list.map(([id, t, auto]) => { const L = Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean); return h('div', { class: 'item' }, h('span'), thumb(L?.image),
 				h('div', { class: 'tt' }, h('b', { text: t }), h('div', { class: 'meta' }, L?.categoryEn ? h('span', { text: L.categoryEn }) : null, L?.downloads != null ? h('span', { text: `⬇ ${fmtNum(L.downloads)}` }) : null)),
-				h('div', { class: 'acts' }, vehBtn(id))); })))));
+				h('div', { class: 'acts' }, auto ? h('span', { class: 'tag-auto', title: 'Bot znalazł ten mod na profilu twórcy i sam dodał go na stronę', text: 'nowy z KingMods' }) : null,
+					auto ? h('button', { class: 'btn small', onclick: () => { (pt.hiddenMods ||= []).push(id); saveDraft(); go('mods'); toast(`„${t}” nie będzie pokazywany na stronie (po opublikowaniu).`, 'ok', { label: 'Cofnij', fn: () => { pt.hiddenMods = pt.hiddenMods.filter(x => x !== id); saveDraft(); go('mods'); } }); } }, 'Ukryj') : null,
+					vehBtn(id))); })))));
 }
 
 function vehiclesView(c, sec) {

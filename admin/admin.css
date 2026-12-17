@@ -300,3 +300,5 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 .partner-mods h2 { margin: 0 0 4px; }
 .partner-mods .card { margin-top: 12px; }
 .items .item .acts .btn.primary.small { white-space: nowrap; }
+.tag-auto { font-size: .75rem; padding: 3px 8px; border-radius: 99px; background: rgba(120, 200, 120, .15); color: #8fdc8f; white-space: nowrap; align-self: center; }
+.veh-mod-head .btn + .btn { margin-left: 0; }

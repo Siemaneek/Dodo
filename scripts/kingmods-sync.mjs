@@ -116,19 +116,31 @@ for (const pt of site.modding?.partners || []) {
 	console.log('Współpraca:', pt.name || slug);
 	try { await sleep(700); const m = parseProfileMeta(await get(pt.profile.replace(/\/[a-z]{2}\/[a-z]+\//i, '/en/profile/'))); for (const k of ['subscribers', 'modsCount', 'avatar', 'youtube']) if (m[k] != null) out[k] = m[k]; }
 	catch (e) { console.warn('  profil: ' + e.message); }
-	// próg „mody od…” sprawdza strona (potrzebuje dat wersji), więc bot pobiera wszystkie mody z listy
-	for (const it of pt.mods || []) {
-		const url = typeof it === 'string' ? it : it.url, id = modIdFromUrl(url); if (!id) continue;
+	// nowe mody twórcy: pierwsza strona profilu (12 ostatnio wydanych lub zaktualizowanych) — dochodzą same,
+	// chyba że ukryto je w panelu; próg „mody od…” sprawdza strona (po datach wersji)
+	const listed = new Set((pt.mods || []).map(it => modIdFromUrl(typeof it === 'string' ? it : it.url)).filter(Boolean));
+	const hiddenIds = new Set((pt.hiddenMods || []).map(String));
+	const auto = new Map(Object.values(before.mods || {}).filter(x => x.auto && !listed.has(x.id) && !hiddenIds.has(x.id)).map(x => [x.id, x.url]));
+	try {
+		await sleep(700);
+		for (const c of parseProfile(await get(pt.profile.replace(/\/[a-z]{2}\/[a-z]+\/([^/?#]+).*$/i, '/en/profile/$1?tab=mods'))).candidates)
+			if (!listed.has(c.id) && !hiddenIds.has(c.id)) auto.set(c.id, c.url);
+	} catch (e) { console.warn('  lista modów z profilu: ' + e.message); }
+	const queue = [...(pt.mods || []).map(it => typeof it === 'string' ? it : it.url), ...[...auto.values()]];
+	for (const url of queue) {
+		const id = modIdFromUrl(url); if (!id) continue;
+		const isAuto = !listed.has(id);
 		await sleep(700);
 		try {
 			const html = await get(url);
 			if (!html) { console.log(`  ${id}: nie istnieje`); continue; }
 			const p = parseMod(html);
 			if (p.downloads == null) throw new Error('brak liczby pobrań');
+			if (isAuto && p.author !== slug) { console.log(`  ${id}: ${p.title} — na profilu, ale wrzucił ${p.author}, pomijam`); continue; }
 			const en = parseModDetail(html);
-			out.mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, author: p.author, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
+			out.mods[id] = { ...(isAuto ? { auto: true } : {}), id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, author: p.author, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
 			await saveDetail(id, url, p, en);
-			console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}${p.author !== slug ? ` (wrzucił: ${p.author})` : ''}`);
+			console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}${isAuto ? ' (nowy z profilu)' : ''}${p.author !== slug ? ` (wrzucił: ${p.author})` : ''}`);
 		} catch (e) { console.warn(`  ${id}: BŁĄD ${e.message}`); if (before.mods?.[id]) out.mods[id] = before.mods[id]; }
 	}
 	partners[slug] = out;

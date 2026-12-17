@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261217-km6';
+export const ASSET_V = '20261217-km8';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -236,6 +236,9 @@ export function applyLive(C, K) {
 	for (const pt of M.partners || []) {
 		const slug = profSlug(pt.profile), L = K.partners?.[slug];
 		// prośba twórcy: tylko mody od wskazanego — nowsze od niego albo zaktualizowane (nowa wersja) po jego ostatniej wersji
+		// nowe mody z profilu twórcy (bot dodaje je sam), o ile nie ukryto ich w panelu
+		if (L?.mods) { const have = new Set((pt.mods || []).map(x => kmId(x.url))), hid = new Set((pt.hiddenMods || []).map(String));
+			for (const x of Object.values(L.mods)) if (x.auto && !have.has(x.id) && !hid.has(x.id)) (pt.mods ||= []).push({ url: x.url, title: '', visible: true, auto: true }); }
 		const min = Number(kmId(pt.since)) || 0, minDate = (L?.mods?.[String(min)]?.date || '').slice(0, 10);
 		if (min) pt.mods = (pt.mods || []).filter(x => { const id = Number(kmId(x.url)) || 0, d = (L?.mods?.[String(id)]?.date || '').slice(0, 10); return id >= min || !minDate || (d && d >= minDate); });
 		if (!L) continue;
