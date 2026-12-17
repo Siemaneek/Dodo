@@ -95,7 +95,7 @@ for (const [id, url] of ids) {
 		if (!p.mine) { notMine.add(id); console.log(`  ${id}: ${p.title} — autor ${p.author}, pomijam`); continue; }
 		if (p.downloads == null) throw new Error('nie znaleziono liczby pobrań (zmienił się wygląd KingMods?)');
 		const en = parseModDetail(html);
-		mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, download: en.download, comments: en.commentCount };
+		mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
 		await saveDetail(id, url, p, en);
 		ok++;
 		console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}, ★ ${p.rating ?? '-'}, v${p.version ?? '-'}`);
@@ -126,7 +126,7 @@ for (const pt of site.modding?.partners || []) {
 			const p = parseMod(html);
 			if (p.downloads == null) throw new Error('brak liczby pobrań');
 			const en = parseModDetail(html);
-			out.mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, author: p.author, download: en.download, comments: en.commentCount };
+			out.mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, author: p.author, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
 			await saveDetail(id, url, p, en);
 			console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}${p.author !== slug ? ` (wrzucił: ${p.author})` : ''}`);
 		} catch (e) { console.warn(`  ${id}: BŁĄD ${e.message}`); if (before.mods?.[id]) out.mods[id] = before.mods[id]; }
