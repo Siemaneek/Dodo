@@ -4,6 +4,7 @@ import { processImage, watermark, wmAssets, wmLogoRect, wmNormalize, WM_DEFAULT 
 import { SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
 import { renderSite, modStats, kmId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
+import { decodeDDS } from './dds.js';
 
 /* ================================================================ narzędzia DOM */
 const $ = (s, r = document) => r.querySelector(s);
@@ -357,11 +358,22 @@ const angleOf = n => { const m = /_(\d{3})(?:_(\d+))?\.(png|webp)$/i.exec(n); re
 const angleName = a => { const w = Math.floor(a), f = Math.round((a - w) * 1000) / 1000; return String(w).padStart(3, '0') + (f ? '_' + String(f).slice(2) : ''); };
 const nearestAngle = (angles, a) => angles.reduce((b, x) => Math.abs(x - a) < Math.abs(b - a) ? x : b, angles[0]);
 function vehSrc(v) {
-	if (v.thumb) return '../' + v.thumb;
+	if (v.thumb) return S.uploads.get(v.thumb)?.preview || '../' + v.thumb;
 	if (v.spin?.angles?.length) { const u = S.uploads.get(v.spin.path); if (u) return u.preview; return '../' + v.spin.path + angleName(nearestAngle(v.spin.angles, 45)) + '.webp'; }
 	return v.thumb ? '../' + v.thumb : '';
 }
-const modTitle = id => (S.draft.site.modding.mods || []).find(m => (/\/mods\/(\d+)/.exec(m.url || '') || [])[1] === id)?.title || S.live?.mods?.[id]?.title || `Mod ${id}`;
+// wszystkie mody, do których można dodać pojazdy: Siemanek + twórcy ze „Współpracy”
+function modChoices() {
+	const idOf = u => (/\/mods\/(\d+)/.exec(u || '') || [])[1];
+	const pretty = u => ((/\/mods\/\d+\/([a-z0-9-]+)/i.exec(u || '') || [])[1] || '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+	const groups = [['Siemanek', (S.draft.site.modding.mods || []).map(m => [idOf(m.url), m.title || S.live?.mods?.[idOf(m.url)]?.title || pretty(m.url)]).filter(x => x[0])]];
+	for (const p of S.draft.site.modding.partners || []) {
+		const slug = ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(p.profile || '') || [])[1] || '').toLowerCase(), L = S.live?.partners?.[slug]?.mods || {};
+		groups.push([p.name, (p.mods || []).map(m => { const id = idOf(m.url); return [id, m.title || L[id]?.title || pretty(m.url)]; }).filter(x => x[0])]);
+	}
+	return groups.filter(g => g[1].length);
+}
+const modTitle = id => { for (const [author, list] of modChoices()) { const f = list.find(x => x[0] === id); if (f) return author === 'Siemanek' ? f[1] : `${f[1]} — ${author}`; } return S.live?.mods?.[id]?.title || `Mod ${id}`; };
 
 function vehiclesView(c, sec) {
 	const all = () => (S.draft.site.modding.vehicles ||= {});
@@ -504,21 +516,45 @@ function vehiclesView(c, sec) {
 		let parsed;
 		try { parsed = await readModVehicles(list); } catch (e) { toast(e.message, 'err'); return; }
 		if (!parsed.vehicles.length) { toast('W tych plikach nie ma pojazdów (szukam plików XML z <vehicle> i <storeData>).', 'err'); return; }
-		const mods = (S.draft.site.modding.mods || []).map(x => [(/\/mods\/(\d+)/.exec(x.url || '') || [])[1], x.title]).filter(x => x[0]);
-		const sel = h('select', {}, mods.map(([id, t]) => h('option', { value: id, text: t })));
+		const groups = modChoices(), mods = groups.flatMap(g => g[1]);
+		const sel = h('select', {}, groups.map(([author, list]) => h('optgroup', { label: author }, list.map(([id, t]) => h('option', { value: id, text: t })))));
 		const guess = mods.find(([, t]) => parsed.vehicles.some(v => t.toLowerCase().includes(v.name.toLowerCase()))); if (guess) sel.value = guess[0];
 		const ok = await new Promise(res => { let done = false; const mm = openModal([h('h2', { text: `Znaleziono ${parsed.vehicles.length} pojazdów` }),
 			h('p', { text: parsed.vehicles.map(v => `${v.brand} ${v.name}`).join(', ') }), h('div', { class: 'field' }, h('label', { text: 'Do którego moda na stronie należą?' }), sel),
 			h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => { done = true; mm.close(); res(false); } }, 'Anuluj'), h('button', { class: 'btn primary', onclick: () => { done = true; mm.close(); res(true); } }, 'Dodaj'))], { onClose: () => { if (!done) res(false); } }); });
 		if (!ok) return;
 		const old = Object.fromEntries((all()[sel.value]?.vehicles || []).map(v => [v.key, v]));
-		for (const v of parsed.vehicles) { const o = old[v.key]; if (o) { v.spin = o.spin; v.thumb = o.thumb; v.name = o.name; v.hidden = o.hidden; v.configs = o.configs || []; v.spinLabel = o.spinLabel; } }
+		for (const v of parsed.vehicles) { const o = old[v.key]; if (o) { v.spin = o.spin; v.thumb = v.thumb || o.thumb; v.name = o.name; v.hidden = o.hidden; v.configs = o.configs || []; v.spinLabel = o.spinLabel; } }
 		all()[sel.value] = { zip: parsed.zip || all()[sel.value]?.zip || '', vehicles: parsed.vehicles };
-		saveDraft(); draw(); toast('Dodano pojazdy. Miniatury pojawią się po wgraniu obrotu 3D.', 'ok');
+		saveDraft(); draw(); const nt = parsed.vehicles.filter(v => v.thumb).length; toast(nt ? `Dodano pojazdy (${parsed.vehicles.length}) z ikonami ze sklepu (${nt}).` : 'Dodano pojazdy. Ikon sklepu nie znaleziono — miniatury pojawią się po wgraniu obrotu 3D.', 'ok');
 	}
 	draw();
 }
 
+/* ikona sklepu z moda (store_*.dds albo .png): przycięta do pojazdu, 360 px, WebP — jak w scripts/vehicles.py */
+async function storeIcon(files, imagePath, key) {
+	if (!imagePath) return null;
+	const base = imagePath.replace(/\\/g, '/').replace(/^\$moddir\$/i, '').replace(/^\/+/, '').toLowerCase().replace(/\.(png|dds)$/i, '');
+	const keys = [...files.keys()].filter(k => k.startsWith('bin:'));
+	const pick = ext => keys.find(k => k.endsWith('/' + base + ext) || k === 'bin:' + base + ext) || keys.find(k => k.endsWith('/' + base.split('/').pop() + ext));
+	const k = pick('.dds') || pick('.png'); if (!k) return null;
+	const buf = await files.get(k)();
+	let cv;
+	if (k.endsWith('.dds')) { const im = decodeDDS(buf); cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; cv.getContext('2d').putImageData(new ImageData(im.data, im.width, im.height), 0, 0); }
+	else { const bm = await createImageBitmap(new Blob([buf], { type: 'image/png' })); cv = document.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; cv.getContext('2d').drawImage(bm, 0, 0); }
+	// przycięcie przezroczystych brzegów
+	const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+	for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+	if (x1 < 0) return null;
+	const w = x1 - x0 + 1, hgt = y1 - y0 + 1, sc = Math.min(1, 360 / Math.max(w, hgt));
+	const out = document.createElement('canvas'); out.width = Math.round(w * sc); out.height = Math.round(hgt * sc);
+	const ctx = out.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(cv, x0, y0, w, hgt, 0, 0, out.width, out.height);
+	const blob = await new Promise(r => out.toBlob(r, 'image/webp', .86));
+	const u8 = new Uint8Array(await blob.arrayBuffer()); let bin = ''; for (let j = 0; j < u8.length; j += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(j, j + 0x8000));
+	const path = `images/vehicles/${key}-${Math.random().toString(36).slice(2, 7)}.webp`, preview = out.toDataURL('image/webp', .86);
+	S.uploads.set(path, { files: [{ path, base64: btoa(bin) }], preview }); await idb.put(path, { files: [{ path, base64: btoa(bin) }], preview });
+	return path;
+}
 /* czytanie modów w przeglądarce: ZIP (bez bibliotek, DecompressionStream) albo luźne pliki XML */
 async function unzip(file) {
 	const b = new Uint8Array(await file.arrayBuffer()), dv = new DataView(b.buffer);
@@ -528,12 +564,13 @@ async function unzip(file) {
 	for (let i = 0; i < n; i++) {
 		const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
 		const name = new TextDecoder().decode(b.subarray(p + 46, p + 46 + nlen));
-		if (/\.xml$/i.test(name)) out.set(name.toLowerCase(), async () => {
+		const raw = async () => {
 			const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), data = b.subarray(start, start + csize);
-			if (method === 0) return new TextDecoder().decode(data);
-			const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-			return await new Response(ds).text();
-		});
+			if (method === 0) return data.slice().buffer;
+			return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+		};
+		if (/\.xml$/i.test(name)) out.set(name.toLowerCase(), async () => new TextDecoder().decode(await raw()));
+		else if (/\.(dds|png)$/i.test(name)) out.set('bin:' + name.toLowerCase(), raw); // ikony sklepu
 		p += 46 + nlen + xlen + clen;
 	}
 	return out;
@@ -543,6 +580,7 @@ async function readModVehicles(list) {
 	for (const f of list) {
 		if (/\.zip$/i.test(f.name)) { zipName = f.name; for (const [k, fn] of await unzip(f)) files.set(k, fn); }
 		else if (/\.xml$/i.test(f.name)) files.set((f.webkitRelativePath || f.name).toLowerCase().split('/').slice(-1)[0], () => f.text());
+		else if (/\.(dds|png)$/i.test(f.name)) files.set('bin:' + (f.webkitRelativePath || f.name).toLowerCase(), () => f.arrayBuffer());
 	}
 	const xml = t => new DOMParser().parseFromString(t.replace(/^\uFEFF/, ''), 'application/xml');
 	const md = files.get('moddesc.xml') ? xml(await files.get('moddesc.xml')()) : null;
@@ -564,7 +602,9 @@ async function readModVehicles(list) {
 		root.querySelectorAll('motorized > motorConfigurations > motorConfiguration').forEach(c => { const nm = tr(c.getAttribute('name') || ''); const hp = c.getAttribute('hp'); if (nm && !models.some(x => x.name === nm)) models.push({ name: nm, ...(hp ? { hp: Math.round(+hp) } : {}) }); });
 		const options = [];
 		root.querySelectorAll('*').forEach(el => { if (/^design\d*Configuration$/.test(el.nodeName)) { const nm = tr(el.getAttribute('name') || ''); if (nm && !nm.startsWith('$') && nm !== name && !options.includes(nm)) options.push(nm); } });
-		vehicles.push({ key: vslug(`${brand} ${name}`), brand, name, category: q(':scope > category'), power: +q('specs > power') || null, maxSpeed: +q('specs > maxSpeed') || null, models, thumb: null, spin: null, options, configs: [] });
+		const key = vslug(`${brand} ${name}`);
+		const thumb = await storeIcon(files, q(':scope > image'), key).catch(e => { console.warn('ikona sklepu', e); return null; });
+		vehicles.push({ key, brand, name, category: q(':scope > category'), power: +q('specs > power') || null, maxSpeed: +q('specs > maxSpeed') || null, models, thumb, spin: null, options, configs: [] });
 	}
 	return { zip: zipName, vehicles };
 }
