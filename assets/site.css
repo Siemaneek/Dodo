@@ -328,8 +328,12 @@ html.lb-open, html.sheet-open { overflow: hidden; }
 .sheet-loading { padding: 120px 30px; text-align: center; color: var(--muted); }
 .sheet-gallery { padding: 0; }
 .sheet-stage { position: relative; aspect-ratio: 16 / 9; max-height: 60vh; width: 100%; background: #000; overflow: hidden; border-radius: 29px 29px 0 0; }
-.sheet-stage > img { width: 100%; height: 100%; object-fit: contain; }
-.sheet-stage > img.in { animation: lb-in .5s var(--liquid) both; }
+.sheet-track { display: flex; height: 100%; will-change: transform; }
+.sheet-track.anim { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.sheet-slide { flex: 0 0 100%; height: 100%; display: grid; place-items: center; }
+.sheet-slide img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sheet-stage.draggable { cursor: grab; touch-action: pan-y; user-select: none; }
+.sheet-stage.grabbing { cursor: grabbing; }
 .sheet-stage .lb-nav { width: 42px; height: 42px; }
 .sheet-stage .lb-nav.prev { left: 14px; } .sheet-stage .lb-nav.next { right: 14px; }
 .sheet-thumbs { display: flex; gap: 8px; padding: 12px 18px 0; overflow-x: auto; scrollbar-width: none; }
@@ -387,7 +391,7 @@ html.lb-open, html.sheet-open { overflow: hidden; }
 	.sheet-head { padding: 20px 20px 4px; } .sheet-sec { padding: 18px 20px 4px; }
 	.sheet-head .actions .btn { flex: 1 1 100%; justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) { .sheet-panel, .lightbox img, .sheet-stage > img.in, .lightbox img.in { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet-panel, .lightbox img, .sheet-track.anim, .lightbox img.in { transition: none; animation: none; } }
 
 /* ---------- Steps ---------- */
 .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: s; }
@@ -893,6 +897,9 @@ img[width] { height: auto; }
 .km-row-body > b .km-fs { position: static; display: inline-block; width: 22px; height: 22px; vertical-align: -3px; margin-left: 4px; }
 .km-suggest img.logo, .km-pic.logo { border-radius: 8px; background: #fff; object-fit: contain; }
 .km-pic { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.km-pic.cat { border-radius: 6px; object-fit: contain; background: none; }
+.km-catname { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted, #aab); }
+.km-catname img { width: 20px; height: 20px; object-fit: contain; }
 .filters.authors button img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; margin: -2px 7px -2px -4px; vertical-align: middle; }
 .km-active .btn svg, .km-row svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .km-filters > summary { display: none; list-style: none; }

@@ -234,7 +234,7 @@ function liveBanner(c, draw) {
 	const box = h('div');
 	const paint = () => {
 		const det = detectedMods();
-		box.replaceChildren(
+		box.replaceChildren(...[
 			h('div', { class: 'banner ok' }, h('span', {}, '🔄 Pobrania, oceny, wersje i daty modów z KingMods aktualizują się ', h('b', { text: 'same, co ok. 30 minut' }), ` (ostatnia zmiana danych: ${when}). Nie musisz ich wpisywać ręcznie — wystarczy poprawny link do KingMods.`)),
 			det.length ? h('div', { class: 'banner warn detected' },
 				h('div', {}, h('b', { text: `Na KingMods ${det.length === 1 ? 'pojawił się nowy mod' : `są ${det.length} nowe mody`}, których nie ma na liście.` }), h('br'), 'Już są na stronie z automatycznym opisem. Kliknij „Przejmij”, żeby dopisać własny opis, albo „Ukryj”, żeby nie pokazywać go na stronie.'),
@@ -242,7 +242,7 @@ function liveBanner(c, draw) {
 					h('div', { class: 'tt' }, h('b', { text: x.title }), h('div', { class: 'meta' }, h('span', { text: x.categoryEn || '' }), h('span', { text: fmtDate((x.date || '').slice(0, 10)) }), h('span', { text: `⬇ ${fmtNum(x.downloads)}` }), x.rating != null ? h('span', { text: `★ ${x.rating}` }) : null)),
 					h('div', { class: 'acts' },
 						h('button', { class: 'btn small primary', onclick: () => adopt(x) }, svgEl('plus'), 'Przejmij'),
-						h('button', { class: 'btn small', onclick: () => { const M = S.draft.site.modding; (M.hiddenKingmods ||= []).push(x.id); saveDraft(); paint(); toast(`„${x.title}” nie będzie pokazywany na stronie (po opublikowaniu).`, '', { label: 'Cofnij', fn: () => { M.hiddenKingmods = M.hiddenKingmods.filter(i => i !== x.id); saveDraft(); paint(); } }); } }, 'Ukryj')))))) : null);
+						h('button', { class: 'btn small', onclick: () => { const M = S.draft.site.modding; (M.hiddenKingmods ||= []).push(x.id); saveDraft(); paint(); toast(`„${x.title}” nie będzie pokazywany na stronie (po opublikowaniu).`, '', { label: 'Cofnij', fn: () => { M.hiddenKingmods = M.hiddenKingmods.filter(i => i !== x.id); saveDraft(); paint(); } }); } }, 'Ukryj')))))) : null].filter(Boolean));
 	};
 	function adopt(x) {
 		const c = CAT_MAP[String(x.categoryEn || '').toLowerCase()] || [x.categoryEn || 'Mod', x.categoryEn || 'Mod', 'tractor'];
@@ -375,6 +375,28 @@ function modChoices() {
 }
 const modTitle = id => { for (const [author, list] of modChoices()) { const f = list.find(x => x[0] === id); if (f) return author === 'Siemanek' ? f[1] : `${f[1]} — ${author}`; } return S.live?.mods?.[id]?.title || `Mod ${id}`; };
 
+/* „Pojazdy i 3D” prosto z listy modów: przechodzi do sekcji i od razu otwiera wybór pliku moda */
+function vehFor(id) {
+	S.vehTarget = id; go('vehicles'); S.pickZip?.();
+	toast(`Wskaż plik .zip moda „${modTitle(id)}” — pojazdy, ikony i konfiguracje zostaną przypisane do niego.`);
+}
+const vehCount = id => (S.draft.site.modding.vehicles?.[id]?.vehicles || []).length;
+function vehBtn(id) {
+	const n = vehCount(id);
+	return h('button', { class: 'btn small' + (n ? '' : ' primary'), title: 'Wgraj plik .zip moda: pojazdy, ikony sklepu, konfiguracje i obrót 3D', onclick: () => n ? (go('vehicles'), document.querySelector(`[data-mod-id="${id}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })) : vehFor(id) }, svgEl('tractor'), n ? `Pojazdy i 3D (${n})` : 'Dodaj pojazdy i 3D');
+}
+/* mody współtwórców w sekcji „Mody” — tylko do podglądu i wgrania pojazdów; lista linków jest w „Współpraca” */
+function partnerModsBox() {
+	const groups = modChoices().slice(1);
+	if (!groups.length) return '';
+	return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }),
+		h('p', { class: 'desc', text: 'Te mody pobierają się same z KingMods. Tutaj dodasz do nich pojazdy, ikony i podgląd 3D. Linki do modów zmienisz w sekcji „Współpraca”.' }),
+		groups.map(([author, list]) => h('div', { class: 'veh-mod card' }, h('div', { class: 'veh-mod-head' }, h('b', { text: author }), h('small', { class: 'muted', text: `${list.length} mod${list.length === 1 ? '' : list.length < 5 ? 'y' : 'ów'}` }), h('button', { class: 'btn ghost small', onclick: () => go('partners') }, svgEl('edit'), 'Edytuj listę')),
+			h('div', { class: 'items' }, list.map(([id, t]) => { const L = Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean); return h('div', { class: 'item' }, h('span'), thumb(L?.image),
+				h('div', { class: 'tt' }, h('b', { text: t }), h('div', { class: 'meta' }, L?.categoryEn ? h('span', { text: L.categoryEn }) : null, L?.downloads != null ? h('span', { text: `⬇ ${fmtNum(L.downloads)}` }) : null)),
+				h('div', { class: 'acts' }, vehBtn(id))); })))));
+}
+
 function vehiclesView(c, sec) {
 	const all = () => (S.draft.site.modding.vehicles ||= {});
 	const zipIn = h('input', { type: 'file', accept: '.zip,.xml', multiple: true, hidden: true, onchange: e => { importModFiles([...e.target.files]); e.target.value = ''; } });
@@ -383,10 +405,11 @@ function vehiclesView(c, sec) {
 		h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: () => zipIn.click() }, svgEl('upload'), 'Dodaj pojazdy z pliku moda (.zip lub .xml)'), zipIn)];
 	const listEl = h('div');
 	c.replaceChildren(...head, listEl);
+	S.pickZip = () => zipIn.click();
 	function draw() {
 		const mods = Object.entries(all());
 		if (!mods.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Brak pojazdów. Dodaj je z pliku moda (.zip).')); return; }
-		listEl.replaceChildren(...mods.map(([id, m]) => h('div', { class: 'veh-mod card' },
+		listEl.replaceChildren(...mods.map(([id, m]) => h('div', { class: 'veh-mod card', 'data-mod-id': id },
 			h('div', { class: 'veh-mod-head' }, h('b', { text: modTitle(id) }), h('small', { class: 'muted', text: m.zip || '' }),
 				h('button', { class: 'btn ghost small', onclick: async () => { if (await confirmBox(`Usunąć listę pojazdów moda „${modTitle(id)}”?`, 'Pojazdy znikną z podglądu moda na stronie po opublikowaniu.', { ok: 'Usuń', danger: true })) { delete all()[id]; saveDraft(); draw(); } } }, svgEl('trash'), 'Usuń listę')),
 			h('div', { class: 'items' }, (m.vehicles || []).map(v => vehicleRow(v))))));
@@ -518,7 +541,8 @@ function vehiclesView(c, sec) {
 		if (!parsed.vehicles.length) { toast('W tych plikach nie ma pojazdów (szukam plików XML z <vehicle> i <storeData>).', 'err'); return; }
 		const groups = modChoices(), mods = groups.flatMap(g => g[1]);
 		const sel = h('select', {}, groups.map(([author, list]) => h('optgroup', { label: author }, list.map(([id, t]) => h('option', { value: id, text: t })))));
-		const guess = mods.find(([, t]) => parsed.vehicles.some(v => t.toLowerCase().includes(v.name.toLowerCase()))); if (guess) sel.value = guess[0];
+		const guess = mods.find(([, t]) => parsed.vehicles.some(v => t.toLowerCase().includes(v.name.toLowerCase()))); if (S.vehTarget && mods.some(m => m[0] === S.vehTarget)) sel.value = S.vehTarget; else if (guess) sel.value = guess[0];
+		S.vehTarget = null;
 		const ok = await new Promise(res => { let done = false; const mm = openModal([h('h2', { text: `Znaleziono ${parsed.vehicles.length} pojazdów` }),
 			h('p', { text: parsed.vehicles.map(v => `${v.brand} ${v.name}`).join(', ') }), h('div', { class: 'field' }, h('label', { text: 'Do którego moda na stronie należą?' }), sel),
 			h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => { done = true; mm.close(); res(false); } }, 'Anuluj'), h('button', { class: 'btn primary', onclick: () => { done = true; mm.close(); res(true); } }, 'Dodaj'))], { onClose: () => { if (!done) res(false); } }); });
@@ -620,7 +644,7 @@ function listView(c, sec) {
 		sec.searchable ? h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj…', value: S.search, oninput: e => { S.search = e.target.value; draw(); } }) : h('span', { class: 'grow' }),
 		sec.sorters ? h('select', { 'aria-label': 'Sortowanie', onchange: e => { const s = sec.sorters.find(x => x[0] === e.target.value); if (s) { arr().sort(s[2]); saveDraft(); draw(); toast('Posortowano. Kolejność zmieni się na stronie po opublikowaniu.'); } e.target.value = ''; } }, h('option', { value: '', text: 'Sortuj…' }), sec.sorters.map(s => h('option', { value: s[0], text: s[1] }))) : null);
 	const listEl = h('div');
-	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner(c, () => draw()) || '' : '', toolbar, listEl);
+	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner(c, () => draw()) || '' : '', toolbar, listEl, sec.id === 'mods' ? partnerModsBox() : '');
 	let dragFrom = -1;
 	function draw() {
 		const items = arr();
@@ -651,6 +675,7 @@ function listView(c, sec) {
 							it.visible = e.target.checked; saveDraft(); draw();
 							toast(it.visible ? `„${sec.itemTitle(it)}” znowu widoczny. Kliknij „Opublikuj”.` : `Ukryto „${sec.itemTitle(it)}” i wszystko, co z nim związane (karta, mody na liście, statystyki). Kliknij „Opublikuj”.`, 'ok');
 						} }), h('span', { class: 'track' }), h('span', { class: 'lbl', text: it.visible === false ? 'Ukryty' : 'Widoczny' })) : null,
+					sec.id === 'mods' && kmId(it.url) ? vehBtn(kmId(it.url)) : null,
 					h('button', { class: 'btn small', onclick: () => editItem(sec, i) }, svgEl('edit'), 'Edytuj'),
 					icoBtn('trash', 'Usuń', () => removeItem(sec, i))));
 			row.addEventListener('dragstart', e => { dragFrom = i; row.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });

@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261217-km4';
+export const ASSET_V = '20261217-km5';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -193,6 +193,10 @@ const CAT_EN = {
 	'other decorations': ['Dekoracje', 'map'], 'decorations': ['Dekoracje', 'map'], 'productions': ['Produkcje', 'map'], 'placeables': ['Obiekty', 'map'],
 };
 const catOf = en => { const k = String(en || '').toLowerCase(); if (CAT_EN[k]) return CAT_EN[k]; return [en || 'Mod', /pen|shed|build|silo|barn|house|fence|decor|place|product|sty|stable|tree|map/.test(k) ? 'map' : /script|tool|i3d/.test(k) ? 'script' : 'tractor']; };
+/* ikony kategorii z KingMods: /uploads/fs25/categories/<slug>.png (np. „Small Tractors” → small-tractors.png) */
+export const catIcon = en => { const k = String(en || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return k ? `https://www.kingmods.net/uploads/fs25/categories/${k}.png` : null; };
+/* nazwy kategorii jak na KingMods: każde słowo wielką literą („Medium Tractors”), i3D bez zmian */
+const catTitle = en => String(en || '').trim().split(/\s+/).map(w => /^i3d$/i.test(w) ? 'i3D' : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const catKey = m => String(m.categoryEn || m.category?.en || '').toLowerCase().trim();
 const catName = (m, lang) => { const k = catKey(m); return lang === 'pl' ? (CAT_EN[k]?.[0] || tr(m.category, 'pl') || m.categoryEn || '') : (m.categoryEn || tr(m.category, 'en') || ''); };
 export const profSlug = u => ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(u || '') || [])[1] || '').toLowerCase();
@@ -413,13 +417,14 @@ export function allMods(C, details = {}) {
 	const now = Date.now(), recent = d => d && now - Date.parse(d) < 30 * 864e5;
 	return [...own, ...theirs].map(m => {
 		const id = kmId(m.url), d = details[id] || {}, c = m.category ? null : catOf(m.categoryEn);
-		const cat = m.category || { pl: c[0], en: m.categoryEn || c[0] };
+		const cat0 = m.category || { pl: c[0], en: m.categoryEn || c[0] };
+		const cat = { pl: cat0.pl, en: catTitle(m.categoryEn || cat0.en) };
 		const full = m.dateFull || (m.date ? m.date + 'T12:00:00Z' : '');
 		const upd = m.badge === 'upd' || (!m.badge && (m.versions > 1) && recent(full));
 		const isNew = !upd && (m.badge === 'new' || (!m.badge && recent(m.first || full)));
 		const desc = { pl: tr(m.description, 'pl') || d.pl || '', en: tr(m.description, 'en') || d.en || tr(m.description, 'pl') || '' };
 		return { id, url: m.url, title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
-			cat, ck: String(m.categoryEn || cat.en || '').toLowerCase().trim(), type: m.filter || (c ? c[1] : catOf(cat.en)[1]),
+			cat, ck: String(m.categoryEn || cat.en || '').toLowerCase().trim(), ci: catIcon(m.categoryEn || cat.en), type: m.filter || (c ? c[1] : catOf(cat.en)[1]),
 			brand: m.brand?.slug ? { slug: m.brand.slug, name: brandName(m.brand), ...(/^https:\/\/www\.kingmods\.net\/uploads\//.test(m.brand.logo || '') ? { logo: m.brand.logo } : {}) } : null,
 			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew,
 			desc: { pl: plain(desc.pl).slice(0, 240), en: plain(desc.en).slice(0, 240) } };
@@ -639,13 +644,13 @@ function modsPage(C, lang, IMG) {
 	const top = [...all].sort((a, b) => b.dl - a.dl).slice(0, 6);
 	const tally = (key, name) => { const mp = new Map(); for (const m of all) { const k = key(m); if (!k) continue; const e = mp.get(k) || { k, name: name(m), n: 0 }; e.n++; mp.set(k, e); } return [...mp.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, lang)); };
 	const pics = {};
-	for (const m of all) { if (m.avatar) pics['a:' + m.a] = m.avatar; if (m.brand?.logo) pics['b:' + m.brand.slug] = m.brand.logo; }
+	for (const m of all) { if (m.avatar) pics['a:' + m.a] = m.avatar; if (m.brand?.logo) pics['b:' + m.brand.slug] = m.brand.logo; if (m.ci) pics['k:' + m.ck] = m.ci; }
 	const groups = [
 		['a', pl ? 'Twórcy' : 'Creators', tally(m => m.a, m => m.author)],
 		['k', pl ? 'Kategorie' : 'Categories', tally(m => m.ck, m => pl ? (CAT_EN[m.ck]?.[0] || m.cat.pl) : (m.cat.en || m.ck))],
 		['b', pl ? 'Marki' : 'Brands', tally(m => m.brand?.slug, m => m.brand?.name)],
 	].filter(g => g[2].length > 1);
-	const pic = (k, v) => pics[k + ':' + v] ? `<img class="km-pic${k === 'b' ? ' logo' : ''}" src="${esc(pics[k + ':' + v])}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : '';
+	const pic = (k, v) => pics[k + ':' + v] ? `<img class="km-pic${k === 'b' ? ' logo' : k === 'k' ? ' cat' : ''}" src="${esc(pics[k + ':' + v])}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : '';
 	const pagination = n => `<nav class="km-pages" aria-label="${pl ? 'Strony' : 'Pages'}">${Array.from({ length: Math.min(pages, 7) }, (_, i) => i + 1).map(i => i === n ? `<span aria-current="page">${i}</span>` : `<a href="${p.mods}?page=${i}" data-page="${i}">${i}</a>`).join('')}${pages > 7 ? `<span class="dots">…</span><a href="${p.mods}?page=${pages}" data-page="${pages}">${pages}</a>` : ''}${n < pages ? `<a class="next" href="${p.mods}?page=${n + 1}" data-page="${n + 1}" aria-label="${pl ? 'Następna strona' : 'Next page'}">${I.chevR}</a>` : ''}</nav>`;
 	const body = `		<section class="km-page" data-catalog data-per="${PER}">
 			<div class="wrap">

@@ -296,3 +296,7 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 .switch input:checked + .track::after { transform: translateX(16px); }
 .switch input:focus-visible + .track { outline: 2px solid var(--accent, #0a84ff); outline-offset: 2px; }
 .switch input:checked ~ .lbl { color: var(--text); }
+.partner-mods { margin-top: 28px; }
+.partner-mods h2 { margin: 0 0 4px; }
+.partner-mods .card { margin-top: 12px; }
+.items .item .acts .btn.primary.small { white-space: nowrap; }

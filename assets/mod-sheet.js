@@ -76,27 +76,59 @@
 
 	/* ---------- karuzela zdjęć ---------- */
 	function carousel(images, title) {
-		let i = 0;
-		const main = h('img', { alt: title, referrerpolicy: 'no-referrer', decoding: 'async' });
+		// pas zdjęć przesuwany myszką lub palcem (jak na KingMods): przeciągnij, puść — dociąga do najbliższego zdjęcia
+		let i = 0, x = 0, drag = null, moved = false;
+		const n = images.length;
+		const slides = images.map((src, k) => h('div', { class: 'sheet-slide' }, h('img', { alt: k ? `${title} (${k + 1})` : title, referrerpolicy: 'no-referrer', decoding: 'async', draggable: 'false', 'data-src': src })));
+		const track = h('div', { class: 'sheet-track' }, slides);
 		const counter = h('span', { class: 'chip br' });
 		const thumbs = h('div', { class: 'sheet-thumbs', role: 'tablist' });
-		const go = n => {
-			i = (n + images.length) % images.length;
-			main.classList.remove('in'); void main.offsetWidth; main.src = images[i]; main.classList.add('in');
-			counter.textContent = `${i + 1} / ${images.length}`;
+		const width = () => stage.clientWidth || 1;
+		const load = k => { const im = slides[(k + n) % n]?.firstChild; if (im && !im.src) im.src = im.dataset.src; };
+		const place = (anim) => { track.classList.toggle('anim', !!anim); track.style.transform = `translate3d(${x}px,0,0)`; };
+		const go = (to, anim = true) => {
+			i = Math.max(0, Math.min(n - 1, to < 0 && n > 1 && to === -1 && anim === 'wrap' ? n - 1 : to));
+			if (to >= n && anim === 'wrap') i = 0;
+			[i - 1, i, i + 1].forEach(load);
+			x = -i * width(); place(anim);
+			counter.textContent = `${i + 1} / ${n}`;
 			[...thumbs.children].forEach((t, k) => t.setAttribute('aria-selected', k === i));
 			thumbs.children[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
 		};
 		images.forEach((src, k) => thumbs.append(h('button', { role: 'tab', 'aria-label': `${k + 1}`, onclick: () => go(k) }, h('img', { src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }))));
-		const stage = h('div', { class: 'sheet-stage' }, main,
-			images.length > 1 ? h('button', { class: 'lb-nav prev', 'aria-label': L.prev, onclick: () => go(i - 1) }, icon('chevL')) : null,
-			images.length > 1 ? h('button', { class: 'lb-nav next', 'aria-label': L.next, onclick: () => go(i + 1) }, icon('chevR')) : null,
-			images.length > 1 ? counter : null);
-		let sx = null;
-		stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-		stage.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) go(i + (dx < 0 ? 1 : -1)); });
-		go(0);
-		return { el: h('div', { class: 'sheet-gallery' }, stage, images.length > 1 ? thumbs : null), go: d => images.length > 1 && go(i + d) };
+		const stage = h('div', { class: 'sheet-stage' + (n > 1 ? ' draggable' : '') }, track,
+			n > 1 ? h('button', { class: 'lb-nav prev', 'aria-label': L.prev, onclick: () => go(i - 1, 'wrap') }, icon('chevL')) : null,
+			n > 1 ? h('button', { class: 'lb-nav next', 'aria-label': L.next, onclick: () => go(i + 1, 'wrap') }, icon('chevR')) : null,
+			n > 1 ? counter : null);
+		if (n > 1) {
+			stage.addEventListener('pointerdown', e => {
+				if (e.button !== 0 || e.target.closest('button')) return;
+				drag = { sx: e.clientX, sy: e.clientY, x0: x, t: performance.now(), id: e.pointerId, axis: null }; moved = false;
+			});
+			stage.addEventListener('pointermove', e => {
+				if (!drag || e.pointerId !== drag.id) return;
+				const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+				if (!drag.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; if (drag.axis === 'x') { stage.setPointerCapture(e.pointerId); stage.classList.add('grabbing'); } }
+				if (drag.axis !== 'x') return;
+				moved = true; e.preventDefault();
+				let nx = drag.x0 + dx; const min = -(n - 1) * width();
+				if (nx > 0) nx /= 3; else if (nx < min) nx = min + (nx - min) / 3; // opór na końcach
+				x = nx; place(false); load(i + (dx < 0 ? 1 : -1));
+			});
+			const end = e => {
+				if (!drag || e.pointerId !== drag.id) return;
+				const dx = e.clientX - drag.sx, v = dx / Math.max(1, performance.now() - drag.t);
+				stage.classList.remove('grabbing');
+				if (drag.axis === 'x') { const w = width(); go(Math.abs(dx) > w * .15 || Math.abs(v) > .5 ? i + (dx < 0 ? 1 : -1) : i); }
+				drag = null;
+			};
+			stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+			stage.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+			addEventListener('resize', () => go(i, false));
+		}
+		requestAnimationFrame(() => go(0, false));
+		load(0);
+		return { el: h('div', { class: 'sheet-gallery' }, stage, n > 1 ? thumbs : null), go: d => n > 1 && go(i + d, 'wrap') };
 	}
 
 	/* ---------- pojazdy w modzie + podgląd 3D (obrót z klatek renderu) ---------- */
