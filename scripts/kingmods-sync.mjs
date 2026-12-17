@@ -68,7 +68,8 @@ async function fullModList(html) {
 	const csrf = (/data-csrf="([^"]+)"/.exec(html) || /<meta name="csrf-token" content="([^"]+)"/.exec(html) || [])[1];
 	let snap = [...html.matchAll(/wire:snapshot="([^"]*)"/g)].map(m => decodeHtml(m[1])).find(s => /"initialCount"/.test(s) && /"user"/.test(s) && !/"sortBy"/.test(s));
 	const seen = new Map(parseProfile(html).candidates.map(c => [c.id, c.url]));
-	if (!csrf || !snap) { console.warn('  pełna lista: nie znaleziono listy na profilu (zmienił się wygląd KingMods?)'); return [...seen].map(([id, url]) => ({ id, url })); }
+	if (!csrf || !snap) { console.warn('  pełna lista: nie znaleziono listy na profilu (zmienił się wygląd KingMods?)'); return { list: [...seen].map(([id, url]) => ({ id, url })), complete: false }; }
+	let complete = false;
 	for (let page = 0; page < 40 && snap; page++) {
 		await sleep(900);
 		const r = await fetch('https://www.kingmods.net/livewire/update', {
@@ -82,9 +83,9 @@ async function fullModList(html) {
 		const before = seen.size;
 		for (const x of parseProfile(c.effects?.html || '').candidates) seen.set(x.id, x.url);
 		snap = c.snapshot;
-		if (seen.size === before) break; // koniec listy
+		if (seen.size === before) { complete = true; break; } // koniec listy
 	}
-	return [...seen].map(([id, url]) => ({ id, url }));
+	return { list: [...seen].map(([id, url]) => ({ id, url })), complete };
 }
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (_) { return null; } };
 mkdirSync(DETAIL_DIR, { recursive: true });
@@ -145,18 +146,18 @@ for (const pt of site.modding?.partners || []) {
 	const hiddenIds = new Set((pt.hiddenMods || []).map(String));
 	const auto = new Map(Object.values(before.mods || {}).filter(x => x.auto && !listed.has(x.id) && !hiddenIds.has(x.id)).map(x => [x.id, x.url]));
 	const minId = Number(modIdFromUrl(pt.since)) || 0;
-	out.listScan = before.listScan || null;
+	out.listScanAt = before.listScanAt || null;
 	try {
 		await sleep(700);
 		const html = await get(pt.profile.replace(/\/[a-z]{2}\/[a-z]+\/([^/?#]+).*$/i, '/en/profile/$1?tab=mods'));
 		// pierwsza strona: ostatnio wydane i zaktualizowane — wszystkie (aktualizacja starszego moda też się liczy)
 		for (const c of parseProfile(html).candidates) if (!listed.has(c.id) && !hiddenIds.has(c.id)) auto.set(c.id, c.url);
 		// cała lista (doładowywana przy przewijaniu, Livewire) — raz na 6 godzin; tylko mody od progu „mody od…”
-		if (!out.listScan || Date.now() - Date.parse(out.listScan) > 6 * 36e5) {
-			const all = await fullModList(html);
+		if (!out.listScanAt || Date.now() - Date.parse(out.listScanAt) > 6 * 36e5) {
+			const { list: all, complete } = await fullModList(html);
 			let n = 0;
 			for (const c of all) if ((!minId || Number(c.id) >= minId) && !listed.has(c.id) && !hiddenIds.has(c.id) && !auto.has(c.id)) { auto.set(c.id, c.url); n++; }
-			out.listScan = new Date().toISOString();
+			if (complete) out.listScanAt = new Date().toISOString(); // przy błędzie spróbuje znowu za 30 min
 			console.log(`  pełna lista modów z profilu: ${all.length}, nowych do sprawdzenia: ${n}`);
 		}
 	} catch (e) { console.warn('  lista modów z profilu: ' + e.message); }
