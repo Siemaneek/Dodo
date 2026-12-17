@@ -133,10 +133,10 @@
 	const lb = $('.lightbox');
 	if (lb) {
 		const img = $('img', lb);
-		const close = () => lb.classList.remove('on');
+		const close = () => { lb.classList.remove('on'); lb.inert = true; };
 		$$('[data-lightbox]').forEach(a => a.addEventListener('click', e => {
 			e.preventDefault(); img.src = a.href; img.alt = a.dataset.lightbox || '';
-			lb.classList.add('on');
+			lb.inert = false; lb.classList.add('on'); $('button', lb).focus();
 		}));
 		lb.addEventListener('click', e => { if (e.target !== img) close(); });
 		addEventListener('keydown', e => e.key === 'Escape' && close());

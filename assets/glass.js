@@ -7,6 +7,7 @@
 	const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
 	const chromium = brands.some(b => /Chromium|Google Chrome|Microsoft Edge|Opera/.test(b.brand));
 	if (!chromium || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	if (!matchMedia('(pointer: fine)').matches || (navigator.hardwareConcurrency || 8) < 4) return; // telefony: zostaje lekkie matowe szkło z CSS
 
 	const NS = 'http://www.w3.org/2000/svg';
 	const svg = document.createElementNS(NS, 'svg');
@@ -79,10 +80,19 @@
 
 	const targets = () => [...document.querySelectorAll('.nav, .glass.card, .glass.stat, .collab, .cta, .filters, .contact-info, form.glass, .step, .quote, .eyebrow.glass')];
 	const strengthOf = n => n.classList.contains('nav') ? 26 : n.classList.contains('eyebrow') ? 10 : 34;
-	const run = () => targets().forEach(n => build(n, strengthOf(n)));
 	const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
-	idle(run);
+	const done = new WeakMap();
+	const io = new IntersectionObserver(es => es.forEach(e => {
+		if (!e.isIntersecting) return;
+		const n = e.target, key = n.offsetWidth + 'x' + n.offsetHeight;
+		if (done.get(n) === key) return;
+		idle(() => { build(n, strengthOf(n)); done.set(n, key); });
+	}), { rootMargin: '300px 0px' });
+	idle(() => targets().forEach(n => io.observe(n)));
 	let t;
-	new ResizeObserver(() => { clearTimeout(t); t = setTimeout(run, 250); }).observe(document.body);
+	addEventListener('resize', () => {
+		clearTimeout(t);
+		t = setTimeout(() => targets().forEach(n => { io.unobserve(n); io.observe(n); }), 300);
+	});
 	document.documentElement.classList.add('lg-refract');
 })();

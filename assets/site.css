@@ -3,7 +3,7 @@
 	--bg: #05060a;
 	--text: #f5f5f7;
 	--muted: rgba(235, 235, 245, .62);
-	--faint: rgba(235, 235, 245, .38);
+	--faint: rgba(235, 235, 245, .58);
 	--line: rgba(255, 255, 255, .12);
 	--glass: rgba(255, 255, 255, .055);
 	--glass-strong: rgba(255, 255, 255, .09);
@@ -203,7 +203,7 @@ h3 { font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
 /* ---------- Marquee ---------- */
 .marquee { padding: 18px 0; overflow: hidden; border-block: 1px solid rgba(255, 255, 255, .06); -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .marquee-track { display: flex; gap: 48px; width: max-content; animation: marquee 38s linear infinite; }
-.marquee span { font-size: clamp(20px, 3vw, 30px); font-weight: 700; letter-spacing: -.02em; color: rgba(255, 255, 255, .22); white-space: nowrap; }
+.marquee span { font-size: clamp(20px, 3vw, 30px); font-weight: 700; letter-spacing: -.02em; color: rgba(255, 255, 255, .4); white-space: nowrap; }
 .marquee span b { color: rgba(255, 255, 255, .85); font-weight: 700; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -405,3 +405,9 @@ section.tight { padding: 10px 0; }
 }
 .collab .lead { margin-inline: auto; }
 .collab .actions { justify-content: center; }
+
+img[width] { height: auto; }
+.media img[width], .gallery img[width] { height: 100%; }
+.gallery img[width] { height: auto; }
+.lightbox[inert] { pointer-events: none; }
+@media (max-width: 760px) { .collab-logos .siem, .collab-logos .dodo img { filter: none; } .collab-logos .siem, .collab-logos .dodo { animation: none; } }
