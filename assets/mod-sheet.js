@@ -101,6 +101,7 @@
 
 	/* ---------- pojazdy w modzie + podgląd 3D (obrót z klatek renderu) ---------- */
 	let VEH = null;
+	const LOGO = new Image(); // logo Siemanek na przyciętym kadrze 3D (ładowane przy pierwszym otwarciu)
 	const loadVehicles = () => VEH ||= fetch(`${ROOT}content/vehicles.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 	const angleName = a => { const w = Math.floor(a), f = Math.round((a - w) * 1000) / 1000; return String(w).padStart(3, '0') + (f ? '_' + String(f).slice(2) : ''); };
 	const frameUrl = (spin, a) => `${ROOT}${spin.path}${angleName(a)}.webp`;
@@ -160,14 +161,52 @@
 		let spinning = init.spinning ?? (full && !matchMedia('(prefers-reduced-motion: reduce)').matches);
 		if (init.angle != null) a = init.angle;
 		const sign = spin.reverse ? -1 : 1;
+		// Kadr dopasowany do pojazdu: wspólna ramka z pierwszych klatek (co 45°), bez pustego tła wokół
+		// i bez logo z rogu renderu — logo rysujemy z powrotem w rogu przyciętego kadru.
+		if (!LOGO.src) LOGO.src = `${ROOT}images/brand/siemanek-logo-480.webp`;
+		const probe = Math.min(total, 8);
+		let crop = null;
+		const measure = () => {
+			let W = 0, H = 0, x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+			const t = document.createElement('canvas'), tc = t.getContext('2d', { willReadFrequently: true });
+			for (const k of order.slice(0, probe)) {
+				const im = imgs.get(k); if (!ready.has(k)) continue;
+				W = im.naturalWidth; H = im.naturalHeight;
+				const s = 200 / Math.max(W, H), w = t.width = Math.round(W * s), hh = t.height = Math.round(H * s);
+				tc.clearRect(0, 0, w, hh); tc.drawImage(im, 0, 0, w, hh);
+				let d; try { d = tc.getImageData(0, 0, w, hh).data; } catch (_) { return; }
+				const lx = w * .82, ly = hh - W * s * .11; // róg z logo pomijamy
+				for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) {
+					if (d[(y * w + x) * 4 + 3] < 10 || (x > lx && y > ly)) continue;
+					const fx = x / w, fy = y / hh;
+					if (fx < x0) x0 = fx; if (fx > x1) x1 = fx; if (fy < y0) y0 = fy; if (fy > y1) y1 = fy;
+				}
+			}
+			if (!W || x1 <= x0) return;
+			const m = .035;
+			x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(1, x1 + 1 / 200 + m); y1 = Math.min(1, y1 + 1 / 200 + m);
+			crop = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+		};
 		const draw = () => {
 			if (!ready.size) return;
+			if (!crop && !measured) return; // pierwsze klatki dopiero się mierzą
 			const t = full ? ((a % 360) + 360) % 360 : Math.min(angles[n - 1], Math.max(angles[0], a));
 			const k = nearest([...ready], t), im = imgs.get(k);
 			if (!im || k === shown) return;
-			if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-			ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0); shown = k;
+			const W = im.naturalWidth, H = im.naturalHeight, c = crop || { x: 0, y: 0, w: 1, h: 1 };
+			const sx = Math.round(c.x * W), sy = Math.round(c.y * H), sw = Math.round(c.w * W), sh = Math.round(c.h * H);
+			if (cv.width !== sw || cv.height !== sh) { cv.width = sw; cv.height = sh; }
+			ctx.clearRect(0, 0, sw, sh); ctx.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+			if (crop && LOGO.complete && LOGO.naturalWidth) {
+				const lw = Math.round(Math.min(sw, sh * 1.6) * .13), lh = Math.round(LOGO.naturalHeight * lw / LOGO.naturalWidth), mg = Math.round(lw * .12);
+				ctx.globalAlpha = .85; ctx.drawImage(LOGO, sw - lw - mg, sh - lh - mg, lw, lh); ctx.globalAlpha = 1;
+			}
+			shown = k; cv.classList.add('in');
 		};
+		let measured = false;
+		const settle = () => { if (measured) return; measured = true; measure(); shown = null; kick(); };
+		const settleTimer = setTimeout(settle, 1500); // wolne łącze: pokaż po 1,5 s nawet bez pomiaru wszystkich klatek
+		if (!LOGO.complete) LOGO.addEventListener('load', () => { shown = null; kick(); }, { once: true });
 		const loop = () => {
 			raf = 0; if (!alive) return;
 			const now = performance.now(), dt = last ? Math.min(64, now - last) : 16; last = now;
@@ -185,7 +224,8 @@
 			im.onload = () => { ready.add(k); done(); };
 			im.onerror = () => done();
 			function done() {
-				loaded++; bar.firstChild.style.width = (loaded / total * 100) + '%'; bar.setAttribute('aria-label', L.loading3d(loaded, total));
+				loaded++; if (!measured && order.slice(0, probe).every(x => ready.has(x) || imgs.get(x)?.complete)) { clearTimeout(settleTimer); settle(); }
+				bar.firstChild.style.width = (loaded / total * 100) + '%'; bar.setAttribute('aria-label', L.loading3d(loaded, total));
 				if (loaded === total) bar.classList.add('done');
 				shown = null; kick(); loadNext();
 			}
@@ -210,7 +250,7 @@
 		const btn = h('button', { type: 'button', class: 'btn small spin-auto', text: spinning ? L.stop : L.autoplay, onclick: () => { spinning = !spinning; btn.textContent = spinning ? L.stop : L.autoplay; vel = 0; kick(); } });
 		function takeOver() { if (spinning) { spinning = false; btn.textContent = L.autoplay; } } // przeciągnięcie albo strzałki = koniec samoczynnego obrotu
 		if (init.angle != null) hint.classList.add('off');
-		return { el: h('div', { class: 'spin' }, cv, bar, hint, full ? btn : null), stop: () => { alive = false; cancelAnimationFrame(raf); }, state: () => ({ angle: a, spinning }) };
+		return { el: h('div', { class: 'spin' }, cv, bar, hint, full ? btn : null), stop: () => { alive = false; clearTimeout(settleTimer); cancelAnimationFrame(raf); }, state: () => ({ angle: a, spinning }) };
 	}
 
 	let vehLayer = null;
@@ -245,7 +285,7 @@
 						v.maxSpeed ? h('span', { class: 'fact' }, h('small', { text: L.maxSpeed }), h('b', { text: `${v.maxSpeed} ${L.speed}` })) : null),
 					v.models?.length > 1 ? h('div', {}, h('small', { class: 'muted', text: L.models }), h('ul', { class: 'veh-models' }, v.models.map(m => h('li', {}, h('span', { text: m.name }), m.hp ? h('b', { text: `${m.hp} ${L.hp}` }) : null)))) : null,
 					h('button', { type: 'button', class: 'btn', onclick: closeVehicle, text: L.back }))));
-		sheet.querySelector('.sheet-panel').append(el);
+		sheet.append(el); // na cały ekran, nie w ramce karty moda
 		vehLayer = { el, get viewer() { return viewer; }, set viewer(x) { viewer = x; }, from: document.activeElement };
 		(el.querySelector('.spin-canvas') || el.querySelector('.sheet-close')).focus({ preventScroll: true });
 	}
