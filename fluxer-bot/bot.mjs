@@ -190,7 +190,7 @@ async function youtube() {
 	if (!r.ok) throw new Error(`YouTube: HTTP ${r.status}`);
 	const xml = await r.text();
 	const dec = t => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-	const videos = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(m => ({ id: (/<yt:videoId>([^<]+)</.exec(m[1]) || [])[1], title: dec((/<title>([^<]*)</.exec(m[1]) || [])[1] || ''), date: (/<published>([^<]+)</.exec(m[1]) || [])[1] || '' })).filter(v => v.id);
+	const videos = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(m => ({ id: (/<yt:videoId>([^<]+)</.exec(m[1]) || [])[1], title: dec((/<title>([^<]*)</.exec(m[1]) || [])[1] || '').replace(/\s+/g, ' ').trim(), date: (/<published>([^<]+)</.exec(m[1]) || [])[1] || '' })).filter(v => v.id);
 	if (!videos.length) return log('YouTube: brak filmów w kanale RSS.');
 	const ch = await channelByName(Y.channel || 'renders-and-3d');
 	// co już jest na kanale (ostatnie 100 wiadomości) — po identyfikatorze filmu
