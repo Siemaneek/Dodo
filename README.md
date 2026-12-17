@@ -48,3 +48,9 @@ a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie
 - Przy wgrywaniu do galerii panel pokazuje okno „Znak wodny na zdjęciu”: położenie logo (9 pozycji albo przeciąganie),
   wielkość i krycie logo, siła wzoru i dodo. Logo Siemanek jest zawsze obecne. Ustawienia zapamiętują się w przeglądarce.
 - Zasady korzystania z prac: `prawa-autorskie.html` / `en/copyright.html` (link w stopce i pod galerią).
+
+### Pojazdy w modach i podgląd 3D
+- Lista pojazdów każdego moda jest w `content/site.json` → `modding.vehicles` (odczytana z XML modów: `python3 scripts/vehicles.py <folder z zipami>`
+  albo w panelu: Pojazdy i 3D → „Dodaj pojazdy z pliku moda”). Strona dostaje z tego `content/vehicles.json`.
+- Obrót 3D: rendery `<nazwa>_000.png … _345.png` (+ `<nazwa>.json`) z folderu `galeria_dodos\<nazwa>\` → panel „Wgraj obrót 3D”
+  albo `python3 scripts/vehicles.py --spin <klucz> <folder>`. Klatki: `images/vehicles/spin/<klucz>-<wersja>/NNN.webp` (1200 px, z logo).
