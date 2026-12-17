@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "dodos-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A content/kingmods.json '*.html' en sitemap.xml
+          git add -A content/kingmods.json content/mods '*.html' en sitemap.xml
           if git diff --cached --quiet; then
             echo "Bez zmian."; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -45,11 +45,11 @@ jobs:
           for i in 1 2 3; do
             if git push origin HEAD:main; then echo "changed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
             # ktoś w międzyczasie opublikował zmiany z panelu → weź je i zbuduj strony jeszcze raz
-            cp content/kingmods.json /tmp/kingmods.json
+            cp content/kingmods.json /tmp/kingmods.json; cp -r content/mods /tmp/mods
             git fetch origin main && git reset --hard origin/main
-            cp /tmp/kingmods.json content/kingmods.json
+            cp /tmp/kingmods.json content/kingmods.json; cp -r /tmp/mods/. content/mods/
             node admin/engine/build.mjs
-            git add -A content/kingmods.json '*.html' en sitemap.xml
+            git add -A content/kingmods.json content/mods '*.html' en sitemap.xml
             git diff --cached --quiet && { echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; }
             git commit -m "KingMods: aktualizacja statystyk modów"
             sleep 5

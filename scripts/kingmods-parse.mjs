@@ -37,3 +37,44 @@ export function parseMod(html) {
 		categoryEn: cat ? cat[1].split(',')[0].trim() : null,
 	};
 }
+
+/* ---------------------------------------------------------------- szczegóły moda (opis, zdjęcia, historia zmian, komentarze) */
+const textOf = s => decode(String(s ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '')).replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim();
+
+export function parseModDetail(html) {
+	const d = /x-data="lineClamp\(12,\s*\d+\)"[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/i.exec(html);
+	// zdjęcia moda: z uploads/fs25/mods, przed pierwszym awatarem (dalej są „podobne mody”)
+	const av = html.indexOf('/uploads/members/avatars/');
+	const images = [...new Set([...html.slice(0, av > 0 ? av : html.length).matchAll(/https:\/\/www\.kingmods\.net\/uploads\/fs25\/mods\/[a-z0-9-]+\.(?:jpe?g|png|webp)/gi)].map(m => m[0]))].slice(0, 12);
+	// historia zmian: rozwijane pozycje <li x-data="{ expanded: … }"> (tak samo w każdym języku)
+	const changelog = [];
+	for (const m of html.matchAll(/<li x-data="\{ expanded: (?:true|false) \}"[\s\S]*?<button[^>]*>\s*V([\d.]+)\s*<time[^>]*datetime="([^"]+)"[\s\S]*?<\/button>([\s\S]*?)<\/li>/gi)) {
+		const p = /<p[^>]*>([\s\S]*?)<\/p>/i.exec(m[3]);
+		changelog.push({ version: m[1], date: m[2], text: p ? textOf(p[1]) : '' });
+	}
+	const cr = html.indexOf('<ul class="flex flex-wrap -ml-10 -mt-10">');
+	const credits = cr > -1 ? [...new Set([...html.slice(cr, html.indexOf('</ul>', cr)).matchAll(/title="([^"]+)"/g)].map(m => decode(m[1])))] : [];
+	const dl = /<a href="(https:\/\/modsfire\.com\/[A-Za-z0-9]+)"[^>]*class="btn/i.exec(html) || /href="(https:\/\/modsfire\.com\/[A-Za-z0-9]+)"/i.exec(html);
+	const cc = />\s*(?:Comments|Komentarze)\s*<\/div>\s*<div[^>]*>\s*(\d+)\s*</i.exec(html);
+	const snapEl = [...html.matchAll(/wire:snapshot="([^"]*)"/g)].map(m => decode(m[1])).find(s => s.includes('"infinite-loading.comments"'));
+	const csrf = (/data-csrf="([^"]+)"/.exec(html) || /<meta name="csrf-token" content="([^"]+)"/.exec(html) || [])[1] || null;
+	return { description: d ? textOf(d[1]) : '', images, changelog, credits, download: dl ? dl[1] : null, commentCount: cc ? +cc[1] : 0, commentsSnapshot: snapEl || null, csrf };
+}
+
+export function parseComments(html) {
+	const out = [];
+	const parts = String(html || '').split(/x-data="commentItem\((\d+)\)"/);
+	for (let i = 1; i < parts.length; i += 2) {
+		const id = parts[i], h = parts[i + 1];
+		const author = /<a href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/profile\/[^"]+">\s*([^<]+?)\s*<\/a>\s*<\/div>/i.exec(h);
+		const avatar = /<img src="(https:\/\/www\.kingmods\.net\/uploads\/members\/avatars\/[^"]+)"/i.exec(h);
+		const time = /<time datetime="([^"]+)"/i.exec(h);
+		const text = /x-data="lineClamp\(5,\s*\d+\)"[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i.exec(h);
+		const likes = /<div class="min-w-8 text-center">\s*(\d+)\s*<\/div>/i.exec(h);
+		const ver = />\s*(\d+\.\d+\.\d+\.\d+)\s*</.exec(h.replace(/<p[\s\S]*?<\/p>/i, ''));
+		const replies = /View (\d+) repl/i.exec(h);
+		if (!author || !text) continue;
+		out.push({ id, author: decode(author[1]), avatar: avatar ? avatar[1] : null, date: time ? time[1] : null, text: textOf(text[1]), likes: likes ? +likes[1] : 0, version: ver ? ver[1] : null, replies: replies ? +replies[1] : 0 });
+	}
+	return out;
+}

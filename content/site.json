@@ -902,235 +902,293 @@
   "gallery": [
    {
     "image": "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-153-jt4ya.png",
-    "caption": "Ursus 1224"
+    "caption": "Ursus 1224",
+    "taken": "2026-12-17T14:32:58Z"
    },
    {
     "image": "images/mods/bjornholm-2.jpg",
-    "caption": "Bjornholm"
+    "caption": "Bjornholm",
+    "taken": "2026-12-17T07:48:15Z"
    },
    {
     "image": "images/mods/ursus6-1224.jpg",
-    "caption": "Ursus 1224"
+    "caption": "Ursus 1224",
+    "taken": "2026-12-12T23:17:44Z"
    },
    {
     "image": "images/mods/bjornholm-3.jpg",
-    "caption": "Bjornholm"
+    "caption": "Bjornholm",
+    "taken": "2026-12-17T08:00:09Z"
    },
    {
     "image": "images/mods/lamborghini-r6-vrt.jpg",
-    "caption": "SDF Series 7"
+    "caption": "SDF Series 7",
+    "taken": "2026-11-29T13:36:56Z"
    },
    {
     "image": "images/mods/ursus6-1201.jpg",
-    "caption": "Ursus 1201"
+    "caption": "Ursus 1201",
+    "taken": "2026-12-12T20:10:27Z"
    },
    {
     "image": "images/mods/bjornholm-4.jpg",
-    "caption": "Bjornholm"
+    "caption": "Bjornholm",
+    "taken": "2026-12-17T09:09:43Z"
    },
    {
     "image": "images/mods/deutz-7ttv.jpg",
-    "caption": "Deutz-Fahr 7 TTV"
+    "caption": "Deutz-Fahr 7 TTV",
+    "taken": "2026-11-29T13:35:46Z"
    },
    {
     "image": "images/mods/ursus6-1614.jpg",
-    "caption": "Ursus 1614"
+    "caption": "Ursus 1614",
+    "taken": "2026-12-12T21:47:43Z"
    },
    {
     "image": "images/mods/ursus-1604-1614.jpg",
-    "caption": "Ursus 1604 / 1614"
+    "caption": "Ursus 1604 / 1614",
+    "taken": "2026-11-28T16:46:58Z"
    },
    {
     "image": "images/uploads/2026/1614-rzut-1-przod-cycles-2026-12-17-1007-bo1se.png",
-    "caption": "1614 rzut 1 przod cycles 2026 12 17 100729"
+    "caption": "1614 rzut 1 przod cycles 2026 12 17 100729",
+    "taken": "2026-12-17T09:07:29Z"
    },
    {
     "image": "images/uploads/2026/1614-rzut-2-lewy-przod-cycles-2026-12-17-r8xh0.png",
-    "caption": "1614 rzut 2 lewy przod cycles 2026 12 17 100739"
+    "caption": "1614 rzut 2 lewy przod cycles 2026 12 17 100739",
+    "taken": "2026-12-17T09:07:39Z"
    },
    {
     "image": "images/uploads/2026/1614-rzut-3-lewy-bok-cycles-2026-12-17-1-fmdet.png",
-    "caption": "1614 rzut 3 lewy bok cycles 2026 12 17 100747"
+    "caption": "1614 rzut 3 lewy bok cycles 2026 12 17 100747",
+    "taken": "2026-12-17T09:07:47Z"
    },
    {
     "image": "images/uploads/2026/1614-rzut-4-lewy-tyl-cycles-2026-12-17-1-oo0ke.png",
-    "caption": "1614 rzut 4 lewy tyl cycles 2026 12 17 100756"
+    "caption": "1614 rzut 4 lewy tyl cycles 2026 12 17 100756",
+    "taken": "2026-12-17T09:07:56Z"
    },
    {
     "image": "images/uploads/2026/1614-rzut-5-tyl-cycles-2026-12-17-100806-twrzu.png",
-    "caption": "1614 rzut 5 tyl cycles 2026 12 17 100806"
+    "caption": "1614 rzut 5 tyl cycles 2026 12 17 100806",
+    "taken": "2026-12-17T09:08:06Z"
    },
    {
     "image": "images/uploads/2026/20261129-promo-lamborghinir6vrt-cycles-jcctu.jpg",
-    "caption": "20261129 promo lamborghiniR6VRT cycles"
+    "caption": "20261129 promo lamborghiniR6VRT cycles",
+    "taken": "2026-11-29T12:47:37Z"
    },
    {
     "image": "images/uploads/2026/20261217-mapa-bjornholm-kadr1-2026-12-17-3mve2.jpg",
-    "caption": "20261217 mapa Bjornholm kadr1 2026 12 17 074341"
+    "caption": "20261217 mapa Bjornholm kadr1 2026 12 17 074341",
+    "taken": "2026-12-17T10:08:49Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholmrcs-kadr12-2026-12-17-1103-hgmrr.png",
-    "caption": "mapa BjornholmRCS kadr12 2026 12 17 110308"
+    "caption": "mapa BjornholmRCS kadr12 2026 12 17 110308",
+    "taken": "2026-12-17T10:03:08Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholmrcs-kadr13-2026-12-17-1055-ivms3.png",
-    "caption": "mapa BjornholmRCS kadr13 2026 12 17 105536"
+    "caption": "mapa BjornholmRCS kadr13 2026 12 17 105536",
+    "taken": "2026-12-17T09:55:36Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholmrcs-kadr16-2026-12-17-1133-mi05p.png",
-    "caption": "mapa BjornholmRCS kadr16 2026 12 17 113325"
+    "caption": "mapa BjornholmRCS kadr16 2026 12 17 113325",
+    "taken": "2026-12-17T10:33:25Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr10-2026-12-17-084815-ubz4s.png",
-    "caption": "mapa Bjornholm kadr10 2026 12 17 084815"
+    "caption": "mapa Bjornholm kadr10 2026 12 17 084815",
+    "taken": "2026-12-17T07:48:15Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr14-2026-12-17-091900-piboq.png",
-    "caption": "mapa Bjornholm kadr14 2026 12 17 091900"
+    "caption": "mapa Bjornholm kadr14 2026 12 17 091900",
+    "taken": "2026-12-17T08:19:00Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr15-2026-12-17-092557-ajtd6.png",
-    "caption": "mapa Bjornholm kadr15 2026 12 17 092557"
+    "caption": "mapa Bjornholm kadr15 2026 12 17 092557",
+    "taken": "2026-12-17T08:25:57Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr17-2026-12-17-093952-lp399.png",
-    "caption": "mapa Bjornholm kadr17 2026 12 17 093952"
+    "caption": "mapa Bjornholm kadr17 2026 12 17 093952",
+    "taken": "2026-12-17T08:39:52Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr18-2026-12-17-095253-ai634.png",
-    "caption": "mapa Bjornholm kadr18 2026 12 17 095253"
+    "caption": "mapa Bjornholm kadr18 2026 12 17 095253",
+    "taken": "2026-12-17T08:52:53Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr19-2026-12-17-100104-m8nqk.png",
-    "caption": "mapa Bjornholm kadr19 2026 12 17 100104"
+    "caption": "mapa Bjornholm kadr19 2026 12 17 100104",
+    "taken": "2026-12-17T09:01:04Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr20-2026-12-17-100943-p3e5x.png",
-    "caption": "mapa Bjornholm kadr20 2026 12 17 100943"
+    "caption": "mapa Bjornholm kadr20 2026 12 17 100943",
+    "taken": "2026-12-17T09:09:43Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-102428-743bb.png",
-    "caption": "mapa Bjornholm kadr22 2026 12 17 102428"
+    "caption": "mapa Bjornholm kadr22 2026 12 17 102428",
+    "taken": "2026-12-17T09:24:28Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr22-2026-12-17-133157-iodun.png",
-    "caption": "mapa Bjornholm kadr22 2026 12 17 133157"
+    "caption": "mapa Bjornholm kadr22 2026 12 17 133157",
+    "taken": "2026-12-17T12:31:57Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr23-2026-12-17-133615-j5orb.png",
-    "caption": "mapa Bjornholm kadr23 2026 12 17 133615"
+    "caption": "mapa Bjornholm kadr23 2026 12 17 133615",
+    "taken": "2026-12-17T12:36:15Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-104135-0d21t.png",
-    "caption": "mapa Bjornholm kadr24 2026 12 17 104135"
+    "caption": "mapa Bjornholm kadr24 2026 12 17 104135",
+    "taken": "2026-12-17T09:41:35Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr24-2026-12-17-134036-i8bn6.png",
-    "caption": "mapa Bjornholm kadr24 2026 12 17 134036"
+    "caption": "mapa Bjornholm kadr24 2026 12 17 134036",
+    "taken": "2026-12-17T12:40:36Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr25-2026-12-17-134523-sfw1e.png",
-    "caption": "mapa Bjornholm kadr25 2026 12 17 134523"
+    "caption": "mapa Bjornholm kadr25 2026 12 17 134523",
+    "taken": "2026-12-17T12:45:24Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr2-2026-12-17-075326-3yumu.png",
-    "caption": "mapa Bjornholm kadr2 2026 12 17 075326"
+    "caption": "mapa Bjornholm kadr2 2026 12 17 075326",
+    "taken": "2026-12-17T06:53:26Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr3-2026-12-17-080051-85els.png",
-    "caption": "mapa Bjornholm kadr3 2026 12 17 080051"
+    "caption": "mapa Bjornholm kadr3 2026 12 17 080051",
+    "taken": "2026-12-17T07:00:52Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr5-2026-12-17-081600-eygpz.png",
-    "caption": "mapa Bjornholm kadr5 2026 12 17 081600"
+    "caption": "mapa Bjornholm kadr5 2026 12 17 081600",
+    "taken": "2026-12-17T07:16:00Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr6-2026-12-17-082136-tfom0.png",
-    "caption": "mapa Bjornholm kadr6 2026 12 17 082136"
+    "caption": "mapa Bjornholm kadr6 2026 12 17 082136",
+    "taken": "2026-12-17T07:21:37Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr7-2026-12-17-082818-wirkw.png",
-    "caption": "mapa Bjornholm kadr7 2026 12 17 082818"
+    "caption": "mapa Bjornholm kadr7 2026 12 17 082818",
+    "taken": "2026-12-17T07:28:18Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr8-2026-12-17-083357-x9lka.png",
-    "caption": "mapa Bjornholm kadr8 2026 12 17 083357"
+    "caption": "mapa Bjornholm kadr8 2026 12 17 083357",
+    "taken": "2026-12-17T07:33:57Z"
    },
    {
     "image": "images/uploads/2026/mapa-bjornholm-kadr9-2026-12-17-084159-a4s38.png",
-    "caption": "mapa Bjornholm kadr9 2026 12 17 084159"
+    "caption": "mapa Bjornholm kadr9 2026 12 17 084159",
+    "taken": "2026-12-17T07:41:59Z"
    },
    {
     "image": "images/uploads/2026/promo-1201-cycles-bodycam-2026-12-17-142-on8i3.png",
-    "caption": "promo 1201 cycles bodycam 2026 12 17 142708"
+    "caption": "promo 1201 cycles bodycam 2026 12 17 142708",
+    "taken": "2026-12-17T13:27:11Z"
    },
    {
     "image": "images/uploads/2026/promo-1224-cycles-bodycam-2026-12-17-152-bb2bl.png",
-    "caption": "promo 1224 cycles bodycam 2026 12 17 152923"
+    "caption": "promo 1224 cycles bodycam 2026 12 17 152923",
+    "taken": "2026-12-17T14:29:26Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-16-02-04-23-screenshotm-jz96j.png",
-    "caption": "fsScreen 2026 11 16 02 04 23 ScreenshotMode P4 CLAAS XERION "
+    "caption": "fsScreen 2026 11 16 02 04 23 ScreenshotMode P4 CLAAS XERION ",
+    "taken": "2026-11-16T01:04:24Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-16-05-11-38-screenshotm-3xeu8.png",
-    "caption": "fsScreen 2026 11 16 05 11 38 ScreenshotMode CLAAS XERION 450"
+    "caption": "fsScreen 2026 11 16 05 11 38 ScreenshotMode CLAAS XERION 450",
+    "taken": "2026-11-16T04:11:40Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-16-05-11-51-screenshotm-kb8pn.png",
-    "caption": "fsScreen 2026 11 16 05 11 51 ScreenshotMode CLAAS XERION 450"
+    "caption": "fsScreen 2026 11 16 05 11 51 ScreenshotMode CLAAS XERION 450",
+    "taken": "2026-11-16T04:11:52Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-16-05-12-06-screenshotm-tyfxi.png",
-    "caption": "fsScreen 2026 11 16 05 12 06 ScreenshotMode CLAAS XERION 450"
+    "caption": "fsScreen 2026 11 16 05 12 06 ScreenshotMode CLAAS XERION 450",
+    "taken": "2026-11-16T04:12:07Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-16-05-12-30-screenshotm-wooq1.png",
-    "caption": "fsScreen 2026 11 16 05 12 30 ScreenshotMode CLAAS XERION 450"
+    "caption": "fsScreen 2026 11 16 05 12 30 ScreenshotMode CLAAS XERION 450",
+    "taken": "2026-11-16T04:12:31Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-05-46-screenshotm-pr2mr.png",
-    "caption": "fsScreen 2026 11 17 03 05 46 ScreenshotMode P10 Ursus Perkin"
+    "caption": "fsScreen 2026 11 17 03 05 46 ScreenshotMode P10 Ursus Perkin",
+    "taken": "2026-11-17T02:05:47Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-06-06-screenshotm-3bvxe.png",
-    "caption": "fsScreen 2026 11 17 03 06 06 ScreenshotMode P10"
+    "caption": "fsScreen 2026 11 17 03 06 06 ScreenshotMode P10",
+    "taken": "2026-11-17T02:06:07Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-10-41-screenshotm-0ko16.png",
-    "caption": "fsScreen 2026 11 17 03 10 41 ScreenshotMode P10"
+    "caption": "fsScreen 2026 11 17 03 10 41 ScreenshotMode P10",
+    "taken": "2026-11-17T02:10:41Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-39-24-screenshotm-57ttb.png",
-    "caption": "fsScreen 2026 11 17 03 39 24 ScreenshotMode P10"
+    "caption": "fsScreen 2026 11 17 03 39 24 ScreenshotMode P10",
+    "taken": "2026-11-17T02:39:25Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-39-36-screenshotm-0gw4v.png",
-    "caption": "fsScreen 2026 11 17 03 39 36 ScreenshotMode P10"
+    "caption": "fsScreen 2026 11 17 03 39 36 ScreenshotMode P10",
+    "taken": "2026-11-17T02:39:37Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-40-16-screenshotm-3nj47.png",
-    "caption": "fsScreen 2026 11 17 03 40 16 ScreenshotMode P10"
+    "caption": "fsScreen 2026 11 17 03 40 16 ScreenshotMode P10",
+    "taken": "2026-11-17T02:40:17Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-41-30-screenshotm-wkaro.png",
-    "caption": "fsScreen 2026 11 17 03 41 30 ScreenshotMode"
+    "caption": "fsScreen 2026 11 17 03 41 30 ScreenshotMode",
+    "taken": "2026-11-17T02:41:31Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-41-39-screenshotm-1ts36.png",
-    "caption": "fsScreen 2026 11 17 03 41 39 ScreenshotMode"
+    "caption": "fsScreen 2026 11 17 03 41 39 ScreenshotMode",
+    "taken": "2026-11-17T02:41:40Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-43-10-screenshotm-jyk4e.png",
-    "caption": "fsScreen 2026 11 17 03 43 10 ScreenshotMode"
+    "caption": "fsScreen 2026 11 17 03 43 10 ScreenshotMode",
+    "taken": "2026-11-17T02:43:11Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-43-48-screenshotm-irj39.png",
-    "caption": "fsScreen 2026 11 17 03 43 48 ScreenshotMode"
+    "caption": "fsScreen 2026 11 17 03 43 48 ScreenshotMode",
+    "taken": "2026-11-17T02:43:50Z"
    },
    {
     "image": "images/uploads/2026/fsscreen-2026-11-17-03-44-39-screenshotm-cgwvm.png",
-    "caption": "fsScreen 2026 11 17 03 44 39 ScreenshotMode"
+    "caption": "fsScreen 2026 11 17 03 44 39 ScreenshotMode",
+    "taken": "2026-11-17T02:44:40Z"
    }
   ],
   "seoDescription": {

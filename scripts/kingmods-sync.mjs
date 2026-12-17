@@ -2,21 +2,30 @@
    Uruchamiane automatycznie przez GitHub Actions (co 30 min) — .github/workflows/kingmods.yml
    Zapisuje tylko content/kingmods.json (nie dotyka treści edytowanej w panelu → brak konfliktów).
    Ręcznie: node scripts/kingmods-sync.mjs */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseMod, parseProfile, modIdFromUrl } from './kingmods-parse.mjs';
+import { parseMod, parseProfile, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'content/kingmods.json');
 const PROFILE = 'https://www.kingmods.net/en/profile/siemanek';
 const UA = 'Mozilla/5.0 (compatible; DodosSiteSync/1.0; +https://dodoscompany.com)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const DETAIL_DIR = join(ROOT, 'content/mods');
+
+// ciasteczka sesji KingMods (potrzebne do pobrania komentarzy, które strona doładowuje osobno)
+const jar = new Map();
+const cookieHeader = () => [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
+function keepCookies(r) {
+	for (const c of r.headers.getSetCookie?.() || []) { const [kv] = c.split(';'); const i = kv.indexOf('='); if (i > 0) jar.set(kv.slice(0, i).trim(), kv.slice(i + 1).trim()); }
+}
 
 async function get(url, tries = 3) {
 	for (let i = 1; i <= tries; i++) {
 		try {
-			const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept': 'text/html', 'Accept-Language': 'en' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+			const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept': 'text/html', 'Accept-Language': 'en', ...(jar.size ? { Cookie: cookieHeader() } : {}) }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+			keepCookies(r);
 			if (r.ok) return await r.text();
 			if (r.status === 404) return null;
 			console.warn(`  ${url} → HTTP ${r.status} (próba ${i}/${tries})`);
@@ -42,6 +51,22 @@ for (const [id, m] of Object.entries(prev.mods || {})) ids.set(id, m.url);
 for (const c of profile.candidates) if (!ids.has(c.id) && !notMine.has(c.id)) ids.set(c.id, c.url);
 
 // 3) każdy mod osobno (z przerwą, żeby nie obciążać KingMods)
+async function fetchComments(detail) {
+	if (!detail.commentsSnapshot || !detail.csrf) return null;
+	const r = await fetch('https://www.kingmods.net/livewire/update', {
+		method: 'POST', signal: AbortSignal.timeout(20000),
+		headers: { 'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Livewire': '', 'Origin': 'https://www.kingmods.net', Cookie: cookieHeader() },
+		body: JSON.stringify({ _token: detail.csrf, components: [{ snapshot: detail.commentsSnapshot, updates: {}, calls: [{ path: '', method: 'unlock', params: [] }] }] }),
+	});
+	keepCookies(r);
+	if (!r.ok) throw new Error(`komentarze: HTTP ${r.status}`);
+	const j = await r.json();
+	return parseComments(j.components?.[0]?.effects?.html || '');
+}
+const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (_) { return null; } };
+mkdirSync(DETAIL_DIR, { recursive: true });
+let detailsChanged = 0;
+
 const mods = {};
 let ok = 0, failed = 0;
 for (const [id, url] of ids) {
@@ -52,7 +77,22 @@ for (const [id, url] of ids) {
 		const p = parseMod(html);
 		if (!p.mine) { notMine.add(id); console.log(`  ${id}: ${p.title} — autor ${p.author}, pomijam`); continue; }
 		if (p.downloads == null) throw new Error('nie znaleziono liczby pobrań (zmienił się wygląd KingMods?)');
-		mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn };
+		const en = parseModDetail(html);
+		mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, download: en.download, comments: en.commentCount };
+		// szczegóły do podglądu moda na stronie: opis PL/EN, zdjęcia, historia zmian, komentarze
+		const dPath = join(DETAIL_DIR, `${id}.json`), old = readJson(dPath) || {};
+		let pl = null, comments = old.comments || [];
+		try { await sleep(700); pl = parseModDetail(await get(`https://www.kingmods.net/pl/fs25/mods/${id}/x`)); } catch (e) { console.warn(`  ${id}: opis PL — ${e.message}`); }
+		try { await sleep(700); comments = (await fetchComments(en)) ?? comments; } catch (e) { console.warn(`  ${id}: ${e.message} — zostawiam poprzednie komentarze`); }
+		const detail = {
+			id, title: p.title, url: p.url || url, download: en.download, images: en.images.length ? en.images : [p.image].filter(Boolean),
+			rating: p.rating, version: p.version, date: p.date, downloads: p.downloads, categoryEn: p.categoryEn, credits: en.credits,
+			description: { en: en.description, pl: pl?.description || old.description?.pl || '' },
+			changelog: { en: en.changelog, pl: pl?.changelog?.length ? pl.changelog : (old.changelog?.pl || []) },
+			commentCount: en.commentCount, comments,
+		};
+		const strip = o => JSON.stringify({ ...o, updated: undefined });
+		if (strip(detail) !== strip(old)) { detail.updated = new Date().toISOString(); writeFileSync(dPath, JSON.stringify(detail, null, 1) + '\n'); detailsChanged++; }
 		ok++;
 		console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}, ★ ${p.rating ?? '-'}, v${p.version ?? '-'}`);
 	} catch (e) {
@@ -72,7 +112,7 @@ const next = {
 };
 // zapis tylko przy realnej zmianie danych (bez pustych commitów co 30 min)
 const sig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine });
-if (sig(next) === sig(prev)) { console.log('Bez zmian.'); process.exit(0); }
+if (sig(next) === sig(prev)) { console.log(detailsChanged ? `Zaktualizowano szczegóły ${detailsChanged} modów.` : 'Bez zmian.'); process.exit(0); }
 next.updated = new Date().toISOString();
 writeFileSync(OUT, JSON.stringify(next, null, 1) + '\n');
 const added = Object.keys(mods).filter(id => !prev.mods?.[id]);
