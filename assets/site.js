@@ -40,7 +40,7 @@
 	}, { passive: true });
 	if ('IntersectionObserver' in window) {
 		const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('offscreen', !e.isIntersecting)));
-		$$('.orb-wrap, .marquee, .collab, .eyebrow, .hero, .page-hero').forEach(el => pio.observe(el));
+		$$('.orb-wrap, .marquee, .collab, .eyebrow').forEach(el => pio.observe(el));
 	}
 
 	/* Headline word-by-word entrance */
@@ -97,7 +97,8 @@
 
 	/* Liquid glass: odblask + lekkie przechylenie — liczone raz na klatkę, prostokąt zapamiętany */
 	if (fine && !reduce) {
-		const raf = fn => { let q = false, ev; return e => { ev = e; if (!q) { q = true; requestAnimationFrame(() => { q = false; fn(ev); }); } }; };
+		const scrolling = () => root.classList.contains('is-scrolling');
+		const raf = fn => { let q = false, ev; return e => { if (scrolling()) return; ev = e; if (!q) { q = true; requestAnimationFrame(() => { q = false; fn(ev); }); } }; };
 		$$('.glass').forEach(el => {
 			const tilt = el.classList.contains('card') || el.classList.contains('stat');
 			let r = null;

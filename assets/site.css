@@ -435,34 +435,62 @@ img[width] { height: auto; }
 /* podczas śledzenia kursora: natychmiastowa reakcja; po zjechaniu kursorem: miękki, sprężysty powrót */
 .tracking { --tt: .45s; --te: var(--liquid); }
 
-/* ---------- Bąbelki (ozdoba nagłówków; tylko transform/opacity) ---------- */
-.bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.bubbles span {
-	position: absolute; bottom: -60px; border-radius: 50%;
-	background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .55), rgba(255, 255, 255, .08) 38%, rgba(255, 255, 255, .02) 62%, rgba(255, 255, 255, .18) 100%);
-	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
-	opacity: 0; animation: rise var(--t, 18s) var(--liquid) var(--dl, 0s) infinite; will-change: transform, opacity;
-}
-.bubbles span:nth-child(1) { left: 8%;  width: 14px; height: 14px; --t: 17s; --dl: 0s; }
-.bubbles span:nth-child(2) { left: 22%; width: 26px; height: 26px; --t: 23s; --dl: -6s; }
-.bubbles span:nth-child(3) { left: 41%; width: 10px; height: 10px; --t: 15s; --dl: -11s; }
-.bubbles span:nth-child(4) { left: 58%; width: 34px; height: 34px; --t: 27s; --dl: -3s; }
-.bubbles span:nth-child(5) { left: 73%; width: 16px; height: 16px; --t: 19s; --dl: -14s; }
-.bubbles span:nth-child(6) { left: 88%; width: 22px; height: 22px; --t: 24s; --dl: -9s; }
-.bubbles span:nth-child(7) { left: 33%; width: 8px;  height: 8px;  --t: 13s; --dl: -4s; }
-.bubbles span:nth-child(8) { left: 66%; width: 12px; height: 12px; --t: 16s; --dl: -12s; }
-@keyframes rise {
-	0%   { opacity: 0; transform: translate(0, 0) scale(.6); }
-	12%  { opacity: .9; }
-	35%  { transform: translate(14px, -32vh) scale(.9); }
-	60%  { transform: translate(-12px, -58vh) scale(1); }
-	85%  { opacity: .7; }
-	100% { opacity: 0; transform: translate(8px, -92vh) scale(1.1); }
-}
 .hero, .page-hero { position: relative; }
-.hero > .wrap, .page-hero > .wrap { position: relative; z-index: 1; }
-.is-scrolling .bubbles span, .offscreen .bubbles span { animation-play-state: paused; }
-@media (max-width: 760px) { .bubbles span:nth-child(n+6) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .bubbles { display: none; } }
 /* gradientowy tekst: pole tła sięga pod litery, żeby nie ucinało ogonków (ą, ę) ani wydłużeń (j, y, p) */
 .grad, .grad .split-word { padding-bottom: .16em; margin-bottom: -.16em; padding-right: .04em; margin-right: -.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* =====================================================================
+   Liquid Glass — dopracowanie (poziom „systemowy”)
+   ===================================================================== */
+/* krawędź: ostra linia odbicia, zmieniająca jasność wokół panelu (światło z lewej-góry),
+   plus refleks podążający za kursorem */
+.glass::after, .chip::after {
+	content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+	background:
+		radial-gradient(180px circle at var(--mx, 30%) var(--my, -10%), rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 70%),
+		conic-gradient(from 225deg,
+			rgba(255, 255, 255, .78) 0deg, rgba(255, 255, 255, .22) 50deg, rgba(255, 255, 255, .07) 110deg,
+			rgba(255, 255, 255, .05) 160deg, rgba(255, 255, 255, .34) 200deg, rgba(255, 255, 255, .07) 250deg,
+			rgba(255, 255, 255, .05) 300deg, rgba(255, 255, 255, .78) 360deg);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* głębia: jasny połysk u góry, cień w dolnej części, miękki cień pod panelem */
+.glass:not(.nav) {
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, .28),
+		inset 0 18px 30px -22px rgba(255, 255, 255, .22),
+		inset 0 -18px 32px -24px rgba(0, 0, 0, .55),
+		0 1px 1px rgba(0, 0, 0, .3),
+		0 24px 60px -18px rgba(0, 0, 0, .65);
+}
+/* pasek nawigacji z refrakcją: przejrzystszy, żeby było widać ostre ugięcie treści */
+.nav.lg-on {
+	background: linear-gradient(to bottom, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, .05)), rgba(8, 10, 16, .16);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 1px 1px rgba(0, 0, 0, .3), 0 18px 44px -14px rgba(0, 0, 0, .6);
+}
+
+/* ---------- Szklane etykiety na zdjęciach (tu refrakcję naprawdę widać) ---------- */
+.media { position: relative; }
+.chip {
+	position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+	padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .01em; color: #fff;
+	background: linear-gradient(to bottom, rgba(255, 255, 255, .26), rgba(255, 255, 255, .04) 70%), rgba(14, 16, 24, .58);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 4px 16px -4px rgba(0, 0, 0, .45);
+	text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+	isolation: isolate;
+}
+.chip.tl { top: 12px; left: 12px; }
+.chip.bl { bottom: 12px; left: 12px; }
+.chip.br { bottom: 12px; right: 12px; }
+.chip.new i, .chip.upd i, .chip.soon i { width: 7px; height: 7px; border-radius: 50%; }
+.chip.new i { background: #4be37a; box-shadow: 0 0 10px #4be37a; }
+.chip.upd i { background: #5ac8fa; box-shadow: 0 0 10px #5ac8fa; }
+.chip.soon i { background: #ffb340; box-shadow: 0 0 10px #ffb340; }
+.gallery a { position: relative; }
+/* czytelność napisów na przejrzystym szkle (jak „vibrancy” w systemach) */
+.nav.lg-on .brand, .nav.lg-on .nav-links a, .nav.lg-on .lang { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 14px rgba(0, 0, 0, .45); }
+.nav.lg-on .nav-links a { color: rgba(255, 255, 255, .82); }
+.nav.lg-on .nav-links a.active, .nav.lg-on .nav-links a:hover { color: #fff; }
+/* etykiety z prawdziwą soczewką (tylko kilka dużych, w sekcji „Najnowsze projekty”) */
+.chip.lens { background: linear-gradient(to bottom, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05)), rgba(16, 18, 26, .2); -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(.82); backdrop-filter: blur(12px) saturate(180%) brightness(.82); }
