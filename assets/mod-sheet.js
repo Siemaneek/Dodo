@@ -163,7 +163,7 @@
 		const sign = spin.reverse ? -1 : 1;
 		// Kadr dopasowany do pojazdu: wspólna ramka z pierwszych klatek (co 45°), bez pustego tła wokół
 		// i bez logo z rogu renderu — logo rysujemy z powrotem w rogu przyciętego kadru.
-		if (!LOGO.src) LOGO.src = `${ROOT}images/brand/siemanek-logo-480.webp`;
+		if (!LOGO.src) LOGO.src = `${ROOT}images/brand/siemanek-logo-671.webp`;
 		const probe = Math.min(total, 8);
 		let crop = null;
 		const measure = () => {
@@ -194,16 +194,24 @@
 			const k = nearest([...ready], t), im = imgs.get(k);
 			if (!im || k === shown) return;
 			const W = im.naturalWidth, H = im.naturalHeight, c = crop || { x: 0, y: 0, w: 1, h: 1 };
-			const sx = Math.round(c.x * W), sy = Math.round(c.y * H), sw = Math.round(c.w * W), sh = Math.round(c.h * H);
-			if (cv.width !== sw || cv.height !== sh) { cv.width = sw; cv.height = sh; }
-			ctx.clearRect(0, 0, sw, sh); ctx.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+			const sx = c.x * W, sy = c.y * H, sw = c.w * W, sh = c.h * H;
+			// rozdzielczość płótna = rozmiar na ekranie × gęstość pikseli, żeby logo było ostre (klatka skaluje się tak samo jak wcześniej robiła to przeglądarka)
+			const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 3);
+			let z = r.width ? Math.min(r.width / sw, (r.height || r.width * sh / sw) / sh) * dpr : 1;
+			z = Math.min(z, 3200 / sw);
+			const bw = Math.max(1, Math.round(sw * z)), bh = Math.max(1, Math.round(sh * z));
+			if (Math.abs(cv.width - bw) > 1 || Math.abs(cv.height - bh) > 1) { cv.width = bw; cv.height = bh; }
+			const cw = cv.width, ch = cv.height;
+			ctx.imageSmoothingQuality = 'high';
+			ctx.clearRect(0, 0, cw, ch); ctx.drawImage(im, sx, sy, sw, sh, 0, 0, cw, ch);
 			if (crop && LOGO.complete && LOGO.naturalWidth) {
-				const lw = Math.round(Math.min(sw, sh * 1.6) * .13), lh = Math.round(LOGO.naturalHeight * lw / LOGO.naturalWidth), mg = Math.round(lw * .12);
-				ctx.globalAlpha = .85; ctx.drawImage(LOGO, sw - lw - mg, sh - lh - mg, lw, lh); ctx.globalAlpha = 1;
+				const lw = Math.round(Math.min(cw, ch * 1.6) * .13), lh = Math.round(LOGO.naturalHeight * lw / LOGO.naturalWidth), mg = Math.round(lw * .12);
+				ctx.globalAlpha = .9; ctx.drawImage(LOGO, cw - lw - mg, ch - lh - mg, lw, lh); ctx.globalAlpha = 1;
 			}
 			shown = k; cv.classList.add('in');
 		};
 		let measured = false;
+		const ro = 'ResizeObserver' in window ? new ResizeObserver(() => { shown = null; kick(); }) : null; ro && ro.observe(cv);
 		const settle = () => { if (measured) return; measured = true; measure(); shown = null; kick(); };
 		const settleTimer = setTimeout(settle, 1500); // wolne łącze: pokaż po 1,5 s nawet bez pomiaru wszystkich klatek
 		if (!LOGO.complete) LOGO.addEventListener('load', () => { shown = null; kick(); }, { once: true });
@@ -250,7 +258,7 @@
 		const btn = h('button', { type: 'button', class: 'btn small spin-auto', text: spinning ? L.stop : L.autoplay, onclick: () => { spinning = !spinning; btn.textContent = spinning ? L.stop : L.autoplay; vel = 0; kick(); } });
 		function takeOver() { if (spinning) { spinning = false; btn.textContent = L.autoplay; } } // przeciągnięcie albo strzałki = koniec samoczynnego obrotu
 		if (init.angle != null) hint.classList.add('off');
-		return { el: h('div', { class: 'spin' }, cv, bar, hint, full ? btn : null), stop: () => { alive = false; clearTimeout(settleTimer); cancelAnimationFrame(raf); }, state: () => ({ angle: a, spinning }) };
+		return { el: h('div', { class: 'spin' }, cv, bar, hint, full ? btn : null), stop: () => { alive = false; ro && ro.disconnect(); clearTimeout(settleTimer); cancelAnimationFrame(raf); }, state: () => ({ angle: a, spinning }) };
 	}
 
 	let vehLayer = null;
@@ -274,8 +282,8 @@
 		} }, h('img', { src: viewIcon(x), alt: '', draggable: 'false' }), h('span', { text: x.name })))) : null;
 		const big = h('div', { class: 'veh-left' }, tabs, stage);
 		const el = h('div', { class: 'veh-layer', role: 'dialog', 'aria-modal': 'true', 'aria-label': vName(v) },
-			h('button', { class: 'sheet-close', 'aria-label': L.back, onclick: closeVehicle }, '×'),
 			h('div', { class: 'veh-view' },
+				h('button', { class: 'sheet-close veh-close', 'aria-label': L.back, onclick: closeVehicle }, '×'),
 				big,
 				h('div', { class: 'veh-info' },
 					h('span', { class: 'veh-brand', text: v.brands.join(' · ') }),

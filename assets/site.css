@@ -657,7 +657,7 @@ img[width] { height: auto; }
 .veh-layer { position: fixed; inset: 0; z-index: 10; isolation: isolate; display: flex; align-items: center; justify-content: center; padding: clamp(20px, 3vw, 56px); overflow: auto;
 	background: radial-gradient(ellipse at 40% 45%, #262b3d, #0b0c13 75%); animation: lb-in .4s var(--liquid) both; }
 .spin-canvas:focus, .spin-canvas:focus-visible { outline: none; }
-.veh-view { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(240px, 1fr); gap: clamp(24px, 3vw, 64px); align-items: center; width: 100%; max-width: 1900px; }
+.veh-view { position: relative; display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(240px, 1fr); gap: clamp(24px, 3vw, 64px); align-items: center; width: 100%; max-width: 1900px; }
 .spin { position: relative; display: grid; place-items: center; }
 .spin-canvas, .veh-big { width: 100%; max-height: calc(100vh - 220px); object-fit: contain; cursor: grab; touch-action: pan-y; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .5)); }
 .spin-canvas { opacity: 0; transition: opacity .4s var(--ease); }
@@ -685,7 +685,8 @@ img[width] { height: auto; }
 	.veh-view { grid-template-columns: 1fr; gap: 16px; }
 	.spin { min-height: 0; }
 	.spin-canvas, .veh-big { max-height: 60vh; }
-	.veh-layer > .sheet-close { position: fixed; }
+	.veh-close { position: fixed; top: 16px; right: 16px; }
+	.spin-hint { bottom: -14px; font-size: 12px; padding: 4px 12px; }
 	.veh { width: 128px; }
 }
 .btn.small { padding: 8px 14px; font-size: 13px; }
@@ -712,3 +713,6 @@ img[width] { height: auto; }
 .veh-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 5px 16px 5px 6px; }
 .veh-tabs button img { width: 32px; height: 32px; object-fit: contain; border-radius: 50%; background: rgba(255, 255, 255, .08); }
 .veh-tabs button[aria-selected="true"] img { background: rgba(0, 0, 0, .08); }
+
+/* zamknięcie podglądu 3D w rogu pola z pojazdem (jak przycisk „Zatrzymaj” po drugiej stronie) */
+@media (min-width: 761px) { .veh-close { top: 0; right: 0; width: 40px; height: 40px; font-size: 22px; } }
