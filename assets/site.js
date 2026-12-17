@@ -130,21 +130,38 @@
 		}), { passive: true });
 	}
 
-	/* Mod filters: kategoria + autor (Siemanek / współpracujący twórcy) */
+	/* Mod filters: rodzaj, twórca, kategoria i marka z KingMods; ?tworca=… w adresie wybiera twórcę */
 	const filters = $('.filters');
 	if (filters) {
-		const wrap = filters.closest('.wrap') || document, state = { f: 'all', a: 'all' };
+		const wrap = filters.closest('.wrap') || document, state = { f: 'all', a: 'all', k: 'all', b: 'all' };
+		const empty = $('.mods-empty', wrap), count = $('.mods-count', wrap), PLs = document.documentElement.lang === 'pl';
+		const apply = (anim = true) => {
+			let n = 0;
+			$$('.mods .media-card', wrap).forEach(c => {
+				const show = (state.f === 'all' || (c.dataset.cat || '').split(' ').includes(state.f)) && (state.a === 'all' || c.dataset.a === state.a)
+					&& (state.k === 'all' || c.dataset.k === state.k) && (state.b === 'all' || c.dataset.b === state.b);
+				c.classList.toggle('hide', !show); if (show) n++;
+				if (show && anim && !reduce) { c.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); }
+			});
+			if (empty) empty.hidden = n > 0;
+			if (count) count.textContent = PLs ? `${n} ${n === 1 ? 'mod' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'mody' : 'modów'}` : `${n} mod${n === 1 ? '' : 's'}`;
+			$$('.creator-bar', wrap).forEach(b => { b.hidden = b.dataset.for !== state.a; });
+		};
+		const setChip = (key, val) => { $$(`.filters button[data-${key}]`, wrap).forEach(x => x.classList.toggle('on', x.dataset[key] === val)); state[key] = val; };
 		wrap.addEventListener('click', e => {
+			if (e.target.closest('[data-reset]')) { setChip('f', 'all'); setChip('a', 'all'); $$('select[data-sel]', wrap).forEach(s => { s.value = 'all'; state[s.dataset.sel] = 'all'; }); apply(); return; }
 			const b = e.target.closest('.filters button'); if (!b) return;
 			const key = b.dataset.f != null ? 'f' : 'a';
-			$$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b));
-			state[key] = b.dataset[key];
-			$$('.mods .media-card', wrap).forEach(c => {
-				const show = (state.f === 'all' || (c.dataset.cat || '').split(' ').includes(state.f)) && (state.a === 'all' || c.dataset.a === state.a);
-				c.classList.toggle('hide', !show);
-				if (show && !reduce) { c.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); }
-			});
+			setChip(key, b.dataset[key]);
+			if (key === 'a') { const u = new URL(location.href); const p = PLs ? 'tworca' : 'creator'; state.a === 'all' ? u.searchParams.delete(p) : u.searchParams.set(p, state.a); history.replaceState(history.state, '', u); }
+			apply();
 		});
+		wrap.addEventListener('change', e => { const s = e.target.closest('select[data-sel]'); if (!s) return; state[s.dataset.sel] = s.value; apply(); });
+		const q = new URLSearchParams(location.search), who = q.get('tworca') || q.get('creator'), br = q.get('marka') || q.get('brand');
+		if (who && $(`.filters button[data-a="${CSS.escape(who)}"]`, wrap)) setChip('a', who);
+		if (br) { const s = $('select[data-sel="b"]', wrap); if (s && [...s.options].some(o => o.value === br)) { s.value = br; state.b = br; } }
+		apply(false);
+		if (who) requestAnimationFrame(() => (filters.closest('section') || filters).scrollIntoView({ block: 'start' }));
 	}
 
 	/* Lightbox — przewijanie strzałkami (klawiatura, przyciski, przesunięcie palcem) */

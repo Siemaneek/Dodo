@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261217-collab2';
+export const ASSET_V = '20261217-collab3';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -193,6 +193,8 @@ const CAT_EN = {
 	'other decorations': ['Dekoracje', 'map'], 'decorations': ['Dekoracje', 'map'], 'productions': ['Produkcje', 'map'], 'placeables': ['Obiekty', 'map'],
 };
 const catOf = en => { const k = String(en || '').toLowerCase(); if (CAT_EN[k]) return CAT_EN[k]; return [en || 'Mod', /pen|shed|build|silo|barn|house|fence|decor|place|product|sty|stable|tree|map/.test(k) ? 'map' : /script|tool|i3d/.test(k) ? 'script' : 'tractor']; };
+const catKey = m => String(m.categoryEn || m.category?.en || '').toLowerCase().trim();
+const catName = (m, lang) => { const k = catKey(m); return lang === 'pl' ? (CAT_EN[k]?.[0] || tr(m.category, 'pl') || m.categoryEn || '') : (m.categoryEn || tr(m.category, 'en') || ''); };
 export const profSlug = u => ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(u || '') || [])[1] || '').toLowerCase();
 export const kmId = u => (/kingmods\.net\/.*\/mods\/(\d+)(?:\/|$)/.exec(u || '') || [])[1] || null;
 /* Łączy treść z panelu z aktualnymi danymi z KingMods. Treść z panelu (nazwa, opis, kolejność) ma pierwszeństwo,
@@ -210,6 +212,8 @@ export function applyLive(C, K) {
 		if (live.version) m.version = live.version;
 		if (live.date) m.date = live.date.slice(0, 10);
 		if (!m.image && live.image) m.image = live.image;
+		if (live.brand) m.brand = live.brand;
+		if (live.categoryEn) m.categoryEn = live.categoryEn;
 		m.live = true;
 	}
 	const hidden = new Set(M.hiddenKingmods || []);
@@ -217,7 +221,7 @@ export function applyLive(C, K) {
 	const autos = Object.values(K.mods).filter(x => !seen.has(x.id) && !hidden.has(x.id)).sort((a, b) => String(b.date).localeCompare(String(a.date))).map(x => {
 		const c = CAT_EN[String(x.categoryEn || '').toLowerCase()] || [x.categoryEn || 'Mod', 'tractor'];
 		return { title: x.title, url: x.url, image: x.image, downloads: x.downloads, rating: x.rating, version: x.version, date: (x.date || '').slice(0, 10),
-			category: { pl: c[0], en: x.categoryEn || c[0] }, filter: c[1], description: { pl: '', en: '' }, badge: recent(x.date) ? 'new' : '', visible: true, live: true, auto: true };
+			category: { pl: c[0], en: x.categoryEn || c[0] }, categoryEn: x.categoryEn, brand: x.brand, filter: c[1], description: { pl: '', en: '' }, badge: recent(x.date) ? 'new' : '', visible: true, live: true, auto: true };
 	});
 	M.mods = [...autos, ...(M.mods || [])];
 	if (K.profile?.subscribers != null) M.subscribers = K.profile.subscribers;
@@ -226,7 +230,7 @@ export function applyLive(C, K) {
 		const slug = profSlug(pt.profile), L = K.partners?.[slug];
 		if (!L) continue;
 		pt.live = { subscribers: L.subscribers, modsCount: L.modsCount, avatar: L.avatar, youtube: L.youtube };
-		pt.mods = (pt.mods || []).map(x => { const id = kmId(x.url), d = id && L.mods?.[id]; return d ? { ...x, title: x.title || d.title, image: x.image || d.image, downloads: d.downloads, rating: d.rating, version: d.version, date: (d.date || '').slice(0, 10), categoryEn: d.categoryEn } : x; });
+		pt.mods = (pt.mods || []).map(x => { const id = kmId(x.url), d = id && L.mods?.[id]; return d ? { ...x, title: x.title || d.title, image: x.image || d.image, downloads: d.downloads, rating: d.rating, version: d.version, date: (d.date || '').slice(0, 10), categoryEn: d.categoryEn, brand: d.brand } : x; });
 	}
 	if (K.updated && (!M.updated || K.updated.slice(0, 10) > M.updated)) M.updated = K.updated.slice(0, 10);
 	return out;
@@ -397,10 +401,10 @@ function modCard(m, lang, IMG) {
 		const stars = m.rating != null ? `<span class="chip br" title="${pl ? 'Średnia ocena na KingMods' : 'Average rating on KingMods'}">★ ${Number(m.rating).toFixed(1)}</span>` : '';
 		const desc = T(m.description) || (pl ? `${T(m.category)} do Farming Simulator 25.` : `${T(m.category)} for Farming Simulator 25.`);
 		const by = m.author ? `<span class="by${m.partner ? ' partner' : ''}">${pl ? 'Autor' : 'By'}: <b>${esc(m.author)}</b></span>` : '';
-		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${m.authorKey ? ` data-a="${esc(m.authorKey)}"` : ''}${kmId(m.url) ? ` data-mod="${kmId(m.url)}"` : ''} href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">
+		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${m.authorKey ? ` data-a="${esc(m.authorKey)}"` : ''}${catKey(m) ? ` data-k="${esc(catKey(m))}"` : ''}${m.brand?.slug ? ` data-b="${esc(m.brand.slug)}"` : ''}${kmId(m.url) ? ` data-mod="${kmId(m.url)}"` : ''} href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">
 						<div class="media">${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}${chip}<span class="chip bl">⬇ ${num(m.downloads, lang)}</span>${stars}</div>
 						<div class="body">
-							<div class="meta"><span>${esc(T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span>${m.version ? `<span>·</span><span>v${esc(m.version)}</span>` : ''}</div>
+							<div class="meta"><span>${esc(catName(m, lang) || T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span>${m.version ? `<span>·</span><span>v${esc(m.version)}</span>` : ''}</div>
 							${by}<h3>${esc(m.title)}</h3>
 							<p>${fmt(desc)}</p>
 							<div class="meta"><span>${num(m.downloads, lang)} ${pl ? 'pobrań' : 'downloads'}</span><span class="more">${/kingmods/i.test(m.url) ? 'KingMods' : (pl ? 'Zobacz' : 'View')} ${I.ext}</span></div>
@@ -430,7 +434,7 @@ function partnerCards(M, lang, IMG) {
 						${avatar ? `<img class="partner-avatar" src="${esc(avatar)}" alt="" width="96" height="96" loading="lazy" referrerpolicy="no-referrer">` : `<div class="partner-avatar empty">${esc((p.name || '?').slice(0, 1))}</div>`}
 						<div class="partner-id">
 							<span class="eyebrow glass"><i></i>${pl ? 'Oficjalna współpraca' : 'Official collab'}</span>
-							<h3>${esc(p.name)} <span class="x" aria-hidden="true">×</span> <span class="partner-with">Siemanek · Dodos Company</span></h3>
+							<h3>${esc(p.name)} <span class="x" aria-hidden="true">×</span> <span class="partner-with">Dodos Company</span></h3>
 							${T(p.intro) ? `<p>${fmt(T(p.intro))}</p>` : ''}
 						</div>
 					</div>
@@ -443,7 +447,7 @@ function partnerCards(M, lang, IMG) {
 					</div>
 					${ms.length ? `<div class="mods partner-mods">
 ${ms.map(m => modCard(m, lang, IMG)).join('')}					</div>` : ''}
-					${httpsOnly(p.profile) ? `<div class="actions center">${ext(p.profile, (pl ? `Wszystkie mody ${p.name}` : `All mods by ${p.name}`) + (L.modsCount ? ` (${L.modsCount})` : '') + ' ' + I.ext, 'btn')}</div>` : ''}
+					<div class="actions center"><a class="btn" href="${PAGES[lang].mod}?${pl ? 'tworca' : 'creator'}=${esc(profSlug(p.profile) || 'partner')}#${pl ? 'mody' : 'mods'}">${pl ? `Wszystkie mody ${esc(p.name)} na naszej stronie` : `All mods by ${esc(p.name)} on our site`} ${I.arrow}</a></div>
 				</article>
 `;
 	}).join('');
@@ -460,6 +464,16 @@ function modding(C, lang, IMG) {
 		.map(m => ({ ...m, author: x.name, authorKey: profSlug(x.profile) || 'partner', partner: true })));
 	const mixed = [...own, ...theirs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 	const mods = mixed.map(m => modCard(m, lang, IMG)).join('');
+	// filtry z KingMods: kategorie i marki obecne na naszej liście (z liczbą modów)
+	const tally = (key, name) => { const mp = new Map(); for (const m of mixed) { const k = key(m); if (!k) continue; const e = mp.get(k) || { k, name: name(m), n: 0 }; e.n++; mp.set(k, e); } return [...mp.values()].sort((a, b) => a.name.localeCompare(b.name, lang)); };
+	const cats = tally(catKey, m => catName(m, lang)), brands = tally(m => m.brand?.slug, m => m.brand?.name);
+	const sel = (id, label, all, list) => list.length > 1 ? `<label class="fsel glass"><span>${label}</span><select data-sel="${id}" aria-label="${label}"><option value="all">${all}</option>${list.map(x => `<option value="${esc(x.k)}">${esc(x.name)} (${x.n})</option>`).join('')}</select></label>` : '';
+	const selects = `<div class="filter-row reveal">${sel('k', pl ? 'Kategoria' : 'Category', pl ? 'Wszystkie' : 'All', cats)}${sel('b', pl ? 'Marka' : 'Brand', pl ? 'Wszystkie' : 'All', brands)}<span class="mods-count muted" aria-live="polite"></span></div>`;
+	// pasek twórcy po wybraniu filtra (stąd dopiero na KingMods)
+	const creatorBars = partners.length ? [{ key: 'siemanek', name: 'Siemanek', profile: S.kingmodsProfile, count: st.count, avatar: null }, ...partners.map(x => ({ key: profSlug(x.profile) || 'partner', name: x.name, profile: x.profile, count: x.live?.modsCount, avatar: x.live?.avatar || x.avatar }))].map(c => {
+		const shown = mixed.filter(m => m.authorKey === c.key).length;
+		return `<div class="creator-bar glass" data-for="${esc(c.key)}" hidden>${c.avatar ? `<img src="${esc(c.avatar)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">` : ''}<div><b>${esc(c.name)}</b><span>${pl ? `${shown} ${shown === 1 ? 'mod' : 'modów'} na naszej stronie` : `${shown} mod${shown === 1 ? '' : 's'} on our site`}${c.count && c.count > shown ? (pl ? ` · ${c.count} na KingMods` : ` · ${c.count} on KingMods`) : ''}</span></div>${c.profile ? ext(c.profile, (pl ? 'Profil na KingMods ' : 'KingMods profile ') + I.ext, 'btn small') : ''}${c.key !== 'siemanek' ? `<a class="btn small" href="${p.collab}#${esc(c.key)}">${pl ? 'O współpracy' : 'About the collab'}</a>` : ''}</div>`;
+	}).join('') : '';
 	// statystyki łączne dla wszystkich twórców
 	const allSubs = (Number(M.subscribers) || 0) + partners.reduce((a, x) => a + (Number(x.live?.subscribers) || 0), 0);
 	const allCount = st.count + partners.reduce((a, x) => a + (Number(x.live?.modsCount) || (x.mods || []).length), 0);
@@ -522,7 +536,7 @@ ${projects}
 			</div>
 		</section>
 
-		<section>
+		<section id="${pl ? 'mody' : 'mods'}">
 			<div class="wrap">
 				<div class="section-head reveal">
 					<span class="eyebrow glass"><i></i>KingMods</span>
@@ -539,8 +553,11 @@ ${projects}
 					<button data-a="siemanek">Siemanek</button>
 					${partners.map(x => `<button data-a="${esc(profSlug(x.profile) || 'partner')}">${esc(x.name)}</button>`).join('')}
 				</div>` : ''}
+				${selects}
+				${creatorBars}
 				<div class="mods">
 ${mods}				</div>
+				<p class="mods-empty center muted" hidden>${pl ? 'Brak modów dla wybranych filtrów.' : 'No mods match these filters.'} <button type="button" class="link-btn" data-reset>${pl ? 'Wyczyść filtry' : 'Clear filters'}</button></p>
 				<p class="form-note center">${pl ? 'Stan na' : 'As of'} ${dateFmt(M.updated)}</p>
 			</div>
 		</section>

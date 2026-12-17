@@ -35,6 +35,15 @@ export function parseMod(html) {
 	const time = /<time[^>]*datetime="([^"]+)"/i.exec(html);
 	const ver = />\s*V(\d+(?:\.\d+){0,3})\s*<\/div>/i.exec(html);
 	const cat = /mod \((.+?)\) for FS25/i.exec(meta(html, 'og:description'));
+	// marka: link do /fs25/brands/… w opisie moda (z licznikiem „N mods”), a nie z menu strony
+	let brand = null;
+	for (const b of html.matchAll(/<a[^>]+href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/fs25\/brands\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+		const txt = strip(b[2]);
+		if (!/\d\s*mods?\b/i.test(txt)) continue;
+		const name = txt.replace(/[\d\s,.]+mods?\s*$/i, '').trim();
+		brand = { slug: b[1].toLowerCase(), name: name || b[1].replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) };
+		break;
+	}
 	return {
 		id: modIdFromUrl(url),
 		title, url,
@@ -46,6 +55,7 @@ export function parseMod(html) {
 		date: time ? time[1] : null,
 		version: ver ? ver[1] : null,
 		categoryEn: cat ? cat[1].split(',')[0].trim() : null,
+		brand,
 	};
 }
 
