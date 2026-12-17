@@ -101,7 +101,7 @@
 		$$('.glass').forEach(el => {
 			const tilt = el.classList.contains('card') || el.classList.contains('stat');
 			let r = null;
-			el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); });
+			el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); if (tilt) el.classList.add('tracking'); });
 			el.addEventListener('pointermove', raf(e => {
 				if (!r) r = el.getBoundingClientRect();
 				const x = e.clientX - r.left, y = e.clientY - r.top;
@@ -109,17 +109,17 @@
 				el.style.setProperty('--my', y + 'px');
 				if (tilt) el.style.transform = `perspective(900px) rotateX(${((y / r.height) - .5) * -6}deg) rotateY(${((x / r.width) - .5) * 6}deg) translateY(-4px)`;
 			}));
-			el.addEventListener('pointerleave', () => { r = null; if (tilt) el.style.transform = ''; });
+			el.addEventListener('pointerleave', () => { r = null; el.classList.remove('tracking'); if (tilt) el.style.transform = ''; });
 			addEventListener('scroll', () => { r = null; }, { passive: true });
 		});
 		$$('.btn').forEach(b => {
 			let r = null;
-			b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); });
+			b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); b.classList.add('tracking'); });
 			b.addEventListener('pointermove', raf(e => {
 				if (!r) r = b.getBoundingClientRect();
 				b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .25}px)`;
 			}));
-			b.addEventListener('pointerleave', () => { r = null; b.style.transform = ''; });
+			b.addEventListener('pointerleave', () => { r = null; b.classList.remove('tracking'); b.style.transform = ''; });
 			addEventListener('scroll', () => { r = null; }, { passive: true });
 		});
 		const orb = $('.orb-wrap');
