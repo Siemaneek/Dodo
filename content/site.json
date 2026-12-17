@@ -3312,6 +3312,243 @@
       "spinLabel": null
      }
     ]
+   },
+   "85411": {
+    "zip": "FS25_Ursus_934_932_1034_1134_1035_1132_Pack.zip",
+    "vehicles": [
+     {
+      "key": "ursus-934",
+      "brand": "Ursus",
+      "name": "934",
+      "category": "tractorsS",
+      "power": 76,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "934",
+        "hp": 76
+       }
+      ],
+      "thumb": "images/vehicles/ursus-934-rpgdx.webp",
+      "spin": null,
+      "options": [
+       "Bez",
+       "Obciążniki kół",
+       "No fenders",
+       "Metalowe",
+       "Z tworzywa sztucznego",
+       "Pod Filtrem I",
+       "Pod Filtrem II",
+       "Pod Filtrem Zetor",
+       "Maly Zetor",
+       "Maly I",
+       "Maly II",
+       "Maly III",
+       "Duzy I",
+       "Duzy II",
+       "Duzy Zetor",
+       "Od ZTS I",
+       "Od ZTS II",
+       "Oryginalny",
+       "Przerobiony",
+       "Zwykle",
+       "de luxe",
+       "de luxe+TLM",
+       "Z",
+       "Nowsze",
+       "Starsze",
+       "Sa",
+       "tak",
+       "nie"
+      ],
+      "configs": []
+     },
+     {
+      "key": "ursus-1034-1134",
+      "brand": "Ursus",
+      "name": "1034/1134",
+      "category": "tractorsS",
+      "power": 96,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1034",
+        "hp": 96
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1034-1134-pt0r9.webp",
+      "spin": null,
+      "options": [
+       "Bez",
+       "Obciążniki kół",
+       "Metalowe",
+       "Z tworzywa sztucznego",
+       "No fenders",
+       "Pod Filtrem I",
+       "Pod Filtrem II",
+       "Pod Filtrem Zetor",
+       "Maly Zetor",
+       "Maly I",
+       "Maly II",
+       "Maly III",
+       "Duzy I",
+       "Duzy II",
+       "Duzy Zetor",
+       "Od ZTS I",
+       "Od ZTS II",
+       "Oryginalny",
+       "Przerobiony",
+       "1134",
+       "1034",
+       "1134 DeLuxe",
+       "Z",
+       "Nowsze",
+       "Starsze",
+       "Sa",
+       "Zwykly",
+       "Przelot",
+       "tak",
+       "nie"
+      ],
+      "configs": []
+     },
+     {
+      "key": "ursus-932",
+      "brand": "Ursus",
+      "name": "932",
+      "category": "tractorsS",
+      "power": 76,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "932",
+        "hp": 76
+       }
+      ],
+      "thumb": "images/vehicles/ursus-932-fcd1n.webp",
+      "spin": null,
+      "options": [
+       "Bez",
+       "Obciążniki kół",
+       "No fenders",
+       "Metalowe",
+       "Metalowe Szerokie",
+       "Pod Filtrem I",
+       "Pod Filtrem II",
+       "Pod Filtrem Zetor",
+       "Maly Zetor",
+       "Maly I",
+       "Maly II",
+       "Maly III",
+       "Duzy I",
+       "Duzy II",
+       "Duzy Zetor",
+       "Od ZTS I",
+       "Od ZTS II",
+       "Oryginalny",
+       "Przerobiony",
+       "Z",
+       "Nowsze",
+       "Starsze",
+       "Sa",
+       "tak",
+       "nie"
+      ],
+      "configs": []
+     },
+     {
+      "key": "ursus-1132",
+      "brand": "Ursus",
+      "name": "1132",
+      "category": "tractorsS",
+      "power": 96,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1132",
+        "hp": 96
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1132-4bmls.webp",
+      "spin": null,
+      "options": [
+       "Bez",
+       "Obciążniki kół",
+       "No fenders",
+       "Metalowe",
+       "Metalowe Szerokie",
+       "Pod Filtrem I",
+       "Pod Filtrem II",
+       "Pod Filtrem Zetor",
+       "Maly Zetor",
+       "Maly I",
+       "Maly II",
+       "Maly III",
+       "Duzy I",
+       "Duzy II",
+       "Duzy Zetor",
+       "Od ZTS I",
+       "Od ZTS II",
+       "Oryginalny",
+       "Przerobiony",
+       "Z",
+       "Nowsze",
+       "Starsze",
+       "Sa",
+       "tak",
+       "nie",
+       "Zwykly",
+       "Przelot"
+      ],
+      "configs": []
+     },
+     {
+      "key": "ursus-1035",
+      "brand": "Ursus",
+      "name": "1035",
+      "category": "tractorsS",
+      "power": 95,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1035",
+        "hp": 95
+       }
+      ],
+      "thumb": "images/vehicles/ursus-1035-4brct.webp",
+      "spin": null,
+      "options": [
+       "Bez",
+       "Obciążniki kół",
+       "No fenders",
+       "Metalowe",
+       "Z tworzywa sztucznego",
+       "Pod Filtrem I",
+       "Pod Filtrem II",
+       "Pod Filtrem Zetor",
+       "Maly Zetor",
+       "Maly I",
+       "Maly II",
+       "Maly III",
+       "Duzy I",
+       "Duzy II",
+       "Duzy Zetor",
+       "Od ZTS I",
+       "Od ZTS II",
+       "Oryginalny",
+       "Przerobiony",
+       "Z",
+       "Nowsze",
+       "Starsze",
+       "Sa",
+       "tak",
+       "nie",
+       "Zwykly",
+       "Przelot"
+      ],
+      "configs": []
+     }
+    ]
    }
   },
   "partners": [
@@ -3483,5 +3720,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-17T21:22:08.144Z Siemaneek"
+ "_version": "2026-12-17T21:36:24.505Z Siemaneek"
 }
