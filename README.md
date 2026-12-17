@@ -45,3 +45,6 @@ a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie
   Pliki ze znakiem leżą w `images/gallery/`, w rejestrze mają `"wm": 1`. Zdjęcia bez wtopionego znaku dostają logo nad zdjęciem.
 - Blokady: brak menu „Zapisz obraz”, przeciągania i długiego przytrzymania; przezroczysta warstwa w podglądzie; informacja o prawach;
   zakaz dla botów AI w robots.txt; dane o autorze i zastrzeżeniu praw (JSON-LD) dla wyszukiwarek.
+- Przy wgrywaniu do galerii panel pokazuje okno „Znak wodny na zdjęciu”: położenie logo (9 pozycji albo przeciąganie),
+  wielkość i krycie logo, siła wzoru i dodo. Logo Siemanek jest zawsze obecne. Ustawienia zapamiętują się w przeglądarce.
+- Zasady korzystania z prac: `prawa-autorskie.html` / `en/copyright.html` (link w stopce i pod galerią).

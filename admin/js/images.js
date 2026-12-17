@@ -31,17 +31,42 @@ async function loadWM() {
 	const [pattern, dodo, logo] = await Promise.all([get('wm-pattern.webp'), get('wm-dodo.webp'), get('siemanek-logo.png')]);
 	return (WM = { pattern, dodo, logo });
 }
-export async function watermark(canvas) {
+/* Ustawienia znaku (wszystko względem rozmiaru zdjęcia, więc działa tak samo dla podglądu i pełnej wersji):
+   x, y   — położenie logo w wolnym miejscu: 0 = lewo/góra, 1 = prawo/dół
+   size   — szerokość logo jako część szerokości zdjęcia (10–35%)
+   opacity— krycie logo (60–100%) — logo Siemanek jest zawsze obecne
+   pattern, dodo — siła wzoru „dodoscompany.com” i dodo na środku (0 = wyłączone, 1 = standard, 2 = mocniej) */
+export const WM_DEFAULT = Object.freeze({ x: 1, y: 1, size: .19, opacity: 1, pattern: 1, dodo: 1 });
+export const WM_LIMITS = { size: [.10, .35], opacity: [.6, 1], pattern: [0, 2], dodo: [0, 2] };
+export function wmNormalize(o = {}) {
+	const r = { ...WM_DEFAULT, ...o };
+	for (const [k, [lo, hi]] of Object.entries(WM_LIMITS)) r[k] = Math.min(hi, Math.max(lo, Number(r[k]) || 0));
+	r.x = Math.min(1, Math.max(0, +r.x)); r.y = Math.min(1, Math.max(0, +r.y));
+	return r;
+}
+export function wmLogoRect(W, H, o, logo) {
+	const lw = Math.round(W * o.size), lh = Math.round(logo.height * lw / logo.width), m = Math.round(W * .022);
+	return { x: Math.round(m + (W - lw - 2 * m) * o.x), y: Math.round(m + (H - lh - 2 * m) * o.y), w: lw, h: lh, m };
+}
+function layer(ctx, img, x, y, w, h, k) { // siła 0–2: pełne nałożenia + reszta przezroczystości
+	for (let i = 0; i < Math.floor(k); i++) ctx.drawImage(img, x, y, w, h);
+	const f = k - Math.floor(k);
+	if (f > .01) { ctx.globalAlpha = f; ctx.drawImage(img, x, y, w, h); ctx.globalAlpha = 1; }
+}
+export async function wmAssets() { return loadWM(); }
+export async function watermark(canvas, opts = {}) {
+	const o = wmNormalize(opts);
 	const { pattern, dodo, logo } = await loadWM();
 	const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, L = Math.max(W, H);
 	ctx.imageSmoothingQuality = 'high';
-	ctx.drawImage(pattern, Math.round((W - L) / 2), Math.round((H - L) / 2), L, L);   // wzór dodoscompany.com
+	layer(ctx, pattern, Math.round((W - L) / 2), Math.round((H - L) / 2), L, L, o.pattern);   // wzór dodoscompany.com
 	const d = Math.round(H * .62);
-	ctx.drawImage(dodo, Math.round((W - d) / 2), Math.round((H - d) / 2), d, d);        // dodo na środku
-	const lw = Math.max(150, Math.round(W * .19)), lh = Math.round(logo.height * lw / logo.width), m = Math.round(W * .022);
+	layer(ctx, dodo, Math.round((W - d) / 2), Math.round((H - d) / 2), d, d, o.dodo);         // dodo na środku
+	const r = wmLogoRect(W, H, o, logo);
 	ctx.save();
-	ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = lw / 30; ctx.shadowOffsetY = Math.max(2, Math.floor(lw / 50));
-	ctx.drawImage(logo, W - lw - m, H - lh - m, lw, lh);                                 // logo Siemanek
+	ctx.globalAlpha = o.opacity;
+	ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = r.w / 30; ctx.shadowOffsetY = Math.max(2, Math.floor(r.w / 50));
+	ctx.drawImage(logo, r.x, r.y, r.w, r.h);                                                  // logo Siemanek (zawsze)
 	ctx.restore();
 	return canvas;
 }
@@ -58,7 +83,7 @@ export async function processImage(file, { folder = 'images/uploads', watermark:
 	const base = wm ? `images/gallery/${slug(file.name.replace(/\.[^.]+$/, ''))}-${Math.random().toString(36).slice(2, 7)}`
 		: `${folder}/${now.getFullYear()}/${slug(file.name.replace(/\.[^.]+$/, ''))}-${Math.random().toString(36).slice(2, 7)}`;
 	if (wm) { // najpierw zmniejszenie, potem znak — wszystkie wersje powstają z oznaczonego obrazu
-		const c = await watermark(draw(bitmap, W, H));
+		const c = await watermark(draw(bitmap, W, H), wm === true ? {} : wm);
 		bitmap.close && bitmap.close();
 		bitmap = await createImageBitmap(c);
 	}

@@ -21,7 +21,7 @@ const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${c
 const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
 
 /* ------------------------------------------------------------------ adresy */
-const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html' };
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
 const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : f);
 function rel(from, to) {
@@ -31,8 +31,8 @@ function rel(from, to) {
 	return (up + to2) || './';
 }
 const PAGES = {
-	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
-	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
 };
 const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
@@ -124,7 +124,7 @@ ${contact(C, lang)}
 	<footer class="site">
 		<div class="wrap">
 			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
-			<nav>${hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}</nav>
+			<nav>${hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
 			<div class="social">
 				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
 				${S.github ? `<a href="${esc(S.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${I.github}</a>` : ''}
@@ -528,8 +528,8 @@ function galleryPage(C, lang, IMG) {
 }
 
 const copyNote = lang => lang === 'pl'
-	? '© Siemanek × Dodos Company. Zdjęcia są chronione prawem autorskim — kopiowanie i publikowanie bez naszej zgody jest zabronione.'
-	: '© Siemanek × Dodos Company. Photos are protected by copyright — copying or republishing without our permission is prohibited.';
+	? `© Siemanek × Dodos Company. Zdjęcia są chronione prawem autorskim — kopiowanie i publikowanie bez naszej zgody jest zabronione. <a href="${PAGES.pl.law}">Zasady korzystania</a>`
+	: `© Siemanek × Dodos Company. Photos are protected by copyright — copying or republishing without our permission is prohibited. <a href="${PAGES.en.law}">Terms of use</a>`;
 
 /* ------------------------------------------------------------------ podgląd moda (wypełniany w przeglądarce danymi z content/mods/<id>.json) */
 function modSheet(lang) {
@@ -554,6 +554,92 @@ function statCell(v, label, lang) {
 }
 
 /* ------------------------------------------------------------------ detailing */
+/* ------------------------------------------------------------------ prawa autorskie */
+const LAW = {
+	pl: {
+		title: 'Prawa autorskie', h1: 'Prawa autorskie i <span class="grad">znaki wodne</span>',
+		lead: 'Nasze mody, rendery i zdjęcia to wiele godzin pracy. Chętnie się nimi dzielimy — poniżej piszemy prosto, co wolno, czego nie wolno i jak poprosić o zgodę.',
+		updated: 'Stan na',
+		sections: [
+			['Do kogo należą prawa', [
+				'Mody Siemanka, ich modele, tekstury, skrypty i opisy oraz zdjęcia, rendery i grafiki w galerii tej strony są utworami chronionymi prawem autorskim. Prawa do nich mają ich twórcy — Siemanek i Dodos Company — oraz współautorzy wymienieni przy danym modzie na KingMods.',
+				'Farming Simulator 25 i jego oryginalne elementy należą do GIANTS Software. Nazwy i logotypy marek maszyn (np. Ursus, CLAAS, Deutz-Fahr, SAME, Lamborghini) należą do ich właścicieli i są używane wyłącznie do opisu modeli.']],
+			['Znaki wodne', [
+				'Zdjęcia w naszej galerii mają znak wodny: logo Siemanek, wzór „dodoscompany.com” i dodo. Znak wodny informuje, kto jest autorem i skąd pochodzi zdjęcie.',
+				'Nie wolno go usuwać, zamazywać, wycinać, zasłaniać ani zmieniać — także przez przycięcie zdjęcia, retusz lub narzędzia AI. Polska ustawa o prawie autorskim (art. 79 ust. 6) pozwala dochodzić roszczeń także za samo usunięcie lub zmianę informacji o autorze i prawach oraz za świadome rozpowszechnianie utworów, z których je usunięto.']],
+			['Co możesz robić bez pytania', [
+				'• oglądać zdjęcia i mody na tej stronie oraz udostępniać linki do nich,',
+				'• pobierać mody z oficjalnych stron (KingMods, ModsFire przez link z KingMods) i grać nimi — także na serwerach multiplayer i na streamach,',
+				'• nagrywać filmy i robić własne zrzuty ekranu z gry z naszymi modami i je publikować, jeśli podasz nazwę moda i autora,',
+				'• pokazać pojedyncze zdjęcie z galerii w recenzji lub artykule o naszym modzie — z nienaruszonym znakiem wodnym, z podaniem autora i linkiem do tej strony (prawo cytatu, art. 29 ustawy).']],
+			['Czego nie wolno', [
+				'• publikować naszych modów na innych stronach i hostingach (reupload), w paczkach modów ani z innymi linkami do pobrania,',
+				'• przerabiać modów i publikować przeróbek, podpisywać ich jako własne ani usuwać autorów z opisu,',
+				'• sprzedawać modów, zdjęć ani dostępu do nich, także w płatnych paczkach i za „premium” linkami,',
+				'• kopiować zdjęć z galerii na inne strony, do sklepów, reklam, miniaturek czy social mediów jako własnych,',
+				'• usuwać lub zasłaniać znaku wodnego, przerabiać zdjęć tak, żeby go ukryć,',
+				'• używać naszych zdjęć i modów do trenowania modeli AI ani do masowego pobierania.']],
+			['Jak uzyskać zgodę', [
+				'Chcesz użyć zdjęcia bez znaku wodnego, opublikować mod na innej platformie, zrobić konwersję albo współpracować? Napisz do nas — zwykle się dogadamy. Podaj, co chcesz wykorzystać (link), gdzie i w jakim celu.']],
+			['Zgłaszanie naruszeń', [
+				'Widzisz nasz mod lub zdjęcie na obcej stronie albo bez znaku wodnego? Daj nam znać e-mailem i dołącz link. Naruszenia zgłaszamy administratorom stron i platform, a w razie potrzeby dochodzimy roszczeń przewidzianych w art. 79 ustawy o prawie autorskim i prawach pokrewnych (m.in. zaprzestania naruszeń, usunięcia ich skutków i naprawienia szkody).']],
+		],
+		contact: 'Napisz w sprawie zgody', note: 'Ta strona opisuje nasze zasady korzystania z prac. Nie jest poradą prawną.',
+	},
+	en: {
+		title: 'Copyright', h1: 'Copyright and <span class="grad">watermarks</span>',
+		lead: 'Our mods, renders and photos take many hours of work. We are happy to share them — here is, in plain words, what you can do, what you cannot, and how to ask for permission.',
+		updated: 'Last updated',
+		sections: [
+			['Who owns the rights', [
+				"Siemanek's mods with their models, textures, scripts and descriptions, as well as the photos, renders and graphics in this site's gallery, are protected by copyright. They belong to their creators — Siemanek and Dodos Company — and to the co-authors credited for each mod on KingMods.",
+				'Farming Simulator 25 and its original content belong to GIANTS Software. Machine brand names and logos (e.g. Ursus, CLAAS, Deutz-Fahr, SAME, Lamborghini) belong to their owners and are used only to describe the models.']],
+			['Watermarks', [
+				'Photos in our gallery carry a watermark: the Siemanek logo, a “dodoscompany.com” pattern and the dodo. The watermark identifies the author and the source of the photo.',
+				'Do not remove, blur, crop out, cover or alter it — including by cropping, retouching or AI tools. Under Polish copyright law (Article 79(6) of the Copyright and Related Rights Act), removing or altering rights-management information, and knowingly distributing works from which it was removed, gives rise to claims as well.']],
+			['What you can do without asking', [
+				'• view the photos and mods on this site and share links to them,',
+				'• download the mods from the official pages (KingMods, and ModsFire via the KingMods link) and play with them — including on multiplayer servers and streams,',
+				'• record videos and take your own in-game screenshots with our mods and publish them, naming the mod and its author,',
+				'• show a single gallery photo in a review or article about our mod — with the watermark intact, crediting the author and linking to this site (quotation right).']],
+			["What you can't do", [
+				'• republish our mods on other sites or file hosts (reuploads), in mod packs or with other download links,',
+				'• edit our mods and publish the edits, claim them as your own or remove the credits,',
+				'• sell our mods, photos or access to them, including in paid packs or behind “premium” links,',
+				'• copy gallery photos to other sites, shops, ads, thumbnails or social media as your own,',
+				'• remove or cover the watermark, or edit photos to hide it,',
+				'• use our photos and mods to train AI models or for bulk downloading.']],
+			['How to get permission', [
+				'Want to use a photo without the watermark, publish a mod on another platform, make a conversion or collaborate? Write to us — we can usually work something out. Tell us what you want to use (a link), where and for what purpose.']],
+			['Reporting infringements', [
+				'Found our mod or photo on someone else\'s site or without the watermark? Let us know by email and include the link. We report infringements to site and platform operators and, where needed, pursue the claims available under Polish copyright law (Article 79), including stopping the infringement, removing its effects and compensation for damage.']],
+		],
+		contact: 'Ask for permission', note: 'This page describes our terms of use for our work. It is not legal advice.',
+	},
+};
+function lawPage(C, lang) {
+	const p = PAGES[lang], L = LAW[lang], pl = lang === 'pl', S = C.settings;
+	const icons = ['copyright', 'shield', 'checkC', 'ban', 'mail', 'flag'], cols = ['blue', 'violet', 'green', 'pink', 'orange', 'teal'];
+	const subj = encodeURIComponent(pl ? 'Zgoda na wykorzystanie — Siemanek × Dodos Company' : 'Permission request — Siemanek × Dodos Company');
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>© Siemanek × Dodos Company</span>
+				<h1 data-split>${L.h1}</h1>
+				<p class="lead reveal">${esc(L.lead)}</p>
+				<div class="actions reveal"><a class="btn primary" href="mailto:${esc(S.email)}?subject=${subj}">${esc(L.contact)} ${I.arrow}</a><a class="btn" href="${p.gal}">${pl ? 'Galeria' : 'Gallery'}</a></div>
+			</div>
+		</section>
+		<section class="tight">
+			<div class="wrap law">
+${L.sections.map(([t, ps], i) => `				<article class="glass card law-card reveal">${ic(icons[i], cols[i])}<h2>${esc(t)}</h2>${ps.map(x => `<p>${esc(x)}</p>`).join('')}${i === 4 || i === 5 ? `<p><a class="law-mail" href="mailto:${esc(S.email)}?subject=${subj}">${esc(S.email)}</a></p>` : ''}</article>`).join('\n')}
+				<p class="form-note center">${esc(L.note)} ${L.updated} ${dateFmt('2026-12-17')}.</p>
+			</div>
+		</section>
+`;
+	const fname = (pl ? '' : 'en/') + p.law;
+	return [fname, shell(C, lang, fname, -1, (pl ? 'Prawa autorskie i znaki wodne' : 'Copyright and watermarks') + ' — Siemanek × Dodos Company', pl ? 'Zasady korzystania z modów, zdjęć i renderów Siemanek × Dodos Company: znaki wodne, co wolno, czego nie wolno i jak uzyskać zgodę.' : 'Terms of use for Siemanek × Dodos Company mods, photos and renders: watermarks, what is allowed and how to get permission.', body)];
+}
+
 function detailing(C, lang) {
 	const p = PAGES[lang], D = C.detailing, T = v => tr(v, lang), pl = lang === 'pl';
 	const body = `		<section class="page-hero">
@@ -607,10 +693,10 @@ export function renderSite(C, images = {}, live = null) {
 	C = applyLive(C, live);
 	const out = {};
 	for (const lang of ['pl', 'en']) {
-		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), galleryPage(C, lang, IMG), detailing(C, lang)]) out[f] = fixPaths(f, h);
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
-	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html'];
+	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html'];
 	const today = new Date().toISOString().slice(0, 10);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
 		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') + '</urlset>\n';

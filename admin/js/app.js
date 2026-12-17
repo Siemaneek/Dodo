@@ -1,6 +1,6 @@
 /* Panel administracyjny Dodos Company */
 import { GitHub, GitHubError, REPO } from './github.js';
-import { processImage } from './images.js';
+import { processImage, watermark, wmAssets, wmLogoRect, wmNormalize, WM_DEFAULT } from './images.js';
 import { SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
 import { renderSite, modStats, kmId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
@@ -60,6 +60,82 @@ function confirmBox(title, text, { ok = 'OK', cancel = 'Anuluj', danger = false 
 		const m = openModal([h('h2', { text: title }), h('p', { text }), h('div', { class: 'acts' },
 			h('button', { class: 'btn', onclick: () => { done = true; m.close(); res(false); } }, cancel),
 			h('button', { class: `btn ${danger ? 'danger' : 'primary'}`, onclick: () => { done = true; m.close(); res(true); } }, ok))], { onClose: () => { if (!done) res(false); } });
+	});
+}
+
+/* ================================================================ znak wodny: okno ustawień przy wgrywaniu do galerii */
+const WM_KEY = 'dodo-admin-wm';
+const POS = [[0, 0, 'lewy górny róg'], [.5, 0, 'góra, środek'], [1, 0, 'prawy górny róg'], [0, .5, 'lewa strona'], [.5, .5, 'środek'], [1, .5, 'prawa strona'], [0, 1, 'lewy dolny róg'], [.5, 1, 'dół, środek'], [1, 1, 'prawy dolny róg']];
+function wmDialog(files) {
+	return new Promise(async res => {
+		let o; try { o = wmNormalize(JSON.parse(localStorage.getItem(WM_KEY) || 'null') || {}); } catch (_) { o = wmNormalize(); }
+		let done = false, cur = 0, raf = 0;
+		const cache = new Map();
+		const { logo } = await wmAssets().catch(e => { toast(e.message, 'err'); return {}; });
+		if (!logo) return res(false);
+		const base = async i => {
+			if (!cache.has(i)) {
+				const bm = await createImageBitmap(files[i], { imageOrientation: 'from-image' });
+				const k = Math.min(1, 1100 / Math.max(bm.width, bm.height));
+				const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+				c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); bm.close && bm.close();
+				cache.set(i, c);
+			}
+			return cache.get(i);
+		};
+		const cv = h('canvas', { class: 'wm-canvas', tabindex: '0', 'aria-label': 'Podgląd znaku wodnego. Przeciągnij logo albo użyj strzałek.' });
+		const render = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(async () => {
+			const b = await base(cur); cv.width = b.width; cv.height = b.height;
+			const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(b, 0, 0);
+			await watermark(cv, o);
+			grid.querySelectorAll('button').forEach((bt, i) => bt.classList.toggle('on', Math.abs(POS[i][0] - o.x) < .02 && Math.abs(POS[i][1] - o.y) < .02));
+			for (const [k, el] of Object.entries(inputs)) { el.r.value = Math.round(o[k] * 100); el.v.textContent = el.fmt(o[k]); }
+		}); };
+		// przeciąganie logo (mysz, palec) i strzałki
+		let drag = null;
+		const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+		const placeAt = (px, py) => { const L = wmLogoRect(cv.width, cv.height, o, logo); const fw = cv.width - L.w - 2 * L.m, fh = cv.height - L.h - 2 * L.m;
+			o.x = fw > 0 ? Math.min(1, Math.max(0, (px - L.w / 2 - L.m) / fw)) : .5; o.y = fh > 0 ? Math.min(1, Math.max(0, (py - L.h / 2 - L.m) / fh)) : .5; render(); };
+		cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); drag = true; placeAt(...pt(e)); });
+		cv.addEventListener('pointermove', e => { if (drag) placeAt(...pt(e)); });
+		cv.addEventListener('pointerup', () => { drag = null; });
+		cv.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); o.x = Math.min(1, Math.max(0, o.x + d[0] * .04)); o.y = Math.min(1, Math.max(0, o.y + d[1] * .04)); render(); });
+		const grid = h('div', { class: 'wm-grid', role: 'group', 'aria-label': 'Położenie logo' }, POS.map(([x, y, t]) => h('button', { type: 'button', title: t, 'aria-label': t, onclick: () => { o.x = x; o.y = y; render(); } }, h('i'))));
+		const inputs = {};
+		const slider = (k, label, min, max, fmt, hint) => {
+			const v = h('b'); const r = h('input', { type: 'range', min, max, step: 1, 'aria-label': label, oninput: e => { o[k] = e.target.value / 100; render(); } });
+			inputs[k] = { r, v, fmt };
+			return h('label', { class: 'wm-slider' }, h('span', {}, label, v), r, hint ? h('small', { text: hint }) : null);
+		};
+		const pct = x => Math.round(x * 100) + '%';
+		const strength = x => x < .01 ? 'wyłączony' : Math.round(x * 100) + '%';
+		const remember = h('input', { type: 'checkbox', checked: true });
+		const thumbs = files.length > 1 ? h('div', { class: 'wm-thumbs' }, files.map((f, i) => {
+			const b = h('button', { type: 'button', class: i ? '' : 'on', title: f.name, onclick: () => { cur = i; thumbs.querySelectorAll('button').forEach((x, j) => x.classList.toggle('on', j === i)); render(); } });
+			createImageBitmap(f).then(bm => { const c = document.createElement('canvas'); c.width = 96; c.height = Math.round(96 * bm.height / bm.width); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); b.append(c); bm.close && bm.close(); }).catch(() => b.append(h('span', { text: i + 1 })));
+			return b;
+		})) : null;
+		const finish = ok => { done = true; m.close(); if (ok && remember.checked) localStorage.setItem(WM_KEY, JSON.stringify(o)); res(ok ? { ...o } : false); };
+		const m = openModal([
+			h('h2', { text: 'Znak wodny na zdjęciu' }),
+			h('p', { text: files.length > 1 ? `Te ustawienia zostaną użyte dla wszystkich ${files.length} zdjęć — kliknij miniaturkę, żeby zobaczyć każde z nich. Logo Siemanek jest zawsze na zdjęciu.` : 'Logo Siemanek jest zawsze na zdjęciu. Przeciągnij je na podglądzie albo wybierz położenie obok.' }),
+			h('div', { class: 'wm-layout' },
+				h('div', { class: 'wm-stage' }, cv, thumbs),
+				h('div', { class: 'wm-side' },
+					h('div', { class: 'lbl', text: 'Położenie logo' }), grid,
+					h('small', { class: 'hint', text: 'albo przeciągnij logo na podglądzie (strzałki na klawiaturze też działają)' }),
+					slider('size', 'Wielkość logo', 10, 35, pct),
+					slider('opacity', 'Krycie logo', 60, 100, pct),
+					slider('pattern', 'Wzór „dodoscompany.com”', 0, 200, strength, 'Utrudnia wycięcie logo i kradzież zdjęcia.'),
+					slider('dodo', 'Dodo na środku', 0, 200, strength),
+					h('button', { type: 'button', class: 'btn ghost small', onclick: () => { o = wmNormalize({ ...WM_DEFAULT }); render(); } }, 'Przywróć domyślne'),
+					h('label', { class: 'check' }, remember, h('span', { text: 'Zapamiętaj te ustawienia na następne razy' })))),
+			h('div', { class: 'acts' },
+				h('button', { class: 'btn', onclick: () => finish(false) }, 'Anuluj'),
+				h('button', { class: 'btn primary wm-ok', onclick: () => finish(true) }, svgEl('check'), files.length > 1 ? `Nałóż znak i dodaj ${files.length} zdjęć` : 'Nałóż znak i dodaj zdjęcie')),
+		], { wide: false, onClose: () => { if (!done) res(false); } });
+		m.el.classList.add('wm-dialog');
+		render();
 	});
 }
 
@@ -338,11 +414,14 @@ async function removeItem(sec, i) {
 }
 async function multiUpload(sec, files) {
 	const items = getPath(S.draft.site, sec.path);
+	files = [...files];
+	let wm = false;
+	if (sec.id === 'gallery') { wm = await wmDialog(files); if (!wm) return; }
 	let n = 0;
 	for (const f of files) {
 		try {
 			toast(`Przygotowywanie zdjęcia ${++n}/${files.length}…`);
-			const path = await addUpload(f, { watermark: sec.id === 'gallery' });
+			const path = await addUpload(f, { watermark: wm });
 			items.push({ image: path, caption: niceCaption(f.name), ...(f.lastModified ? { taken: new Date(f.lastModified).toISOString() } : {}) });
 		} catch (e) { toast(`${f.name}: ${e.message}`, 'err'); }
 	}
@@ -529,7 +608,9 @@ function imageField(f, obj, ctx, set) {
 	url.addEventListener('input', () => { if (/^https?:\/\/\S+\.\S+/.test(url.value.trim())) { set(url.value.trim()); show(); } });
 	async function take(fl) {
 		drop.classList.add('busy'); info.textContent = ctx.sec?.id === 'gallery' ? 'Przygotowywanie zdjęcia (zmniejszanie, znak wodny Siemanek × Dodos Company)…' : 'Przygotowywanie zdjęcia (zmniejszanie i optymalizacja)…';
-		try { const p = await addUpload(fl, { watermark: ctx.sec?.id === 'gallery' }); set(p); if (ctx.sec?.id === 'gallery' && fl.lastModified) obj.taken = new Date(fl.lastModified).toISOString(); url.value = ''; show(); drop.dispatchEvent(new Event('change', { bubbles: true })); toast('Zdjęcie gotowe.', 'ok'); }
+		let wm = false;
+		if (ctx.sec?.id === 'gallery') { drop.classList.remove('busy'); wm = await wmDialog([fl]); if (!wm) { info.textContent = ''; return; } drop.classList.add('busy'); }
+		try { const p = await addUpload(fl, { watermark: wm }); set(p); if (ctx.sec?.id === 'gallery' && fl.lastModified) obj.taken = new Date(fl.lastModified).toISOString(); url.value = ''; show(); drop.dispatchEvent(new Event('change', { bubbles: true })); toast('Zdjęcie gotowe.', 'ok'); }
 		catch (e) { info.textContent = '⚠ ' + e.message; toast(e.message, 'err'); }
 		finally { drop.classList.remove('busy'); }
 	}

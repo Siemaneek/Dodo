@@ -13,7 +13,7 @@ def apply(im):
     # 2) dodo na środku (wysokość 62%)
     d=int(H*.62); dd=DODO.resize((d,d), Image.LANCZOS); im.alpha_composite(dd,((W-d)//2,(H-d)//2))
     # 3) logo Siemanek w prawym dolnym rogu (szerokość 19%, min 150 px) z miękkim cieniem
-    lw=max(150,int(W*.19)); lh=round(LOGO.height*lw/LOGO.width); lg=LOGO.resize((lw,lh), Image.LANCZOS)
+    lw=round(W*.19); lh=round(LOGO.height*lw/LOGO.width); lg=LOGO.resize((lw,lh), Image.LANCZOS)
     m=int(W*.022); x,y=W-lw-m, H-lh-m; oy=max(2,lw//50); pad=40
     sh=Image.new('RGBA',(lw+2*pad,lh+2*pad),(0,0,0,0)); a=lg.split()[3].point(lambda v:int(v*.55))
     sh.paste(Image.new('RGBA',(lw,lh),(0,0,0,255)),(pad,pad),a); sh=sh.filter(ImageFilter.GaussianBlur(lw/60))
