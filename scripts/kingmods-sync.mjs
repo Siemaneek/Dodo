@@ -131,6 +131,9 @@ for (const pt of site.modding?.partners || []) {
 	for (const url of queue) {
 		const id = modIdFromUrl(url); if (!id) continue;
 		const isAuto = !listed.has(id);
+		// starsze mody (bez zmian od ponad 30 dni) odświeżamy co 6 godzin, nowsze co przebieg
+		const prevM = before.mods?.[id];
+		if (prevM?.checked && Date.now() - Date.parse(prevM.checked) < 6 * 36e5 && Date.now() - Date.parse(prevM.date || 0) > 30 * 864e5) { out.mods[id] = prevM; continue; }
 		await sleep(700);
 		try {
 			const html = await get(url);
@@ -139,8 +142,10 @@ for (const pt of site.modding?.partners || []) {
 			if (p.downloads == null) throw new Error('brak liczby pobrań');
 			if (isAuto && p.author !== slug) { console.log(`  ${id}: ${p.title} — na profilu, ale wrzucił ${p.author}, pomijam`); continue; }
 			const en = parseModDetail(html);
-			out.mods[id] = { ...(isAuto ? { auto: true } : {}), id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, author: p.author, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
-			await saveDetail(id, url, p, en);
+			out.mods[id] = { ...(isAuto ? { auto: true } : {}), checked: new Date().toISOString(), id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, author: p.author, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
+			// opis PL i komentarze (2 dodatkowe zapytania) tylko gdy coś się zmieniło — przy ponad 100 modach współtwórców oszczędzamy KingMods
+			const old = before.mods?.[id];
+			if (!old || old.version !== p.version || old.comments !== en.commentCount || old.date !== p.date || !existsSync(join(DETAIL_DIR, `${id}.json`))) await saveDetail(id, url, p, en);
 			console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}${isAuto ? ' (nowy z profilu)' : ''}${p.author !== slug ? ` (wrzucił: ${p.author})` : ''}`);
 		} catch (e) { console.warn(`  ${id}: BŁĄD ${e.message}`); if (before.mods?.[id]) out.mods[id] = before.mods[id]; }
 	}
