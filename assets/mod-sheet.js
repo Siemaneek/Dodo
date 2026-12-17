@@ -351,7 +351,7 @@
 				h('div', { class: 'c-foot' }, h('span', { class: 'c-likes', title: L.likes }, icon('heart'), String(c.likes || 0)),
 					c.replies ? h('a', { href: d.url, target: '_blank', rel: 'noopener noreferrer', text: L.replies(c.replies) }) : null))));
 
-		body.replaceChildren(
+		body.replaceChildren(...[
 			car ? car.el : null,
 			h('header', { class: 'sheet-head' },
 				cat ? h('span', { class: 'eyebrow glass' }, h('i'), cat) : null,
@@ -374,7 +374,7 @@
 			h('section', { class: 'sheet-sec' },
 				h('h3', {}, L.comments, d.commentCount ? h('span', { class: 'count', text: String(d.commentCount) }) : null),
 				comments.length ? h('ul', { class: 'comments' }, comments) : h('p', { class: 'muted', text: L.noComments }),
-				h('p', { class: 'sheet-src' }, h('small', { text: L.fromKm + ' · ' }), safe(d.url) ? h('a', { href: d.url + '#comments', target: '_blank', rel: 'noopener noreferrer', text: d.commentCount > comments.length ? L.allComments(d.commentCount) : 'KingMods' }) : null)));
+				h('p', { class: 'sheet-src' }, h('small', { text: L.fromKm + ' · ' }), safe(d.url) ? h('a', { href: d.url + '#comments', target: '_blank', rel: 'noopener noreferrer', text: d.commentCount > comments.length ? L.allComments(d.commentCount) : 'KingMods' }) : null))].filter(Boolean));
 		loadVehicles().then(all => { const list = all[d.id]; const slot = body.querySelector('.veh-slot'); if (list && list.length && slot && openId === String(d.id)) slot.replaceWith(vehicleRow(list)); });
 		// po wyrenderowaniu: przycisk „Pokaż więcej” tylko gdy opis jest naprawdę obcięty
 		requestAnimationFrame(() => { if (descBox.scrollHeight <= descBox.clientHeight + 4) { descBox.classList.remove('clamp'); moreBtn.remove(); } });
