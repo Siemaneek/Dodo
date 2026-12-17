@@ -78,7 +78,8 @@
 		node.style.backdropFilter = bf;
 	}
 
-	const targets = () => [...document.querySelectorAll('.nav, .glass.card, .glass.stat, .collab, .cta, .filters, .contact-info, form.glass, .step, .quote, .eyebrow.glass')];
+	// tylko tam, gdzie załamanie najlepiej widać (pod paskiem przesuwa się treść) - reszta: lekkie szkło CSS
+	const targets = () => [...document.querySelectorAll('.nav')];
 	const strengthOf = n => n.classList.contains('nav') ? 26 : n.classList.contains('eyebrow') ? 10 : 34;
 	const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
 	const done = new WeakMap();

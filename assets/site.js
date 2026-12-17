@@ -9,7 +9,7 @@
 	/* Nav: scrolled state, mobile menu, sliding liquid pill */
 	const nav = $('.nav');
 	if (nav) {
-		const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+		let sc = null; const onScroll = () => { const v = scrollY > 20; if (v !== sc) { sc = v; nav.classList.toggle('scrolled', v); } };
 		addEventListener('scroll', onScroll, { passive: true }); onScroll();
 		const btn = $('.menu-btn', nav);
 		btn && btn.addEventListener('click', () => {
@@ -30,6 +30,17 @@
 			links.addEventListener('mouseleave', () => move(active));
 			addEventListener('resize', () => move(active));
 		}
+	}
+
+	/* Podczas przewijania zatrzymaj ozdobne animacje (płynniejszy scroll) */
+	let scT; const root = document.documentElement;
+	addEventListener('scroll', () => {
+		if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling');
+		clearTimeout(scT); scT = setTimeout(() => root.classList.remove('is-scrolling'), 180);
+	}, { passive: true });
+	if ('IntersectionObserver' in window) {
+		const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('offscreen', !e.isIntersecting)));
+		$$('.orb-wrap, .marquee, .collab, .eyebrow').forEach(el => pio.observe(el));
 	}
 
 	/* Headline word-by-word entrance */
@@ -84,36 +95,38 @@
 	}), { threshold: 0.4 }) : null;
 	$$('[data-count]').forEach(el => countIO ? countIO.observe(el) : (el.textContent = el.dataset.count));
 
-	/* Liquid glass: specular highlight + gentle 3D tilt */
+	/* Liquid glass: odblask + lekkie przechylenie — liczone raz na klatkę, prostokąt zapamiętany */
 	if (fine && !reduce) {
+		const raf = fn => { let q = false, ev; return e => { ev = e; if (!q) { q = true; requestAnimationFrame(() => { q = false; fn(ev); }); } }; };
 		$$('.glass').forEach(el => {
 			const tilt = el.classList.contains('card') || el.classList.contains('stat');
-			el.addEventListener('pointermove', e => {
-				const r = el.getBoundingClientRect();
+			let r = null;
+			el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); });
+			el.addEventListener('pointermove', raf(e => {
+				if (!r) r = el.getBoundingClientRect();
 				const x = e.clientX - r.left, y = e.clientY - r.top;
 				el.style.setProperty('--mx', x + 'px');
 				el.style.setProperty('--my', y + 'px');
-				if (tilt) {
-					const rx = ((y / r.height) - .5) * -6, ry = ((x / r.width) - .5) * 6;
-					el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-				}
-			});
-			el.addEventListener('pointerleave', () => { if (tilt) el.style.transform = ''; });
+				if (tilt) el.style.transform = `perspective(900px) rotateX(${((y / r.height) - .5) * -6}deg) rotateY(${((x / r.width) - .5) * 6}deg) translateY(-4px)`;
+			}));
+			el.addEventListener('pointerleave', () => { r = null; if (tilt) el.style.transform = ''; });
+			addEventListener('scroll', () => { r = null; }, { passive: true });
 		});
-		/* Magnetic buttons */
 		$$('.btn').forEach(b => {
-			b.addEventListener('pointermove', e => {
-				const r = b.getBoundingClientRect();
+			let r = null;
+			b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); });
+			b.addEventListener('pointermove', raf(e => {
+				if (!r) r = b.getBoundingClientRect();
 				b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .25}px)`;
-			});
-			b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+			}));
+			b.addEventListener('pointerleave', () => { r = null; b.style.transform = ''; });
+			addEventListener('scroll', () => { r = null; }, { passive: true });
 		});
-		/* Hero orb parallax */
 		const orb = $('.orb-wrap');
-		if (orb) addEventListener('pointermove', e => {
+		if (orb) addEventListener('pointermove', raf(e => {
 			const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
 			orb.style.transform = `translate(${x * 24}px, ${y * 24}px)`;
-		}, { passive: true });
+		}), { passive: true });
 	}
 
 	/* Mod filters */
