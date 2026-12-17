@@ -2917,7 +2917,89 @@
      }
     ]
    }
-  }
+  },
+  "partners": [
+   {
+    "name": "Agro Kamilos",
+    "profile": "https://www.kingmods.net/en/profile/agro-kamilos",
+    "youtube": "https://www.youtube.com/@AgroKamilos",
+    "support": "",
+    "avatar": "",
+    "intro": {
+     "pl": "Twórca i wydawca modów do Farming Simulator 25 — polskie ciągniki, maszyny i budynki. Ponad sto modów na KingMods.",
+     "en": "Creator and publisher of Farming Simulator 25 mods — Polish tractors, machinery and buildings. Over a hundred mods on KingMods."
+    },
+    "links": [],
+    "mods": [
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85411/ursus-932-934-1132-1134-1034-1035-pack",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/83932/ursus-1232-1234-1235-1634-pack",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/79654/case-ih-magnum-7200-pro-series-black",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/75418/farmtrac-675-dt",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/77425/sipma-n2191",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/75603/horse-drawn-seeder",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/79563/little-pigsty",
+      "title": "",
+      "visible": true
+     }
+    ],
+    "visible": true
+   },
+   {
+    "name": "Dor Jannik",
+    "profile": "https://www.kingmods.net/en/profile/dor-jannik",
+    "youtube": "",
+    "support": "",
+    "avatar": "",
+    "intro": {
+     "pl": "Twórca modów do Farming Simulator 25 — maszyny Krone i realistyczne animacje.",
+     "en": "Farming Simulator 25 modder — Krone machinery and realistic animations."
+    },
+    "links": [],
+    "mods": [
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85998/realistic-discharge-animation-for-forage-harvesters",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85030/krone-bigx-480-630-new-gen",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/82522/krone-easy-flow-300s-with-warning-panel",
+      "title": "",
+      "visible": true
+     }
+    ],
+    "visible": true
+   }
+  ]
  },
  "detailing": {
   "status": {

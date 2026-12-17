@@ -21,7 +21,7 @@ const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${c
 const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
 
 /* ------------------------------------------------------------------ adresy */
-const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html' };
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
 const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : f);
 function rel(from, to) {
@@ -31,15 +31,15 @@ function rel(from, to) {
 	return (up + to2) || './';
 }
 const PAGES = {
-	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
-	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
 };
 const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261217-x';
+export const ASSET_V = '20261217-collab2';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -185,8 +185,15 @@ const CAT_EN = {
 	'small tractors': ['Małe ciągniki', 'tractor'], 'medium tractors': ['Średnie ciągniki', 'tractor'], 'large tractors': ['Duże ciągniki', 'tractor'],
 	'tractors': ['Ciągniki', 'tractor'], 'weights': ['Obciążniki', 'tractor'], 'trailers': ['Przyczepy', 'tractor'], 'harvesters': ['Kombajny', 'tractor'], 'combines': ['Kombajny', 'tractor'],
 	'scripts': ['Skrypty', 'script'], 'i3d': ['Narzędzia i3D', 'script'], 'maps': ['Mapy', 'map'], 'other buildings': ['Budynki', 'map'], 'buildings': ['Budynki', 'map'],
+	'plows': ['Pługi', 'tractor'], 'cultivators': ['Kultywatory', 'tractor'], 'seeders': ['Siewniki', 'tractor'], 'planters': ['Sadzarki', 'tractor'], 'fertilizer spreaders': ['Rozsiewacze nawozu', 'tractor'],
+	'sprayers': ['Opryskiwacze', 'tractor'], 'forage harvesters': ['Sieczkarnie', 'tractor'], 'mowers': ['Kosiarki', 'tractor'], 'balers': ['Prasy', 'tractor'], 'tedders': ['Przetrząsacze', 'tractor'],
+	'windrowers': ['Zgrabiarki', 'tractor'], 'disc harrows': ['Brony talerzowe', 'tractor'], 'harrows': ['Brony', 'tractor'], 'power harrows': ['Brony aktywne', 'tractor'], 'rollers': ['Wały', 'tractor'],
+	'front loaders': ['Ładowacze czołowe', 'tractor'], 'loaders': ['Ładowarki', 'tractor'], 'trucks': ['Ciężarówki', 'tractor'], 'cars': ['Samochody', 'tractor'], 'forestry': ['Leśnictwo', 'tractor'],
+	'animal pens': ['Budynki dla zwierząt', 'map'], 'sheds': ['Wiaty', 'map'], 'silos': ['Silosy', 'map'], 'farmhouses': ['Domy', 'map'], 'fences': ['Ogrodzenia', 'map'], 'objects': ['Obiekty', 'map'],
 	'other decorations': ['Dekoracje', 'map'], 'decorations': ['Dekoracje', 'map'], 'productions': ['Produkcje', 'map'], 'placeables': ['Obiekty', 'map'],
 };
+const catOf = en => { const k = String(en || '').toLowerCase(); if (CAT_EN[k]) return CAT_EN[k]; return [en || 'Mod', /pen|shed|build|silo|barn|house|fence|decor|place|product|sty|stable|tree|map/.test(k) ? 'map' : /script|tool|i3d/.test(k) ? 'script' : 'tractor']; };
+export const profSlug = u => ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(u || '') || [])[1] || '').toLowerCase();
 export const kmId = u => (/kingmods\.net\/.*\/mods\/(\d+)(?:\/|$)/.exec(u || '') || [])[1] || null;
 /* Łączy treść z panelu z aktualnymi danymi z KingMods. Treść z panelu (nazwa, opis, kolejność) ma pierwszeństwo,
    a liczby (pobrania, ocena, wersja, data) są brane na żywo. Mody wykryte na KingMods, których nie ma w panelu, dochodzą automatycznie. */
@@ -214,6 +221,13 @@ export function applyLive(C, K) {
 	});
 	M.mods = [...autos, ...(M.mods || [])];
 	if (K.profile?.subscribers != null) M.subscribers = K.profile.subscribers;
+	// współpracujący twórcy: dane z ich profilu i wybranych modów
+	for (const pt of M.partners || []) {
+		const slug = profSlug(pt.profile), L = K.partners?.[slug];
+		if (!L) continue;
+		pt.live = { subscribers: L.subscribers, modsCount: L.modsCount, avatar: L.avatar, youtube: L.youtube };
+		pt.mods = (pt.mods || []).map(x => { const id = kmId(x.url), d = id && L.mods?.[id]; return d ? { ...x, title: x.title || d.title, image: x.image || d.image, downloads: d.downloads, rating: d.rating, version: d.version, date: (d.date || '').slice(0, 10), categoryEn: d.categoryEn } : x; });
+	}
 	if (K.updated && (!M.updated || K.updated.slice(0, 10) > M.updated)) M.updated = K.updated.slice(0, 10);
 	return out;
 }
@@ -375,24 +389,81 @@ ${services}				</div>
 }
 
 /* ------------------------------------------------------------------ modding */
-function modding(C, lang, IMG) {
-	const p = PAGES[lang], M = C.modding, S = C.settings, T = v => tr(v, lang), pl = lang === 'pl';
-	const st = modStats(C), sep = pl ? ' ' : ',';
-	const mods = (M.mods || []).filter(m => m.visible !== false).map(m => {
+function modCard(m, lang, IMG) {
+	const T = v => tr(v, lang), pl = lang === 'pl';
+	if (!m.title) { const sl = (/\/mods\/\d+\/([a-z0-9-]+)/i.exec(m.url || '') || [])[1] || 'Mod'; m = { ...m, title: sl.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) }; }
+	if (!m.category && m.categoryEn) { const c = catOf(m.categoryEn); m = { ...m, category: { pl: c[0], en: m.categoryEn }, filter: m.filter || c[1] }; }
 		const chip = m.badge && TAGS[m.badge] ? `<span class="chip tl ${m.badge}"><i></i>${T(TAGS[m.badge][1])}</span>` : '';
 		const stars = m.rating != null ? `<span class="chip br" title="${pl ? 'Średnia ocena na KingMods' : 'Average rating on KingMods'}">★ ${Number(m.rating).toFixed(1)}</span>` : '';
 		const desc = T(m.description) || (pl ? `${T(m.category)} do Farming Simulator 25.` : `${T(m.category)} for Farming Simulator 25.`);
-		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${kmId(m.url) ? ` data-mod="${kmId(m.url)}"` : ''} href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">
+		const by = m.author ? `<span class="by${m.partner ? ' partner' : ''}">${pl ? 'Autor' : 'By'}: <b>${esc(m.author)}</b></span>` : '';
+		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${m.authorKey ? ` data-a="${esc(m.authorKey)}"` : ''}${kmId(m.url) ? ` data-mod="${kmId(m.url)}"` : ''} href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">
 						<div class="media">${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}${chip}<span class="chip bl">⬇ ${num(m.downloads, lang)}</span>${stars}</div>
 						<div class="body">
 							<div class="meta"><span>${esc(T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span>${m.version ? `<span>·</span><span>v${esc(m.version)}</span>` : ''}</div>
-							<h3>${esc(m.title)}</h3>
+							${by}<h3>${esc(m.title)}</h3>
 							<p>${fmt(desc)}</p>
 							<div class="meta"><span>${num(m.downloads, lang)} ${pl ? 'pobrań' : 'downloads'}</span><span class="more">${/kingmods/i.test(m.url) ? 'KingMods' : (pl ? 'Zobacz' : 'View')} ${I.ext}</span></div>
 						</div>
 					</a>
 `;
+}
+/* współpracujący twórcy: karta z profilem, linkami i wybranymi modami */
+function partnerCards(M, lang, IMG) {
+	const pl = lang === 'pl', T = v => tr(v, lang);
+	const list = (M.partners || []).filter(p => p.visible !== false && p.name);
+	const httpsOnly = u => /^https:\/\//i.test(u || '') ? u : '';
+	const cards = list.map(p => {
+		const L = p.live || {}, ms = (p.mods || []).filter(m => m.url && m.visible !== false);
+		const dls = ms.reduce((a, m) => a + (Number(m.downloads) || 0), 0);
+		const avatar = httpsOnly(p.avatar) || L.avatar;
+		const yt = httpsOnly(p.youtube) || L.youtube;
+		const support = httpsOnly(p.support);
+		const refs = (p.links || []).filter(r => httpsOnly(r.url) && T(r.label));
+		const stats = [
+			L.subscribers != null ? [num(L.subscribers, lang), pl ? 'subskrybentów' : 'subscribers'] : null,
+			L.modsCount != null ? [num(L.modsCount, lang), pl ? 'modów na KingMods' : 'mods on KingMods'] : null,
+			dls ? [num(dls, lang), pl ? 'pobrań wybranych modów' : 'downloads of featured mods'] : null,
+		].filter(Boolean);
+		return `				<article class="glass card partner reveal" id="${esc(profSlug(p.profile) || 'partner')}">
+					<div class="partner-head">
+						${avatar ? `<img class="partner-avatar" src="${esc(avatar)}" alt="" width="96" height="96" loading="lazy" referrerpolicy="no-referrer">` : `<div class="partner-avatar empty">${esc((p.name || '?').slice(0, 1))}</div>`}
+						<div class="partner-id">
+							<span class="eyebrow glass"><i></i>${pl ? 'Oficjalna współpraca' : 'Official collab'}</span>
+							<h3>${esc(p.name)} <span class="x" aria-hidden="true">×</span> <span class="partner-with">Siemanek · Dodos Company</span></h3>
+							${T(p.intro) ? `<p>${fmt(T(p.intro))}</p>` : ''}
+						</div>
+					</div>
+					${stats.length ? `<div class="partner-stats">${stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
+					<div class="actions">
+						${httpsOnly(p.profile) ? ext(p.profile, 'KingMods ' + I.ext, 'btn primary') : ''}
+						${yt ? ext(yt, 'YouTube ' + I.ext, 'btn') : ''}
+						${refs.map(r => ext(r.url, esc(T(r.label)) + ' ' + I.ext, 'btn')).join('')}
+						${support ? ext(support, `${I.heart} ${pl ? 'Wesprzyj twórcę' : 'Support the creator'}`, 'btn support') : ''}
+					</div>
+					${ms.length ? `<div class="mods partner-mods">
+${ms.map(m => modCard(m, lang, IMG)).join('')}					</div>` : ''}
+					${httpsOnly(p.profile) ? `<div class="actions center">${ext(p.profile, (pl ? `Wszystkie mody ${p.name}` : `All mods by ${p.name}`) + (L.modsCount ? ` (${L.modsCount})` : '') + ' ' + I.ext, 'btn')}</div>` : ''}
+				</article>
+`;
 	}).join('');
+	return cards;
+}
+function modding(C, lang, IMG) {
+	const p = PAGES[lang], M = C.modding, S = C.settings, T = v => tr(v, lang), pl = lang === 'pl';
+	const st = modStats(C), sep = pl ? ' ' : ',';
+	// wszystkie mody razem: Siemanek + współpracujący twórcy (z dopiskiem autora), od najnowszych
+	const partners = (M.partners || []).filter(x => x.visible !== false && x.name);
+	const own = (M.mods || []).filter(m => m.visible !== false).map(m => ({ ...m, author: partners.length ? 'Siemanek' : '', authorKey: 'siemanek' }));
+	const seenIds = new Set(own.map(m => kmId(m.url)).filter(Boolean));
+	const theirs = partners.flatMap(x => (x.mods || []).filter(m => m.visible !== false && m.url && m.image && !seenIds.has(kmId(m.url)))
+		.map(m => ({ ...m, author: x.name, authorKey: profSlug(x.profile) || 'partner', partner: true })));
+	const mixed = [...own, ...theirs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+	const mods = mixed.map(m => modCard(m, lang, IMG)).join('');
+	// statystyki łączne dla wszystkich twórców
+	const allSubs = (Number(M.subscribers) || 0) + partners.reduce((a, x) => a + (Number(x.live?.subscribers) || 0), 0);
+	const allCount = st.count + partners.reduce((a, x) => a + (Number(x.live?.modsCount) || (x.mods || []).length), 0);
+	const allDl = mixed.reduce((a, m) => a + (Number(m.downloads) || 0), 0);
 	const projects = (M.projects || []).filter(x => x.visible !== false).map((x, i) => {
 		const k = TAGS[x.status] ? x.status : 'new';
 		const media = `<div class="media">${imgTag(x.image, plain(T(x.title)), { IMG })}${T(x.chip) ? `<span class="chip lens tl ${k}"><i></i>${esc(T(x.chip))}</span>` : ''}${T(x.imageLabel) ? `<span class="chip lens bl">${esc(T(x.imageLabel))}</span>` : ''}</div>`;
@@ -424,6 +495,7 @@ function modding(C, lang, IMG) {
 						${ext(S.modsfireProfile, 'ModsFire ' + I.ext, 'btn')}
 						${S.paypal && /^https:\/\/(www\.)?paypal\.(com|me)\//i.test(S.paypal) ? ext(S.paypal, `${I.heart} ${pl ? 'Wesprzyj przez PayPal' : 'Support on PayPal'}`, 'btn support') : ''}
 					</div>
+					${partners.length ? `<div class="actions collab-more"><a class="btn more-collabs" href="${p.collab}">${I.users || ''} ${pl ? 'Więcej współprac' : 'More collabs'} <span class="n">${partners.length}</span> ${I.arrow}</a></div>` : ''}
 					<p class="sub">${esc(M.subline)}</p>
 				</div>
 			</div>
@@ -432,10 +504,10 @@ function modding(C, lang, IMG) {
 		<section class="tight">
 			<div class="wrap">
 				<div class="stats">
-					<div class="glass stat reveal"><b data-count="${st.count}">${st.count}</b><span>${pl ? 'modów na KingMods' : 'mods on KingMods'}</span></div>
-					<div class="glass stat reveal"><b data-count="${st.downloads}" data-sep="${sep}">${num(st.downloads, lang)}</b><span>${pl ? 'pobrań na KingMods' : 'downloads on KingMods'}</span></div>
+					<div class="glass stat reveal"><b data-count="${allCount}">${allCount}</b><span>${pl ? 'modów na KingMods' : 'mods on KingMods'}${partners.length ? (pl ? ' (wszyscy twórcy)' : ' (all creators)') : ''}</span></div>
+					<div class="glass stat reveal"><b data-count="${allDl}" data-sep="${sep}">${num(allDl, lang)}</b><span>${partners.length ? (pl ? 'pobrań modów z tej strony' : 'downloads of mods listed here') : (pl ? 'pobrań na KingMods' : 'downloads on KingMods')}</span></div>
 					${statCell(M.modsfireDownloads, pl ? 'pobrań na ModsFire' : 'downloads on ModsFire', lang)}
-					${statCell(M.subscribers, pl ? 'subskrybentów' : 'subscribers', lang)}
+					${statCell(partners.length ? allSubs : M.subscribers, partners.length ? (pl ? 'subskrybentów łącznie' : 'subscribers in total') : (pl ? 'subskrybentów' : 'subscribers'), lang)}
 				</div>
 			</div>
 		</section>
@@ -458,10 +530,15 @@ ${projects}
 				</div>
 				<div class="filters glass reveal" role="group">
 					<button class="on" data-f="all">${pl ? 'Wszystkie' : 'All'}</button>
-					<button data-f="tractor">${pl ? 'Ciągniki' : 'Tractors'}</button>
+					<button data-f="tractor">${pl ? 'Ciągniki i maszyny' : 'Tractors & machinery'}</button>
 					<button data-f="script">${pl ? 'Skrypty i narzędzia' : 'Scripts & tools'}</button>
 					<button data-f="map">${pl ? 'Budynki i dekoracje' : 'Buildings & decor'}</button>
 				</div>
+				${partners.length ? `<div class="filters authors glass reveal" role="group" aria-label="${pl ? 'Autor' : 'Author'}">
+					<button class="on" data-a="all">${pl ? 'Wszyscy twórcy' : 'All creators'}</button>
+					<button data-a="siemanek">Siemanek</button>
+					${partners.map(x => `<button data-a="${esc(profSlug(x.profile) || 'partner')}">${esc(x.name)}</button>`).join('')}
+				</div>` : ''}
 				<div class="mods">
 ${mods}				</div>
 				<p class="form-note center">${pl ? 'Stan na' : 'As of'} ${dateFmt(M.updated)}</p>
@@ -488,6 +565,37 @@ ${modSheet(lang)}`;
 	<link rel="preload" as="image" href="${L.variants[L.variants.length - 1][1]}" imagesrcset="${L.variants.map(([w, f]) => `${f} ${w}w`).join(', ')}" imagesizes="(max-width: 760px) 80vw, 440px" fetchpriority="high">` : '');
 	const desc = fill(plain(T(M.seoDescription)), C, lang);
 	return [fname, shell(C, lang, fname, 2, pl ? 'Modding FS25 — Siemanek × Dodos Company' : 'FS25 Modding — Siemanek × Dodos Company', desc, body, 'images/collab/siemanek-x-dodos.jpg', head)];
+}
+/* ------------------------------------------------------------------ współprace: osobny profil każdego twórcy */
+function collabPage(C, lang, IMG) {
+	const p = PAGES[lang], M = C.modding, pl = lang === 'pl';
+	const list = (M.partners || []).filter(x => x.visible !== false && x.name);
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>Siemanek × Dodos Company</span>
+				<h1 data-split>${pl ? 'Nasze <span class="grad">współprace</span>' : 'Our <span class="grad">collabs</span>'}</h1>
+				<p class="lead reveal">${pl ? 'Twórcy modów do Farming Simulator 25, z którymi współpracujemy. Każdy ma tu swój profil, linki i wybrane mody — kliknij mod, żeby zobaczyć szczegóły.' : 'Farming Simulator 25 modders we work with. Each one has a profile, links and featured mods here — click a mod for details.'}</p>
+				<div class="actions reveal"><a class="btn" href="${p.mod}">${I.arrowL} ${pl ? 'Wróć do modów' : 'Back to mods'}</a></div>
+			</div>
+		</section>
+		<section class="tight">
+			<div class="wrap">
+${list.length ? partnerCards(M, lang, IMG) : `				<p class="center muted">${pl ? 'Wkrótce.' : 'Coming soon.'}</p>`}
+				<div class="glass card collab-join reveal">
+					<h2>${pl ? 'Robisz mody? <span class="grad">Dołącz</span>' : 'Making mods? <span class="grad">Join us</span>'}</h2>
+					<p>${pl ? 'Dostajesz własny profil na tej stronie, podglądy i ikony modów, interaktywny podgląd 3D pojazdów i film na YouTube.' : 'You get your own profile here, mod previews and icons, an interactive 3D preview of your vehicles and a YouTube video.'}</p>
+					<div class="actions center"><a class="btn primary" href="#kontakt" data-subject="${pl ? 'Współpraca — mody FS25' : 'Collab — FS25 mods'}">${pl ? 'Napisz do nas' : 'Get in touch'} ${I.arrow}</a></div>
+				</div>
+			</div>
+		</section>
+${modSheet(lang)}`;
+	const fname = (pl ? '' : 'en/') + p.collab;
+	const head = `
+	<link rel="preconnect" href="${K}">
+	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>`;
+	const names = list.map(x => x.name).join(', ');
+	return [fname, shell(C, lang, fname, 2, pl ? 'Współprace FS25 — Siemanek × Dodos Company' : 'FS25 collabs — Siemanek × Dodos Company',
+		pl ? `Twórcy modów FS25, z którymi współpracujemy${names ? ': ' + names : ''}.` : `FS25 modders we work with${names ? ': ' + names : ''}.`, body, 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 /* ------------------------------------------------------------------ galeria */
 // najnowsze na górze: data modyfikacji pliku (taken), a bez niej kolejność z panelu
@@ -722,11 +830,11 @@ export function renderSite(C, images = {}, live = null) {
 	C = applyLive(C, live);
 	const out = {};
 	for (const lang of ['pl', 'en']) {
-		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), collabPage(C, lang, IMG), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
-	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html'];
+	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html'];
 	const today = new Date().toISOString().slice(0, 10);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
 		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') + '</urlset>\n';

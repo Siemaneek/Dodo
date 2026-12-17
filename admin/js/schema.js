@@ -90,6 +90,32 @@ export const SECTIONS = [
 		page: 'modding-fs25.html',
 	},
 	{
+		id: 'partners', icon: 'users', group: 'Modding FS25', label: 'Współpraca', path: 'modding.partners', kind: 'list',
+		desc: 'Twórcy, z którymi współpracujemy — każdy ma własny profil na podstronie „Współprace” (przycisk „Więcej współprac” na stronie Modding FS25), a ich mody są na wspólnej liście z dopiskiem autora. Przełącznik „Widoczny” od razu ukrywa wszystko, co dotyczy danego twórcy (np. gdy się wycofa). Subskrybenci, awatar, liczba modów, pobrania i szczegóły modów pobierają się same z KingMods.',
+		page: 'wspolpraca-fs25.html', addLabel: 'Dodaj twórcę', quickHide: true,
+		itemTitle: p => p.name || '(bez nazwy)', itemThumb: p => p.avatar || '',
+		itemMeta: (p, live) => [`${(p.mods || []).length} modów na karcie`, p.support ? '💛 link wsparcia' : '', p.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
+		newItem: () => ({ name: '', profile: '', youtube: '', support: '', intro: T(), links: [], mods: [], visible: true }),
+		fields: [
+			{ k: 'name', t: 'text', label: 'Nazwa twórcy', required: true, placeholder: 'np. Agro Kamilos' },
+			{ k: 'profile', t: 'url', label: 'Profil KingMods', required: true, placeholder: 'https://www.kingmods.net/en/profile/…', hint: 'Z profilu pobierają się automatycznie: awatar, subskrybenci, liczba modów i link do YouTube.' },
+			{ k: 'intro', t: 'i18nArea', label: 'Krótki opis twórcy', hint: 'Np. czym się zajmuje. Wersja angielska opcjonalna.' },
+			{ k: 'youtube', t: 'url', label: 'YouTube (opcjonalnie)', hint: 'Zostaw puste — weźmie się z profilu KingMods.' },
+			{ k: 'support', t: 'url', label: 'Link do wsparcia od fanów', placeholder: 'https://www.paypal.com/paypalme/… albo buycoffee / patronite', hint: 'Przycisk „Wesprzyj twórcę”. Zostaw puste, żeby go ukryć.' },
+			{ k: 'links', t: 'list', label: 'Reflinki i inne linki twórcy', addLabel: 'Dodaj link', itemTitle: r => r.label?.pl || r.url, newItem: () => ({ label: T(), url: '' }), fields: [
+				{ k: 'label', t: 'i18n', label: 'Napis na przycisku', required: 'pl', placeholder: 'np. Discord' },
+				{ k: 'url', t: 'url', label: 'Adres', required: true },
+			] },
+			{ k: 'mods', t: 'list', label: 'Mody na karcie (w tej kolejności)', addLabel: 'Dodaj mod', itemTitle: m => m.title || (m.url || '').replace(/^.*\/mods\/\d+\//, '') || '(nowy)', newItem: () => ({ url: '', title: '', visible: true }), fields: [
+				{ k: 'url', t: 'url', label: 'Link do moda na KingMods', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…', hint: 'Zdjęcie, pobrania, ocena i podgląd moda uzupełnią się same po publikacji (zwykle w ciągu kilku minut).' },
+				{ k: 'title', t: 'text', label: 'Własna nazwa (opcjonalnie)', hint: 'Zostaw puste — weźmie się z KingMods.' },
+				{ k: 'visible', t: 'check', label: 'Widoczny na stronie' },
+			] },
+			{ k: 'avatar', t: 'url', label: 'Własny awatar (opcjonalnie)', hint: 'Link do obrazka. Zostaw puste — weźmie się z KingMods.' },
+			{ k: 'visible', t: 'check', label: 'Karta widoczna na stronie' },
+		],
+	},
+	{
 		id: 'modsettings', icon: 'map', group: 'Modding FS25', label: 'Statystyki i teksty', path: 'modding', kind: 'object',
 		desc: 'Liczby i teksty na stronie „Modding FS25”. Liczba modów i suma pobrań z KingMods liczą się same z listy modów.',
 		page: 'modding-fs25.html',

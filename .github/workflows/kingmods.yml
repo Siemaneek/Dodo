@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '8,38 * * * *'
   workflow_dispatch:
+  # zmiana treści z panelu (np. nowy mod współpracującego twórcy) → od razu pobierz dane, bez czekania 30 min
+  push:
+    branches: [main]
+    paths: ['content/site.json']
 
 permissions:
   contents: write

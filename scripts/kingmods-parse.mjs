@@ -14,6 +14,17 @@ export function parseProfile(html) {
 	return { subscribers: subs ? int(subs[1]) : null, candidates: [...ids].map(([id, url]) => ({ id, url })) };
 }
 
+// profil innego twórcy (współpraca): subskrybenci, awatar, liczba modów
+export function parseProfileMeta(html) {
+	const t = strip(html);
+	const subs = /([\d][\d\s,.]*)\s*subscribers/i.exec(t);
+	const cnt = /\bMods\s*\(?\s*(\d[\d\s,.]*?)\s*\)?\s*Work-In-Progress/i.exec(t);
+	const av = /<img[^>]+src="(https:\/\/www\.kingmods\.net\/uploads\/members\/avatars\/[^"]+)"/i.exec(html);
+	const yt = /href="(https:\/\/(?:www\.)?youtube\.com\/(?!c\/KingModsNet)[^"]+)"/i.exec(html);
+	return { subscribers: subs ? int(subs[1]) : null, modsCount: cnt ? int(cnt[1]) : null, avatar: av ? av[1] : null, youtube: yt ? decode(yt[1]) : null };
+}
+export const profileSlug = u => ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(u || '') || [])[1] || '').toLowerCase();
+
 export function parseMod(html) {
 	const author = (/href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/profile\/([^"/?#]+)"/i.exec(html) || [])[1] || '';
 	const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html);

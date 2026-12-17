@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseMod, parseProfile, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
+import { parseMod, parseProfile, parseProfileMeta, profileSlug, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'content/kingmods.json');
@@ -67,6 +67,23 @@ const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catc
 mkdirSync(DETAIL_DIR, { recursive: true });
 let detailsChanged = 0;
 
+// szczegóły do podglądu moda na stronie: opis PL/EN, zdjęcia, historia zmian, komentarze
+async function saveDetail(id, url, p, en) {
+	const dPath = join(DETAIL_DIR, `${id}.json`), old = readJson(dPath) || {};
+	let pl = null, comments = old.comments || [];
+	try { await sleep(700); pl = parseModDetail(await get(`https://www.kingmods.net/pl/fs25/mods/${id}/x`)); } catch (e) { console.warn(`  ${id}: opis PL — ${e.message}`); }
+	try { await sleep(700); comments = (await fetchComments(en)) ?? comments; } catch (e) { console.warn(`  ${id}: ${e.message} — zostawiam poprzednie komentarze`); }
+	const detail = {
+		id, title: p.title, url: p.url || url, download: en.download, images: en.images.length ? en.images : [p.image].filter(Boolean),
+		rating: p.rating, version: p.version, date: p.date, downloads: p.downloads, categoryEn: p.categoryEn, credits: en.credits,
+		description: { en: en.description, pl: pl?.description || old.description?.pl || '' },
+		changelog: { en: en.changelog, pl: pl?.changelog?.length ? pl.changelog : (old.changelog?.pl || []) },
+		commentCount: en.commentCount, comments,
+	};
+	const strip = o => JSON.stringify({ ...o, updated: undefined });
+	if (strip(detail) !== strip(old)) { detail.updated = new Date().toISOString(); writeFileSync(dPath, JSON.stringify(detail, null, 1) + '\n'); detailsChanged++; }
+}
+
 const mods = {};
 let ok = 0, failed = 0;
 for (const [id, url] of ids) {
@@ -79,20 +96,7 @@ for (const [id, url] of ids) {
 		if (p.downloads == null) throw new Error('nie znaleziono liczby pobrań (zmienił się wygląd KingMods?)');
 		const en = parseModDetail(html);
 		mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, download: en.download, comments: en.commentCount };
-		// szczegóły do podglądu moda na stronie: opis PL/EN, zdjęcia, historia zmian, komentarze
-		const dPath = join(DETAIL_DIR, `${id}.json`), old = readJson(dPath) || {};
-		let pl = null, comments = old.comments || [];
-		try { await sleep(700); pl = parseModDetail(await get(`https://www.kingmods.net/pl/fs25/mods/${id}/x`)); } catch (e) { console.warn(`  ${id}: opis PL — ${e.message}`); }
-		try { await sleep(700); comments = (await fetchComments(en)) ?? comments; } catch (e) { console.warn(`  ${id}: ${e.message} — zostawiam poprzednie komentarze`); }
-		const detail = {
-			id, title: p.title, url: p.url || url, download: en.download, images: en.images.length ? en.images : [p.image].filter(Boolean),
-			rating: p.rating, version: p.version, date: p.date, downloads: p.downloads, categoryEn: p.categoryEn, credits: en.credits,
-			description: { en: en.description, pl: pl?.description || old.description?.pl || '' },
-			changelog: { en: en.changelog, pl: pl?.changelog?.length ? pl.changelog : (old.changelog?.pl || []) },
-			commentCount: en.commentCount, comments,
-		};
-		const strip = o => JSON.stringify({ ...o, updated: undefined });
-		if (strip(detail) !== strip(old)) { detail.updated = new Date().toISOString(); writeFileSync(dPath, JSON.stringify(detail, null, 1) + '\n'); detailsChanged++; }
+		await saveDetail(id, url, p, en);
 		ok++;
 		console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}, ★ ${p.rating ?? '-'}, v${p.version ?? '-'}`);
 	} catch (e) {
@@ -102,16 +106,44 @@ for (const [id, url] of ids) {
 	}
 }
 
+// 4) twórcy, z którymi współpracujemy: ich profil + mody wybrane w panelu (Modding FS25 → Współpraca)
+const partners = {};
+for (const pt of site.modding?.partners || []) {
+	if (pt.visible === false) continue; // ukryty twórca (np. wycofał się) — nie pobieramy jego danych
+	const slug = profileSlug(pt.profile); if (!slug) continue;
+	const before = prev.partners?.[slug] || {};
+	const out = { profile: pt.profile, subscribers: before.subscribers ?? null, modsCount: before.modsCount ?? null, avatar: before.avatar ?? null, youtube: before.youtube ?? null, mods: {} };
+	console.log('Współpraca:', pt.name || slug);
+	try { await sleep(700); const m = parseProfileMeta(await get(pt.profile.replace(/\/[a-z]{2}\/[a-z]+\//i, '/en/profile/'))); for (const k of ['subscribers', 'modsCount', 'avatar', 'youtube']) if (m[k] != null) out[k] = m[k]; }
+	catch (e) { console.warn('  profil: ' + e.message); }
+	for (const it of pt.mods || []) {
+		const url = typeof it === 'string' ? it : it.url, id = modIdFromUrl(url); if (!id) continue;
+		await sleep(700);
+		try {
+			const html = await get(url);
+			if (!html) { console.log(`  ${id}: nie istnieje`); continue; }
+			const p = parseMod(html);
+			if (p.downloads == null) throw new Error('brak liczby pobrań');
+			const en = parseModDetail(html);
+			out.mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, author: p.author, download: en.download, comments: en.commentCount };
+			await saveDetail(id, url, p, en);
+			console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}${p.author !== slug ? ` (wrzucił: ${p.author})` : ''}`);
+		} catch (e) { console.warn(`  ${id}: BŁĄD ${e.message}`); if (before.mods?.[id]) out.mods[id] = before.mods[id]; }
+	}
+	partners[slug] = out;
+}
+
 if (!ok && ids.size) { console.error('Nie udało się pobrać żadnego moda — KingMods niedostępny albo blokuje. Nic nie zmieniam.'); process.exit(1); }
 
 const next = {
 	_info: 'Dane pobierane automatycznie z KingMods (GitHub Actions co 30 min). Nie edytuj ręcznie.',
 	profile: { url: PROFILE, subscribers: profile.subscribers ?? prev.profile?.subscribers ?? null },
 	mods,
+	partners,
 	notMine: [...notMine].sort(),
 };
 // zapis tylko przy realnej zmianie danych (bez pustych commitów co 30 min)
-const sig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine });
+const sig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, w: o.partners || {} });
 if (sig(next) === sig(prev)) { console.log(detailsChanged ? `Zaktualizowano szczegóły ${detailsChanged} modów.` : 'Bez zmian.'); process.exit(0); }
 next.updated = new Date().toISOString();
 writeFileSync(OUT, JSON.stringify(next, null, 1) + '\n');

@@ -286,3 +286,13 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 .veh-config .cfg-arrow { color: var(--faint); font-size: 18px; }
 .cfg-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 .cfg-chips small { flex-basis: 100%; }
+
+/* przełącznik widoczności (np. twórca, który się wycofał) */
+.switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); user-select: none; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .track { position: relative; width: 40px; height: 24px; border-radius: 999px; background: rgba(255, 255, 255, .14); transition: background .25s; }
+.switch .track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .25s; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
+.switch input:checked + .track { background: #30d158; }
+.switch input:checked + .track::after { transform: translateX(16px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--accent, #0a84ff); outline-offset: 2px; }
+.switch input:checked ~ .lbl { color: var(--text); }

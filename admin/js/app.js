@@ -171,7 +171,7 @@ function saveDraft() {
 }
 function sectionSig(sec, site) {
 	const v = getPath(site, sec.path);
-	if (sec.id === 'modsettings') { const { mods, projects, gallery, vehicles, ...rest } = v || {}; return JSON.stringify(rest); }
+	if (sec.id === 'modsettings') { const { mods, projects, gallery, vehicles, partners, ...rest } = v || {}; return JSON.stringify(rest); }
 	return JSON.stringify(v);
 }
 const changedSections = () => SECTIONS.filter(s => sectionSig(s, S.base.site) !== sectionSig(s, S.draft.site));
@@ -606,6 +606,11 @@ function listView(c, sec) {
 				h('div', { class: 'acts' },
 					icoBtn('up', 'Przesuń wyżej', () => move(i, -1)), icoBtn('down', 'Przesuń niżej', () => move(i, 1)),
 					icoBtn('copy', 'Duplikuj', () => { const cp = clone(it); if (cp.title && typeof cp.title === 'string') cp.title += ' (kopia)'; items.splice(i + 1, 0, cp); saveDraft(); draw(); editItem(sec, i + 1); }),
+					sec.quickHide ? h('label', { class: 'switch', title: it.visible === false ? 'Ukryty na stronie — kliknij, żeby pokazać' : 'Widoczny na stronie — kliknij, żeby ukryć' },
+						h('input', { type: 'checkbox', checked: it.visible !== false, 'aria-label': `Widoczny na stronie: ${sec.itemTitle(it)}`, onchange: e => {
+							it.visible = e.target.checked; saveDraft(); draw();
+							toast(it.visible ? `„${sec.itemTitle(it)}” znowu widoczny. Kliknij „Opublikuj”.` : `Ukryto „${sec.itemTitle(it)}” i wszystko, co z nim związane (karta, mody na liście, statystyki). Kliknij „Opublikuj”.`, 'ok');
+						} }), h('span', { class: 'track' }), h('span', { class: 'lbl', text: it.visible === false ? 'Ukryty' : 'Widoczny' })) : null,
 					h('button', { class: 'btn small', onclick: () => editItem(sec, i) }, svgEl('edit'), 'Edytuj'),
 					icoBtn('trash', 'Usuń', () => removeItem(sec, i))));
 			row.addEventListener('dragstart', e => { dragFrom = i; row.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
@@ -985,7 +990,7 @@ async function mergeRemote() {
 	return true;
 }
 function copySection(s, from, to) {
-	if (s.id === 'modsettings') { const src = getPath(from, 'modding'); const dst = getPath(to, 'modding'); for (const k of Object.keys(src)) if (!['mods', 'projects', 'gallery', 'vehicles'].includes(k)) dst[k] = clone(src[k]); return; }
+	if (s.id === 'modsettings') { const src = getPath(from, 'modding'); const dst = getPath(to, 'modding'); for (const k of Object.keys(src)) if (!['mods', 'projects', 'gallery', 'vehicles', 'partners'].includes(k)) dst[k] = clone(src[k]); return; }
 	setPath(to, s.path, clone(getPath(from, s.path)));
 }
 

@@ -130,18 +130,22 @@
 		}), { passive: true });
 	}
 
-	/* Mod filters */
+	/* Mod filters: kategoria + autor (Siemanek / współpracujący twórcy) */
 	const filters = $('.filters');
-	if (filters) filters.addEventListener('click', e => {
-		const b = e.target.closest('button'); if (!b) return;
-		$$('button', filters).forEach(x => x.classList.toggle('on', x === b));
-		const f = b.dataset.f;
-		$$('.mods .media-card').forEach(c => {
-			const show = f === 'all' || (c.dataset.cat || '').split(' ').includes(f);
-			c.classList.toggle('hide', !show);
-			if (show && !reduce) { c.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); }
+	if (filters) {
+		const wrap = filters.closest('.wrap') || document, state = { f: 'all', a: 'all' };
+		wrap.addEventListener('click', e => {
+			const b = e.target.closest('.filters button'); if (!b) return;
+			const key = b.dataset.f != null ? 'f' : 'a';
+			$$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b));
+			state[key] = b.dataset[key];
+			$$('.mods .media-card', wrap).forEach(c => {
+				const show = (state.f === 'all' || (c.dataset.cat || '').split(' ').includes(state.f)) && (state.a === 'all' || c.dataset.a === state.a);
+				c.classList.toggle('hide', !show);
+				if (show && !reduce) { c.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); }
+			});
 		});
-	});
+	}
 
 	/* Lightbox — przewijanie strzałkami (klawiatura, przyciski, przesunięcie palcem) */
 	const lb = $('.lightbox');
