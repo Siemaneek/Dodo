@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-17T07:36:44.000Z</updated>
+  <updated>2026-12-18T06:58:55.000Z</updated>
+  <entry>
+    <title>Realistic discharge animation for forage harvesters 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85998"/>
+    <id>https://dodoscompany.com/en/mod-85998#1.0.0.0</id>
+    <updated>2026-12-18T06:58:55.000Z</updated>
+    <author><name>Dor Jannik</name></author>
+    <category term="Scripts"/>
+    <summary>Replaces the smooth crop stream of all forage harvesters with flying chaff: thrown out by the accelerator, fraying, with spray on impact. Less intake means less output. -works only for maize and grass right now -works for every chopper This is only a Beta, there will be improvments Pls let me know about Errors or problems with it Have fun :)</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-Q1H31.jpg"/>
+  </entry>
   <entry>
     <title>FS15 Trees 1.0.0.7</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86030"/>
@@ -28,16 +38,6 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg"/>
   </entry>
   <entry>
-    <title>Realistic discharge animation for forage harvesters</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85998"/>
-    <id>https://dodoscompany.com/en/mod-85998#2026-12-16T10:26:59.000Z</id>
-    <updated>2026-12-16T10:26:59.000Z</updated>
-    <author><name>Dor Jannik</name></author>
-    <category term="Scripts"/>
-    <summary>Replaces the smooth crop stream of all forage harvesters with flying chaff: thrown out by the accelerator, fraying, with spray on impact. Less intake means less output. -works only for maize and grass right now -works for every chopper This is only a Beta, there will be improvments Pls let me know about Errors or problems with it Have fun :)</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-VpcoU.jpg"/>
-  </entry>
-  <entry>
     <title>Ursus 932 934 1132 1134 1034 1035 Pack 1.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85411"/>
     <id>https://dodoscompany.com/en/mod-85411#1.0.0.0</id>
@@ -46,6 +46,26 @@
     <category term="Small Tractors"/>
     <summary>This is a pack of 4-cylinder Ursus tractors Ursus 932 -cost 32.000 -power 76 hp -speed 40 km/h configurations: wheels weights wheel weights front fenders cockpit filter old/new headlights additional lights front loader console warning triangle Ursus 934 -cost 32.000 -power 76 hp -speed 40 km/h configurations: wheels weights wheel weights front fenders cockpit decals filter old/new headlights addit</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-932-934-1132-1134-1034-1035-pack-fs25-pltBo.jpg"/>
+  </entry>
+  <entry>
+    <title>Bobrowo</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85392"/>
+    <id>https://dodoscompany.com/en/mod-85392#2026-12-06T14:42:35.000Z</id>
+    <updated>2026-12-06T14:42:35.000Z</updated>
+    <author><name>RadeON24</name></author>
+    <category term="European Maps"/>
+    <summary>Bobrowo v0.9 Bobrowo is a fictional 2 × 2 km map set in the Polish countryside, featuring 4 settlements. The map was created by the Cztery Konie Mocy (4KM) team in cooperation with Farming Agency. You can start on one of two ready-made farms—small or medium—or choose one of 7 plots intended for building your own farm. What will you find in Bobrowo? 230 fields, with meadows, forests, rural building</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bobrowo-fs25-50c06.jpg"/>
+  </entry>
+  <entry>
+    <title>Field Birds &amp; Farm Friends 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85401"/>
+    <id>https://dodoscompany.com/en/mod-85401#2.0.0.0</id>
+    <updated>2026-12-05T19:49:53.000Z</updated>
+    <author><name>RadeON24</name></author>
+    <category term="Other Animals"/>
+    <summary>During fieldwork, flocks of rooks and starlings appear around the machines, while in the farmyard sparrows flock to the filled feeder. Around grain and feed storage areas, mice in three coat colors can be found. Adult cats can chase them. Place a stork nest on your own pole or mount it on a roof, tree or other high support. From spring onwards, storks bring branches, expand the nest and raise thei</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-cFHr5.jpg"/>
   </entry>
   <entry>
     <title>SDF Series 7 – 7 TTV, R6 VRT, Mach VRT, Audax 1.0.0.0</title>
@@ -386,25 +406,5 @@
     <category term="Small Tractors"/>
     <summary>speed 43 km/h weight 8.4 T configuration -engine -wheels -front weight -three-point hitch -front fenders -rear fenders -accessories electronics -steering wheel knob dealer sticker -warning triangle -windows -hitch -front loader -registration -GPS -filter Clean LOG!!!!!!</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/renault-54-tz-fs25-jrDvE.jpg"/>
-  </entry>
-  <entry>
-    <title>Ursus N 265/A 1.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-82973"/>
-    <id>https://dodoscompany.com/en/mod-82973#1.0.0.0</id>
-    <updated>2026-10-12T08:19:36.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Manure Spreaders"/>
-    <summary>Category: Manure Spreaders Price: $51,500 Required power: 150 hp Working width: 12m Working speed: 16 kph Capacity: 20 m³ Lime and manure can be spread.</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-n-265a-fs25-J7JqV.jpg"/>
-  </entry>
-  <entry>
-    <title>Mandam KUS 3.0 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-78087"/>
-    <id>https://dodoscompany.com/en/mod-78087#2.0.0.0</id>
-    <updated>2026-10-10T07:49:03.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Cultivators"/>
-    <summary>working width 3 m required power 75 hp working speed 15 km/h color configurations decal configurations</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-Gp2FY.jpg"/>
   </entry>
 </feed>

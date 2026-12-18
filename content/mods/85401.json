@@ -1,0 +1,146 @@
+{
+ "id": "85401",
+ "title": "Field Birds & Farm Friends",
+ "url": "https://www.kingmods.net/en/fs25/mods/85401/field-birds-farm-friends",
+ "download": "https://modsfire.com/8v7R385B7ODFk3Y",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-cFHr5.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-hIPw2.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-rxQ13.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-dXyfx.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-Gl06X.jpg"
+ ],
+ "rating": 4.6,
+ "version": "2.0.0.0",
+ "date": "2026-12-05T19:49:53Z",
+ "downloads": 4936,
+ "categoryEn": "Other Animals",
+ "credits": [
+  "RadeON24",
+  "ZiomsoN YT"
+ ],
+ "description": {
+  "en": "During fieldwork, flocks of rooks and starlings appear around the machines, while in the farmyard sparrows flock to the filled feeder. Around grain and feed storage areas, mice in three coat colors can be found. Adult cats can chase them.\n\n\n\nPlace a stork nest on your own pole or mount it on a roof, tree or other high support.\n\nFrom spring onwards, storks bring branches, expand the nest and raise their young.\n\nWhen the young stork grows up, it starts flying with its parents to the meadow. In autumn, the family migrates.\n\n\n\nThe feeder, cat bowls and both nest variants can be found in the menu:\n\nConstruction → Animals → Miscellaneous.\n\nApproach the feeder or bowls and press R to refill the food.",
+  "pl": "Podczas prac polowych nad maszynami pojawiają się stada gawronów i szpaków, a na podwórku wróble zlatują się do napełnionego karmnika. W okolicach magazynów zboża i paszy można spotkać myszy w trzech umaszczeniach. Dorosłe koty potrafią je gonić.\n\n\n\nPostaw gniazdo bociana na własnym słupie albo zamontuj je na dachu, drzewie lub innej wysokiej podporze.\n\nOd wiosny bociany przynoszą gałęzie, rozbudowują gniazdo i odchowują młode.\n\nGdy młody bocian podrośnie, zaczyna latać z rodzicami na łąkę. Jesienią rodzina odlatuje.\n\n\n\nKarmnik, miski dla kotów i oba warianty gniazda znajdziesz w menu:\n\nBudowa → Zwierzęta → Inne.\n\nPodejdź do karmnika lub misek i naciśnij R, żeby uzupełnić karmę."
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-05T19:49:53Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-05T19:49:53Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 46,
+ "comments": [
+  {
+   "id": "284386",
+   "author": "robster76",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-13T10:50:40Z",
+   "text": "Mod removes preplaced buildings on several maps. I've tested 7 different maps and it's the same problem on every map. Without mod no problem.",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "283419",
+   "author": "Arrot",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-08T23:35:16Z",
+   "text": "Niestety, mod prawdopodobnie koliduje z Animal Package Vanilla Edition, a szkoda.\n\n• Animal Package Vanilla Edition: Wyrzuca następujące błędy odnośnie zwierząt:\n\nAnimal type 'COW' already defined\n\nAnimal type 'PIG' already defined\n\nAnimal type 'SHEEP' already defined\n\nAnimal type 'HORSE' already defined\n\nAnimal type 'CHICKEN' already defined\n\nDodatkowo zauważyłem problem z kotami, który nie wynika z konfliktu z innymi modami (sprawdziłem to również przy wyłączonych modach RedTape, Enhanced Animal System oraz Animal Package Vanilla Edition):\n\n• Koty po zakupie mają 0% zdrowia.\n\n• Nie jedzą karmy i ich zdrowie w ogóle nie rośnie.\n\n• Przy włączonym modzie Enhanced Animal System skutkuje to tym, że po upływie miesiąca po prostu zdychają.",
+   "likes": 0,
+   "version": null,
+   "replies": 5
+  },
+  {
+   "id": "283347",
+   "author": "djdamianpl",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-243413-FUkdkOykax.jpg",
+   "date": "2026-12-08T17:59:53Z",
+   "text": "mordo koty latają dasz rade naprawidć?? \n\nedit : po resecie save przestaja latać",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "283279",
+   "author": "Creusois23",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-08T14:40:50Z",
+   "text": "javais pas encore vus les oiseaux quand on labour, c'est vraiment superbe, je vien juste de mapercevoir que jai un mod qui fait que sa fonctione plus, je vérifis et je vous tien au courent a tres vite",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "283200",
+   "author": "Creusois23",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-08T09:41:21Z",
+   "text": "franchement avec tout les mod que jais, jaurais pensée que cela ne marcheraitpas comme beaucoup de septique, mais non, ce mod est superbe,tout est indiquer clairement, pas besoin de télécharger un ou deux mod de plus pour le faire fonctioner, simple efficace, quoi demander de plus tu télécharge, tu le met dans tes mod, tu lance ta partie, tu vas dans animaux et tout est la plus qua poser les gamel des chat ou tu veux, tu choisi le ou les chat que tu veux, nikel, pour les sigogne meme chose rien de plus facile, tu as les miaulement des chats le bruits des moineaux, et les sigogne superbe avec se claquement de bec si distincte a cette belle oiseau, merci pour ce mod, on dit que je suis raleur et difficil, mais quand je suis content je le fait savoir aussi, encore merci pour ce mod simple et superbe, bien a vous.",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "283091",
+   "author": "Creusois23",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-07T17:34:37Z",
+   "text": "petite demande, pouvez vous créer un mod pour ajouter des volailles a celle deja existante, comme des canard, des dindes et des oies, qui se reproduise comme celles du jeux, de façon a ce que l'on est pas besoin dautres mod pour que cela fonctione comme beaucoup de modeur font malheureusement, vue la calité de vos mod je pense que c'est peut etre vesable pour vous, dans l'attente d'une réponse de votre part bien a vous.",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "283079",
+   "author": "Creusois23",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-07T17:09:34Z",
+   "text": "instaler, superbe mod, franchement c'est cela qu'il manquait vraiment a fs25, merci de ce partage de mod, merci pour le temps passé dessus c'est vraiment superbe merci de tout coeur, bien a vous.",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "283043",
+   "author": "Tankieboy",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-07T15:54:30Z",
+   "text": "mod removes buildings on Witcombe!",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "282934",
+   "author": "piermit",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-07T08:03:30Z",
+   "text": "bonjour a tous bon moi avec le mod tous mes bâtiments et les usines  disparaisses  , j'enleve le mod tous reviens pourquoi ?  je joue sur la carte catuai  merci",
+   "likes": 2,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "282842",
+   "author": "Bauer Schlapphut",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-06T17:24:23Z",
+   "text": "Bardzo lubię ten mod! Uwielbiam słuchać wróbli, tak jak znam to z domu. Poza tym koty zostały jak dotąd zintegrowane tylko z mapą \"Farm Bergmann\". Nie było ani jednego moda na koty. Bociany, wrony, wróble, myszy, koty. Rzeczywiście, wszyscy przyjaciele! \n\nJestem ciekaw następnej aktualizacji. Błędy zawsze mogą się zdarzyć. Tak to już bywa z modowaniem. Jestem całkowicie spokojny, wszystko będzie dobrze!😘",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-18T07:16:11.656Z"
+}

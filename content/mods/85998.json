@@ -2,16 +2,16 @@
  "id": "85998",
  "title": "Realistic discharge animation for forage harvesters",
  "url": "https://www.kingmods.net/en/fs25/mods/85998/realistic-discharge-animation-for-forage-harvesters",
- "download": "https://workupload.com/file/EajuVptq634",
+ "download": "https://workupload.com/file/R9qyRQNjPLG",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-VpcoU.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-HGpWC.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-0VI6S.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-Q1H31.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-UGBps.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-IGCkC.jpg"
  ],
  "rating": 4.9,
- "version": null,
- "date": "2026-12-16T10:26:59Z",
- "downloads": 3721,
+ "version": "1.0.0.0",
+ "date": "2026-12-18T06:58:55Z",
+ "downloads": 4034,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -21,8 +21,20 @@
   "pl": "Zastępuje płynny strumień materiału roślinnego ze wszystkich sieczkarni latającą sieczką: wyrzucaną przez przyspieszacz, rozwarstwiającą się i rozpryskującą przy uderzeniu. Mniejszy pobór oznacza mniejszy wyrzut.\n\n-działa obecnie tylko dla kukurydzy i trawy\n\n-działa z każdą sieczkarnią\n\n\n\nTo dopiero wersja beta, będą dalsze usprawnienia\n\nDajcie znać o błędach lub problemach\n\n\n\nMiłej zabawy :)"
  },
  "changelog": {
-  "en": [],
-  "pl": []
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-12-18T06:58:55Z",
+    "text": "- menu added to control the discharge"
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-12-18T06:58:55Z",
+    "text": "- dodano menu do sterowania rozładunkiem"
+   }
+  ]
  },
  "commentCount": 31,
  "comments": [
@@ -127,5 +139,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-17T22:33:15.688Z"
+ "updated": "2026-12-18T07:15:55.852Z"
 }

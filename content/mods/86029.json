@@ -11,10 +11,11 @@
  "rating": 3,
  "version": "1.0.0.3",
  "date": "2026-12-17T07:36:31Z",
- "downloads": 1137,
+ "downloads": 1164,
  "categoryEn": "Other Buildings",
  "credits": [
-  "Siemanek"
+  "Siemanek",
+  "GIANTS Software"
  ],
  "description": {
   "en": "The buildings of the Farming Simulator 15 maps, brought to Farming Simulator 25 as placeables you can use on any map. 27 buildings to buy in the construction menu.\n\n\n\nREBUILT FOR FS25 - WITH INTERIORS\n\n- Machine hall, with and without loft - sliding gates that open on foot or from the seat of a vehicle\n\n- Hayloft - also as a hay and straw store and as a bale and pallet store\n\n- Shed and tall shed - the tall shed with a wagon gate, retaining walls and the old plank floor\n\n- Garage and large garage - fitted out as workshops with benches, tool boards, racks and lighting\n\n- Base game shaders and materials: parallax, wetness and snow\n\n- Collisions and triggers in their real size\n\n\n\nORIGINAL FARMING SIMULATOR 15 MODELS\n\n- Barn, storage barn, warehouse, two utility buildings, wood shed and log cabin\n\n- Eleven village houses\n\n\n\nUSE\n\n- Buy them in the construction menu under the FS15 name\n\n- Required by the map Bjornholm FS15 Remake, which places them where they stood in Farming Simulator 15\n\n- Multiplayer supported\n\n\n\nOriginal buildings: GIANTS Software (Farming Simulator 15).\n\nCredits: Siemanek",
@@ -49,5 +50,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-18T05:55:25.146Z"
+ "updated": "2026-12-18T07:14:54.114Z"
 }

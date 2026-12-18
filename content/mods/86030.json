@@ -10,10 +10,11 @@
  "rating": 4.5,
  "version": "1.0.0.7",
  "date": "2026-12-17T07:36:44Z",
- "downloads": 1179,
+ "downloads": 1207,
  "categoryEn": "Other Decorations",
  "credits": [
-  "Siemanek"
+  "Siemanek",
+  "GIANTS Software"
  ],
  "description": {
   "en": "The eight trees of Farming Simulator 15, brought back for Farming Simulator 25.\n\n\n\nThese are the original FS15 trees, not look-alikes from the base game. They work like the base game trees: you can buy and plant them, cut them with a chainsaw or a harvester, and turn the logs into wood.\n\n\n\nTREES\n\n- Spruce 15 m\n\n- Spruce 40 m\n\n- Pine 27 m\n\n- Birch 15 m\n\n- Maple 15 m\n\n- Oak 20 m\n\n- Ash 15 m\n\n- Poplar 40 m\n\n\n\nFEATURES\n\n- Original Farming Simulator 15 shapes and colours\n\n- Rounder trunks and branches with smooth shading\n\n- Leaves and branches move in the wind\n\n- Cut surfaces of trunks and logs use the end grain of the Farming Simulator 25 trees\n\n- Textures in DXT, so the game does not repack them when it loads\n\n- Made for the Bjornholm FS15 Remake map, but they work on any map\n\n\n\nHOW TO USE\n\nBuy the trees in the shop and plant them where you like.\n\n\n\nCredits: Siemanek",
@@ -48,5 +49,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-18T05:55:21.576Z"
+ "updated": "2026-12-18T07:14:50.767Z"
 }

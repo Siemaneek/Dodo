@@ -1,0 +1,198 @@
+{
+ "id": "84756",
+ "title": "Madafaker V2 Ursus 1614 150/250HP",
+ "url": "https://www.kingmods.net/en/fs25/mods/84756/madafaker-v2-ursus-1614-150250hp",
+ "download": "https://modsfire.com/S1Plfx3P112rwe3",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/madafaker-v2-ursus-1614-150250hp-fs25-bjlka.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/madafaker-v2-ursus-1614-150250hp-fs25-Ex5h1.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/madafaker-v2-ursus-1614-150250hp-fs25-uofyk.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/madafaker-v2-ursus-1614-150250hp-fs25-5RgCh.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/madafaker-v2-ursus-1614-150250hp-fs25-2oDyi.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/madafaker-v2-ursus-1614-150250hp-fs25-5uzlA.jpg"
+ ],
+ "rating": 4.2,
+ "version": "2.0.0.5",
+ "date": "2026-12-05T08:47:16Z",
+ "downloads": 10881,
+ "categoryEn": "Medium Tractors",
+ "credits": [
+  "RadeON24",
+  "ZiomsoN YT",
+  "ferbiasty"
+ ],
+ "description": {
+  "en": "🚜 MADAFAKER V2 URSUS 1614 150/250 HP\n\n\n\nOn a frosty morning, defrost the windows first. In the rain, defog them. Out in the field, hook up a seeder with a front tank. Floor the throttle in the 250 HP version and the hot exhaust will pop and glow red. That’s a typical day behind the wheel of MADAFAKER V2.\n\nYou can choose between the stock Ursus 1614 with 155 HP (38 km/h) or a chipped 250 HP version (52 km/h). Both feature a manual transmission, switchable 4×2 / 4×4 drive, and differential locks.\n\n\n\nFIRST DRIVE\n\nIn the shop, go to Medium Tractors. The base price is 49,500, and the default 250 HP engine option costs an extra 25,000. You can open the PL / EN / DE manual via the IC trigger with the gear icon above the phone. PDF manuals are also available on RadeON24’s Discord\n\n\n\nWHAT YOU CAN DO IN THE GAME\n\n• Attach equipment just the way you like it. Adjust both 3-point hitches with the mouse, fold the empty front linkage for transport, or hook up a compatible front tank with a seeder. The support legs adjust to the exhaust pipe, and the door on the pipe's side opens up to the safety chain. The front hitch features four hydraulic outlets and an electrical socket.\n\n• Pick the right hitch for your trailer. The upper hitch automatically adjusts its height when coupling. For the lower hitch, choose between a standard drawbar pin or a Scharmüller K80 with a side K50 ball for forced steering on compatible trailers. Locking pins animate during coupling and uncoupling, and incompatible trailer types are rejected.\n\n• Customize your tractor at the workshop yard. Remove selected parts onto pallets via IC and reattach them later. Do NOT press X, or you will sell them!!! When buying a second lower hitch variant, the previous one is placed on a pallet.\n\n• Head into the forest or out to the fields. Choose protective guards, wheel chains, dual wheels, or front loader brackets. The forestry winch with a 60 m cable can haul up to four trees, and you can store your chainsaw in its dedicated holder.\n\n• Experience dynamic weather effects. Mud and dirt accumulate mostly on the lower part of the windows. After a freezing night outdoors or under an open shed, the windows can become almost completely frosted over. An enclosed garage protects against frost buildup. The cabin heater gradually defrosts the glass.\n\n• Set up the cabin and create your own look. Tablet with telemetry and optional GPS, CHCNAV steering wheel, independent wipers, opening windows and roof hatch, radio, and phone. Plus HELLA lights, LEDs, air horn configurations, custom colors, and custom text on the windshield sunstrip. Select the 250 HP engine and the right exhaust pipe to get backfires, glowing metal, and short flames.\n\n\n\nDEDICATED EQUIPMENT FOR MADAFAKER\n\n• Hydramet TUR-16 (Tur16B). Found under Front Loaders. Make sure to select the front loader brackets on the tractor.\n\n• Drawbar. Found under Weights. Mounts to the rear 3-point hitch for compatible implements and ring-hitch trailers.\n\n• Modular Weight 800–1800 kg. Found under Weights. Adjust the weight segments to match heavy rear implements. A variant with a forestry winch is also available.\n\n• Front Weight 1150 kg. Found under Weights. Solid ballast for the front 3-point hitch when running heavy rear machinery.\n\n• EZ Chassis Ballast 1700 kg. Found under Weights. Mounts underneath the tractor via Laforge EZ Ballast, keeping the front 3-point hitch free.\n\n• MADAFAKER V2 Promo Clothing. Added to your character's wardrobe when using the Wardrobe Clothing Addon.\n\n\n\nREQUIRED FOR WINCH TOWING\n\n• Better Winch (ThundRFS) is required to attach the winch cable to another tractor. Enable the mod in your savegame, grab the cable from the front of the MADAFAKER, and hook it up to a compatible attachment point near the other tractor's hitch. For logging, the MADAFAKER's built-in winch is all you need.\n\n\n\nRECOMMENDED MODS\n\n• Interactive Control (Vertex Dezign) enables IC triggers and the in-cab manual. Don't even start playing with Madafaker without this mod.\n\n• Interactive Control Descriptions adds labels to the IC triggers. An absolute must-have for Madafaker.\n\n• Real GPS Mod displays the live map on the optional in-cab tablet.\n\n• Advanced Damage System expands wear, breakdowns, and maintenance (requires Vehicle Years).\n\n• Dashboard Live and Precision Farming expand selected dashboard readouts and add ISARIA crop sensor support.\n\n• Attach Implements Manually lets you walk up and connect hoses and PTO shafts by hand (requires No More Auto Lift).\n\n• Exhaust Plus adds dynamic exhaust smoke based on RPM and engine load. Cab Cinematic adds climbing-the-steps and entering/exiting animations (download the Cab Cinematic beta from the author's GitHub).\n\n\n\nShow off your build in the comments or on RadeON24’s Discord\n\nWhich Ursus will you roll out of the garage?\n\n\n\nAuthors: RadeON24, ZiomsoN, and Ferbiasty",
+  "pl": "🚜 MADAFAKER V2 URSUS 1614 150/250 KM\n\n\n\nW mroźny poranek najpierw odmroź szyby. W deszczu – usuń z nich parę. W polu podepnij siewnik z przednim zbiornikiem. W wersji o mocy 250 KM wciśnij gaz do dechy, a rozgrzany wydech zacznie strzelać i świecić na czerwono. Tak wygląda typowy dzień za kierownicą MADAFAKER V2.\n\nDo wyboru masz seryjnego Ursusa 1614 o mocy 155 KM (prędkość 38 km/h) lub wersję po tuningu, dysponującą mocą 250 KM (prędkość 52 km/h). Oba warianty wyposażono w manualną skrzynię biegów, przełączany napęd 4×2 / 4×4 oraz blokady mechanizmów różnicowych.\n\n\n\nPIERWSZA JAZDA\n\nW sklepie znajdziesz go w kategorii ciągników średniej mocy. Cena bazowa wynosi 49 500, a opcja silnika o mocy 250 KM wymaga dopłaty 25 000. Instrukcję obsługi (w językach PL / EN / DE) możesz otworzyć za pomocą punktu aktywacji IC, oznaczonego ikoną koła zębatego nad telefonem. Instrukcje w formacie PDF są również dostępne na serwerze Discord użytkownika RadeON24.\n\n\n\nCO MOŻESZ ZROBIĆ W GRZE\n\n• Podłączaj maszyny tak, jak lubisz. Reguluj oba układy zawieszenia (przedni i tylny) za pomocą myszki, złóż przedni podnośnik na czas transportu lub podepnij kompatybilny przedni zbiornik wraz z siewnikiem. Podpory dostosowują się do rury wydechowej, a klapka przy wydechu otwiera się, odsłaniając łańcuch zabezpieczający. Przedni układ zawieszenia wyposażono w cztery wyjścia hydrauliczne oraz gniazdo elektryczne.\n\n• Dobierz odpowiedni zaczep do swojej przyczepy. Górny zaczep automatycznie dostosowuje wysokość podczas łączenia. W przypadku dolnego zaczepu możesz wybrać standardowy sworzeń lub system Scharmüller K80 z dodatkową kulą K50, umożliwiającą wymuszone sterowanie w kompatybilnych przyczepach. Sworznie blokujące są animowane podczas podpinania i odpinania, a niekompatybilne typy przyczep nie zostaną podłączone.\n\n• Personalizuj swój ciągnik w warsztacie. Za pomocą systemu IC możesz zdemontować wybrane elementy i odłożyć je na palety, a następnie w dowolnym momencie zamontować ponownie. UWAGA: Nie naciskaj klawisza X – w ten sposób sprzedasz te części!!! Przy zakupie drugiego wariantu dolnego zaczepu, poprzedni jest umieszczany na palecie.\n\n• Wyrusz do lasu lub na pole. Wybierz osłony ochronne, łańcuchy na koła, koła bliźniacze lub wsporniki ładowacza czołowego. Wciągarka leśna z liną o długości 60 m pozwala na przeciągnięcie nawet czterech drzew, a pilarkę możesz przewozić w dedykowanym uchwycie.\n\n• Doświadcz dynamicznych zjawisk pogodowych. Błoto i brud osadzają się głównie w dolnej części szyb. Po mroźnej nocy spędzonej na zewnątrz lub pod wiatą, szyby mogą niemal całkowicie pokryć się szronem. Zamknięty garaż chroni przed jego powstawaniem. Ogrzewanie kabiny stopniowo rozmraża szyby.\n\n• Skonfiguruj wnętrze kabiny według własnego uznania. Do dyspozycji masz tablet z telemetrią i opcjonalnym modułem GPS, kierownicę CHCNAV, niezależne wycieraczki, otwierane okna i luk dachowy, radio oraz telefon. Możesz również dodać oświetlenie HELLA, światła LED, sygnały pneumatyczne, własną kolorystykę oraz indywidualny napis na pasie przeciwsłonecznym przedniej szyby. Wybierz silnik o mocy 250 KM i odpowiedni układ wydechowy, aby uzyskać efekt „strzelania” z wydechu, rozgrzanego do czerwoności metalu oraz krótkich płomieni.\n\n\n\nDEDYKOWANY SPRZĘT DLA MADAFAKER\n\n• Hydramet TUR-16 (Tur16B) – dostępny w kategorii „Ładowacze czołowe”. Pamiętaj, aby wybrać odpowiednie wsporniki ładowacza czołowego w konfiguracji ciągnika.\n\n• Dyszel (Drawbar) – dostępny w kategorii „Obciążniki”. Montowany do tylnego układu zawieszenia (TUZ), umożliwia podłączenie kompatybilnych maszyn oraz przyczep z zaczepem oczkowym.\n\n• Obciążnik modułowy 800–1800 kg – dostępny w kategorii „Obciążniki”. Dostosuj liczbę segmentów obciążnika do masy używanych maszyn tylnych. Dostępny również w wariancie ze zintegrowaną wciągarką leśną.\n\n• Obciążnik przedni 1150 kg – dostępny w kategorii „Obciążniki”. Solidny balast montowany na przednim układzie zawieszenia, przydatny podczas pracy z ciężkimi maszynami z tyłu ciągnika.\n\n• Obciążnik podwoziowy EZ Chassis Ballast 1700 kg – dostępny w kategorii „Obciążniki”. Montowany pod ciągnikiem za pomocą systemu Laforge EZ Ballast, dzięki czemu przedni układ zawieszenia pozostaje wolny.\n\n• Odzież promocyjna MADAFAKER V2 – dodawana do garderoby Twojej postaci (wymaga zainstalowanego dodatku „Wardrobe Clothing Addon”). WYMAGANE DO HOLOWANIA ZA POMOCĄ WYCIĄGARKI\n\n• Do połączenia liny wyciągarki z innym ciągnikiem niezbędny jest mod „Better Winch” (autorstwa ThundRFS). Aktywuj go w swoim zapisie gry, chwyć linę z przodu pojazdu MADAFAKER i zaczep ją w odpowiednim punkcie przy zaczepie drugiego ciągnika. W pracach leśnych w zupełności wystarczy wbudowana w MADAFAKER wyciągarka.\n\n\n\nZALECANE MODYFIKACJE\n\n• Interactive Control (autorstwa Vertex Dezign) – umożliwia korzystanie z punktów interakcji (IC) oraz instrukcji obsługi dostępnej w kabinie. Bez tego moda nawet nie zaczynaj zabawy z MADAFAKEREM!\n\n• Interactive Control Descriptions – dodaje etykiety do punktów interakcji (IC). Absolutny niezbędnik dla użytkowników MADAFAKERA.\n\n• Real GPS Mod – wyświetla mapę na opcjonalnym tablecie wewnątrz kabiny.\n\n• Advanced Damage System – rozbudowuje mechanikę zużycia sprzętu, awarii i konserwacji (wymaga moda „Vehicle Years”).\n\n• Dashboard Live oraz Precision Farming – rozszerzają zakres wskazań na desce rozdzielczej i dodają obsługę czujników roślinności ISARIA.\n\n• Attach Implements Manually – pozwala ręcznie podłączać przewody hydrauliczne oraz wałki przekaźnika mocy (PTO) (wymaga moda „No More Auto Lift”).\n\n• Exhaust Plus – dodaje dynamiczny efekt dymu z rury wydechowej, zależny od obrotów i obciążenia silnika. Cab Cinematic – wprowadza animacje wchodzenia po stopniach oraz wsiadania i wysiadania z pojazdu (wersję beta moda „Cab Cinematic” pobierzesz z serwisu GitHub autora).\n\n\n\nPochwal się swoją konfiguracją w komentarzach lub na serwerze Discord użytkownika RadeON24.\n\nKtórego Ursusa wyprowadzisz ze swojego garażu?\n\n\n\nAutorzy: RadeON24, ZiomsoN oraz Ferbiasty"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.5",
+    "date": "2026-12-05T08:47:16Z",
+    "text": "- Improved compatibility with Emergency Pack.\n\n- Added support for the crate, cans and warning lights\n\n- instructions in PDF: https://modsfire.com/rzvYOWly6uDRZ13"
+   },
+   {
+    "version": "2.0.0.4",
+    "date": "2026-11-26T08:05:09Z",
+    "text": "Fewer polygons. The main Ursus model has approximately 14.6% fewer triangles, while the mesh of the rear wheel weights has approximately 7% fewer.\n\nLouder gear-grinding sound in the 250 HP version. The sound still fades in smoothly.\n\nLonger gear ratios in the 250 HP version. During acceleration, the automatic transmission holds each gear longer, so the gears and their accompanying sounds change less often.\n\nSmoother engine sound when starting off, changing direction and shifting gears in automatic mode.\n\nSwitch for the external IC points on the lower step. It appears when approaching within approximately 1.6 m. The points for opening both doors and folding and unfolding the rear plates remain available after hiding the other points.\n\nImproved compatibility with Manual Attach and Auto Camera Steering."
+   },
+   {
+    "version": "2.0.0.3",
+    "date": "2026-11-22T16:56:02Z",
+    "text": "New in this pack\n\n- Mounting from a pallet via IC. Next to the sales point, each part has a separate “Mount from pallet” point with a hitch icon. Clicking it mounts the part onto the vehicle it was removed from, if it is nearby. Parts removed in the workshop require confirmation. The new point also works with pallets saved earlier.\n\nPrevious fixes included in the pack\n\n- The field worker stops the tractor before lowering the implement and starts moving once it is fully lowered, including after turning at the headland. This change is intended to reduce missed strips at the start of passes.\n\n- Hitch messages indicate which hitch the implement requires—K80 ball hitch or pin hitch.\n\n- The rear PTO automatically raises the empty upper hitch out of the way of the PTO shaft being connected."
+   },
+   {
+    "version": "2.0.0.2",
+    "date": "2026-11-22T10:22:57Z",
+    "text": "RealMud restored the radii of the larger wheels after changing tires.\n\nAs a result, the tread hung above the road.\n\nThe fix takes into account the radii saved with the currently selected tires."
+   },
+   {
+    "version": "2.0.0.1",
+    "date": "2026-11-21T19:16:06Z",
+    "text": "Hitch fixed. Sorry."
+   },
+   {
+    "version": "2.0.0.0",
+    "date": "2026-11-21T09:30:29Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.5",
+    "date": "2026-12-05T08:47:16Z",
+    "text": "- Poprawiono zgodność z Emergency Pack.\n\n- Dodano obsługę skrzynki, puszek i lamp ostrzegawczych\n\n- instrukcja w pdf https://modsfire.com/rzvYOWly6uDRZ13"
+   },
+   {
+    "version": "2.0.0.4",
+    "date": "2026-11-26T08:05:09Z",
+    "text": "Mniej polygonów. Główny model Ursusa ma około 14,6% mniej trójkątów, a siatka tylnych odważników kół około 7% mniej.\n\nGłośniejszy zgrzyt biegów w wersji 250 KM. Dźwięk nadal wchodzi łagodnie.\n\nWydłużone biegi w wersji 250 KM. Podczas rozpędzania automat dłużej trzyma każde przełożenie, dzięki czemu biegi i towarzyszące im dźwięki zmieniają się rzadziej.\n\nPłynniejsze brzmienie silnika przy ruszaniu, zmianie kierunku jazdy i zmianie biegów w automacie.\n\nPrzełącznik zewnętrznych punktów IC na dolnym stopniu. Pojawia się po podejściu na około 1,6 m. Punkty otwierania obu drzwi oraz składania i rozkładania tylnych tablic pozostają dostępne po schowaniu pozostałych punktów.\n\nPoprawiona współpraca z Manual Attach i Auto Camera Steering."
+   },
+   {
+    "version": "2.0.0.3",
+    "date": "2026-11-22T16:56:02Z",
+    "text": "Nowość w tej paczce\n\n- Montaż z palety przez IC. Obok punktu sprzedaży każda część ma osobny punkt „Zamontuj z palety” z ikoną zaczepu. Kliknięcie montuje część na pojeździe, z którego została zdjęta, jeśli stoi w pobliżu. Części zdjęte w warsztacie wymagają potwierdzenia. Nowy punkt działa również na paletach zapisanych wcześniej.\n\nWcześniejsze poprawki zawarte w paczce\n\n- Pracownik polowy zatrzymuje ciągnik przed opuszczeniem narzędzia i rusza po pełnym opuszczeniu, także po nawrocie. Zmiana ma ograniczyć mijaki na początku przejazdów.\n\n- Komunikaty zaczepu wskazują, którego zaczepu wymaga narzędzie - kulowego K80 albo sworzniowego.\n\n- Tylny WOM automatycznie podnosi pusty górny zaczep na drodze podpinanego wałka."
+   },
+   {
+    "version": "2.0.0.2",
+    "date": "2026-11-22T10:22:57Z",
+    "text": "RealMud po zmianie ogumienia przywracał promienie większych kół.\n\nPrzez to bieżnik wisiał nad drogą.\n\nPoprawka uwzględnia zapisane promienie z aktualnie wybranymi oponami."
+   },
+   {
+    "version": "2.0.0.1",
+    "date": "2026-11-21T19:16:06Z",
+    "text": "Naprawiono zaczep. Przepraszam"
+   },
+   {
+    "version": "2.0.0.0",
+    "date": "2026-11-21T09:30:29Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 103,
+ "comments": [
+  {
+   "id": "284531",
+   "author": "ferrar1225",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-13T20:16:11Z",
+   "text": "mod bardzo dopracowany posiada duzo interakcji i pare easter eggow mod jest bardzo ale to bardzo zajebisty dawno nie przydazyło mi sie zagrac a tak dopracowanym modzie mam nadzieje ze bedziesz tworzyl jeszcze wiecej modow mam juz wszystkie twoje mody oprocz zwierzat ale tak to mega fajne mody robisz pozdrowienia dla ciebie",
+   "likes": 2,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "284201",
+   "author": "Cchess",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-12T15:41:15Z",
+   "text": "This mod and the others that are built by Radeon24 are simply awesome.  I wish all modders were as meticulous and skilled as this.  Hands down, the absolute best mods in the game as far as realism and quality goes.   Example- crack a door open for air and as you're driving, hitting bumps, etc, the chain swings, the door swings in and out, and you can hear all of it.  Absolutely incredible and I hope Radeon24 puts out many many more mods in the future.",
+   "likes": 2,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "282621",
+   "author": "maxxi31",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-05T18:41:46Z",
+   "text": "patine trop des roues arrière sur le sec et humide",
+   "likes": 1,
+   "version": null,
+   "replies": 4
+  },
+  {
+   "id": "282088",
+   "author": "yanzerui",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-03T08:48:20Z",
+   "text": "好的",
+   "likes": 1,
+   "version": "2.0.0.4",
+   "replies": 0
+  },
+  {
+   "id": "282068",
+   "author": "yanzerui",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-03T03:53:26Z",
+   "text": "😁Po dodaniu tego modułu， Rescue Firefighting DLC nie może kupić samochodu， utknie błąd， możesz spróbować sam.",
+   "likes": 1,
+   "version": "2.0.0.4",
+   "replies": 1
+  },
+  {
+   "id": "282064",
+   "author": "yanzerui",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-03T02:47:18Z",
+   "text": "It's just that the mod has been added. You can't play with the rescue and firefighting DLC in the future. You can try it yourself.😁😁",
+   "likes": 0,
+   "version": "2.0.0.4",
+   "replies": 1
+  },
+  {
+   "id": "282008",
+   "author": "WTSM",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-344644-8RS1CmxxYU.jpg",
+   "date": "2026-12-02T19:31:12Z",
+   "text": "Jeden z najbardziej zaawansowanych traktorów w tej grze, autor zadbał o takie szczegóły o których możesz pomarzyć w podstawowej wersji gry. \n\nWszystkie modyfikacje traktora na życzenie, chcesz szerokie opony masz! chcesz osłony na szyby, też masz!\n\nNa co jeszcze czekasz? Pobieraj i baw się dobrze :)",
+   "likes": 1,
+   "version": "2.0.0.4",
+   "replies": 0
+  },
+  {
+   "id": "281887",
+   "author": "yanzerui",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-02T12:48:22Z",
+   "text": "How is the revision going?😁😁",
+   "likes": 1,
+   "version": "2.0.0.4",
+   "replies": 0
+  },
+  {
+   "id": "281416",
+   "author": "yanzerui",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-11-30T09:26:07Z",
+   "text": "你的模组太完美了。这就是我上次报告的那个漏洞问题。我想问一下修复需要多长时间。我想玩bug之后的版本😁😁。",
+   "likes": 1,
+   "version": "2.0.0.4",
+   "replies": 1
+  },
+  {
+   "id": "281370",
+   "author": "Arti56boos",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-29T21:10:36Z",
+   "text": "Tak masz racje za pomocą myszki można te siewniki opuścić , Przepraszam Cie ale mam 57 lat i czasami trudno cos ogarnąć a Madafaker to sztos w Fs25 i chcialbym by był idealny hihi , na wszystkich zapisach go mam ale fajny też jest Misio . Pozdrawiam.",
+   "likes": 0,
+   "version": "2.0.0.4",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-18T07:16:15.065Z"
+}

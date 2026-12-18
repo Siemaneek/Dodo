@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/mody-fs25.html"/>
   <id>https://dodoscompany.com/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-17T07:36:44.000Z</updated>
+  <updated>2026-12-18T06:58:55.000Z</updated>
+  <entry>
+    <title>Realistic discharge animation for forage harvesters 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-85998"/>
+    <id>https://dodoscompany.com/mod-85998#1.0.0.0</id>
+    <updated>2026-12-18T06:58:55.000Z</updated>
+    <author><name>Dor Jannik</name></author>
+    <category term="Skrypty"/>
+    <summary>Zastępuje płynny strumień materiału roślinnego ze wszystkich sieczkarni latającą sieczką: wyrzucaną przez przyspieszacz, rozwarstwiającą się i rozpryskującą przy uderzeniu. Mniejszy pobór oznacza mniejszy wyrzut. -działa obecnie tylko dla kukurydzy i trawy -działa z każdą sieczkarnią To dopiero wersja beta, będą dalsze usprawnienia Dajcie znać o błędach lub problemach Miłej zabawy :)</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-Q1H31.jpg"/>
+  </entry>
   <entry>
     <title>FS15 Trees 1.0.0.7</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86030"/>
@@ -28,16 +38,6 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg"/>
   </entry>
   <entry>
-    <title>Realistic discharge animation for forage harvesters</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-85998"/>
-    <id>https://dodoscompany.com/mod-85998#2026-12-16T10:26:59.000Z</id>
-    <updated>2026-12-16T10:26:59.000Z</updated>
-    <author><name>Dor Jannik</name></author>
-    <category term="Skrypty"/>
-    <summary>Zastępuje płynny strumień materiału roślinnego ze wszystkich sieczkarni latającą sieczką: wyrzucaną przez przyspieszacz, rozwarstwiającą się i rozpryskującą przy uderzeniu. Mniejszy pobór oznacza mniejszy wyrzut. -działa obecnie tylko dla kukurydzy i trawy -działa z każdą sieczkarnią To dopiero wersja beta, będą dalsze usprawnienia Dajcie znać o błędach lub problemach Miłej zabawy :)</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-VpcoU.jpg"/>
-  </entry>
-  <entry>
     <title>Ursus 932 934 1132 1134 1034 1035 Pack 1.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-85411"/>
     <id>https://dodoscompany.com/mod-85411#1.0.0.0</id>
@@ -46,6 +46,26 @@
     <category term="Małe ciągniki"/>
     <summary>Jest to paczka 4cylindrowych ciągników ursus Ursus 932 -koszt 32.000 -moc 76km -prędkość 40km/h konfiguracje: koła obciążniki obciążniki na kołach błotniki przednich kokpit filter halogeny stary/nowy dodatkowe światła konsola ładowacza trójkąt Ursus 934 -koszt 32.000 -moc 76km -prędkość 40km/h konfiguracje: koła obciążniki obciążniki na kołach błotniki przednich kokpit naklejki filter halogeny sta</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-932-934-1132-1134-1034-1035-pack-fs25-pltBo.jpg"/>
+  </entry>
+  <entry>
+    <title>Bobrowo</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-85392"/>
+    <id>https://dodoscompany.com/mod-85392#2026-12-06T14:42:35.000Z</id>
+    <updated>2026-12-06T14:42:35.000Z</updated>
+    <author><name>RadeON24</name></author>
+    <category term="European Maps"/>
+    <summary>Bobrowo v0.9 Bobrowo to fikcyjna mapa 2 × 2 km w klimacie polskiej wsi, na której znajdują się 4 miejscowości. Mapę stworzył zespół Cztery Konie Mocy (4KM) we współpracy z Farming Agency. Możesz zacząć na jednym z dwóch gotowych gospodarstw - małym lub średnim - albo wybrać jedną z 7 działek przeznaczonych pod budowę własnego gospodarstwa. Co znajdziesz na Bobrowie? 230 pól, a między nimi łąki, la</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bobrowo-fs25-50c06.jpg"/>
+  </entry>
+  <entry>
+    <title>Field Birds &amp; Farm Friends 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-85401"/>
+    <id>https://dodoscompany.com/mod-85401#2.0.0.0</id>
+    <updated>2026-12-05T19:49:53.000Z</updated>
+    <author><name>RadeON24</name></author>
+    <category term="Other Animals"/>
+    <summary>Podczas prac polowych nad maszynami pojawiają się stada gawronów i szpaków, a na podwórku wróble zlatują się do napełnionego karmnika. W okolicach magazynów zboża i paszy można spotkać myszy w trzech umaszczeniach. Dorosłe koty potrafią je gonić. Postaw gniazdo bociana na własnym słupie albo zamontuj je na dachu, drzewie lub innej wysokiej podporze. Od wiosny bociany przynoszą gałęzie, rozbudowują</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-cFHr5.jpg"/>
   </entry>
   <entry>
     <title>SDF Series 7 – 7 TTV, R6 VRT, Mach VRT, Audax 1.0.0.0</title>
@@ -386,25 +406,5 @@
     <category term="Małe ciągniki"/>
     <summary>prędkość 43km/h waga 8,4T konfigurację -silnika -kól -obciążnika przedniego -tuza -blotników przód -tylnych blotników -akcesori -elektroniki -galka na kierownicy -naklejka dilera -trójkąt -szyb -zaczepu -tura -rejestracji -gps -filter Czysty LOG!!!!!!</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/renault-54-tz-fs25-jrDvE.jpg"/>
-  </entry>
-  <entry>
-    <title>Ursus N 265/A 1.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-82973"/>
-    <id>https://dodoscompany.com/mod-82973#1.0.0.0</id>
-    <updated>2026-10-12T08:19:36.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Manure Spreaders"/>
-    <summary>Kategoria: Rozrzutniki obornika Cena: 51 500 $ Wymagana moc: 150 KM Szerokość robocza: 12 m Prędkość robocza: 16 km/h Pojemność: 20 m³ Można rozrzucać wapno i obornik.</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-n-265a-fs25-J7JqV.jpg"/>
-  </entry>
-  <entry>
-    <title>Mandam KUS 3.0 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-78087"/>
-    <id>https://dodoscompany.com/mod-78087#2.0.0.0</id>
-    <updated>2026-10-10T07:49:03.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Kultywatory"/>
-    <summary>szerokość robocza 3m wymagana moc 75km prędkość robocza 15km/h konfiguracje koloru konfiguracje naklejek</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-Gp2FY.jpg"/>
   </entry>
 </feed>
