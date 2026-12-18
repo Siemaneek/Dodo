@@ -2,7 +2,7 @@
  "id": "83383",
  "title": "Perf Profiler",
  "url": "https://www.kingmods.net/en/fs25/mods/83383/perf-profiler",
- "download": "https://modsfire.com/O0s5z5cPe6VwD5q",
+ "download": "https://modsfire.com/modpacks/PerformanceProfiler",
  "images": [
   "https://www.kingmods.net/uploads/fs25/mods/perf-profiler-fs25-VQA5H.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/perf-profiler-fs25-4OAPu.jpg",
@@ -12,7 +12,7 @@
  "rating": 4.2,
  "version": "1.2.3.0",
  "date": "2026-12-17T07:26:53Z",
- "downloads": 1879,
+ "downloads": 1887,
  "categoryEn": "Scripts",
  "credits": [
   "Siemanek"
@@ -60,5 +60,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-18T03:37:23.631Z"
+ "updated": "2026-12-18T04:26:39.779Z"
 }
