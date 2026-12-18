@@ -1202,6 +1202,29 @@
    "en": "Farming Simulator 25 mods by Siemanek × Dodos Company: {mody} mods, {pobrania}+ downloads. Ursus, SDF, CLAAS Xerion, scripts and the Bjornholm map."
   },
   "vehicles": {
+   "75418": {
+    "zip": "FS25_Farmtrac675Dt.zip",
+    "vehicles": [
+     {
+      "key": "farmtrac-675-dt-perkins",
+      "brand": "Farmtrac",
+      "name": "675 Dt Perkins",
+      "category": "tractorsS",
+      "power": 75,
+      "maxSpeed": 31,
+      "models": [
+       {
+        "name": "675 DT",
+        "hp": 73
+       }
+      ],
+      "thumb": "images/vehicles/farmtrac-675-dt-perkins-ach7q.webp",
+      "spin": null,
+      "options": [],
+      "configs": []
+     }
+    ]
+   },
    "75918": {
     "zip": "FS25_Ursus1x34.zip",
     "vehicles": [
@@ -4975,5 +4998,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-17T23:56:34.823Z Siemaneek"
+ "_version": "2026-12-18T01:51:54.950Z Siemaneek"
 }
