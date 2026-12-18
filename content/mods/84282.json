@@ -1,0 +1,50 @@
+{
+ "id": "84282",
+ "title": "Interactive Control Descriptions",
+ "url": "https://www.kingmods.net/en/fs25/mods/84282/interactive-control-descriptions",
+ "download": "https://modsfire.com/Z9v7S8bF2rlUtt3",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/interactive-control-descriptions-fs25-urrGM.jpg"
+ ],
+ "rating": 4.3,
+ "version": "1.0.0.1",
+ "date": "2026-11-12T07:59:22Z",
+ "downloads": 3750,
+ "categoryEn": "Scripts",
+ "credits": [
+  "RadeON24"
+ ],
+ "description": {
+  "en": "Discover how Interactive Control icons work without guessing! The add-on displays a description of the selected interaction directly next to the icon and in the F1 help panel.\n\n\n\nAdd-on features:\n\n- Support for Polish, English and German — selected automatically according to the game language.\n\n- DESCRIPTIONS IN CAPITAL LETTERS, without Polish characters.\n\n- Recognition of standard IC functions: engine, lights, hitches, unloading, radio and others.\n\n- Descriptions for automatic driving and the functions of balers and wrappers.\n\n- Recognition of typical animations for doors, windows, hoods, tarps and other elements.\n\n- Support for interactions inside and outside the vehicle.\n\n- No additional keyboard shortcuts.\n\nThe range of recognized descriptions depends on how the vehicle was prepared. Unusual descriptions not included in the dictionary retain the vehicle author's language.\n\n\n\nRequirements: Interactive Control for FS25 by Vertex Dezign and a vehicle supporting IC. The add-on does not support SimpleIC.\n\n\n\nInstallation: place the ZIP file in the mods folder without unpacking it, then enable the add-on and Interactive Control in the savegame mod selection.\n\n\n\nAdd-on creator and owner: Radeon24\n\nVersion: 1.0.0.0\n\nPlatform: PC/Mac",
+  "pl": "Poznaj działanie ikonek Interactive Control bez zgadywania! Dodatek wyświetla opis wskazanej interakcji bezpośrednio obok ikonki oraz w panelu pomocy F1.\n\n\n\nFunkcje dodatku:\n\n- Obsługa języka polskiego, angielskiego i niemieckiego — wybór automatyczny według języka gry.\n\n- Opisy WIELKIMI LITERAMI, bez polskich znaków.\n\n- Rozpoznawanie standardowych funkcji IC: silnika, świateł, zaczepów, rozładunku, radia i innych.\n\n- Opisy prowadzenia automatycznego oraz funkcji pras i owijarek.\n\n- Rozpoznawanie typowych animacji drzwi, szyb, maski, plandeki i innych elementów.\n\n- Obsługa interakcji wewnątrz i na zewnątrz pojazdu.\n\n- Brak dodatkowych skrótów klawiaturowych.\n\nZakres rozpoznawanych opisów zależy od przygotowania pojazdu. Nietypowe opisy spoza słownika zachowują język autora pojazdu.\n\n\n\nWymagania: Interactive Control do FS25 autorstwa Vertex Dezign oraz pojazd obsługujący IC. Dodatek nie obsługuje SimpleIC.\n\n\n\nInstalacja: umieść ZIP bez rozpakowywania w folderze mods, a następnie włącz dodatek i Interactive Control w wyborze modów zapisu.\n\n\n\nTwórca i właściciel dodatku: Radeon24\n\nWersja: 1.0.0.0\n\nPlatforma: PC/Mac"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-11-12T07:59:22Z",
+    "text": "The fix removes the cause of the warning about an uncompressed texture in the game log."
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-11T09:23:31Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-11-12T07:59:22Z",
+    "text": "Poprawka usuwa przyczynę ostrzeżenia o nieskompresowanej teksturze w logu gry."
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-11T09:23:31Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-18T07:24:56.579Z"
+}

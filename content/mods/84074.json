@@ -1,0 +1,51 @@
+{
+ "id": "84074",
+ "title": "Ingame Mod Refresh",
+ "url": "https://www.kingmods.net/en/fs25/mods/84074/ingame-mod-refresh",
+ "download": "https://modsfire.com/J73f9L084YUW4Rf",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/ingame-mod-refresh-fs25-cEx3i.jpg"
+ ],
+ "rating": 4.5,
+ "version": "1.0.0.0",
+ "date": "2026-11-05T10:52:03Z",
+ "downloads": 3161,
+ "categoryEn": "Scripts",
+ "credits": [
+  "RadeON24"
+ ],
+ "description": {
+  "en": "New mods!!! from outside ModHub!!! can be added without closing the FS25 application by reloading the savegame. The game itself scans the mods folder — Mod Refresh provides diagnostics for this process.\n\n\n\nInstallation and usage:\n\n\n\n1. Place FS25_ModRefresh.zip in the mods folder and select it when loading the savegame.\n\n2. While the map is running, copy the new mod in ZIP format into the mods folder.\n\n3. Wait for the copying to finish.\n\n4. Save the game and return to the main menu, leaving FS25 running.\n\n5. Select the savegame again, select the added mod in the Mods/DLC list, and load the map.",
+  "pl": "Nowe mody!!! spoza ModHub!!! można dodać bez zamykania aplikacji FS25, korzystając z ponownego wczytania zapisu. Skanowanie folderu modów wykonuje sama gra - Mod Refresh dostarcza diagnostykę tego procesu.\n\n\n\nInstalacja i obsługa:\n\n\n\n1. Umieść FS25_ModRefresh.zip w folderze mods i zaznacz go przy wczytywaniu zapisu.\n\n2. Podczas działania mapy skopiuj nowego moda w formacie ZIP do folderu mods.\n\n3. Poczekaj na zakończenie kopiowania.\n\n4. Zapisz rozgrywkę i wróć do menu głównego, pozostawiając FS25 uruchomiony.\n\n5. Wybierz ponownie zapis, zaznacz dodanego moda na liście Mody/DLC i wczytaj mapę."
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-05T10:52:03Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-11-05T10:52:03Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 3,
+ "comments": [
+  {
+   "id": "276186",
+   "author": "dangeon",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-11-05T20:30:14Z",
+   "text": "Which is the utility of this mod? The reloading mods function without close FS25 application, is already exist, is native in the original game. Is not necessary an external mod, you put new mod in mods folder, save the game, return to main menù, reload savegame, select new mod and works without this mod.",
+   "likes": 1,
+   "version": null,
+   "replies": 2
+  }
+ ],
+ "updated": "2026-12-18T07:25:00.124Z"
+}

@@ -1,0 +1,76 @@
+{
+ "id": "85065",
+ "title": "New Holland CH770 Edit",
+ "url": "https://www.kingmods.net/en/fs25/mods/85065/new-holland-ch770-edit",
+ "download": "https://modsfire.com/8T2xvDsfx9v199d",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-ch770-edit-fs25-VkhwW.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-ch770-edit-fs25-7ukN2.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-ch770-edit-fs25-hJBjy.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-ch770-edit-fs25-97jrx.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/new-holland-ch770-edit-fs25-G4w1a.jpg"
+ ],
+ "rating": 3.9,
+ "version": "2.0.0.1",
+ "date": "2026-12-05T08:46:41Z",
+ "downloads": 3940,
+ "categoryEn": "Combine Harvesters",
+ "credits": [
+  "RadeON24",
+  "GIANTS Software"
+ ],
+ "description": {
+  "en": "This pack includes a New Holland CH770 combine harvester and four 740CF Flex headers. In the shop, you can customize the paint scheme, decals, tires, rim color, and additional equipment. The header can be painted to match the combine, ensuring the entire setup looks cohesive.\n\nKey features:\n\n- Four paint schemes for the combine and headers: factory, \"Elbordo,\" the black-and-white \"Krówka\" (Cow), and the white \"Madafaker.\"\n\n- \"ELBORDO.PL / We Mow Down the Competition\" decals (with color options) and three \"Madafaker V2\" variants for the sides and rear of the combine.\n\n- A sign above the cab with several options: \"DZIK,\" \"Parczew,\" \"Bizon,\" \"New Holland Babka,\" or \"RadeON24.\" A separate \"RadeON24\" decal can also be applied to the windshield.\n\n- Multiple tire configurations, including Trelleborg front duals. Rim color can be selected independently of the main paint scheme.\n\n- Openable service panels, a rear ladder with a platform, and optional additional LED lighting.\n\n- Supports \"Interactive Control\" and \"Real GPS\" (requires the installation of the respective mods).\n\n\n\n\n\n\n\nThe pack includes a New Holland CH770 combine harvester and four 740CF Flex headers. In the shop, you can choose the paint scheme, decals, tires, rim color, and additional equipment. The header can be painted to match the combine so the entire setup looks cohesive.\n\nKey features\n\n- Four paint schemes for the combine and headers: factory, Elbordo, the black-and-white Krówka, and the white Madafaker.\n\n- ELBORDO.PL / We Mow Down the Competition decals with a choice of colors, plus three Madafaker V2 variants for the sides and rear of the combine.\n\n- A sign above the cab with a choice of DZIK, Parczew, Bizon, New Holland Babka, or RadeON24. A RadeON24 decal can also be applied separately to the windshield.\n\n- Several tire configurations, including Trelleborg front duals. The rim color can be selected independently of the paint scheme.\n\n- Openable service panels, a rear ladder with a platform, and optional additional LED lighting.\n\n- Supports Interactive Control and Real GPS after installing the respective mods.",
+  "pl": "his pack includes a New Holland CH770 combine harvester and four 740CF Flex headers. In the shop, you can customize the paint scheme, decals, tires, rim color, and additional equipment. The header can be painted to match the combine, ensuring the entire setup looks cohesive.\n\nKey features:\n\n- Four paint schemes for the combine and headers: factory, \"Elbordo,\" the black-and-white \"Krówka\" (Cow), and the white \"Madafaker.\"\n\n- \"ELBORDO.PL / We Mow Down the Competition\" decals (with color options) and three \"Madafaker V2\" variants for the sides and rear of the combine.\n\n- A sign above the cab with several options: \"DZIK,\" \"Parczew,\" \"Bizon,\" \"New Holland Babka,\" or \"RadeON24.\" A separate \"RadeON24\" decal can also be applied to the windshield.\n\n- Multiple tire configurations, including Trelleborg front duals. Rim color can be selected independently of the main paint scheme.\n\n- Openable service panels, a rear ladder with a platform, and optional additional LED lighting.\n\n- Supports \"Interactive Control\" and \"Real GPS\" (requires the installation of the respective mods).\n\n\n\n\n\n\n\nPaczka zawiera kombajn New Holland CH770 i cztery hedery 740CF Flex. W sklepie możesz dobrać malowanie, naklejki, ogumienie, kolor felg i dodatkowe wyposażenie. Heder możesz polakierować tak samo jak kombajn, żeby cały zestaw pasował do siebie.\n\nNajważniejsze funkcje\n\n- Cztery malowania kombajnu i hederów: fabryczne, Elbordo, czarno-biała Krówka oraz biały Madafaker.\n\n- Naklejki ELBORDO.PL / Kosimy konkurencję z wyborem koloru oraz trzy warianty Madafaker V2 na bokach i tyle kombajnu.\n\n- Tablica nad kabiną z wyborem DZIK, Parczew, Bizon, New Holland Babka lub RadeON24. Osobno można ustawić naklejkę RadeON24 na przedniej szybie.\n\n- Kilka konfiguracji ogumienia, w tym przednie bliźniaki Trelleborg. Kolor felg wybiera się niezależnie od lakieru.\n\n- Otwierane klapy serwisowe, tylna drabinka z podestem i opcjonalne dodatkowe oświetlenie LED.\n\n- Obsługa Interactive Control i Real GPS po zainstalowaniu odpowiednich dodatków."
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.1",
+    "date": "2026-12-05T08:46:41Z",
+    "text": "Removed the old startup graphics and indicators that overlapped the ADS panel.\n\nImproved the appearance of paint wear and decals on the combine harvester and the four 740CF Flex headers.\n\nUpdated the default options in the shop. The 740CF‑30 header now comes with ELBORDO.PL branding and crop dividers by default."
+   },
+   {
+    "version": "2.0.0.0",
+    "date": "2026-11-30T09:18:54Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.1",
+    "date": "2026-12-05T08:46:41Z",
+    "text": "Usunięto stare grafiki rozruchowe i wskaźniki, które nachodziły na panel ADS.\n\nPoprawiono wygląd przetarć lakieru i naklejek na kombajnie oraz czterech hederach 740CF Flex.\n\nZaktualizowano domyślne opcje w sklepie. Heder 740CF‑30 ma domyślnie oznaczenie ELBORDO.PL i rozdzielacze łanu."
+   },
+   {
+    "version": "2.0.0.0",
+    "date": "2026-11-30T09:18:54Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [
+  {
+   "id": "281932",
+   "author": "Dawid666",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-02T14:53:16Z",
+   "text": "Bardzo fajny modzik, dodacie może szatę z przed liftingu ?? Pozdrawiam.",
+   "likes": 1,
+   "version": "2.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "281461",
+   "author": "JACA2244",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-339387-elARQ88DIR.jpg",
+   "date": "2026-11-30T12:41:13Z",
+   "text": "Polecam bardzo serdecznie",
+   "likes": 1,
+   "version": "2.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-18T07:24:49.309Z"
+}
