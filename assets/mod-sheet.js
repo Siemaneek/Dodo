@@ -8,13 +8,13 @@
 	const ROOT = sheet.dataset.root || '';
 	const PL = document.documentElement.lang === 'pl';
 	const L = PL ? {
-		dl: 'Pobierz z ModsFire', km: 'Strona na KingMods', desc: 'Opis', more: 'Pokaż więcej', less: 'Pokaż mniej', changes: 'Historia zmian',
+		dl: 'Pobierz', km: 'Strona na KingMods', desc: 'Opis', more: 'Pokaż więcej', less: 'Pokaż mniej', changes: 'Historia zmian',
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
 		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
 		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', share: 'Udostępnij', copied: 'Skopiowano link', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
-		dl: 'Download from ModsFire', km: 'View on KingMods', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
+		dl: 'Download', km: 'View on KingMods', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
 		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
@@ -466,7 +466,7 @@
 					d.date ? h('span', { class: 'fact' }, h('small', { text: L.updated }), h('b', { text: fmtDate(d.date) })) : null),
 				d.credits?.length ? h('p', { class: 'sheet-credits' }, h('small', { text: L.authors + ': ' }), d.credits.join(', ')) : null,
 				h('div', { class: 'actions' },
-					safe(d.download) ? h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl) : null,
+					safe(d.download) ? h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl, h('small', { class: 'dl-host', text: ` (${(() => { try { return new URL(d.download).hostname.replace(/^www\./, ''); } catch { return ''; } })()})` })) : null,
 					safe(d.url) ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
 					shareBtn(d, title))),
 			desc ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.desc }), descBox, moreBtn) : null,

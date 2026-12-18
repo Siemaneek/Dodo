@@ -77,7 +77,8 @@ export function parseModDetail(html) {
 	// autorzy: lista <ul> zaraz po nagłówku „Credits” (wcześniej na stronie jest podobna lista wymaganych modów)
 	const ch = html.search(/>\s*(?:Credits|Autorzy)\s*<\/div>/), cr = ch > -1 ? html.indexOf('<ul', ch) : -1;
 	const credits = cr > -1 ? [...new Set([...html.slice(cr, html.indexOf('</ul>', cr)).matchAll(/title="([^"]+)"/g)].map(m => decode(m[1])))] : [];
-	const dl = /<a href="(https:\/\/modsfire\.com\/[A-Za-z0-9]+)"[^>]*class="btn/i.exec(html) || /href="(https:\/\/modsfire\.com\/[A-Za-z0-9]+)"/i.exec(html);
+	// główny przycisk „Download” na KingMods — dowolny hosting (ModsFire, workupload, sharemods…), nie tylko ModsFire
+	const dl = /<a href="(https:\/\/(?!(?:www\.)?kingmods\.net)[^"\s]+)"[^>]*class="btn btn-lg btn-brand/i.exec(html) || /<a href="(https:\/\/modsfire\.com\/[A-Za-z0-9]+)"[^>]*class="btn/i.exec(html) || /href="(https:\/\/modsfire\.com\/[A-Za-z0-9]+)"/i.exec(html);
 	const cc = />\s*(?:Comments|Komentarze)\s*<\/div>\s*<div[^>]*>\s*(\d+)\s*</i.exec(html);
 	const snapEl = [...html.matchAll(/wire:snapshot="([^"]*)"/g)].map(m => decode(m[1])).find(s => s.includes('"infinite-loading.comments"'));
 	const csrf = (/data-csrf="([^"]+)"/.exec(html) || /<meta name="csrf-token" content="([^"]+)"/.exec(html) || [])[1] || null;

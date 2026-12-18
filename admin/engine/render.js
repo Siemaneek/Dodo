@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-brands3';
+export const ASSET_V = '20261218-dl';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -873,7 +873,7 @@ const LAW = {
 				'Nie wolno go usuwać, zamazywać, wycinać, zasłaniać ani zmieniać — także przez przycięcie zdjęcia, retusz lub narzędzia AI. Polska ustawa o prawie autorskim (art. 79 ust. 6) pozwala dochodzić roszczeń także za samo usunięcie lub zmianę informacji o autorze i prawach oraz za świadome rozpowszechnianie utworów, z których je usunięto.']],
 			['Co możesz robić bez pytania', [
 				'• oglądać zdjęcia i mody na tej stronie oraz udostępniać linki do nich,',
-				'• pobierać mody z oficjalnych stron (KingMods, ModsFire przez link z KingMods) i grać nimi — także na serwerach multiplayer i na streamach,',
+				'• pobierać mody z oficjalnych stron (KingMods i link do pobrania podany na KingMods) i grać nimi — także na serwerach multiplayer i na streamach,',
 				'• nagrywać filmy i robić własne zrzuty ekranu z gry z naszymi modami i je publikować, jeśli podasz nazwę moda i autora,',
 				'• pokazać pojedyncze zdjęcie z galerii w recenzji lub artykule o naszym modzie — z nienaruszonym znakiem wodnym, z podaniem autora i linkiem do tej strony (prawo cytatu, art. 29 ustawy).']],
 			['Czego nie wolno', [
@@ -903,7 +903,7 @@ const LAW = {
 				'Do not remove, blur, crop out, cover or alter it — including by cropping, retouching or AI tools. Under Polish copyright law (Article 79(6) of the Copyright and Related Rights Act), removing or altering rights-management information, and knowingly distributing works from which it was removed, gives rise to claims as well.']],
 			['What you can do without asking', [
 				'• view the photos and mods on this site and share links to them,',
-				'• download the mods from the official pages (KingMods, and ModsFire via the KingMods link) and play with them — including on multiplayer servers and streams,',
+				'• download the mods from the official pages (KingMods and the download link given on KingMods) and play with them — including on multiplayer servers and streams,',
 				'• record videos and take your own in-game screenshots with our mods and publish them, naming the mod and its author,',
 				'• show a single gallery photo in a review or article about our mod — with the watermark intact, crediting the author and linking to this site (quotation right).']],
 			["What you can't do", [
@@ -1049,7 +1049,7 @@ ${modTop(lang)}
 						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small></span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
 						<div class="actions">
 							<button class="btn primary" type="button" data-mod="${esc(m.id)}">${pl ? 'Podgląd, zdjęcia i 3D' : 'Preview, photos and 3D'}</button>
-							${/^https:\/\//.test(D.download || '') ? `<a class="btn" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz z ModsFire' : 'Download from ModsFire'}</a>` : ''}
+							${/^https:\/\//.test(D.download || '') ? `<a class="btn" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
 							<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>
 						</div>
 						${desc ? `<h2>${pl ? 'Opis' : 'Description'}</h2>

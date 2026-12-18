@@ -1042,3 +1042,4 @@ img[width] { height: auto; }
 .km-brands-panel { border: 1px solid rgba(255, 255, 255, .12); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
 .km-brands-panel img, .km-brands-panel i { width: 46px; height: 30px; padding: 3px 4px; border-radius: 8px; object-fit: contain; box-sizing: border-box; }
 .km-brands-panel { width: min(720px, calc(100vw - 32px)); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.dl-host { font-weight: 500; opacity: .65; font-size: .85em; }
