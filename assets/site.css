@@ -998,3 +998,6 @@ img[width] { height: auto; }
 .mod-page .km-top { margin-bottom: 14px; }
 @media (max-width: 600px) { .mod-home b { font-size: 14px; } .mods-bar { padding-top: 86px; } }
 .mod-home .km-fs { position: static; inset: auto; margin: 0; flex: 0 0 auto; box-shadow: none; }
+.mc-topics { margin: 14px 0 18px; padding-left: 20px; display: grid; gap: 6px; }
+.mods-site #kontakt { padding-top: 24px; }
+.mods-site #kontakt h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 10px 0 8px; }

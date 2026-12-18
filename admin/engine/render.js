@@ -21,7 +21,7 @@ const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${c
 const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
 
 /* ------------------------------------------------------------------ adresy */
-const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html' };
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
 const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : /(^|\/)mod-\d+\.html$/.test(f) ? f.slice(0, -5) : f); // strony modów bez .html: dodoscompany.com/mod-85411
 function rel(from, to) {
@@ -31,15 +31,15 @@ function rel(from, to) {
 	return (up + to2) || './';
 }
 const PAGES = {
-	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
-	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
 };
 const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-modsite';
+export const ASSET_V = '20261218-modsite2';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -130,7 +130,7 @@ ${modsSite ? '' : contact(C, lang)}
 		<div class="wrap">
 			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
 			<nav>${modsSite
-				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.home}">Dodos Company</a>`
+				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="${p.home}">Dodos Company</a>`
 				: hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
 			<div class="social">
 				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
@@ -573,7 +573,10 @@ function modding(C, lang, IMG) {
 	}).join('\n');
 	const all = sortedGallery(M);
 	const gal = all.slice(0, 9).map(g => galItem(g, IMG, lang)).join('');
-	const body = `		<section class="page-hero">
+	const body = `		<section class="mods-bar"><div class="wrap">
+${modTop(lang)}
+		</div></section>
+		<section class="page-hero">
 			<div class="wrap">
 				<div class="glass collab">
 					<span class="eyebrow glass"><i></i>${pl ? 'Oficjalna współpraca' : 'Official collab'}</span>
@@ -652,7 +655,7 @@ ${modSheet(lang)}`;
 	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>` + (L ? `
 	<link rel="preload" as="image" href="${L.variants[L.variants.length - 1][1]}" imagesrcset="${L.variants.map(([w, f]) => `${f} ${w}w`).join(', ')}" imagesizes="(max-width: 760px) 80vw, 440px" fetchpriority="high">` : '');
 	const desc = fill(plain(T(M.seoDescription)), C, lang);
-	return [fname, shell(C, lang, fname, 2, pl ? 'Modding FS25 — Siemanek × Dodos Company' : 'FS25 Modding — Siemanek × Dodos Company', desc, body, 'images/collab/siemanek-x-dodos.jpg', head)];
+	return [fname, shell(C, lang, fname, 'mods', pl ? 'Modding FS25 — Siemanek × Dodos Company' : 'FS25 Modding — Siemanek × Dodos Company', desc, body, 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 /* ------------------------------------------------------------------ wszystkie mody: kopia „New FS25 Mods” z KingMods (strony po 12, filtry, sortowanie, wyszukiwarka) */
 function modsPage(C, lang, IMG) {
@@ -769,7 +772,10 @@ function galItem(g, IMG, lang, i = 99) {
 function galleryPage(C, lang, IMG) {
 	const p = PAGES[lang], M = C.modding, T = v => tr(v, lang), pl = lang === 'pl';
 	const all = sortedGallery(M);
-	const body = `		<section class="page-hero">
+	const body = `		<section class="mods-bar"><div class="wrap">
+${modTop(lang)}
+		</div></section>
+		<section class="page-hero">
 			<div class="wrap center">
 				<span class="eyebrow glass reveal"><i></i>Siemanek × Dodos Company</span>
 				<h1 data-split>${pl ? 'Galeria <span class="grad">FS25</span>' : '<span class="grad">FS25</span> gallery'}</h1>
@@ -791,8 +797,9 @@ function galleryPage(C, lang, IMG) {
 			creator: { '@type': 'Organization', name: 'Siemanek × Dodos Company' }, copyrightNotice: '© Siemanek × Dodos Company', ...(g.taken ? { dateCreated: g.taken } : {}) })) }).replace(/</g, '\\u003c');
 	const head = `
 	<meta name="robots" content="index, follow, noai, noimageai">
-	<script type="application/ld+json">${ld}</script>`;
-	return [fname, shell(C, lang, fname, 2, pl ? 'Galeria FS25 — Siemanek × Dodos Company' : 'FS25 gallery — Siemanek × Dodos Company', pl ? `Galeria zdjęć z modów Farming Simulator 25 od Siemanka i Dodos Company — ${all.length} zdjęć.` : `Screenshots from Siemanek × Dodos Company Farming Simulator 25 mods — ${all.length} photos.`, body, all[0]?.image || 'images/collab/siemanek-x-dodos.jpg', head)];
+	<script type="application/ld+json">${ld}</script>
+	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
+	return [fname, shell(C, lang, fname, 'mods', pl ? 'Galeria FS25 — Siemanek × Dodos Company' : 'FS25 gallery — Siemanek × Dodos Company', pl ? `Galeria zdjęć z modów Farming Simulator 25 od Siemanka i Dodos Company — ${all.length} zdjęć.` : `Screenshots from Siemanek × Dodos Company Farming Simulator 25 mods — ${all.length} photos.`, body, all[0]?.image || 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 
 const copyNote = lang => lang === 'pl'
@@ -1043,6 +1050,45 @@ ${modSheet(lang, m.id)}`;
 	return [fname, html];
 }
 
+/* ------------------------------------------------------------------ kontakt serwisu modderskiego: sam formularz, bez danych właściciela (telefon, adres, e-mail) */
+function modsContactPage(C, lang) {
+	const p = PAGES[lang], pl = lang === 'pl', u = UI[lang], S = C.settings, M = C.modding || {};
+	const fname = (pl ? '' : 'en/') + p.mcontact;
+	const yt = /^https:\/\//.test(M.youtube || '') ? M.youtube : 'https://www.youtube.com/@Siemaneek';
+	const topics = pl ? ['Współpraca przy modach', 'Błąd w modzie lub na stronie', 'Zgłoszenie kradzieży moda', 'Prawa autorskie i znaki wodne'] : ['Mod collaboration', 'A bug in a mod or on the site', 'Report a stolen mod', 'Copyright and watermarks'];
+	const body = `		<section class="mods-bar"><div class="wrap">
+${modTop(lang)}
+		</div></section>
+		<section id="kontakt">
+			<div class="wrap contact">
+				<div class="glass contact-info reveal">
+					<span class="eyebrow glass"><i></i>Dodos Modding</span>
+					<h1>${pl ? 'Napisz do <span class="grad">nas</span>' : 'Get in <span class="grad">touch</span>'}</h1>
+					<p class="muted">${pl ? 'Odpowiadamy na wiadomości o modach FS25 i tej stronie. Najczęściej piszecie w sprawach:' : 'We answer messages about FS25 mods and this site. People usually write about:'}</p>
+					<ul class="mc-topics">${topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+					<div class="actions">
+						<a class="btn" href="https://www.kingmods.net/en/profile/siemanek" target="_blank" rel="noopener noreferrer">KingMods</a>
+						<a class="btn" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">YouTube</a>
+					</div>
+				</div>
+				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(pl ? 'Dzięki! Wiadomość dotarła — odpiszemy najszybciej, jak się da.' : 'Thanks! Your message arrived — we will reply as soon as we can.')}" data-err="${esc(pl ? 'Nie udało się wysłać. Spróbuj ponownie za chwilę.' : 'Could not send. Please try again in a moment.')}">
+					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="nickname"><label for="f-name">${pl ? 'Nick lub imię' : 'Nickname or name'}</label></div>
+					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
+					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">${u.fSubj}</label></div>
+					<input type="hidden" name="_subject" value="Dodos Modding — ${pl ? 'wiadomość ze strony' : 'message from the site'}">
+					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${pl ? 'Wiadomość (np. link do moda, opis błędu)' : 'Message (e.g. mod link, bug description)'}</label></div>
+					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
+					<p class="form-status" role="status" aria-live="polite"></p>
+					<p class="form-note">🔒 ${u.fNote}</p>
+				</form>
+			</div>
+		</section>`;
+	const head = `
+	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
+	return [fname, shell(C, lang, fname, 'mods', pl ? 'Kontakt — Dodos Modding' : 'Contact — Dodos Modding', pl ? 'Napisz do Dodos Modding: współpraca przy modach FS25, błędy, zgłoszenia kradzieży modów.' : 'Contact Dodos Modding: FS25 mod collaboration, bugs, stolen mod reports.', body, 'images/collab/siemanek-x-dodos.jpg', head)];
+}
+
 /* ------------------------------------------------------------------ wszystko naraz */
 let DETAILS = {};
 export function renderSite(C, images = {}, live = null, details = {}) {
@@ -1051,7 +1097,7 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	C = applyLive(C, live);
 	const out = {};
 	for (const lang of ['pl', 'en']) {
-		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
@@ -1061,7 +1107,7 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
-	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html'];
+	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html'];
 	const today = new Date().toISOString().slice(0, 10);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
 		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') +
