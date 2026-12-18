@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-sheet2';
+export const ASSET_V = '20261218-sets';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -428,9 +428,9 @@ export function allMods(C, details = {}) {
 	const own = (M.mods || []).filter(m => m.visible !== false).map(m => ({ ...m, author: 'Siemanek', authorKey: 'siemanek', avatar: M.ownAvatar || null }));
 	const seen = new Set(own.map(m => kmId(m.url)).filter(Boolean));
 	const theirs = partners.flatMap(x => (x.mods || []).filter(m => m.visible !== false && m.url && m.image && !seen.has(kmId(m.url)))
-		.map(m => ({ ...m, author: x.name, authorKey: profSlug(x.profile) || 'partner', avatar: x.live?.avatar || x.avatar || null, partner: true })));
+		.map(m => ({ ...m, author: x.name, authorKey: profSlug(x.profile) || 'partner', avatar: (/^images\//.test(x.avatar || '') || /^https:/.test(x.avatar || '') ? x.avatar : x.live?.avatar) || null, partner: true })));
 	const now = Date.now(), recent = d => d && now - Date.parse(d) < 30 * 864e5;
-	return [...own, ...theirs].map(m => {
+	const list = [...own, ...theirs].map(m => {
 		const id = kmId(m.url), d = details[id] || {}, c = m.category ? null : catOf(m.categoryEn);
 		const cat0 = m.category || { pl: c[0], en: m.categoryEn || c[0] };
 		const cat = { pl: cat0.pl, en: catTitle(m.categoryEn || cat0.en) };
@@ -444,7 +444,31 @@ export function allMods(C, details = {}) {
 			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew, ...trendOf(id, Number(m.downloads) || 0),
 			desc: { pl: plain(desc.pl).slice(0, 240), en: plain(desc.en).slice(0, 240) } };
 	}).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+	// zestawy (np. Bjornholm: mapa + budynki + drzewa…): części nie zaśmiecają list, są w środku moda głównego
+	const B = bundlesOf(C), have = new Set(list.map(m => String(m.id)));
+	for (const m of list) {
+		const mainId = B.partOf.get(String(m.id));
+		if (mainId && have.has(mainId)) m.in = mainId;
+		const bd = B.main.get(String(m.id));
+		if (bd) { m.parts = bd.parts.filter(x => have.has(x)); if (bd.wip) m.wip = bd.wip; }
+	}
+	return list;
 }
+// zestawy modów z panelu (Modding FS25 → Zestawy): mod główny + części; adresy KingMods albo mod-<id>.html
+const bundleId = u => kmId(u) || ((/^mod-(\d+)\.html/.exec(String(u || '')) || [])[1]) || (/^\d+$/.test(String(u || '')) ? String(u) : null);
+function bundlesOf(C) {
+	const main = new Map(), partOf = new Map();
+	for (const b of C.modding?.bundles || []) {
+		if (b.visible === false) continue;
+		const id = bundleId(b.main); if (!id) continue;
+		const parts = (b.parts || []).map(x => bundleId(typeof x === 'string' ? x : x.url)).filter(x => x && x !== id);
+		main.set(id, { parts, wip: /^[a-z0-9-]+\.html$/.test(b.wip || '') ? b.wip : '' });
+		for (const x of parts) partOf.set(x, id);
+	}
+	return { main, partOf };
+}
+// mody wyróżnione w „Co nowego na farmie” (projekt prowadzi do mod-<id>.html) — nie powtarzamy ich w „Najnowszych modach”
+const featuredIds = C => new Set((C.modding?.projects || []).filter(x => x.visible !== false).map(x => (/^mod-(\d+)\.html/.exec(x.url || '') || [])[1]).filter(Boolean));
 const relTime = (iso, lang) => {
 	const t = Date.parse(iso); if (!t) return '';
 	const pl = lang === 'pl', s = Math.max(0, (Date.now() - t) / 1000);
@@ -463,7 +487,7 @@ function kmCard(m, lang, IMG) {
 						${fsBadge}
 						<span class="km-shade">
 							<span class="km-tags">${m.upd ? `<span class="km-badge upd">${I.refresh} ${pl ? 'Zaktualizowano' : 'Updated'}</span>` : m.isNew ? `<span class="km-badge new">${pl ? 'Nowość' : 'New'}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span>
-							<b class="km-title">${esc(m.title)}</b>
+							${m.parts?.length ? `<span class="km-badge set">${pl ? `Zestaw · ${m.parts.length + 1} części` : `Bundle · ${m.parts.length + 1} parts`}</span>` : ''}<b class="km-title">${esc(m.title)}</b>
 							<span class="km-meta"><span class="km-dl">${I.dl || '⬇'} ${num(m.dl, lang)}</span>${starsHtml(m.rating)}<time datetime="${esc(m.date)}">${relTime(m.date, lang)}</time></span>
 						</span>
 					</a>`;
@@ -510,7 +534,7 @@ const searchBox = (lang, cls = '') => `<form class="km-search ${cls}" action="${
 const creatorChips = (C, lang, active = 'all') => {
 	const pl = lang === 'pl', partners = (C.modding.partners || []).filter(x => x.visible !== false && x.name);
 	if (!partners.length) return '';
-	const list = [['all', pl ? 'Wszyscy twórcy' : 'All creators', null], ['siemanek', 'Siemanek', C.modding.ownAvatar], ...partners.map(x => [profSlug(x.profile) || 'partner', x.name, x.live?.avatar || x.avatar])];
+	const list = [['all', pl ? 'Wszyscy twórcy' : 'All creators', null], ['siemanek', 'Siemanek', C.modding.ownAvatar], ...partners.map(x => [profSlug(x.profile) || 'partner', x.name, (/^images\/|^https:/.test(x.avatar || '') ? x.avatar : x.live?.avatar)])];
 	return `<div class="filters authors glass reveal" role="group" aria-label="${pl ? 'Twórca' : 'Creator'}">${list.map(([k, n, av]) => `<button type="button" data-a="${esc(k)}"${k === active ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${/^https:\/\//.test(av || '') ? `<img src="${esc(av)}" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(n)}</button>`).join('')}</div>`;
 };
 
@@ -544,7 +568,8 @@ function partnerCards(M, lang, IMG) {
 	const cards = list.map(p => {
 		const L = p.live || {}, ms = (p.mods || []).filter(m => m.url && m.visible !== false);
 		const dls = ms.reduce((a, m) => a + (Number(m.downloads) || 0), 0);
-		const avatar = httpsOnly(p.avatar) || L.avatar;
+		// ręcznie ustawione w panelu ma pierwszeństwo przed danymi z KingMods (zdjęcie wgrane do panelu albo link)
+		const avatar = (/^images\//.test(p.avatar || '') ? p.avatar : httpsOnly(p.avatar)) || L.avatar;
 		const yt = httpsOnly(p.youtube) || L.youtube;
 		const support = httpsOnly(p.support);
 		const refs = (p.links || []).filter(r => httpsOnly(r.url) && T(r.label));
@@ -570,7 +595,7 @@ function partnerCards(M, lang, IMG) {
 						${support ? ext(support, `${I.heart} ${pl ? 'Wesprzyj twórcę' : 'Support the creator'}`, 'btn support') : ''}
 					</div>
 					${ms.length ? `<div class="mods partner-mods">
-${[...ms].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, PARTNER_SHOW).map(m => modCard(m, lang, IMG)).join('')}					</div>` : ''}
+${[...ms.filter(m => m.pinned), ...[...ms.filter(m => !m.pinned)].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))].slice(0, Math.max(PARTNER_SHOW, ms.filter(m => m.pinned).length)).map(m => modCard(m, lang, IMG)).join('')}					</div>` : ''}
 					<div class="actions center"><a class="btn" href="${PAGES[lang].mods}?${pl ? 'tworca' : 'creator'}=${esc(profSlug(p.profile) || 'partner')}">${pl ? `Wszystkie mody ${esc(p.name)} na naszej stronie` : `All mods by ${esc(p.name)} on our site`}${ms.length > PARTNER_SHOW ? ` (${ms.length})` : ''} ${I.arrow}</a></div>
 				</article>
 `;
@@ -587,7 +612,7 @@ function modding(C, lang, IMG) {
 	const theirs = partners.flatMap(x => (x.mods || []).filter(m => m.visible !== false && m.url && m.image && !seenIds.has(kmId(m.url)))
 		.map(m => ({ ...m, author: x.name, authorKey: profSlug(x.profile) || 'partner', partner: true })));
 	const mixed = [...own, ...theirs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-	const catalogAll = allMods(C, DETAILS), latest = catalogAll.slice(0, 12);
+	const feat = featuredIds(C), catalogAll = allMods(C, DETAILS).filter(m => !m.in), latest = catalogAll.filter(m => !feat.has(String(m.id))).slice(0, 12);
 	// statystyki łączne dla wszystkich twórców
 	const allSubs = (Number(M.subscribers) || 0) + partners.reduce((a, x) => a + (Number(x.live?.subscribers) || 0), 0);
 	const allCount = st.count + partners.reduce((a, x) => a + (Number(x.live?.modsCount) || (x.mods || []).length), 0);
@@ -694,7 +719,7 @@ ${modSheet(lang)}`;
 }
 /* ------------------------------------------------------------------ wszystkie mody: kopia „New FS25 Mods” z KingMods (strony po 12, filtry, sortowanie, wyszukiwarka) */
 function modsPage(C, lang, IMG) {
-	const p = PAGES[lang], pl = lang === 'pl', all = allMods(C, DETAILS), PER = 12, pages = Math.max(1, Math.ceil(all.length / PER));
+	const p = PAGES[lang], pl = lang === 'pl', all = allMods(C, DETAILS).filter(m => !m.in), PER = 12, pages = Math.max(1, Math.ceil(all.length / PER));
 	const top = [...all].sort((a, b) => b.dl - a.dl).slice(0, 6);
 	const tally = (key, name) => { const mp = new Map(); for (const m of all) { const k = key(m); if (!k) continue; const e = mp.get(k) || { k, name: name(m), n: 0 }; e.n++; mp.set(k, e); } return [...mp.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, lang)); };
 	const pics = {};
@@ -1039,7 +1064,7 @@ function modDetailPage(C, lang, m, all) {
 	const catUrl = (k, v) => `${p.mods}?${{ a: pl ? 'tworca' : 'creator', k: pl ? 'kategoria' : 'category', b: pl ? 'marka' : 'brand' }[k]}=${encodeURIComponent(v)}`;
 	const chip = (k, v, pic, text, cls) => `<a class="sheet-tag glass ${cls}" href="${esc(catUrl(k, v))}">${pic ? `<img src="${esc(pic)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(text)}</a>`;
 	const catName = pl ? (m.cat.pl || m.cat.en) : (m.cat.en || m.cat.pl);
-	const more = all.filter(x => x.id !== m.id && (x.a === m.a || (m.brand && x.brand?.slug === m.brand.slug))).slice(0, 4);
+	const more = all.filter(x => x.id !== m.id && !x.in && !(m.parts || []).includes(String(x.id)) && (x.a === m.a || (m.brand && x.brand?.slug === m.brand.slug))).slice(0, 4);
 	const plainDesc = desc.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 	const metaDesc = (plainDesc ? plainDesc.slice(0, 150) + (plainDesc.length > 150 ? '…' : '') + ' ' : '') + (pl ? `Mod do Farming Simulator 25 — ${m.author}.` : `Farming Simulator 25 mod by ${m.author}.`);
 	const body = `		<section class="mod-page">
@@ -1051,6 +1076,7 @@ ${modTop(lang)}
 					<div class="mod-static-body">
 						<div class="sheet-tags">${m.ck ? chip('k', m.ck, m.ci, catName, 'cat') : ''}${m.brand?.slug ? chip('b', m.brand.slug, m.brand.logo, m.brand.name, 'brand') : ''}${m.a ? chip('a', m.a, m.avatar, m.author, 'who') : ''}</div>
 						<h1>${esc(m.title)}</h1>
+						${(() => { const mainM = m.in && all.find(x => String(x.id) === String(m.in)); return mainM ? `<p class="mod-partof">${pl ? 'Część zestawu' : 'Part of the bundle'} <a href="mod-${esc(mainM.id)}.html">${esc(mainM.title)}</a></p>` : ''; })()}
 						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small></span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
 						<div class="actions">
 							<button class="btn primary" type="button" data-mod="${esc(m.id)}">${pl ? 'Podgląd, zdjęcia i 3D' : 'Preview, photos and 3D'}</button>
@@ -1065,6 +1091,9 @@ ${modTop(lang)}
 						<ul class="mod-changes">${changes.map(c => `<li><b>v${esc(c.version)}</b> <time datetime="${esc(c.date)}">${day(c.date)}</time>${c.text ? `<div>${richHtml(c.text)}</div>` : ''}</li>`).join('')}</ul>` : ''}
 					</div>
 				</article>
+				${(() => { const ps = (m.parts || []).map(id => all.find(x => String(x.id) === String(id))).filter(Boolean); return ps.length ? `<h2 class="mod-more-h" id="zestaw">${pl ? `W zestawie (${ps.length + 1} części)` : `In this bundle (${ps.length + 1} parts)`}</h2>
+				<p class="mod-set-lead">${pl ? `${esc(m.title)} składa się z kilku modów. Ten jest główny, poniżej pozostałe części — każda ma własną stronę i pobieranie.` : `${esc(m.title)} is made of several mods. This is the main one; the other parts are below, each with its own page and download.`}${m.wip ? ` <a href="${esc(m.wip)}">${pl ? 'Stan prac i plany projektu' : 'Project progress and plans'} ${I.arrow}</a>` : ''}</p>
+				<div class="km-grid">${ps.map(x => kmCard(x, lang, {})).join('')}</div>` : ''; })()}
 				${more.length ? `<h2 class="mod-more-h">${pl ? 'Zobacz też' : 'See also'}</h2>
 				<div class="km-grid">${more.map(x => kmCard(x, lang, {})).join('')}</div>` : ''}
 				<div class="actions center"><a class="btn" href="${p.mods}">${I.arrowL} ${pl ? 'Wszystkie mody FS25' : 'All FS25 mods'}</a></div>
@@ -1384,7 +1413,8 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 		...((C.modding?.tools || []).length ? [{ t: { pl: 'Narzędzia do modyfikacji', en: 'Modding tools' }, k: 'narzedzia tools perf profiler icon generator modding', href: { pl: PAGES.pl.tools, en: PAGES.en.tools }, kind: { pl: 'Strona', en: 'Page' } }] : []),
 		{ t: 'Work in progress', k: 'w budowie projekty wip work in progress', href: { pl: PAGES.pl.wip, en: PAGES.en.wip }, kind: { pl: 'Strona', en: 'Page' } },
 	];
-	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL, pages: PAGES_IDX }) + '\n';
+	const FEAT = featuredIds(C);
+	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL.map(m => FEAT.has(String(m.id)) ? { ...m, feat: true } : m), pages: PAGES_IDX }) + '\n';
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }

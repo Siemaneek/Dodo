@@ -52,6 +52,23 @@ export const SECTIONS = [
 		],
 	},
 	{
+		id: 'bundles', icon: 'cube', group: 'Modding FS25', label: 'Zestawy modów', path: 'modding.bundles', kind: 'list',
+		desc: 'Kilka modów, które tworzą jedną całość (np. Bjornholm: mapa + RCS + dom + budynki + drzewa). Na stronie widać jeden mod główny z dopiskiem „Zestaw · N części”, a pozostałe są w jego środku — dalej mają własne strony i da się je wyszukać.',
+		page: 'mody-fs25.html', addLabel: 'Dodaj zestaw', quickHide: true,
+		itemTitle: b => b.name || '(bez nazwy)', itemThumb: () => '',
+		itemMeta: b => [`${(b.parts || []).length + 1} części`, b.wip ? 'artykuł: ' + b.wip : '', b.visible === false ? '🙈 wyłączony' : ''].filter(Boolean),
+		newItem: () => ({ name: '', main: '', parts: [], wip: '', visible: true }),
+		fields: [
+			{ k: 'name', t: 'text', label: 'Nazwa (tylko w panelu)', required: true, placeholder: 'np. Bjornholm FS15 Remake' },
+			{ k: 'main', t: 'url', label: 'Mod główny (link do moda na KingMods)', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/86085/…', hint: 'Ten mod pokazuje się na listach i w „Co nowego”. Na jego stronie jest lista wszystkich części.' },
+			{ k: 'parts', t: 'list', label: 'Pozostałe części', addLabel: 'Dodaj część', itemTitle: x => (x.url || '').replace(/^.*\/mods\/\d+\//, '') || '(nowa)', newItem: () => ({ url: '' }), fields: [
+				{ k: 'url', t: 'url', label: 'Link do moda na KingMods', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…' },
+			] },
+			{ k: 'wip', t: 'url', page: true, label: 'Artykuł o projekcie (opcjonalnie)', placeholder: 'np. wip-fs25-bjornholm.html', hint: 'Link „Stan prac i plany projektu” na stronie zestawu.' },
+			{ k: 'visible', t: 'check', label: 'Zestaw włączony' },
+		],
+	},
+	{
 		id: 'projects', icon: 'spark', group: 'Modding FS25', label: 'Najnowsze projekty', path: 'modding.projects', kind: 'list',
 		desc: 'Duże wyróżnione kafelki w sekcji „Co nowego na farmie” (np. nowa mapa, paczka, zapowiedź).',
 		page: 'modding-fs25.html', addLabel: 'Dodaj projekt',
@@ -94,10 +111,11 @@ export const SECTIONS = [
 		desc: 'Twórcy, z którymi współpracujemy — każdy ma własny profil na podstronie „Współprace” (przycisk „Więcej współprac” na stronie Modding FS25), a ich mody są na wspólnej liście z dopiskiem autora. Przełącznik „Widoczny” od razu ukrywa wszystko, co dotyczy danego twórcy (np. gdy się wycofa). Subskrybenci, awatar, liczba modów, pobrania i szczegóły modów pobierają się same z KingMods.',
 		page: 'wspolpraca-fs25.html', addLabel: 'Dodaj twórcę', quickHide: true,
 		itemTitle: p => p.name || '(bez nazwy)', itemThumb: p => p.avatar || '',
-		itemMeta: (p, live) => [`${(p.mods || []).length} modów na karcie`, p.support ? '💛 link wsparcia' : '', p.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
+		itemMeta: (p, live) => [`${(p.mods || []).length} modów`, (p.mods || []).some(m => m.pinned) ? `📌 ${(p.mods || []).filter(m => m.pinned).length} wyróżnionych` : '', p.support ? '💛 link wsparcia' : '', p.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
 		newItem: () => ({ name: '', profile: '', youtube: '', support: '', intro: T(), links: [], mods: [], visible: true }),
 		fields: [
 			{ k: 'name', t: 'text', label: 'Nazwa twórcy', required: true, placeholder: 'np. Agro Kamilos' },
+			{ k: 'avatar', t: 'image', label: 'Zdjęcie profilowe (opcjonalnie)', hint: 'Wgraj własne albo wklej link. Puste — weźmie się z profilu KingMods.' },
 			{ k: 'profile', t: 'url', label: 'Profil KingMods', required: true, placeholder: 'https://www.kingmods.net/en/profile/…', hint: 'Z profilu pobierają się automatycznie: awatar, subskrybenci, liczba modów i link do YouTube.' },
 			{ k: 'intro', t: 'i18nArea', label: 'Krótki opis twórcy', hint: 'Np. czym się zajmuje. Wersja angielska opcjonalna.' },
 			{ k: 'youtube', t: 'url', label: 'YouTube (opcjonalnie)', hint: 'Zostaw puste — weźmie się z profilu KingMods.' },
@@ -108,9 +126,10 @@ export const SECTIONS = [
 			] },
 			{ k: 'since', t: 'url', label: 'Pokazuj tylko mody od… (link do moda na KingMods)', placeholder: 'https://www.kingmods.net/en/fs25/mods/75472/amazone-d1', hint: 'Prośba twórcy: pokażą się tylko mody nowsze od tego albo takie, które dostały nową wersję po jego ostatniej wersji (np. Farmtrac V2.0.0.0). Starsze, nieaktualizowane mody się nie pokażą, nawet jeśli są na liście poniżej. Zostaw puste, żeby pokazywać wszystkie.' },
 			{ k: 'sinceUpdated', t: 'date', label: 'Starsze mody pokazuj dopiero po aktualizacji po dniu…', hint: 'Starszy mod (sprzed moda z pola wyżej) pojawi się sam, gdy twórca wyda jego nową wersję po tym dniu. Puste = liczy się ostatnia wersja moda z pola wyżej.' },
-			{ k: 'mods', t: 'list', label: 'Mody na karcie (w tej kolejności)', addLabel: 'Dodaj mod', itemTitle: m => m.title || (m.url || '').replace(/^.*\/mods\/\d+\//, '') || '(nowy)', newItem: () => ({ url: '', title: '', visible: true }), fields: [
+			{ k: 'mods', t: 'list', label: 'Mody twórcy na stronie', addLabel: 'Dodaj mod', itemTitle: m => m.title || (m.url || '').replace(/^.*\/mods\/\d+\//, '') || '(nowy)', newItem: () => ({ url: '', title: '', visible: true }), fields: [
 				{ k: 'url', t: 'url', label: 'Link do moda na KingMods', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…', hint: 'Zdjęcie, pobrania, ocena i podgląd moda uzupełnią się same po publikacji (zwykle w ciągu kilku minut).' },
 				{ k: 'title', t: 'text', label: 'Własna nazwa (opcjonalnie)', hint: 'Zostaw puste — weźmie się z KingMods.' },
+				{ k: 'pinned', t: 'check', label: 'Wyróżniony na karcie twórcy', hint: 'Wyróżnione mody są na karcie zawsze, w kolejności z tej listy. Resztę miejsc (do 6) wypełniają najnowsze.' },
 				{ k: 'visible', t: 'check', label: 'Widoczny na stronie' },
 			] },
 			{ k: 'avatar', t: 'url', label: 'Własny awatar (opcjonalnie)', hint: 'Link do obrazka. Zostaw puste — weźmie się z KingMods.' },

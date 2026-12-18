@@ -432,6 +432,26 @@
 
 	/* ---------- treść ---------- */
 	let car = null;
+	// zestawy (np. Bjornholm: mapa + budynki + drzewa): w podglądzie lista części albo „Część zestawu …”
+	async function setSection(id) {
+		const map = await loadIndex(), m = map.get(id);
+		if (!m || String(openId) !== id || body.querySelector('.sheet-set-sec')) return;
+		const row = (x, main) => h('a', { class: main ? 'main' : '', href: `${ROOT}mod-${x.id}.html`, 'data-mod': x.id },
+			h('img', { src: x.image || '', alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }),
+			h('span', {}, h('b', { text: x.title }), h('small', { text: [main ? (PL ? 'główny mod' : 'main mod') : '', x.version ? 'v' + x.version : '', `${fmtNum(x.dl)} ${L.downloads}`].filter(Boolean).join(' · ') })));
+		let sec = null;
+		if (m.parts?.length) {
+			const parts = m.parts.map(x => map.get(String(x))).filter(Boolean);
+			sec = h('section', { class: 'sheet-sec sheet-set-sec' }, h('h3', { text: PL ? `W zestawie (${parts.length + 1} części)` : `In this bundle (${parts.length + 1} parts)` }),
+				h('div', { class: 'sheet-set' }, parts.map(x => row(x, false))),
+				m.wip ? h('p', { class: 'sheet-src' }, h('a', { href: `${ROOT}${PL ? '' : 'en/'}${m.wip}`, text: PL ? 'Stan prac i plany projektu →' : 'Project progress and plans →' })) : null);
+		} else if (m.in && map.get(String(m.in))) {
+			sec = h('section', { class: 'sheet-sec sheet-set-sec' }, h('h3', { text: PL ? 'Część zestawu' : 'Part of the bundle' }), h('div', { class: 'sheet-set' }, row(map.get(String(m.in)), true)));
+		}
+		if (!sec) return;
+		const head = body.querySelector('.sheet-head');
+		(head || body.firstChild)?.after(sec);
+	}
 	function render(d, card) {
 		if (inline) { inline.viewer?.stop(); inline = null; }
 		const title = d.title || card?.querySelector('h3')?.textContent || '';
@@ -482,6 +502,7 @@
 		loadVehicles().then(all => { const list = all[d.id]; const slot = body.querySelector('.veh-slot'); if (list && list.length && slot && openId === String(d.id)) slot.replaceWith(vehicleRow(list)); });
 		// po wyrenderowaniu: przycisk „Pokaż więcej” tylko gdy opis jest naprawdę obcięty
 		requestAnimationFrame(() => { if (descBox.scrollHeight <= descBox.clientHeight + 4) { descBox.classList.remove('clamp'); moreBtn.remove(); } });
+		setSection(String(d.id || openId));
 	}
 
 	/* ---------- otwieranie / zamykanie ---------- */

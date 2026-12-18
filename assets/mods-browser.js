@@ -146,7 +146,8 @@
 			const b = e.target.closest('.filters button[data-a]'); if (!b) return;
 			$$('.filters button[data-a]', latest).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
 			const a = b.dataset.a, mods = await load();
-			const list = (a === 'all' ? mods : mods.filter(m => m.a === a));
+			// części zestawów są w środku moda głównego; mody wyróżnione w „Co nowego” nie powtarzają się w najnowszych
+			const list = (a === 'all' ? mods : mods.filter(m => m.a === a)).filter(m => !m.in && !m.feat);
 			grid.innerHTML = list.slice(0, 12).map(card).join('');
 			if (more) { more.href = a === 'all' ? MODS : `${MODS}?${P.a}=${encodeURIComponent(a)}`; const n = $('.n', more); if (n) n.textContent = String(list.length); }
 		});
@@ -198,7 +199,8 @@
 	};
 	async function render(scroll) {
 		const mods = await load();
-		let list = st.q ? search(mods, st.q).map(x => x.m) : [...mods];
+		// bez wyszukiwania części zestawów są schowane w modzie głównym; wyszukiwarka znajduje je normalnie
+		let list = st.q ? search(mods, st.q).map(x => x.m) : mods.filter(m => !m.in);
 		for (const k of ['a', 'k', 'b']) if (st.f[k].size) list = list.filter(m => st.f[k].has(k === 'a' ? m.a : k === 'k' ? m.ck : m.brand?.slug));
 		const by = { new: (a, b) => String(b.date).localeCompare(String(a.date)), old: (a, b) => String(a.date).localeCompare(String(b.date)), top: (a, b) => b.dl - a.dl, rate: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.dl - a.dl, trend: (a, b) => (b.trend || 0) - (a.trend || 0) || b.dl - a.dl };
 		SHOW_TREND = st.sort === 'trend';
@@ -220,7 +222,7 @@
 		const one = st.f.a.size === 1 ? [...st.f.a][0] : null, cm = one && mods.find(m => m.a === one);
 		active.hidden = !cm;
 		if (cm) {
-			const n = mods.filter(m => m.a === one).length;
+			const n = mods.filter(m => m.a === one && !m.in).length;
 			active.innerHTML = `${cm.avatar ? `<img src="${esc(cm.avatar)}" alt="" referrerpolicy="no-referrer">` : `<i>${esc(cm.author.slice(0, 1))}</i>`}<div><b>${esc(cm.author)}</b><span>${L.creator(n)}</span></div>` +
 				(one === 'siemanek' ? `<a class="btn small" href="https://www.kingmods.net/en/profile/siemanek" target="_blank" rel="noopener noreferrer">${L.profile} ${icon('ext')}</a>` : `<a class="btn small" href="https://www.kingmods.net/en/profile/${encodeURIComponent(one)}" target="_blank" rel="noopener noreferrer">${L.profile} ${icon('ext')}</a><a class="btn small" href="${COLLAB}#${encodeURIComponent(one)}">${L.about}</a>`);
 		}

@@ -571,7 +571,7 @@
      "pl": "Szczegóły i pobieranie",
      "en": "Details and download"
     },
-    "url": "wip-fs25-bjornholm.html",
+    "url": "mod-86085.html",
     "primary": true,
     "visible": true
    },
@@ -599,10 +599,10 @@
      "en": "v2.0.0.0"
     },
     "button": {
-     "pl": "Pobierz z ModsFire",
-     "en": "Download from ModsFire"
+     "pl": "Szczegóły i pobieranie",
+     "en": "Details and download"
     },
-    "url": "https://modsfire.com/projects/Ursus6",
+    "url": "mod-78705.html",
     "primary": true,
     "visible": true
    }
@@ -6318,6 +6318,31 @@
      "pl": "Do mapy potrzebny jest też mod PlanET BGA Modular (biogazownia), a do edycji RCS — Row Crop System (FS25_0_THRowCropSystem).",
      "en": "The map also needs the PlanET BGA Modular mod (biogas plant), and the RCS edition needs Row Crop System (FS25_0_THRowCropSystem)."
     }
+   }
+  ],
+  "bundles": [
+   {
+    "name": "Bjornholm FS15 Remake",
+    "main": "https://www.kingmods.net/en/fs25/mods/86085/bjornholm-fs15-remake",
+    "parts": [
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/86086/bjornholm-fs15-remake-rcs"
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/86083/bjornholm-farmhouse"
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/86029/fs15-buildings"
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/86030/fs15-trees"
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/86084/fs15-classics-pack"
+     }
+    ],
+    "wip": "wip-fs25-bjornholm.html",
+    "visible": true
    }
   ]
  },
