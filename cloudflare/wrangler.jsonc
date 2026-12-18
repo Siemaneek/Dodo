@@ -2,7 +2,7 @@
 // Instrukcja krok po kroku: cloudflare/README.md
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	"name": "dodos-modding",
+	"name": "dodoscompany",
 	"main": "src/index.js",
 	"compatibility_date": "2026-12-01",
 	"observability": { "enabled": true },
@@ -18,9 +18,9 @@
 	},
 
 	"vars": {
-		"ACCOUNTS": "admin",                // off | admin (tylko admini, testy) | on (publikacja kont)
+		"ACCOUNTS": "off",                  // off (konta w szafie — zwykła strona) | admin (tylko admini, testy) | on (publikacja kont)
 		"ADMINS": "github:Siemaneek",                     // np. "discord:123456789012345678,github:Siemaneek" — uzupełnić przed pierwszym logowaniem
-		"SITE_URL": "https://mods.dodoscompany.com",
+		"SITE_URL": "https://dodoscompany.com",
 		"MAIL_FROM": ""                     // np. "Dodos Modding <konto@dodoscompany.com>" (domena potwierdzona w Resend)
 	},
 
@@ -33,7 +33,7 @@
 	"triggers": { "crons": ["23 * * * *"] }
 
 	// własna domena (dopiero po przeniesieniu DNS na Cloudflare):
-	// "routes": [{ "pattern": "mods.dodoscompany.com", "custom_domain": true }]
+	// "routes": [{ "pattern": "dodoscompany.com", "custom_domain": true }, { "pattern": "www.dodoscompany.com", "custom_domain": true }]
 
 	// sekrety (npx wrangler secret put NAZWA): DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
 	// GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, STEAM_API_KEY, RESEND_API_KEY

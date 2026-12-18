@@ -20,6 +20,12 @@ export default {
 	async fetch(req, env, ctx) {
 		const url = new URL(req.url);
 
+		// www → adres bez www (jeden adres strony, bez duplikatów w Google)
+		if (url.hostname === 'www.dodoscompany.com') { url.hostname = 'dodoscompany.com'; return Response.redirect(url.toString(), 301); }
+
+		// konta „w szafie”: API wyłączone, dopóki ACCOUNTS = off
+		if ((env.ACCOUNTS || 'off') === 'off' && (url.pathname === '/api' || url.pathname.startsWith('/api/') || url.pathname === '/konto' || url.pathname === '/account')) { const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin))); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+
 		if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
 			try { return await handleApi(req, env, url); }
 			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json' } }); }
@@ -30,7 +36,13 @@ export default {
 			return Response.redirect(new URL((url.pathname === '/account' ? '/en/fs25-modding.html' : '/modding-fs25.html') + '?konto=1#konto', url.origin).toString(), 302);
 		}
 
-		const res = await env.ASSETS.fetch(req);
+		// adresy folderów jak na GitHub Pages: / → /index.html, /en/ → /en/index.html
+		const res = url.pathname.endsWith('/') ? await env.ASSETS.fetch(new Request(new URL(url.pathname + 'index.html' + url.search, url.origin), req)) : await env.ASSETS.fetch(req);
+		// /en (bez ukośnika) → /en/ — jak na GitHub Pages
+		if (res.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
+			const idx = await env.ASSETS.fetch(new Request(new URL(url.pathname + '/index.html', url.origin)));
+			if (idx.ok) { url.pathname += '/'; return Response.redirect(url.toString(), 301); }
+		}
 		const mode = env.ACCOUNTS || 'off';
 		const type = res.headers.get('content-type') || '';
 		if (mode === 'off' || !type.includes('text/html')) return res;
@@ -46,6 +58,7 @@ export default {
 
 	// cron (wrangler.jsonc → triggers): powiadomienia o nowych modach i aktualizacjach
 	async scheduled(event, env, ctx) {
-		ctx.waitUntil(scanForNotifications(env, env.SITE_URL || 'https://mods.dodoscompany.com'));
+		if ((env.ACCOUNTS || 'off') === 'off') return; // konta wyłączone — nie ma kogo powiadamiać
+		ctx.waitUntil(scanForNotifications(env, env.SITE_URL || 'https://dodoscompany.com'));
 	}
 };
