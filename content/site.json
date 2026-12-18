@@ -545,18 +545,18 @@
   },
   "projects": [
    {
-    "status": "soon",
+    "status": "new",
     "tag": {
-     "pl": "W trakcie prac",
-     "en": "Work in progress"
+     "pl": "Beta do pobrania",
+     "en": "Beta available"
     },
     "title": {
-     "pl": "Mapa Bjornholm",
-     "en": "Bjornholm map"
+     "pl": "Bjornholm FS15 Remake",
+     "en": "Bjornholm FS15 Remake"
     },
     "text": {
-     "pl": "Nasz największy projekt — autorska mapa do FS25. Prace trwają, a paczka plików jest już przygotowywana na ModsFire.",
-     "en": "Our biggest project yet — an original FS25 map. Work is ongoing and the file pack is already being prepared on ModsFire."
+     "pl": "Klasyczna mapa z FS15 odbudowana dla FS25. Beta jest już do pobrania — zobacz, co działa, czego jeszcze brakuje, i pobierz wszystkie pliki w jednym miejscu.",
+     "en": "The classic FS15 map rebuilt for FS25. The beta can already be downloaded — see what works, what is still missing, and get all the files in one place."
     },
     "image": "images/mods/bjornholm-1.jpg",
     "imageLabel": {
@@ -564,15 +564,15 @@
      "en": "Map · Bjornholm"
     },
     "chip": {
-     "pl": "W trakcie prac",
-     "en": "Work in progress"
+     "pl": "Beta do pobrania",
+     "en": "Beta available"
     },
     "button": {
-     "pl": "Bjornholm na ModsFire",
-     "en": "Bjornholm on ModsFire"
+     "pl": "Szczegóły i pobieranie",
+     "en": "Details and download"
     },
-    "url": "https://modsfire.com/modpacks/Bjornholm",
-    "primary": false,
+    "url": "wip-fs25-bjornholm.html",
+    "primary": true,
     "visible": true
    },
    {

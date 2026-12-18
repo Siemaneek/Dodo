@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-search';
+export const ASSET_V = '20261218-tidy';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -598,7 +598,7 @@ function modding(C, lang, IMG) {
 						<span class="tag ${k}">${esc(T(x.tag))}</span>
 						<h3>${fmt(T(x.title))}</h3>
 						<p>${fmt(T(x.text))}</p>
-						${x.url ? `<div class="actions">${ext(safeUrl(x.url), esc(T(x.button) || (pl ? 'Zobacz' : 'View')) + ' ' + I.ext, x.primary ? 'btn primary' : 'btn')}</div>` : ''}
+						${x.url ? `<div class="actions">${/^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(x.url) ? `<a class="${x.primary ? 'btn primary' : 'btn'}" href="${esc(x.url)}">${esc(T(x.button) || (pl ? 'Zobacz' : 'View'))} ${I.arrow}</a>` : ext(safeUrl(x.url), esc(T(x.button) || (pl ? 'Zobacz' : 'View')) + ' ' + I.ext, x.primary ? 'btn primary' : 'btn')}</div>` : ''}
 					</div>`;
 		return i % 2 === 0
 			? `				<div class="glass card feature media-card reveal">\n					${media}\n					${bodyH}\n				</div>`
@@ -659,7 +659,6 @@ ${projects}
 					<span class="eyebrow glass"><i></i>KingMods</span>
 					<h2>${pl ? 'Najnowsze mody' : 'Latest mods'}</h2>
 				</div>
-				${searchBox(lang, 'reveal')}
 				${creatorChips(C, lang)}
 				<div class="km-grid" data-grid>
 					${latest.map(m => kmCard(m, lang, IMG)).join('\n\t\t\t\t\t')}
@@ -780,7 +779,6 @@ ${modTop(lang)}
 				<span class="eyebrow glass reveal"><i></i>Siemanek × Dodos Company</span>
 				<h1 data-split>${pl ? 'Nasze <span class="grad">współprace</span>' : 'Our <span class="grad">collabs</span>'}</h1>
 				<p class="lead reveal">${pl ? 'Twórcy modów do Farming Simulator 25, z którymi współpracujemy. Każdy ma tu swój profil, linki i wybrane mody — kliknij mod, żeby zobaczyć szczegóły.' : 'Farming Simulator 25 modders we work with. Each one has a profile, links and featured mods here — click a mod for details.'}</p>
-				<div class="actions reveal"><a class="btn" href="${p.mod}">${I.arrowL} ${pl ? 'Wróć do modów' : 'Back to mods'}</a></div>
 			</div>
 		</section>
 		<section class="tight">
@@ -828,7 +826,6 @@ ${modTop(lang)}
 				<span class="eyebrow glass reveal"><i></i>Siemanek × Dodos Company</span>
 				<h1 data-split>${pl ? 'Galeria <span class="grad">FS25</span>' : '<span class="grad">FS25</span> gallery'}</h1>
 				<p class="lead reveal">${pl ? `${all.length} ${all.length === 1 ? 'zdjęcie' : 'zdjęć'} z naszych modów — od najnowszych. Kliknij zdjęcie, a potem przewijaj strzałkami.` : `${all.length} shots from our mods — newest first. Click a photo and browse with the arrow keys.`}</p>
-				<div class="actions reveal"><a class="btn" href="${p.mod}">${I.arrowL} ${pl ? 'Wróć do modów' : 'Back to mods'}</a></div>
 			</div>
 		</section>
 		<section class="tight">

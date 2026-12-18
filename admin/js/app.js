@@ -806,7 +806,7 @@ function renderField(f, obj, ctx) {
 	const id = 'f' + Math.random().toString(36).slice(2, 8);
 	switch (f.t) {
 		case 'text': case 'url': case 'number': case 'date': {
-			const inp = h('input', { id, type: f.t === 'text' ? (f.type || 'text') : f.t, value: obj[f.k] ?? '', placeholder: f.placeholder || '', min: f.min, inputmode: f.t === 'number' ? 'numeric' : null,
+			const inp = h('input', { id, type: f.t === 'text' ? (f.type || 'text') : (f.page ? 'text' : f.t), value: obj[f.k] ?? '', placeholder: f.placeholder || '', min: f.min, inputmode: f.t === 'number' ? 'numeric' : null,
 				oninput: e => {
 					let v = e.target.value; if (f.t === 'number') v = v === '' ? '' : Number(v);
 					set(v);

@@ -66,7 +66,7 @@ export const SECTIONS = [
 			{ k: 'image', t: 'image', label: 'Zdjęcie', required: true },
 			{ k: 'chip', t: 'i18n', label: 'Szklana etykieta na zdjęciu (lewy górny róg)', placeholder: 'np. v2.0.0.0', hint: 'Zostaw puste, żeby nie pokazywać.' },
 			{ k: 'imageLabel', t: 'i18n', label: 'Podpis na zdjęciu (lewy dolny róg)', placeholder: 'np. Ursus 1224' },
-			{ k: 'url', t: 'url', label: 'Link przycisku', placeholder: 'https://modsfire.com/…', hint: 'Zostaw puste, jeśli nie ma jeszcze gdzie odesłać.' },
+			{ k: 'url', t: 'url', label: 'Link przycisku', placeholder: 'https://modsfire.com/… albo strona u nas, np. wip-fs25-bjornholm.html', hint: 'Zostaw puste, jeśli nie ma jeszcze gdzie odesłać. Może to być też nasza podstrona (sama nazwa pliku, np. wip-fs25-bjornholm.html) — wtedy przycisk otworzy ją w tej samej karcie.', page: true },
 			{ k: 'button', t: 'i18n', label: 'Napis na przycisku', placeholder: 'np. Pobierz z ModsFire' },
 			{ k: 'primary', t: 'check', label: 'Przycisk wyróżniony (biały)' },
 			{ k: 'visible', t: 'check', label: 'Widoczny na stronie' },
@@ -234,7 +234,7 @@ export function validate(obj, fields) {
 			const empty = f.t.startsWith('i18n') ? !(v && (f.required === 'pl' ? (v.pl || '').trim() : ((v.pl || '').trim() || (v.en || '').trim()))) : (v == null || String(v).trim() === '');
 			if (empty) errs.push({ k: f.k, msg: f.required === 'pl' && f.t.startsWith('i18n') ? 'Uzupełnij wersję polską.' : 'To pole jest wymagane.' });
 		}
-		if ((f.t === 'url') && v && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(v)) errs.push({ k: f.k, msg: 'Link musi zaczynać się od https:// (skopiuj go z paska adresu).' });
+		if ((f.t === 'url') && v && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(v) && !(f.page && /^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(v))) errs.push({ k: f.k, msg: 'Link musi zaczynać się od https:// (skopiuj go z paska adresu).' });
 		if (f.t === 'image' && v && !/^(https?:\/\/|images\/)/i.test(v)) errs.push({ k: f.k, msg: 'Wgraj zdjęcie albo wklej link zaczynający się od https://' });
 		if (f.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) errs.push({ k: f.k, msg: 'To nie wygląda na adres e-mail.' });
 		if (f.t === 'number' && v !== '' && v != null && (isNaN(Number(v)) || Number(v) < (f.min ?? -Infinity))) errs.push({ k: f.k, msg: 'Wpisz liczbę (bez spacji).' });

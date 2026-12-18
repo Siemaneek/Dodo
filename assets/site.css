@@ -1287,3 +1287,20 @@ img[width] { height: auto; }
 .km-trend svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .km-cat-new.trend { background: #ff6a3d; color: #fff; font-size: 13px; font-weight: 900; }
 .km-suggest .s-page i { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: #ffb340; color: #05060a; font-style: normal; font-weight: 900; flex: none; } .km-suggest .s-page { display: flex; align-items: center; gap: 10px; } .km-suggest .s-page span { display: flex; flex-direction: column; } .km-suggest .s-page small { color: var(--muted); font-size: 12px; }
+/* porządki: odstęp pod paskiem kategorii w katalogu, przyciski w nagłówku Modding FS25 na telefonie po dwa */
+.km-page .km-cats { margin-bottom: 26px; }
+@media (max-width: 600px) {
+	.glass.collab > .actions:not(.collab-more) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.glass.collab > .actions:not(.collab-more) .btn { width: 100%; justify-content: center; padding-left: 10px; padding-right: 10px; }
+	.glass.collab > .actions:not(.collab-more) .btn { font-size: 14px; white-space: nowrap; }
+}
+/* porządki: jednakowe nagłówki podstron serwisu modderskiego (współprace, galeria, narzędzia, w budowie) */
+.mods-site .mods-bar + .page-hero { padding: 6px 0 26px; }
+.mods-site .page-hero .wrap.center { text-align: left; }
+.mods-site .page-hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 12px 0 8px; }
+.mods-site .page-hero .lead { margin: 0; max-width: 640px; font-size: 1.05rem; }
+.mods-site .page-hero .eyebrow { margin: 0; }
+.tools-page, .wip-index { padding-top: 6px; }
+@media (max-width: 600px) { .stats .stat b { font-size: clamp(26px, 8vw, 34px); white-space: nowrap; } }
+@media (max-width: 600px) { .page-hero .glass.collab > .actions:not(.collab-more) > a.btn { width: 100%; min-width: 0; justify-self: stretch; margin: 0; } }
+@media (max-width: 600px) { .page-hero .glass.collab > .actions:not(.collab-more) > a.btn.support { grid-column: 1 / -1; } .page-hero .glass.collab > .actions:not(.collab-more) > a.btn.yt { grid-column: 1 / -1; } }
