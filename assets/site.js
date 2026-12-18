@@ -235,21 +235,51 @@
 	$$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 })();
 
-/* Work in progress: miniatury przełączają duże zdjęcie (strona Modding FS25) */
+/* Work in progress: karuzela zdjęć (palec, mysz, strzałki, miniatury); klik w zdjęcie → artykuł albo pełny ekran */
 (() => {
-	for (const g of document.querySelectorAll('[data-wip-gallery]')) {
-		const big = g.querySelector('.wip-big'), cap = g.querySelector('.wip-main figcaption'), btns = [...g.querySelectorAll('.wip-thumbs button')];
-		if (!big || !btns.length) continue;
-		const show = b => {
-			for (const x of btns) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }
-			if (b.dataset.srcset) big.srcset = b.dataset.srcset; else big.removeAttribute('srcset');
-			big.src = b.dataset.src; big.alt = b.dataset.cap || ''; if (cap) cap.textContent = b.dataset.cap || '';
+	const all = [...document.querySelectorAll('[data-wip-carousel]')];
+	if (!all.length) return;
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	for (const c of all) {
+		const track = c.querySelector('.wip-track'), slides = [...track.children], thumbs = [...c.querySelectorAll('.wip-thumbs button')], count = c.querySelector('.wip-count b');
+		let cur = 0;
+		const go = (i, smooth = true) => { i = (i + slides.length) % slides.length; track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' }); };
+		const mark = i => {
+			if (i === cur && thumbs[i]?.classList.contains('on')) return;
+			cur = i; if (count) count.textContent = String(i + 1);
+			thumbs.forEach((t, j) => { t.classList.toggle('on', j === i); if (j === i) { t.setAttribute('aria-current', 'true'); const r = t.parentElement; r.scrollTo({ left: t.offsetLeft - (r.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); } else t.removeAttribute('aria-current'); });
 		};
-		g.addEventListener('click', e => { const b = e.target.closest('.wip-thumbs button'); if (b) show(b); });
-		g.addEventListener('keydown', e => {
-			if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-			const i = btns.findIndex(x => x.classList.contains('on')), n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length];
-			show(n); n.focus(); e.preventDefault();
-		});
+		let raf = 0;
+		track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)))); }, { passive: true });
+		c.querySelectorAll('.wip-nav').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); go(cur + Number(b.dataset.dir)); }));
+		thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+		track.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1)); } else if (e.key === 'Enter') open(cur); });
+		// przeciąganie myszą (na dotyku działa natywne przewijanie)
+		let down = null, moved = false;
+		track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = { x: e.clientX, left: track.scrollLeft }; moved = false; track.classList.add('drag'); track.setPointerCapture(e.pointerId); });
+		track.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 6) moved = true; track.scrollLeft = down.left - dx; });
+		const up = e => { if (!down) return; const dx = e.clientX - down.x; track.classList.remove('drag'); down = null; if (moved) go(Math.round(track.scrollLeft / track.clientWidth) + (Math.abs(dx) > track.clientWidth * .12 && Math.round((track.scrollLeft) / track.clientWidth) === cur ? (dx < 0 ? 1 : -1) : 0)); };
+		track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
+		track.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); return; } open(cur); });
+		function open(i) {
+			if (c.dataset.href) { location.href = c.dataset.href; return; }
+			if (c.hasAttribute('data-lightbox')) lightbox(slides.map(f => ({ src: f.querySelector('img').currentSrc || f.querySelector('img').src, full: (f.querySelector('img').getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0] || f.querySelector('img').src, cap: f.querySelector('figcaption')?.textContent || '' })), i, j => go(j, false));
+		}
+		addEventListener('resize', () => go(cur, false));
+	}
+	// pełny ekran ze strzałkami, Esc zamyka
+	function lightbox(list, i, done) {
+		const pl = document.documentElement.lang === 'pl';
+		const box = document.createElement('div');
+		box.className = 'wip-lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', pl ? 'Zdjęcie na pełnym ekranie' : 'Full-screen photo');
+		box.innerHTML = `<img alt=""><p></p><button type="button" class="x" aria-label="${pl ? 'Zamknij' : 'Close'}">×</button>${list.length > 1 ? `<button type="button" class="nav prev" aria-label="${pl ? 'Poprzednie' : 'Previous'}">‹</button><button type="button" class="nav next" aria-label="${pl ? 'Następne' : 'Next'}">›</button>` : ''}`;
+		const img = box.querySelector('img'), cap = box.querySelector('p'), back = document.activeElement;
+		const show = j => { i = (j + list.length) % list.length; img.src = list[i].full; img.alt = list[i].cap; cap.textContent = `${list[i].cap}  ·  ${i + 1} / ${list.length}`; };
+		const close = () => { box.remove(); document.removeEventListener('keydown', key); document.documentElement.classList.remove('lb-open'); done?.(i); back?.focus?.(); };
+		const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); };
+		box.addEventListener('click', e => { if (e.target.closest('.x') || e.target === box) close(); else if (e.target.closest('.prev')) show(i - 1); else if (e.target.closest('.next')) show(i + 1); });
+		let sx = null; box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true }); box.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); sx = null; });
+		document.addEventListener('keydown', key); document.documentElement.classList.add('lb-open');
+		document.body.append(box); show(i); box.querySelector('.x').focus();
 	}
 })();

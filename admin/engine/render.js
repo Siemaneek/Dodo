@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-wip3';
+export const ASSET_V = '20261218-wip5';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -1202,40 +1202,120 @@ ${modSheet(lang)}`;
 
 /* ------------------------------------------------------------------ Work in progress: projekty w budowie (np. FS25 RayTracing) — modding.wip w site.json */
 function wipSection(C, lang) {
-	const pl = lang === 'pl', list = (C.modding?.wip || []).filter(w => w.visible !== false);
+	const pl = lang === 'pl', list = wipList(C);
 	if (!list.length) return '';
-	const st = { done: pl ? 'Gotowe' : 'Done', wip: pl ? 'W trakcie' : 'In progress', plan: pl ? 'Planowane' : 'Planned' };
-	const card = w => {
-		const L = w[lang] || w.pl || {}, stages = L.stages || [], imgs = (w.images || []).filter(Boolean).map(x => typeof x === 'string' ? { src: x } : x);
-		const cap = x => x[lang] || x.pl || w.name;
-		const pic = (x, cls, sizes, eager) => /^https?:/.test(x.src) ? `<img class="${cls}" src="${esc(x.src)}" alt="${esc(cap(x))}" loading="${eager ? 'eager' : 'lazy'}" referrerpolicy="no-referrer">` : `<img class="${cls}" src="${esc(x.src)}-1600.webp" srcset="${esc(x.src)}-800.webp 800w, ${esc(x.src)}-1600.webp 1600w" sizes="${sizes}" alt="${esc(cap(x))}" width="1600" height="900" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
-		const pct = Math.max(0, Math.min(100, Number(w.progress) || Math.round(100 * stages.filter(x => x[1] === 'done').length / Math.max(1, stages.length))));
-		return `<article class="wip-card glass reveal">
-					<div class="wip-visual${imgs.length ? '' : ' empty'}" data-wip-gallery>
-						<div class="wip-logo" aria-hidden="true"><span class="wip-rays"><i></i><i></i><i></i><i></i><i></i></span><b>RT</b><sup>25</sup><span class="wip-badge"><i></i>Work in progress</span></div>
-						${imgs.length ? `<figure class="wip-main">${pic(imgs[0], 'wip-big', '(max-width: 860px) 100vw, 640px', false)}<figcaption class="sr-only">${esc(cap(imgs[0]))}</figcaption></figure>
-						${imgs.length > 1 ? `<div class="wip-thumbs" role="tablist" aria-label="${pl ? 'Zdjęcia' : 'Photos'}">${imgs.map((x, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" aria-label="${esc(cap(x))}" data-src="${esc(/^https?:/.test(x.src) ? x.src : x.src + '-1600.webp')}" data-srcset="${esc(/^https?:/.test(x.src) ? '' : `${x.src}-800.webp 800w, ${x.src}-1600.webp 1600w`)}" data-cap="${esc(cap(x))}"${i ? '' : ' class="on"'}><img src="${esc(/^https?:/.test(x.src) ? x.src : x.src + '-320.webp')}" alt="" width="320" height="180" loading="lazy"></button>`).join('')}</div>` : ''}` : ''}
-					</div>
-					<div class="wip-body">
-						<span class="tool-tag">${esc(L.tag || '')}</span>
-						<h3>${esc(w.name)}</h3>
-						<p class="tool-pitch">${esc(L.lead || '')}</p>
-						<div class="wip-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pl ? 'Postęp prac' : 'Progress'}"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></div>
-						<ol class="wip-stages">${stages.map(([t, k]) => `<li class="${esc(k)}"><span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><small>${st[k] || ''}</small></li>`).join('')}</ol>
-					</div>
-				</article>`;
-	};
 	return `
 		<section id="wip">
 			<div class="wrap">
 				<div class="section-head reveal">
 					<span class="eyebrow glass"><i></i>${pl ? 'W budowie' : 'Under construction'}</span>
 					<h2>Work in <span class="grad">progress</span></h2>
-					<p class="muted">${pl ? 'Nad tym pracujemy teraz. Postępy pokazujemy też na YouTube.' : 'What we are working on right now. Progress also goes up on YouTube.'}</p>
+					<p class="muted">${pl ? 'Nad tym pracujemy teraz. Przewiń zdjęcia albo wejdź w projekt, żeby przeczytać, o co w nim chodzi.' : 'What we are working on right now. Swipe through the photos or open a project to read what it is about.'}</p>
 				</div>
-				${list.map(card).join('\n\t\t\t\t')}
+				<div class="wip-list">
+				${list.map(w => wipCard(w, lang)).join('\n\t\t\t\t')}
+				</div>
 			</div>
 		</section>`;
+}
+const wipList = C => (C.modding?.wip || []).filter(w => w.visible !== false && w.name);
+const wipFile = (lang, w) => (lang === 'pl' ? '' : 'en/') + `wip-${w.slug || w.id}.html`;
+const wipImgs = w => (w.images || []).filter(Boolean).map(x => typeof x === 'string' ? { src: x } : x);
+const wipPct = (w, stages) => Math.max(0, Math.min(100, Number(w.progress) || Math.round(100 * stages.filter(x => x[1] === 'done').length / Math.max(1, stages.length))));
+const wipStatus = lang => lang === 'pl' ? { done: 'Gotowe', wip: 'W trakcie', plan: 'Planowane', hold: 'Wstrzymane' } : { done: 'Done', wip: 'In progress', plan: 'Planned', hold: 'On hold' };
+// logo projektu (np. RT²⁵) na tle promieni
+const wipLogo = (w, badge = true) => `<div class="wip-logo" aria-hidden="true"><span class="wip-rays"><i></i><i></i><i></i><i></i><i></i></span><b>${esc(w.logo?.main || 'WIP')}</b>${w.logo?.sup ? `<sup>${esc(w.logo.sup)}</sup>` : ''}${badge ? '<span class="wip-badge"><i></i>Work in progress</span>' : ''}</div>`;
+// karuzela zdjęć: przewijanie palcem / myszą / strzałkami, miniatury; klik w zdjęcie → artykuł (karta) albo pełny ekran (strona projektu)
+function wipCarousel(w, lang, { href = '', big = false } = {}) {
+	const pl = lang === 'pl', imgs = wipImgs(w);
+	if (!imgs.length) return '';
+	const cap = x => x[lang] || x.pl || w.name;
+	const ext = x => /^https?:/.test(x.src);
+	const sizes = big ? '(max-width: 1180px) 100vw, 1100px' : '(max-width: 860px) 100vw, 640px';
+	return `<div class="wip-carousel${big ? ' big' : ''}" data-wip-carousel${href ? ` data-href="${esc(href)}"` : ' data-lightbox'}>
+						<div class="wip-track" tabindex="0" aria-label="${pl ? 'Zdjęcia projektu — przewiń w bok' : 'Project photos — scroll sideways'}">
+							${imgs.map((x, i) => `<figure class="wip-slide"><img src="${esc(ext(x) ? x.src : x.src + '-1600.webp')}"${ext(x) ? ' referrerpolicy="no-referrer"' : ` srcset="${esc(x.src)}-800.webp 800w, ${esc(x.src)}-1600.webp 1600w" sizes="${sizes}"`} alt="${esc(cap(x))}" width="1600" height="900" loading="${i ? 'lazy' : 'eager'}" decoding="async" draggable="false"><figcaption>${esc(cap(x))}</figcaption></figure>`).join('')}
+						</div>
+						${imgs.length > 1 ? `<button type="button" class="wip-nav prev" data-dir="-1" aria-label="${pl ? 'Poprzednie zdjęcie' : 'Previous photo'}">${I.chevL}</button><button type="button" class="wip-nav next" data-dir="1" aria-label="${pl ? 'Następne zdjęcie' : 'Next photo'}">${I.chevR}</button>
+						<span class="wip-count"><b>1</b> / ${imgs.length}</span>
+						<div class="wip-thumbs">${imgs.map((x, i) => `<button type="button" aria-label="${esc(cap(x))}"${i ? '' : ' class="on" aria-current="true"'}><img src="${esc(ext(x) ? x.src : x.src + '-320.webp')}" alt="" width="320" height="180" loading="lazy"></button>`).join('')}</div>` : ''}
+					</div>`;
+}
+function wipCard(w, lang) {
+	const pl = lang === 'pl', L = w[lang] || w.pl || {}, stages = L.stages || [], st = wipStatus(lang), pct = wipPct(w, stages);
+	const href = wipFile(lang, w).replace(/^en\//, ''), imgs = wipImgs(w);
+	const short = stages.filter(x => x[1] !== 'done').slice(0, 4), done = stages.filter(x => x[1] === 'done').length;
+	return `<article class="wip-card glass reveal">
+					<div class="wip-visual${imgs.length ? '' : ' empty'}">
+						${wipLogo(w)}
+						${wipCarousel(w, lang, { href })}
+					</div>
+					<div class="wip-body">
+						<span class="tool-tag">${esc(L.tag || '')}</span>
+						<h3><a href="${href}">${esc(w.name)}</a></h3>
+						<p class="tool-pitch">${esc(L.lead || '')}</p>
+						<div class="wip-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pl ? 'Postęp prac' : 'Progress'}"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></div>
+						<p class="wip-done">${I.checkC || '✓'} ${pl ? `${done} z ${stages.length} etapów gotowe` : `${done} of ${stages.length} stages done`}</p>
+						<ol class="wip-stages">${short.map(([t, k]) => `<li class="${esc(k)}"><span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><small>${st[k] || ''}</small></li>`).join('')}</ol>
+						<div class="actions"><a class="btn primary" href="${href}">${pl ? 'Szczegóły projektu' : 'Project details'} ${I.arrow}</a></div>
+					</div>
+				</article>`;
+}
+/* strona projektu WIP: pełny artykuł */
+function wipPage(C, lang, w) {
+	const p = PAGES[lang], pl = lang === 'pl', L = w[lang] || w.pl || {}, stages = L.stages || [], st = wipStatus(lang), pct = wipPct(w, stages);
+	const fname = wipFile(lang, w), other = wipFile(pl ? 'en' : 'pl', w);
+	PAIR[fname] = other; PAIR[other] = fname;
+	const yt = ytUrl(C), imgs = wipImgs(w), others = wipList(C).filter(x => x !== w);
+	const para = s => `<p>${esc(s)}</p>`;
+	const art = (L.article || []).map(s => `
+					<section class="wip-sec">
+						<h2>${esc(s.h)}</h2>
+						${(s.p || []).map(para).join('\n\t\t\t\t\t\t')}
+						${s.list?.length ? `<ul>${s.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+					</section>`).join('');
+	const body = `		<section class="mods-bar"><div class="wrap">
+${modTop(lang)}
+		</div></section>
+		<section class="wip-page">
+			<div class="wrap">
+				<nav class="mod-crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span>›</span><a href="${p.mod}#wip">Work in progress</a><span>›</span><span aria-current="page">${esc(w.name)}</span></nav>
+				<header class="wip-hero glass">
+					${wipLogo(w)}
+					<div class="wip-hero-body">
+						<span class="tool-tag">${esc(L.tag || '')}</span>
+						<h1>${esc(w.name)}</h1>
+						<p class="lead">${esc(L.lead || '')}</p>
+						<div class="wip-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pl ? 'Postęp prac' : 'Progress'}"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></div>
+					</div>
+				</header>
+				${wipCarousel(w, lang, { big: true })}
+				<div class="wip-layout">
+					<article class="wip-article">${art}
+					</article>
+					<aside class="wip-side">
+						<div class="glass wip-box">
+							<h2>${pl ? 'Etapy' : 'Stages'}</h2>
+							<ol class="wip-stages">${stages.map(([t, k]) => `<li class="${esc(k)}"><span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><small>${st[k] || ''}</small></li>`).join('')}</ol>
+						</div>
+						<div class="glass wip-box yt">
+							<h2>${pl ? 'Śledź postępy' : 'Follow the progress'}</h2>
+							<p class="muted">${pl ? 'Nowe zdjęcia i filmy z prac wrzucamy na YouTube.' : 'New photos and videos from the work go up on YouTube.'}</p>
+							<a class="btn primary yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} YouTube</a>
+							<a class="btn" href="${p.mcontact}">${pl ? 'Napisz do nas' : 'Contact us'}</a>
+						</div>
+					</aside>
+				</div>
+				${others.length ? `<div class="wip-more">
+					<h2>${pl ? 'Inne projekty w budowie' : 'Other projects in progress'}</h2>
+					<div class="wip-more-list">${others.map(o => { const oi = wipImgs(o)[0]; return `<a class="glass wip-mini" href="${wipFile(lang, o).replace(/^en\//, '')}">${oi ? `<img src="${esc(/^https?:/.test(oi.src) ? oi.src : oi.src + '-800.webp')}" alt="" width="800" height="450" loading="lazy">` : ''}<b>${esc(o.name)}</b><small>${esc((o[lang] || o.pl || {}).tag || '')}</small></a>`; }).join('')}</div>
+				</div>` : ''}
+			</div>
+		</section>`;
+	const head = `
+	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
+	const og = imgs[0] ? (/^https?:/.test(imgs[0].src) ? imgs[0].src : imgs[0].src + '-1600.webp') : 'images/collab/siemanek-x-dodos.jpg';
+	return [fname, shell(C, lang, fname, 'mods', `${w.name} — Work in progress | Dodos Modding`, plain(L.lead || '').slice(0, 200), body, og, head)];
 }
 
 /* ------------------------------------------------------------------ wszystko naraz */
@@ -1259,6 +1339,8 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
+	// strony projektów „Work in progress”
+	for (const w of wipList(C)) for (const lang of ['pl', 'en']) { const [f, h] = wipPage(C, lang, w); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html'];
 
 	// kanał Atom z nowymi i zaktualizowanymi modami (czytniki RSS, Discord/Fluxer, Feedly)

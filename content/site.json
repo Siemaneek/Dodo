@@ -5645,9 +5645,78 @@
        "plan"
       ],
       [
+       "Prawdziwy HDR — pełna jasność monitora i porządny tone mapping",
+       "hold"
+      ],
+      [
        "Pełny path tracing bez rasteryzacji",
        "plan"
       ]
+     ],
+     "article": [
+      {
+       "h": "O co tu chodzi",
+       "p": [
+        "Farming Simulator 25 wygląda ładnie, ale płasko: obraz jest blady, światło nie ma kierunku, cienie są rozmyte, a woda odbija tylko to, co akurat jest na ekranie. FS25 RayTracing to nasza próba zmiany tego od środka — bez czekania na GIANTS.",
+        "Zamiast filtra nakładanego na gotowy obraz (jak presety ReShade „RT”, które tylko udają promienie na podstawie tego, co widać) dokładamy do gry prawdziwy, sprzętowy ray tracing DirectX Raytracing (DXR) — ten sam, którego używają Cyberpunk 2077 czy Alan Wake 2."
+       ]
+      },
+      {
+       "h": "Jak to działa",
+       "p": [
+        "FS25 rysuje obraz przez DirectX 12. Nasz renderer wpina się między grę a kartę graficzną: w każdej klatce zbiera geometrię sceny (teren, budynki, pojazdy, drzewa), buduje z niej struktury przyspieszające dla promieni i wysyła promienie na rdzeniach RT karty.",
+        "Wynik — cienie, odbicia, okluzja — trafia z powrotem do obrazu gry jeszcze przed DLSS, więc skalowanie i generowanie klatek dalej działają. Gra nie wie, że coś się zmieniło: mody, mapy i zapisy zostają takie same."
+       ],
+       "list": [
+        "Sprzętowe DXR na karcie graficznej, nie efekt ekranowy",
+        "Scena śledzona także poza kadrem — odbicia drzew i brzegów zostają w wodzie, gdy obrócisz kamerę",
+        "Materiały w punkcie trafienia (kolor, normalne, chropowatość), więc odbicia mają właściwe kolory",
+        "Wszystkie opcje w menu grafiki gry, w sekcji RAY TRACING"
+       ]
+      },
+      {
+       "h": "Co już działa",
+       "list": [
+        "Cienie RT ze słońca: ostre przy obiekcie, miękkie w dali, co do liścia — bez migotania i „pływania” cieni z map cieni",
+        "Odbicia RT na wodzie, kałużach i mokrej ziemi, także tego, czego nie ma na ekranie",
+        "Cienie kontaktowe i okluzja tam, gdzie koło czy rama dotyka ziemi",
+        "Ustawienia w menu gry: rozdzielczość śledzenia cieni 25–100%, skalowanie (najbliższa próbka, bilateralne, czasowe) i szybkość akumulacji",
+        "Pomiar na RTX 5080 w 1440p: cienie RT w 50% rozdzielczości to ok. 1,3 ms pracy GPU na klatkę — klatkę i tak ogranicza procesor gry, nie promienie"
+       ]
+      },
+      {
+       "h": "Prawdziwy HDR",
+       "p": [
+        "Wbudowany HDR w FS25 to w praktyce jaśniejszy obraz SDR: słońce, odbicia i światła nie wychodzą ponad zwykłą biel. W projekcie jest osobny etap, który wyprowadza obraz gry w prawdziwym HDR — z pełnym zakresem jasności monitora (testujemy na ekranie, który w małym oknie pokazuje ok. 1300 nitów) i tone mappingiem dopasowanym do jego możliwości.",
+        "Na razie ten etap jest wstrzymany, żeby skupić się na samym ray tracingu — HDR wróci, gdy dojdą odbicia i oświetlenie pośrednie, bo właśnie one najbardziej na nim zyskują."
+       ]
+      },
+      {
+       "h": "Droga do pełnego path tracingu",
+       "p": [
+        "Docelowo cały obraz ma pochodzić z promieni — bez rasteryzacji, tak jak tryby Overdrive / Path Tracing w najnowszych grach. Idziemy do tego etapami, a każdy da się włączyć i ustawić osobno:"
+       ],
+       "list": [
+        "Fundament sceny: kompletna geometria przy niskim koszcie procesora",
+        "Materiały w punkcie trafienia",
+        "Odbicia RT zamiast odbić ekranowych gry",
+        "Okluzja i oświetlenie pośrednie z promieni (RTAO → ReSTIR GI)",
+        "Światła lokalne RT: latarnie, reflektory, koguty (ReSTIR DI)",
+        "Pełny path tracing z odszumianiem DLSS Ray Reconstruction"
+       ]
+      },
+      {
+       "h": "Ustawienia dla gracza",
+       "p": [
+        "Każdy ma inny komputer, więc wszystko ma być regulowane: od presetu „Niski” po „Path Tracing”, a do tego osobno dla cieni, odbić, GI i świateł — rozdzielczość śledzenia, liczba promieni, metoda skalowania i odszumiania. NVIDIA Reflex dla mniejszego opóźnienia, a obok DLSS także FSR, żeby gra działała tak samo na kartach AMD."
+       ]
+      },
+      {
+       "h": "Kiedy i dla kogo",
+       "p": [
+        "Projekt jest w budowie i nie ma jeszcze daty premiery. Do działania potrzebna jest karta z obsługą DirectX Raytracing (NVIDIA RTX albo AMD Radeon RX 6000 i nowsze). Postępy pokazujemy na YouTube i na naszym serwerze Fluxer."
+       ]
+      }
      ]
     },
     "en": {
@@ -5691,12 +5760,320 @@
        "plan"
       ],
       [
+       "Real HDR — full monitor brightness and proper tone mapping",
+       "hold"
+      ],
+      [
        "Full path tracing with no rasterization",
        "plan"
       ]
+     ],
+     "article": [
+      {
+       "h": "What is this about",
+       "p": [
+        "Farming Simulator 25 looks nice, but flat: the picture is pale, light has no direction, shadows are blurry and water only reflects what is already on screen. FS25 RayTracing is our attempt to change that from the inside — without waiting for GIANTS.",
+        "Instead of a filter on top of the finished frame (like ReShade \"RT\" presets that only fake rays from what is visible) we add real hardware DirectX Raytracing (DXR) to the game — the same tech Cyberpunk 2077 and Alan Wake 2 use."
+       ]
+      },
+      {
+       "h": "How it works",
+       "p": [
+        "FS25 renders through DirectX 12. Our renderer sits between the game and the graphics card: every frame it gathers the scene geometry (terrain, buildings, vehicles, trees), builds ray-tracing acceleration structures from it and traces rays on the GPU RT cores.",
+        "The result — shadows, reflections, occlusion — goes back into the game image before DLSS, so upscaling and frame generation keep working. The game does not know anything changed: mods, maps and savegames stay the same."
+       ],
+       "list": [
+        "Hardware DXR on the GPU, not a screen-space effect",
+        "The scene is traced off-screen too — trees and banks stay in the water when you turn the camera",
+        "Materials at the hit point (colour, normals, roughness), so reflections have the right colours",
+        "All options in the game graphics menu, in a RAY TRACING section"
+       ]
+      },
+      {
+       "h": "What already works",
+       "list": [
+        "RT sun shadows: sharp near the object, soft further away, leaf-accurate — no flicker or swimming shadow-map edges",
+        "RT reflections on water, puddles and wet ground, including what is off-screen",
+        "Contact shadows and occlusion where a wheel or frame meets the ground",
+        "Settings in the game menu: shadow trace resolution 25–100%, upscaling (nearest, bilateral, temporal) and accumulation speed",
+        "Measured on an RTX 5080 at 1440p: RT shadows at 50% resolution cost about 1.3 ms of GPU time per frame — the frame is limited by the game CPU, not the rays"
+       ]
+      },
+      {
+       "h": "Real HDR",
+       "p": [
+        "The built-in HDR of FS25 is in practice a brighter SDR picture: the sun, reflections and lights never go above ordinary white. The project has a separate stage that outputs the game in real HDR — using the full brightness range of the monitor (we test on a screen that peaks around 1300 nits in a small window) with tone mapping matched to it.",
+        "This stage is on hold for now so we can focus on ray tracing itself — HDR comes back once reflections and indirect light are in, because they gain the most from it."
+       ]
+      },
+      {
+       "h": "The road to full path tracing",
+       "p": [
+        "The goal is a picture made entirely of rays — no rasterization, like the Overdrive / Path Tracing modes of the newest games. We get there in stages, each one switchable and adjustable on its own:"
+       ],
+       "list": [
+        "Scene foundation: complete geometry at low CPU cost",
+        "Materials at the hit point",
+        "RT reflections instead of the game screen-space reflections",
+        "Ray-traced occlusion and indirect light (RTAO → ReSTIR GI)",
+        "Local RT lights: street lamps, headlights, beacons (ReSTIR DI)",
+        "Full path tracing with DLSS Ray Reconstruction denoising"
+       ]
+      },
+      {
+       "h": "Settings for players",
+       "p": [
+        "Everyone has a different PC, so everything is adjustable: from a \"Low\" preset up to \"Path Tracing\", and separately for shadows, reflections, GI and lights — trace resolution, rays per pixel, upscaling and denoising method. NVIDIA Reflex for lower latency, and FSR next to DLSS so the game runs the same on AMD cards."
+       ]
+      },
+      {
+       "h": "When and for whom",
+       "p": [
+        "The project is under construction and has no release date yet. It needs a graphics card with DirectX Raytracing (NVIDIA RTX or AMD Radeon RX 6000 and newer). Progress goes up on YouTube and on our Fluxer server."
+       ]
+      }
      ]
     },
-    "cover": "images/wip/fs25-rt-overview"
+    "cover": "images/wip/fs25-rt-overview",
+    "slug": "fs25-raytracing",
+    "logo": {
+     "main": "RT",
+     "sup": "25"
+    }
+   },
+   {
+    "id": "fs25-bjornholm",
+    "slug": "fs25-bjornholm",
+    "name": "Bjornholm FS15 Remake",
+    "visible": true,
+    "progress": 70,
+    "logo": {
+     "main": "FS15",
+     "sup": "→25"
+    },
+    "images": [
+     {
+      "src": "images/wip/fs25-bjornholm-01-map",
+      "pl": "Bjornholm z lotu ptaka: pola, wzgórza i główne gospodarstwo",
+      "en": "Bjornholm from above: fields, hills and the main farm"
+     },
+     {
+      "src": "images/wip/fs25-bjornholm-02-farmhouse",
+      "pl": "Odbudowany dom gospodarstwa — dwa piętra, pełne wnętrze",
+      "en": "The rebuilt farmhouse — two floors with a full interior"
+     },
+     {
+      "src": "images/wip/fs25-bjornholm-03-sawmill",
+      "pl": "Tartak nad wodą, jak w FS15",
+      "en": "The sawmill on the water, as in FS15"
+     },
+     {
+      "src": "images/wip/fs25-bjornholm-04-view",
+      "pl": "Widok na dolinę i wieś",
+      "en": "View over the valley and the village"
+     },
+     {
+      "src": "images/wip/fs25-bjornholm-05-barn",
+      "pl": "Stodoła z FS15 w nowej jakości",
+      "en": "An FS15 barn in new quality"
+     },
+     {
+      "src": "images/wip/fs25-bjornholm-06-village",
+      "pl": "Dom we wsi z parkingiem",
+      "en": "A village house with a car park"
+     },
+     {
+      "src": "images/wip/fs25-bjornholm-07-garage",
+      "pl": "Garaż z bali przy domu",
+      "en": "The log garage by the house"
+     }
+    ],
+    "pl": {
+     "tag": "Mapa · Remake FS15",
+     "lead": "Klasyczna skandynawska mapa z Farming Simulator 15 odbudowana dla FS25 — z wyglądem oryginału i standardami dzisiejszej gry. Wersja beta jest grywalna, ale do wersji 1.0 brakuje jeszcze kilku ważnych rzeczy.",
+     "stages": [
+      [
+       "Układ 2×2 km, 41 pól, teren i malowane skały jak w FS15",
+       "done"
+      ],
+      [
+       "Wszystkie budynki FS15 odbudowane jako kupowane obiekty",
+       "done"
+      ],
+      [
+       "Dom gospodarstwa od zera — dwa piętra, pełne wnętrze",
+       "done"
+      ],
+      [
+       "Krowy, owce i kury w miejscach z FS15, punkty sprzedaży dla każdego produktu",
+       "done"
+      ],
+      [
+       "Złote monety i studnia życzeń jak w FS15",
+       "done"
+      ],
+      [
+       "Dwie mapy w modzie + osobna edycja Row Crop System i wersje wydajnościowe",
+       "done"
+      ],
+      [
+       "Prawidłowe wsparcie pór roku: liście, uprawy i drzewa zmieniające się z sezonem, zima",
+       "wip"
+      ],
+      [
+       "Lepsze tekstury drzew i budynków przy zachowaniu wyglądu FS15",
+       "wip"
+      ],
+      [
+       "Zadania transportu palet ze skryptu FS15",
+       "plan"
+      ],
+      [
+       "Testy społeczności i wersja 1.0",
+       "plan"
+      ]
+     ],
+     "article": [
+      {
+       "h": "O co tu chodzi",
+       "p": [
+        "Bjornholm to jedna z najbardziej lubianych map w historii Farming Simulatora — skandynawska dolina z fiordem, tartakiem, wzgórzami i drewnianymi gospodarstwami z FS15. Kolejne konwersje (FS17, FS19, FS22, FS25) gubiły po drodze jej charakter: budynki podmieniano na nowe, a drzewa i dekoracje na zamienniki.",
+        "Ten remake idzie w drugą stronę: najpierw jak najwierniej odtwarzamy oryginał z FS15, a dopiero potem poprawiamy grafikę tak, żeby wyglądała jak gra z 2026 roku — ale wciąż jak Bjornholm."
+       ]
+      },
+      {
+       "h": "Co jest w becie",
+       "list": [
+        "Oryginalny układ 2×2 km z 41 polami, ikoną i podglądem z FS15",
+        "Teren ukształtowany i pomalowany jak w FS15, łącznie z malowanymi skałami na wzgórzach",
+        "Drzewa, krzewy, płoty, skały i rekwizyty FS15 tam, gdzie stały — drzewa da się ścinać i kupować",
+        "Wszystkie budynki FS15 odbudowane: hale z działającymi bramami przesuwnymi, szopy, stodoły, garaże, domy we wsi, warsztaty przy sklepie z wnętrzem",
+        "Dom gospodarstwa zbudowany od nowa: bale, dwa piętra, kuchnia, gabinet, sypialnie",
+        "Obora, owce i kury z karmieniem, słomą i gnojowicą w miejscach z FS15, biogazownia",
+        "Sprzedaż każdego produktu gry, skupy z FS15 z logiką FS25",
+        "100 złotych monet ukrytych na mapie i studnia życzeń przy polach 35 i 40",
+        "Dwie mapy w każdym modzie: pełna i wydajnościowa (oryginalny dom z FS15, krótsze zasięgi, mniej cieni), osobna edycja Row Crop System"
+       ]
+      },
+      {
+       "h": "Czego jeszcze brakuje",
+       "p": [
+        "Beta jest grywalna, ale to nie jest jeszcze wersja, z którą chcemy się pożegnać:"
+       ],
+       "list": [
+        "Prawidłowe wsparcie pór roku — drzewa i roślinność z FS15 nie zmieniają się jeszcze z sezonem tak, jak w grze podstawowej, a zima nie wygląda tak, jak powinna",
+        "Tekstury drzew i części budynków — mają zostać ostrzejsze i mniej kanciaste, ale bez utraty wyglądu FS15",
+        "Zadania transportu palet ze skryptu FS15",
+        "Drobne poprawki z testów: kolizje, triggery, ułożenie obiektów"
+       ]
+      },
+      {
+       "h": "Potrzebne mody",
+       "p": [
+        "Mapa korzysta z kilku naszych modów, które wychodzą po kolei na KingMods: FS15 Trees (drzewa z FS15 do ścinania i kupowania), FS15 Buildings (budynki), Bjornholm Farmhouse (dom gospodarstwa) i FS15 Classics Pack (maszyny startowe z FS15). Edycja RCS wymaga dodatkowo moda Row Crop System."
+       ]
+      },
+      {
+       "h": "Co dalej",
+       "p": [
+        "Najpierw pory roku i tekstury, potem zadania z FS15 i testy z graczami. Wersja 1.0 wyjdzie, gdy mapa będzie działać jak mapa z gry podstawowej — we wszystkich porach roku."
+       ]
+      }
+     ]
+    },
+    "en": {
+     "tag": "Map · FS15 remake",
+     "lead": "The classic Scandinavian map from Farming Simulator 15 rebuilt for FS25 — with the look of the original and the standards of today. The beta is playable, but a few important things are still missing before 1.0.",
+     "stages": [
+      [
+       "2×2 km layout, 41 fields, terrain and painted rock as in FS15",
+       "done"
+      ],
+      [
+       "Every FS15 building rebuilt as a buyable placeable",
+       "done"
+      ],
+      [
+       "Farmhouse built from scratch — two floors, full interior",
+       "done"
+      ],
+      [
+       "Cows, sheep and chickens in the FS15 places, selling points for every product",
+       "done"
+      ],
+      [
+       "Gold coins and the wishing well as in FS15",
+       "done"
+      ],
+      [
+       "Two maps per mod + a separate Row Crop System edition and performance versions",
+       "done"
+      ],
+      [
+       "Proper seasons support: leaves, crops and trees changing with the season, winter",
+       "wip"
+      ],
+      [
+       "Better tree and building textures that keep the FS15 look",
+       "wip"
+      ],
+      [
+       "Pallet transport missions from the FS15 script",
+       "plan"
+      ],
+      [
+       "Community testing and version 1.0",
+       "plan"
+      ]
+     ],
+     "article": [
+      {
+       "h": "What is this about",
+       "p": [
+        "Bjornholm is one of the best-loved maps in Farming Simulator history — a Scandinavian valley with a fjord, a sawmill, hills and wooden farmsteads from FS15. Every later conversion (FS17, FS19, FS22, FS25) lost a bit of its character: buildings were swapped for new ones, trees and props for substitutes.",
+        "This remake goes the other way: first we rebuild the FS15 original as faithfully as possible, and only then improve the graphics so it looks like a 2026 game — but still like Bjornholm."
+       ]
+      },
+      {
+       "h": "What is in the beta",
+       "list": [
+        "The original 2×2 km layout with 41 fields, the FS15 icon and preview",
+        "Terrain shaped and painted as in FS15, including the painted rock of the hills",
+        "FS15 trees, bushes, fences, rocks and props where they stood — trees can be cut and bought",
+        "Every FS15 building rebuilt: machine halls with working sliding gates, sheds, barns, garages, village houses, workshops at the shop with an interior",
+        "The farmhouse built from scratch: logs, two floors, kitchen, study, bedrooms",
+        "Cow barn, sheep and chickens with feeding, straw and slurry in the FS15 places, a biogas plant",
+        "Every product of the game can be sold, FS15 selling points with FS25 logic",
+        "100 gold coins hidden on the map and the wishing well by fields 35 and 40",
+        "Two maps in every mod: full and performance (original FS15 farmhouse, shorter draw distances, fewer shadows), plus a separate Row Crop System edition"
+       ]
+      },
+      {
+       "h": "What is still missing",
+       "p": [
+        "The beta is playable, but it is not yet the version we want to call finished:"
+       ],
+       "list": [
+        "Proper seasons support — the FS15 trees and vegetation do not change with the seasons the way the base game does yet, and winter does not look as it should",
+        "Tree and some building textures — to become sharper and less angular without losing the FS15 look",
+        "Pallet transport missions from the FS15 script",
+        "Small fixes from testing: collisions, triggers, object placement"
+       ]
+      },
+      {
+       "h": "Required mods",
+       "p": [
+        "The map uses a few of our mods that go up on KingMods one by one: FS15 Trees (FS15 trees you can cut and buy), FS15 Buildings, Bjornholm Farmhouse and FS15 Classics Pack (FS15 starting machines). The RCS edition also needs the Row Crop System mod."
+       ]
+      },
+      {
+       "h": "What comes next",
+       "p": [
+        "Seasons and textures first, then the FS15 missions and testing with players. Version 1.0 comes out when the map works like a base-game map — in every season."
+       ]
+      }
+     ]
+    }
    }
   ]
  },

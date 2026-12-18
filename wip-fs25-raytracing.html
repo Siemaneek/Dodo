@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl" class="no-js">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#05060a">
+	<title>FS25 RayTracing — Work in progress | Dodos Modding</title>
+	<meta name="description" content="Prawdziwy ray tracing w Farming Simulator 25 — sprzętowe DXR wstrzyknięte w renderer gry, a docelowo pełny path tracing jak w Cyberpunku czy Alan Wake 2.">
+	<link rel="canonical" href="https://dodoscompany.com/wip-fs25-raytracing.html">
+	<link rel="alternate" hreflang="pl" href="https://dodoscompany.com/wip-fs25-raytracing.html">
+	<link rel="alternate" hreflang="en" href="https://dodoscompany.com/en/wip-fs25-raytracing.html">
+	<link rel="alternate" hreflang="x-default" href="https://dodoscompany.com/wip-fs25-raytracing.html">
+	<link rel="alternate" type="application/atom+xml" title="Nowe mody — Dodos Modding" href="https://dodoscompany.com/feed.xml">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="FS25 RayTracing — Work in progress | Dodos Modding">
+	<meta property="og:description" content="Prawdziwy ray tracing w Farming Simulator 25 — sprzętowe DXR wstrzyknięte w renderer gry, a docelowo pełny path tracing jak w Cyberpunku czy Alan Wake 2.">
+	<meta property="og:image" content="https://dodoscompany.com/images/wip/fs25-rt-01-water-1600.webp">
+	<meta property="og:url" content="https://dodoscompany.com/wip-fs25-raytracing.html">
+	<link rel="icon" href="favicon.ico" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="32x32" href="images/brand/icon-32.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="images/brand/icon-192.png">
+	<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+	<link rel="manifest" href="site.webmanifest">
+	<meta property="og:site_name" content="Dodos Company">
+	<meta property="og:locale" content="pl_PL">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://dodoscompany.com/images/wip/fs25-rt-01-water-1600.webp">
+	<script src="assets/mods-browser.js?v=20261218-wip5" defer></script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dodos Modding","url":"https://dodoscompany.com/","logo":"https://dodoscompany.com/images/brand/apple-touch-icon.png","sameAs":["https://www.instagram.com/oliwier.dodoscompany/","https://www.kingmods.net/en/profile/siemanek","https://modsfire.com/authors/siemanek","https://github.com/Siemaneek"]}</script>
+	<script src="assets/boot.js?v=20261218-wip5"></script>
+	<link rel="stylesheet" href="assets/site.css?v=20261218-wip5">
+	<script src="assets/site.js?v=20261218-wip5" defer></script>
+	<script src="assets/glass.js?v=20261218-wip5" defer></script>
+</head>
+<body>
+	<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+	<div class="grain" aria-hidden="true"></div>
+
+	<header class="nav glass">
+		<a class="brand" href="index.html"><img src="images/brand/dodo-logo.png" alt="" width="30" height="30">Dodos Company</a>
+		
+		<div class="nav-actions">
+			<a class="lang" href="en/wip-fs25-raytracing.html" hreflang="en">EN</a>
+			
+		</div>
+	</header>
+
+	<main class="mods-site">
+		<section class="mods-bar"><div class="wrap">
+				<div class="km-top">
+					<a class="mod-home glass" href="modding-fs25.html" aria-label="Dodos Modding — strona główna modów"><img src="images/brand/dodo-logo.png" alt="" width="24" height="24"><b>Dodos Modding</b><img class="km-fs" src="https://www.kingmods.net/uploads/games/farming-simulator-25/fs25-logo-small.png" alt="FS25" width="28" height="28" referrerpolicy="no-referrer"></a>
+					<form class="km-search wide" action="mody-fs25.html" method="get" role="search" data-ms>
+					<details class="km-brands">
+						<summary aria-label="Wybierz producenta"><span>Producenci</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<div class="km-brands-panel" role="menu">
+							<a role="menuitem" href="mody-fs25.html?marka=agromasz"><img src="https://www.kingmods.net/uploads/brands/agromasz-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Agromasz</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=agromet"><img src="https://www.kingmods.net/uploads/brands/agromet-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Agromet</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=akpil"><img src="https://www.kingmods.net/uploads/brands/akpil-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Akpil</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=amazone"><img src="https://www.kingmods.net/uploads/brands/amazone-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Amazone</span><small>3</small></a><a role="menuitem" href="mody-fs25.html?marka=berthoud"><img src="https://www.kingmods.net/uploads/brands/berthoud-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Berthoud</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=case-ih"><img src="https://www.kingmods.net/uploads/brands/case-ih-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Case IH</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=claas"><img src="https://www.kingmods.net/uploads/brands/claas-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>CLAAS</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=deutz-fahr"><img src="https://www.kingmods.net/uploads/brands/deutz-fahr-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Deutz Fahr</span><small>5</small></a><a role="menuitem" href="mody-fs25.html?marka=fiat"><img src="https://www.kingmods.net/uploads/brands/fiat-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Fiat</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=fliegl"><img src="https://www.kingmods.net/uploads/brands/fliegl-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Fliegl</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=fortschritt"><img src="https://www.kingmods.net/uploads/brands/fortschritt-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Fortschritt</span><small>4</small></a><a role="menuitem" href="mody-fs25.html?marka=john-deere"><img src="https://www.kingmods.net/uploads/brands/john-deere-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>John Deere</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=joskin"><img src="https://www.kingmods.net/uploads/brands/joskin-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Joskin</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=krone"><img src="https://www.kingmods.net/uploads/brands/krone-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Krone</span><small>3</small></a><a role="menuitem" href="mody-fs25.html?marka=kuhn"><img src="https://www.kingmods.net/uploads/brands/kuhn-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Kuhn</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=kverneland"><img src="https://www.kingmods.net/uploads/brands/kverneland-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Kverneland</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=lamborghini"><img src="https://www.kingmods.net/uploads/brands/lamborghini-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Lamborghini</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=lemken"><img src="https://www.kingmods.net/uploads/brands/lemken-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Lemken</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=massey-ferguson"><img src="https://www.kingmods.net/uploads/brands/massey-ferguson-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Massey Ferguson</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=meprozet"><img src="https://www.kingmods.net/uploads/brands/meprozet-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Meprozet</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=new-holland"><img src="https://www.kingmods.net/uploads/brands/new-holland-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>New Holland</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=rabe"><img src="https://www.kingmods.net/uploads/brands/rabe-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Rabe</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=renault"><img src="https://www.kingmods.net/uploads/brands/renault-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Renault</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=rostselmash"><img src="https://www.kingmods.net/uploads/brands/rostselmash-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Rostselmash</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=same"><img src="https://www.kingmods.net/uploads/brands/same-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Same</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=sipma"><img src="https://www.kingmods.net/uploads/brands/sipma-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Sipma</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=stara"><img src="https://www.kingmods.net/uploads/brands/stara-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Stara</span><small>2</small></a><a role="menuitem" href="mody-fs25.html?marka=steyr"><img src="https://www.kingmods.net/uploads/brands/steyr-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Steyr</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=unia"><img src="https://www.kingmods.net/uploads/brands/unia-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Unia</span><small>15</small></a><a role="menuitem" href="mody-fs25.html?marka=ursus"><img src="https://www.kingmods.net/uploads/brands/ursus-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Ursus</span><small>9</small></a><a role="menuitem" href="mody-fs25.html?marka=volvo"><img src="https://www.kingmods.net/uploads/brands/volvo-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Volvo</span><small>1</small></a><a role="menuitem" href="mody-fs25.html?marka=zetor"><img src="https://www.kingmods.net/uploads/brands/zetor-logo.jpg" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span>Zetor</span><small>3</small></a>
+						</div>
+					</details>
+					<input type="search" name="q" placeholder="Szukaj modów…" autocomplete="off" aria-label="Szukaj modów" role="combobox" aria-autocomplete="list" aria-expanded="false">
+					<button type="button" class="km-clear" aria-label="Wyczyść" hidden>×</button>
+					<button type="submit" class="km-go" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+					<div class="km-suggest" role="listbox" hidden></div>
+				</form>
+				</div>
+				<nav class="km-cats" aria-label="Kategorie modów">
+					<a class="km-cat glass" href="mody-fs25.html"><i class="km-cat-new" aria-hidden="true">✦</i><span>Nowe</span></a>
+					<a class="km-cat glass" href="modding-fs25.html#wip"><i class="km-cat-new wip" aria-hidden="true">⚙</i><span>W budowie</span></a>
+					<a class="km-cat glass" href="narzedzia-fs25.html"><i class="km-cat-new tools" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></i><span>Narzędzia</span></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=cultivators"><img src="https://www.kingmods.net/uploads/fs25/categories/cultivators.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Kultywatory</span><small>40</small></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=small%20tractors"><img src="https://www.kingmods.net/uploads/fs25/categories/small-tractors.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Małe ciągniki</span><small>21</small></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=plows"><img src="https://www.kingmods.net/uploads/fs25/categories/plows.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Pługi</span><small>12</small></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=medium%20tractors"><img src="https://www.kingmods.net/uploads/fs25/categories/medium-tractors.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Średnie ciągniki</span><small>11</small></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=mowers"><img src="https://www.kingmods.net/uploads/fs25/categories/mowers.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Kosiarki</span><small>7</small></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=other%20decorations"><img src="https://www.kingmods.net/uploads/fs25/categories/other-decorations.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Dekoracje</span><small>5</small></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=seeders"><img src="https://www.kingmods.net/uploads/fs25/categories/seeders.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Siewniki</span><small>5</small></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=trailers"><img src="https://www.kingmods.net/uploads/fs25/categories/trailers.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Przyczepy</span><small>5</small></a>
+					<a class="km-cat glass" href="mody-fs25.html?kategoria=fertilizer%20spreaders"><img src="https://www.kingmods.net/uploads/fs25/categories/fertilizer-spreaders.png" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Rozsiewacze nawozu</span><small>5</small></a>
+				</nav>
+		</div></section>
+		<section class="wip-page">
+			<div class="wrap">
+				<nav class="mod-crumbs" aria-label="Ścieżka"><a href="modding-fs25.html">Dodos Modding</a><span>›</span><a href="modding-fs25.html#wip">Work in progress</a><span>›</span><span aria-current="page">FS25 RayTracing</span></nav>
+				<header class="wip-hero glass">
+					<div class="wip-logo" aria-hidden="true"><span class="wip-rays"><i></i><i></i><i></i><i></i><i></i></span><b>RT</b><sup>25</sup><span class="wip-badge"><i></i>Work in progress</span></div>
+					<div class="wip-hero-body">
+						<span class="tool-tag">Grafika · DirectX Raytracing</span>
+						<h1>FS25 RayTracing</h1>
+						<p class="lead">Prawdziwy ray tracing w Farming Simulator 25 — sprzętowe DXR wstrzyknięte w renderer gry, a docelowo pełny path tracing jak w Cyberpunku czy Alan Wake 2.</p>
+						<div class="wip-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" aria-label="Postęp prac"><span class="wip-bar"><b class="w45"></b></span><small>45%</small></div>
+					</div>
+				</header>
+				<div class="wip-carousel big" data-wip-carousel data-lightbox>
+						<div class="wip-track" tabindex="0" aria-label="Zdjęcia projektu — przewiń w bok">
+							<figure class="wip-slide"><img src="images/wip/fs25-rt-01-water-1600.webp" srcset="images/wip/fs25-rt-01-water-800.webp 800w, images/wip/fs25-rt-01-water-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 1100px" alt="Odbicia wody z ray tracingu" width="1600" height="900" loading="eager" decoding="async" draggable="false"><figcaption>Odbicia wody z ray tracingu</figcaption></figure><figure class="wip-slide"><img src="images/wip/fs25-rt-02-puddles-1600.webp" srcset="images/wip/fs25-rt-02-puddles-800.webp 800w, images/wip/fs25-rt-02-puddles-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 1100px" alt="Kałuże i mokra ziemia" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>Kałuże i mokra ziemia</figcaption></figure><figure class="wip-slide"><img src="images/wip/fs25-rt-03-offscreen-1600.webp" srcset="images/wip/fs25-rt-03-offscreen-800.webp 800w, images/wip/fs25-rt-03-offscreen-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 1100px" alt="Odbicia tego, czego nie ma na ekranie" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>Odbicia tego, czego nie ma na ekranie</figcaption></figure><figure class="wip-slide"><img src="images/wip/fs25-rt-04-foliage-1600.webp" srcset="images/wip/fs25-rt-04-foliage-800.webp 800w, images/wip/fs25-rt-04-foliage-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 1100px" alt="Cienie RT i roślinność" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>Cienie RT i roślinność</figcaption></figure><figure class="wip-slide"><img src="images/wip/fs25-rt-05-tree-shadows-1600.webp" srcset="images/wip/fs25-rt-05-tree-shadows-800.webp 800w, images/wip/fs25-rt-05-tree-shadows-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 1100px" alt="Cienie drzew co do liścia" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>Cienie drzew co do liścia</figcaption></figure><figure class="wip-slide"><img src="images/wip/fs25-rt-06-contact-1600.webp" srcset="images/wip/fs25-rt-06-contact-800.webp 800w, images/wip/fs25-rt-06-contact-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 1100px" alt="Cienie kontaktowe i okluzja" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>Cienie kontaktowe i okluzja</figcaption></figure><figure class="wip-slide"><img src="images/wip/fs25-rt-07-debug-1600.webp" srcset="images/wip/fs25-rt-07-debug-800.webp 800w, images/wip/fs25-rt-07-debug-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 1100px" alt="Pod maską: scena RT w widoku debug" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>Pod maską: scena RT w widoku debug</figcaption></figure>
+						</div>
+						<button type="button" class="wip-nav prev" data-dir="-1" aria-label="Poprzednie zdjęcie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="wip-nav next" data-dir="1" aria-label="Następne zdjęcie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+						<span class="wip-count"><b>1</b> / 7</span>
+						<div class="wip-thumbs"><button type="button" aria-label="Odbicia wody z ray tracingu" class="on" aria-current="true"><img src="images/wip/fs25-rt-01-water-320.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" aria-label="Kałuże i mokra ziemia"><img src="images/wip/fs25-rt-02-puddles-320.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" aria-label="Odbicia tego, czego nie ma na ekranie"><img src="images/wip/fs25-rt-03-offscreen-320.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" aria-label="Cienie RT i roślinność"><img src="images/wip/fs25-rt-04-foliage-320.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" aria-label="Cienie drzew co do liścia"><img src="images/wip/fs25-rt-05-tree-shadows-320.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" aria-label="Cienie kontaktowe i okluzja"><img src="images/wip/fs25-rt-06-contact-320.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" aria-label="Pod maską: scena RT w widoku debug"><img src="images/wip/fs25-rt-07-debug-320.webp" alt="" width="320" height="180" loading="lazy"></button></div>
+					</div>
+				<div class="wip-layout">
+					<article class="wip-article">
+					<section class="wip-sec">
+						<h2>O co tu chodzi</h2>
+						<p>Farming Simulator 25 wygląda ładnie, ale płasko: obraz jest blady, światło nie ma kierunku, cienie są rozmyte, a woda odbija tylko to, co akurat jest na ekranie. FS25 RayTracing to nasza próba zmiany tego od środka — bez czekania na GIANTS.</p>
+						<p>Zamiast filtra nakładanego na gotowy obraz (jak presety ReShade „RT”, które tylko udają promienie na podstawie tego, co widać) dokładamy do gry prawdziwy, sprzętowy ray tracing DirectX Raytracing (DXR) — ten sam, którego używają Cyberpunk 2077 czy Alan Wake 2.</p>
+						
+					</section>
+					<section class="wip-sec">
+						<h2>Jak to działa</h2>
+						<p>FS25 rysuje obraz przez DirectX 12. Nasz renderer wpina się między grę a kartę graficzną: w każdej klatce zbiera geometrię sceny (teren, budynki, pojazdy, drzewa), buduje z niej struktury przyspieszające dla promieni i wysyła promienie na rdzeniach RT karty.</p>
+						<p>Wynik — cienie, odbicia, okluzja — trafia z powrotem do obrazu gry jeszcze przed DLSS, więc skalowanie i generowanie klatek dalej działają. Gra nie wie, że coś się zmieniło: mody, mapy i zapisy zostają takie same.</p>
+						<ul><li>Sprzętowe DXR na karcie graficznej, nie efekt ekranowy</li><li>Scena śledzona także poza kadrem — odbicia drzew i brzegów zostają w wodzie, gdy obrócisz kamerę</li><li>Materiały w punkcie trafienia (kolor, normalne, chropowatość), więc odbicia mają właściwe kolory</li><li>Wszystkie opcje w menu grafiki gry, w sekcji RAY TRACING</li></ul>
+					</section>
+					<section class="wip-sec">
+						<h2>Co już działa</h2>
+						
+						<ul><li>Cienie RT ze słońca: ostre przy obiekcie, miękkie w dali, co do liścia — bez migotania i „pływania” cieni z map cieni</li><li>Odbicia RT na wodzie, kałużach i mokrej ziemi, także tego, czego nie ma na ekranie</li><li>Cienie kontaktowe i okluzja tam, gdzie koło czy rama dotyka ziemi</li><li>Ustawienia w menu gry: rozdzielczość śledzenia cieni 25–100%, skalowanie (najbliższa próbka, bilateralne, czasowe) i szybkość akumulacji</li><li>Pomiar na RTX 5080 w 1440p: cienie RT w 50% rozdzielczości to ok. 1,3 ms pracy GPU na klatkę — klatkę i tak ogranicza procesor gry, nie promienie</li></ul>
+					</section>
+					<section class="wip-sec">
+						<h2>Prawdziwy HDR</h2>
+						<p>Wbudowany HDR w FS25 to w praktyce jaśniejszy obraz SDR: słońce, odbicia i światła nie wychodzą ponad zwykłą biel. W projekcie jest osobny etap, który wyprowadza obraz gry w prawdziwym HDR — z pełnym zakresem jasności monitora (testujemy na ekranie, który w małym oknie pokazuje ok. 1300 nitów) i tone mappingiem dopasowanym do jego możliwości.</p>
+						<p>Na razie ten etap jest wstrzymany, żeby skupić się na samym ray tracingu — HDR wróci, gdy dojdą odbicia i oświetlenie pośrednie, bo właśnie one najbardziej na nim zyskują.</p>
+						
+					</section>
+					<section class="wip-sec">
+						<h2>Droga do pełnego path tracingu</h2>
+						<p>Docelowo cały obraz ma pochodzić z promieni — bez rasteryzacji, tak jak tryby Overdrive / Path Tracing w najnowszych grach. Idziemy do tego etapami, a każdy da się włączyć i ustawić osobno:</p>
+						<ul><li>Fundament sceny: kompletna geometria przy niskim koszcie procesora</li><li>Materiały w punkcie trafienia</li><li>Odbicia RT zamiast odbić ekranowych gry</li><li>Okluzja i oświetlenie pośrednie z promieni (RTAO → ReSTIR GI)</li><li>Światła lokalne RT: latarnie, reflektory, koguty (ReSTIR DI)</li><li>Pełny path tracing z odszumianiem DLSS Ray Reconstruction</li></ul>
+					</section>
+					<section class="wip-sec">
+						<h2>Ustawienia dla gracza</h2>
+						<p>Każdy ma inny komputer, więc wszystko ma być regulowane: od presetu „Niski” po „Path Tracing”, a do tego osobno dla cieni, odbić, GI i świateł — rozdzielczość śledzenia, liczba promieni, metoda skalowania i odszumiania. NVIDIA Reflex dla mniejszego opóźnienia, a obok DLSS także FSR, żeby gra działała tak samo na kartach AMD.</p>
+						
+					</section>
+					<section class="wip-sec">
+						<h2>Kiedy i dla kogo</h2>
+						<p>Projekt jest w budowie i nie ma jeszcze daty premiery. Do działania potrzebna jest karta z obsługą DirectX Raytracing (NVIDIA RTX albo AMD Radeon RX 6000 i nowsze). Postępy pokazujemy na YouTube i na naszym serwerze Fluxer.</p>
+						
+					</section>
+					</article>
+					<aside class="wip-side">
+						<div class="glass wip-box">
+							<h2>Etapy</h2>
+							<ol class="wip-stages"><li class="done"><span class="dot" aria-hidden="true"></span><span>Renderer z prawdziwym DXR wstrzyknięty w grę</span><small>Gotowe</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>Cienie RT: miękkie, co do liścia, bez migotania</span><small>Gotowe</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>Odbicia RT na wodzie i kałużach, także spoza ekranu</span><small>Gotowe</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>Opcje RT w menu grafiki: rozdzielczość i skalowanie efektów</span><small>Gotowe</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>Okluzja i oświetlenie pośrednie (AO / GI) z promieni</span><small>W trakcie</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>Cienie RT dla trawy i upraw</span><small>W trakcie</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>NVIDIA Reflex i Ray Reconstruction</span><small>W trakcie</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>Światła lokalne RT: latarnie, reflektory, koguty</span><small>Planowane</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>FSR obok DLSS — gra działa tak samo u wszystkich</span><small>Planowane</small></li><li class="hold"><span class="dot" aria-hidden="true"></span><span>Prawdziwy HDR — pełna jasność monitora i porządny tone mapping</span><small>Wstrzymane</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>Pełny path tracing bez rasteryzacji</span><small>Planowane</small></li></ol>
+						</div>
+						<div class="glass wip-box yt">
+							<h2>Śledź postępy</h2>
+							<p class="muted">Nowe zdjęcia i filmy z prac wrzucamy na YouTube.</p>
+							<a class="btn primary yt" href="https://www.youtube.com/@Siemaneek" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg> YouTube</a>
+							<a class="btn" href="kontakt-modding.html">Napisz do nas</a>
+						</div>
+					</aside>
+				</div>
+				<div class="wip-more">
+					<h2>Inne projekty w budowie</h2>
+					<div class="wip-more-list"><a class="glass wip-mini" href="wip-fs25-bjornholm.html"><img src="images/wip/fs25-bjornholm-01-map-800.webp" alt="" width="800" height="450" loading="lazy"><b>Bjornholm FS15 Remake</b><small>Mapa · Remake FS15</small></a></div>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="site">
+		<div class="wrap">
+			<span>&copy; <span data-year>2026</span> Dodos Company. Wszelkie prawa zastrzeżone.</span>
+			<nav><a href="modding-fs25.html">Dodos Modding</a><a href="mody-fs25.html">Wszystkie mody</a><a href="wspolpraca-fs25.html">Współprace</a><a href="narzedzia-fs25.html">Narzędzia</a><a href="kontakt-modding.html">Kontakt</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="index.html">Dodos Company</a><a href="prawa-autorskie.html">Prawa autorskie</a></nav>
+			<div class="social">
+				<a href="https://www.instagram.com/oliwier.dodoscompany/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1 6.3 2.2 4.9 2.5 3.7 3.7S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2zM19.8 18a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-6 .4s-4.7.1-6-.4A3.2 3.2 0 0 1 4.2 18c-.5-1.3-.4-4.3-.4-6s-.1-4.7.4-6A3.2 3.2 0 0 1 6 4.2c1.3-.5 4.3-.4 6-.4s4.7-.1 6 .4A3.2 3.2 0 0 1 19.8 6c.5 1.3.4 4.3.4 6s.1 4.7-.4 6z"/></svg></a>
+				<a href="https://github.com/Siemaneek" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+				<a href="https://www.youtube.com/@Siemaneek" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+			</div>
+		</div>
+	</footer>
+
+	<div class="lightbox" inert role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia">
+		<button class="lb-close" aria-label="Zamknij">&times;</button>
+		<button class="lb-nav prev" aria-label="Poprzednie zdjęcie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+		<figure><div class="lb-frame"><img alt="" draggable="false"><span class="lb-shield" aria-hidden="true"></span><span class="lb-wm" aria-hidden="true"></span></div><figcaption><b></b><span></span></figcaption></figure>
+		<button class="lb-nav next" aria-label="Następne zdjęcie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+	</div>
+</body>
+</html>
