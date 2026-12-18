@@ -35,9 +35,12 @@ więc osobny magazyn R2 nie jest na start potrzebny. Serwer włącza się tylko 
 - [x] Konto Cloudflare (Dominik, logowanie Google), adres `*.kto-niosl-serwer.workers.dev`
 - [x] Baza kont `dodos-modding` w UE (D1, jurysdykcja EU), 15 tabel z `schema.sql`, id wpisane w `wrangler.jsonc`
 - [x] `ADMINS = github:Siemaneek`
-- [ ] Token API Cloudflare w sekretach GitHuba + `CF_DEPLOY = 1` → pierwsza publikacja na `dodos-modding.kto-niosl-serwer.workers.dev` (tryb `admin`, strona dla wszystkich wygląda jak dziś)
 - [ ] Klucze logowania (GitHub OAuth App na start), wpisane jako sekrety Workera
-- [ ] DNS / domena `mods.dodoscompany.com` — decyzja Dominika
+- [x] Decyzja: cała strona na Cloudflare pod `dodoscompany.com` (Worker `dodoscompany`, konta wyłączone `ACCOUNTS = off`), www → bez www
+- [x] Domena dodana w Cloudflare (plan Free), rekordy przeniesione 1:1 (GitHub Pages, poczta Google: MX/SPF/DKIM), SSL „Full”
+- [ ] Serwery nazw w Squarespace → `denver.ns.cloudflare.com`, `nelly.ns.cloudflare.com` (najpierw wyłączyć DNSSEC, jeśli jest włączony)
+- [ ] Publikacja Workera z repo (Cloudflare → Workers → Import repository, katalog `cloudflare`), potem własne domeny `dodoscompany.com` i `www`
+- [ ] GitHub Pages zostaje jako zapas do czasu sprawdzenia
 
 ## Kroki przeprowadzki
 
