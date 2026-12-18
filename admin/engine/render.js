@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-unseen';
+export const ASSET_V = '20261218-cats';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -465,10 +465,24 @@ function kmCard(m, lang, IMG) {
 }
 // „Dodos Modding” — strona główna części modderskiej (najnowsze mody), jak logo KingMods
 const modHome = lang => `<a class="mod-home glass" href="${PAGES[lang].mod}" aria-label="Dodos Modding — ${lang === 'pl' ? 'strona główna modów' : 'mods home'}"><img src="images/brand/dodo-logo.png" alt="" width="24" height="24"><b>Dodos Modding</b><img class="km-fs" src="${FS25_LOGO}" alt="FS25" width="28" height="28" referrerpolicy="no-referrer"></a>`;
+// pasek kategorii pod wyszukiwarką, jak na KingMods: „Nowe” + najczęstsze kategorie → katalog z filtrem
+let CATBAR = { pl: '', en: '' };
+const buildCatBar = (C, lang) => {
+	const pl = lang === 'pl', p = PAGES[lang], cnt = new Map();
+	for (const m of allMods(C, DETAILS)) if (m.ck) { const e = cnt.get(m.ck) || { n: 0, m }; e.n++; cnt.set(m.ck, e); }
+	const top = [...cnt.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 9);
+	const name = (k, m) => pl ? (CAT_EN[k]?.[0] || m.cat?.pl || k) : catTitle(m.cat?.en || k);
+	const item = (href, label, icon, n) => `<a class="km-cat glass" href="${href}">${icon}<span>${esc(label)}</span>${n ? `<small>${n}</small>` : ''}</a>`;
+	return `
+				<nav class="km-cats" aria-label="${pl ? 'Kategorie modów' : 'Mod categories'}">
+					${item(p.mods, pl ? 'Nowe' : 'New', `<i class="km-cat-new" aria-hidden="true">✦</i>`, 0)}
+					${top.map(([k, e]) => item(`${p.mods}?${pl ? 'kategoria' : 'category'}=${encodeURIComponent(k)}`, name(k, e.m), e.m.ci ? `<img src="${esc(e.m.ci)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : '', e.n)).join('\n\t\t\t\t\t')}
+				</nav>`;
+};
 const modTop = lang => `				<div class="km-top">
 					${modHome(lang)}
 					${searchBox(lang, 'wide')}
-				</div>`;
+				</div>${CATBAR[lang] || ''}`;
 // wyszukiwarka jak na KingMods: pole z podpowiedziami (działa w assets/mods-browser.js)
 const searchBox = (lang, cls = '') => `<form class="km-search ${cls}" action="${PAGES[lang].mods}" method="get" role="search" data-ms>
 					<input type="search" name="q" placeholder="${lang === 'pl' ? 'Szukaj modów…' : 'Search mods...'}" autocomplete="off" aria-label="${lang === 'pl' ? 'Szukaj modów' : 'Search mods'}" role="combobox" aria-autocomplete="list" aria-expanded="false">
@@ -1098,6 +1112,7 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	const IMG = images.images || images;
 	C = applyLive(C, live);
 	const out = {};
+	CATBAR = { pl: buildCatBar(C, 'pl'), en: buildCatBar(C, 'en') };
 	for (const lang of ['pl', 'en']) {
 		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}
