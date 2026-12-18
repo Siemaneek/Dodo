@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-wip6';
+export const ASSET_V = '20261218-trend';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -437,7 +437,7 @@ export function allMods(C, details = {}) {
 		return { id, url: m.url, title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
 			cat, ck: String(m.categoryEn || cat.en || '').toLowerCase().trim(), ci: catIcon(m.categoryEn || cat.en), type: m.filter || (c ? c[1] : catOf(cat.en)[1]),
 			brand: m.brand?.slug ? { slug: m.brand.slug, name: brandName(m.brand), ...(/^https:\/\/www\.kingmods\.net\/uploads\//.test(m.brand.logo || '') ? { logo: m.brand.logo } : {}) } : null,
-			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew,
+			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew, ...trendOf(id, Number(m.downloads) || 0),
 			desc: { pl: plain(desc.pl).slice(0, 240), en: plain(desc.en).slice(0, 240) } };
 	}).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
@@ -477,6 +477,7 @@ const buildCatBar = (C, lang) => {
 	return `
 				<nav class="km-cats" aria-label="${pl ? 'Kategorie modów' : 'Mod categories'}">
 					${item(p.mods, pl ? 'Nowe' : 'New', `<i class="km-cat-new" aria-hidden="true">✦</i>`, 0)}
+					${item(`${p.mods}?sort=trend`, pl ? 'Na czasie' : 'Trending', `<i class="km-cat-new trend" aria-hidden="true">↗</i>`, 0)}
 					${(C.modding?.wip || []).some(w => w.visible !== false) ? item(p.wip, pl ? 'W budowie' : 'In progress', `<i class="km-cat-new wip" aria-hidden="true">⚙</i>`, 0) : ''}
 					${(C.modding?.tools || []).length ? item(p.tools, pl ? 'Narzędzia' : 'Tools', `<i class="km-cat-new tools" aria-hidden="true">${I.code}</i>`, 0) : ''}
 					${top.map(([k, e]) => item(`${p.mods}?${pl ? 'kategoria' : 'category'}=${encodeURIComponent(k)}`, name(k, e.m), e.m.ci ? `<img src="${esc(e.m.ci)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : '', e.n)).join('\n\t\t\t\t\t')}
@@ -741,6 +742,7 @@ ${modTop(lang)}
 								<button type="button" data-sort="new" class="on">${pl ? 'Najnowsze' : 'Newest'}</button>
 								<button type="button" data-sort="old">${pl ? 'Najstarsze' : 'Oldest'}</button>
 								<button type="button" data-sort="top">${pl ? 'Popularne' : 'Popular'}</button>
+								<button type="button" data-sort="trend">${pl ? 'Na czasie' : 'Trending'}</button>
 								<button type="button" data-sort="rate">${pl ? 'Ocena' : 'Rating'}</button>
 							</div>
 						</div>
@@ -1364,8 +1366,19 @@ ${modTop(lang)}
 
 /* ------------------------------------------------------------------ wszystko naraz */
 let DETAILS = {};
-export function renderSite(C, images = {}, live = null, details = {}) {
+// „Na czasie”: przyrost pobrań z content/stats-history.json (ostatnie 7 dni, a jeśli historia krótsza — od pierwszego dnia)
+let HISTORY = null;
+const trendOf = (id, dl) => {
+	const h = HISTORY?.mods?.[id];
+	if (!h || !Array.isArray(h) || !HISTORY.days?.length) return {};
+	const n = h.length, back = Math.min(7, n - 1);
+	if (back < 1) return {};
+	const old = Number(h[n - 1 - back]) || 0;
+	return { trend: Math.max(0, Math.max(dl, Number(h[n - 1]) || 0) - old), trendDays: back };
+};
+export function renderSite(C, images = {}, live = null, details = {}, history = null) {
 	DETAILS = details || {};
+	HISTORY = history || null;
 	const IMG = images.images || images;
 	C = applyLive(C, live);
 	const out = {};

@@ -13,7 +13,9 @@ import { readdirSync } from 'node:fs';
 const DETAILS = {};
 const MD = join(root, 'content/mods');
 if (existsSync(MD)) for (const f of readdirSync(MD)) if (f.endsWith('.json')) { try { const d = JSON.parse(readFileSync(join(MD, f), 'utf8')); DETAILS[String(d.id || f.replace('.json', ''))] = { pl: d.description?.pl || '', en: d.description?.en || '', d }; } catch (_) { /* pomiń */ } }
-const out = renderSite(C, IMG, LIVE, DETAILS);
+const HP = join(root, 'content/stats-history.json');
+const HISTORY = existsSync(HP) ? JSON.parse(readFileSync(HP, 'utf8')) : null;
+const out = renderSite(C, IMG, LIVE, DETAILS, HISTORY);
 const target = process.argv[2] || root;
 for (const [f, html] of Object.entries(out)) {
 	mkdirSync(dirname(join(target, f)), { recursive: true });

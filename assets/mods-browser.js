@@ -26,7 +26,7 @@
 	const safe = u => /^https:\/\//i.test(u || '') ? u : '#';
 	const num = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, PL ? ' ' : ',');
 	const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, ' ').trim();
-	const icon = n => ({ dl: '<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>', upd: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>', chevR: '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>', chevL: '<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>', arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>', ext: '<svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>' }[n]);
+	const icon = n => ({ dl: '<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>', upd: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>', chevR: '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>', chevL: '<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>', arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>', ext: '<svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>', up: '<svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>' }[n]);
 	const pf = (n, one, few, many) => n === 1 ? one : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? few : many;
 	const rel = iso => {
 		const t = Date.parse(iso); if (!t) return '';
@@ -49,9 +49,11 @@
 			return Number(base) || 0;
 		} catch { return 0; }
 	})();
+	let SHOW_TREND = false;
+	const trendTag = m => SHOW_TREND && m.trend ? `<span class="km-trend" title="${PL ? `Pobrania w ostatnich ${m.trendDays} dn.` : `Downloads in the last ${m.trendDays} days`}">${icon('up')} +${num(m.trend)}</span>` : '';
 	const unseen = m => SINCE > 0 && Date.parse(m.date) > SINCE;
 	const UNSEEN = PL ? 'Nowe od Twojej ostatniej wizyty' : 'New since your last visit';
-	const card = m => `<a class="km-card in${unseen(m) ? ' unseen' : ''}" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'} data-a="${esc(m.a)}">${img(m, 'km-img')}${FS}${unseen(m) ? `<span class="km-unseen" title="${UNSEEN}"><span class="sr-only">${UNSEEN}</span></span>` : ''}<span class="km-shade"><span class="km-tags">${m.upd ? `<span class="km-badge upd">${icon('upd')} ${L.updated}</span>` : m.isNew ? `<span class="km-badge new">${L.fresh}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span><b class="km-title">${esc(m.title)}</b><span class="km-meta"><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}<time datetime="${esc(m.date)}">${rel(m.date)}</time></span></span></a>`;
+	const card = m => `<a class="km-card in${unseen(m) ? ' unseen' : ''}" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'} data-a="${esc(m.a)}">${img(m, 'km-img')}${FS}${unseen(m) ? `<span class="km-unseen" title="${UNSEEN}"><span class="sr-only">${UNSEEN}</span></span>` : ''}<span class="km-shade"><span class="km-tags">${m.upd ? `<span class="km-badge upd">${icon('upd')} ${L.updated}</span>` : m.isNew ? `<span class="km-badge new">${L.fresh}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span><b class="km-title">${esc(m.title)}</b><span class="km-meta"><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${trendTag(m)}${stars(m.rating)}<time datetime="${esc(m.date)}">${rel(m.date)}</time></span></span></a>`;
 	const row = m => `<a class="km-row in" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'}><span class="km-row-img">${img(m, '')}${FS}</span><span class="km-row-body"><b>${esc(m.title)} ${FS}</b><span class="km-meta"><time datetime="${esc(m.date)}">${rel(m.date)}</time><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}</span><span class="km-author">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i>${esc((m.author || '?').slice(0, 1))}</i>`}${esc(m.author)}</span>${m.ci ? `<span class="km-catname"><img src="${esc(m.ci)}" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">${esc(catName(m))}</span>` : ''}<span class="km-desc">${esc((PL ? m.desc?.pl : m.desc?.en) || m.desc?.pl || m.desc?.en || catName(m))}</span></span></a>`;
 
 	/* ---------- dane ---------- */
@@ -193,7 +195,8 @@
 		const mods = await load();
 		let list = st.q ? search(mods, st.q).map(x => x.m) : [...mods];
 		for (const k of ['a', 'k', 'b']) if (st.f[k].size) list = list.filter(m => st.f[k].has(k === 'a' ? m.a : k === 'k' ? m.ck : m.brand?.slug));
-		const by = { new: (a, b) => String(b.date).localeCompare(String(a.date)), old: (a, b) => String(a.date).localeCompare(String(b.date)), top: (a, b) => b.dl - a.dl, rate: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.dl - a.dl };
+		const by = { new: (a, b) => String(b.date).localeCompare(String(a.date)), old: (a, b) => String(a.date).localeCompare(String(b.date)), top: (a, b) => b.dl - a.dl, rate: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.dl - a.dl, trend: (a, b) => (b.trend || 0) - (a.trend || 0) || b.dl - a.dl };
+		SHOW_TREND = st.sort === 'trend';
 		if (st.sort !== 'rel' && by[st.sort]) list.sort(by[st.sort]);
 		const pages = Math.max(1, Math.ceil(list.length / PER)); if (st.page > pages) st.page = pages;
 		const slice = list.slice((st.page - 1) * PER, st.page * PER);
