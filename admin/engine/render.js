@@ -1067,6 +1067,7 @@ ${modTop(lang)}
 							<button class="btn primary" type="button" data-mod="${esc(m.id)}">${pl ? 'Podgląd, zdjęcia i 3D' : 'Preview, photos and 3D'}</button>
 							${/^https:\/\//.test(D.download || '') ? `<a class="btn" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
 							<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>
+							${(() => { const yt = authorYt(C, m); return yt ? `<a class="btn yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} ${pl ? `YouTube: ${esc(m.author || 'Siemanek')}` : `${esc(m.author || 'Siemanek')} on YouTube`}</a>` : ''; })()}
 						</div>
 						${desc ? `<h2>${pl ? 'Opis' : 'Description'}</h2>
 						<div class="mod-desc">${richHtml(desc)}</div>` : ''}
@@ -1135,6 +1136,13 @@ ${modTop(lang)}
 }
 
 /* ------------------------------------------------------------------ narzędzia dla modderów (Perf Profiler, Icon generator…) — osobna podstrona + karty */
+// kanał YouTube autora moda: Siemanek → kanał strony, twórca współpracy → jego kanał z panelu
+const authorYt = (C, m) => {
+	if (!m.partner || m.a === 'siemanek') return ytUrl(C);
+	const x = (C.modding?.partners || []).find(x => profSlug(x.profile) === m.a || x.name === m.author);
+	const u = x && (x.youtube || x.live?.youtube);
+	return /^https:\/\//.test(u || '') ? u : '';
+};
 const ytUrl = C => /^https:\/\//.test(C.settings?.youtube || '') ? C.settings.youtube : 'https://www.youtube.com/@Siemaneek';
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 function toolList(C) {
