@@ -219,6 +219,10 @@ async function start(token, remember) {
 async function loadLive() {
 	try { return JSON.parse((await S.gh.readText('content/kingmods.json')).text); } catch (_) { return null; }
 }
+// wyszukiwarka panelu: bez polskich znaków i wielkości liter, każde słowo musi pasować (tytuł, kategoria, marka, link, wersja)
+const normQ = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9.]+/g, ' ').trim();
+const matchQ = (q, ...parts) => { const words = normQ(q).split(' ').filter(Boolean); if (!words.length) return true; const hay = normQ(parts.flat().map(x => x && typeof x === 'object' ? [x.pl, x.en, x.name, x.slug].filter(Boolean).join(' ') : x).join(' ')); return words.every(w => hay.includes(w)); };
+const modHit = (q, sec, it) => sec.id === 'mods' ? matchQ(q, sec.itemTitle(it), it.category, it.url, liveOf(it)?.title, liveOf(it)?.categoryEn, liveOf(it)?.brand, liveOf(it)?.version) : matchQ(q, JSON.stringify(it));
 const liveOf = m => { const id = kmId(m?.url); return id && S.live?.mods?.[id] || null; };
 function detectedMods() {
 	if (!S.live?.mods) return [];
@@ -390,8 +394,10 @@ function vehBtn(id) {
 	return h('button', { class: 'btn small' + (n ? '' : ' primary'), title: 'Wgraj plik .zip moda: pojazdy, ikony sklepu, konfiguracje i obrót 3D', onclick: () => n ? (go('vehicles'), document.querySelector(`[data-mod-id="${id}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })) : vehFor(id) }, svgEl('tractor'), n ? `Pojazdy i 3D (${n})` : 'Dodaj pojazdy i 3D');
 }
 /* mody współtwórców w sekcji „Mody” — tylko do podglądu i wgrania pojazdów; lista linków jest w „Współpraca” */
-function partnerModsBox() {
-	const groups = modChoices().slice(1);
+function partnerModsBox(q = '') {
+	const liveP = id => Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean);
+	const groups = modChoices().slice(1).map(([author, list, pt]) => [author, q ? list.filter(([id, t]) => { const L = liveP(id); return matchQ(q, t, author, id, L?.categoryEn, L?.brand, L?.version, L?.url); }) : list, pt]).filter(g => g[1].length);
+	if (q && !groups.length) return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }), h('div', { class: 'empty' }, `Brak wyników dla „${S.search.trim()}” wśród modów współtwórców.`));
 	if (!groups.length) return '';
 	return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }),
 		h('p', { class: 'desc', text: 'Dane tych modów pobierają się same z KingMods, a nowe mody z profilu twórcy dochodzą automatycznie (oznaczone „nowy z KingMods” — możesz je ukryć). Tutaj dodasz do nich pojazdy, ikony i podgląd 3D. Stałą listę linków zmienisz w sekcji „Współpraca”.' }),
@@ -651,11 +657,13 @@ function listView(c, sec) {
 		sec.searchable ? h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj…', value: S.search, oninput: e => { S.search = e.target.value; draw(); } }) : h('span', { class: 'grow' }),
 		sec.sorters ? h('select', { 'aria-label': 'Sortowanie', onchange: e => { const s = sec.sorters.find(x => x[0] === e.target.value); if (s) { arr().sort(s[2]); saveDraft(); draw(); toast('Posortowano. Kolejność zmieni się na stronie po opublikowaniu.'); } e.target.value = ''; } }, h('option', { value: '', text: 'Sortuj…' }), sec.sorters.map(s => h('option', { value: s[0], text: s[1] }))) : null);
 	const listEl = h('div');
-	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner(c, () => draw()) || '' : '', toolbar, listEl, sec.id === 'mods' ? partnerModsBox() : '');
+	const partnerEl = h('div');
+	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner(c, () => draw()) || '' : '', toolbar, listEl, partnerEl);
 	let dragFrom = -1;
 	function draw() {
 		const items = arr();
 		const q = S.search.trim().toLowerCase();
+		if (sec.id === 'mods') partnerEl.replaceChildren(partnerModsBox(q) || '');
 		if (!items.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Jeszcze nic tu nie ma. Kliknij „', sec.addLabel, '”.')); return; }
 		if (sec.grid) {
 			// galeria: ta sama kolejność co na stronie (od najnowszego pliku), więc bez ręcznego przesuwania
@@ -668,7 +676,7 @@ function listView(c, sec) {
 			return;
 		}
 		listEl.replaceChildren(h('div', { class: 'items' }, items.map((it, i) => {
-			if (q && !JSON.stringify(it).toLowerCase().includes(q)) return null;
+			if (q && !modHit(q, sec, it)) return null;
 			const isNew = !baseSet.has(JSON.stringify(it));
 			const row = h('div', { class: 'item' + (it.visible === false ? ' hidden-item' : '') + (isNew ? ' changed-item' : ''), draggable: q ? 'false' : 'true' },
 				h('span', { class: 'grip', title: 'Przeciągnij, żeby zmienić kolejność', text: '⋮⋮' }),
@@ -692,7 +700,7 @@ function listView(c, sec) {
 			row.addEventListener('drop', e => { e.preventDefault(); row.classList.remove('drop-before'); if (dragFrom < 0 || dragFrom === i) return; const [x] = items.splice(dragFrom, 1); items.splice(dragFrom < i ? i - 1 : i, 0, x); dragFrom = -1; saveDraft(); draw(); });
 			row.addEventListener('dblclick', () => editItem(sec, i));
 			return row;
-		})));
+		}).filter(Boolean).concat(q && !items.some(it => modHit(q, sec, it)) ? [h('div', { class: 'empty' }, `Brak wyników dla „${S.search.trim()}” w tej liście.`)] : [])));
 	}
 	function move(i, d) { const items = arr(); const j = i + d; if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; saveDraft(); draw(); }
 	listView.redraw = draw;
