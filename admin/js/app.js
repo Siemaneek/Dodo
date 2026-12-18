@@ -1181,13 +1181,11 @@ async function trafficBox() {
 		try { const r = await fetch(`${url}/summary?days=${range}`, { headers: { authorization: `Bearer ${S.gh.token}` } }); if (!r.ok) throw new Error(r.status); D = await r.json(); }
 		catch (e) { box.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: `Nie udało się pobrać ruchu z licznika (${e.message}). Sprawdź adres w ustawieniach.` }))); return; }
 		const sum = (rows, k) => rows.filter(x => !k || x.kind === k).reduce((a, x) => a + x.n, 0);
-		const days = [...new Set([...D.daily, ...D.uniq].map(x => x.day))].sort();
-		const series = [['user', 'Odwiedzający (unikalni)'], ['owner', 'Ty'], ['staff', 'Obsługa']].map(([k, name]) => ({ k, name, pts: days.map(d => (D.uniq.find(x => x.day === d && x.kind === k) || {}).n || 0) })).filter(s => s.pts.some(Boolean));
 		const table = (title, rows, col, fmt = x => x) => h('div', {}, h('h3', { text: title }), h('div', { class: 'dl-table' }, rows.length ? rows.map(r => h('div', { class: 'dl-row t2' }, h('span', { text: fmt(r[col]) || '(bezpośrednio / zakładka)', title: fmt(r[col]) || '' }), h('b', { text: fmtNum(r.n) }))) : h('p', { class: 'desc', text: 'Brak danych.' })));
 		box.replaceChildren(
 			h('div', { class: 'toolbar' }, h('div', { class: 'seg' }, [[7, '7 dni'], [30, '30 dni'], [90, '3 miesiące']].map(([n, l]) => h('button', { class: 'btn small' + (n === range ? ' primary' : ''), onclick: () => { range = n; draw(); } }, l)))),
 			h('div', { class: 'stat-cards' }, KIND.map(([k, l]) => h('div', { class: 'stat-card' }, h('small', { text: `${l} — unikalni / wyświetlenia` }), h('b', { text: `${fmtNum(sum(D.uniq, k))} / ${fmtNum(sum(D.daily, k))}` })))),
-			series.length && days.length > 1 ? chart(series, days) : h('div', { class: 'banner info' }, h('span', { text: 'Wykres pojawi się, gdy uzbierają się co najmniej dwa dni.' })),
+			trafficChart(D, range),
 			h('div', { class: 'traffic-grid' },
 				table('Najczęściej oglądane (odwiedzający)', D.pages, 'path'),
 				table('Skąd przychodzą', D.refs, 'ref'),
@@ -1196,6 +1194,50 @@ async function trafficBox() {
 	};
 	draw();
 	return box;
+}
+
+// wykres ruchu: słupki dzień po dniu, ułożone wg rodzaju odwiedzającego; legenda z sumami — kliknięcie ukrywa/pokazuje serię
+const T_KINDS = [['user', 'Odwiedzający', '#5ac8fa'], ['owner', 'Ty', '#30d158'], ['staff', 'Obsługa', '#ff9f0a'], ['bot', 'Boty', '#8e8e93']];
+const T_STATE = { mode: 'uniq', off: new Set(['bot']) };
+function trafficChart(D, range) {
+	const wrap = h('div', { class: 'card dl-chart-box t-chart' });
+	const pad = n => String(n).padStart(2, '0');
+	const dayStr = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+	const to = D.to || dayStr(Date.now());
+	const days = []; for (let i = range - 1; i >= 0; i--) days.push(dayStr(new Date(to + 'T12:00:00').getTime() - i * 864e5));
+	const render = () => {
+		const src = T_STATE.mode === 'uniq' ? D.uniq : D.daily;
+		const val = (d, k) => (src.find(x => x.day === d && x.kind === k) || {}).n || 0;
+		const on = T_KINDS.filter(([k]) => !T_STATE.off.has(k));
+		const W = 900, Hh = 280, L = 52, R = 12, T = 14, B = 34, n = days.length;
+		const max = Math.max(1, ...days.map(d => on.reduce((a, [k]) => a + val(d, k), 0)));
+		const nice = (() => { const m = Math.pow(10, Math.floor(Math.log10(max))); return [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(f => f * m).find(v => v >= max) || max; })();
+		const y = v => T + (Hh - T - B) * (1 - v / nice);
+		const bw = (W - L - R) / n, gap = Math.min(6, bw * .25);
+		const svg = sv('svg', { viewBox: `0 0 ${W} ${Hh}`, class: 'dl-chart', role: 'img', 'aria-label': 'Wykres ruchu na stronie' });
+		for (let g = 0; g <= 4; g++) { const v = nice * g / 4; svg.append(sv('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }), sv('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, document.createTextNode(fmtNum(Math.round(v))))); }
+		const step = Math.max(1, Math.ceil(n / 10));
+		days.forEach((d, i) => {
+			const x0 = L + i * bw + gap / 2;
+			let acc = 0;
+			for (const [k, name, col] of on) {
+				const v = val(d, k); if (!v) continue;
+				svg.append(sv('rect', { x: x0, y: y(acc + v), width: Math.max(1, bw - gap), height: Math.max(0, y(acc) - y(acc + v)), fill: col, rx: 2 }, sv('title', {}, document.createTextNode(`${d.split('-').reverse().join('.')} · ${name}: ${fmtNum(v)}`))));
+				acc += v;
+			}
+			if (i % step === 0 || i === n - 1) svg.append(sv('text', { x: x0 + (bw - gap) / 2, y: Hh - 10, 'text-anchor': 'middle' }, document.createTextNode(d.slice(5).split('-').reverse().join('.'))));
+		});
+		const total = k => src.filter(x => x.kind === k).reduce((a, x) => a + x.n, 0);
+		wrap.replaceChildren(...[
+			h('div', { class: 't-chart-head' },
+				h('b', { text: T_STATE.mode === 'uniq' ? 'Unikalni odwiedzający dziennie' : 'Wyświetlenia stron dziennie' }),
+				h('div', { class: 'seg' }, [['uniq', 'Unikalni'], ['pv', 'Wyświetlenia']].map(([m, l]) => h('button', { class: 'btn small' + (T_STATE.mode === m ? ' primary' : ''), onclick: () => { T_STATE.mode = m; render(); } }, l)))),
+			svg,
+			h('div', { class: 'dl-legend t-legend' }, T_KINDS.map(([k, name, col]) => h('button', { type: 'button', class: 't-leg' + (T_STATE.off.has(k) ? ' off' : ''), title: T_STATE.off.has(k) ? 'Pokaż na wykresie' : 'Ukryj na wykresie', onclick: () => { T_STATE.off.has(k) ? T_STATE.off.delete(k) : T_STATE.off.add(k); render(); } }, h('i', { class: `tk-${k}` }), `${name} `, h('small', { text: fmtNum(total(k)) })))),
+			max <= 1 && !src.length ? h('p', { class: 'desc', text: 'Na razie brak danych — słupki pojawią się po pierwszych wejściach na stronę.' }) : null].filter(Boolean));
+	};
+	render();
+	return wrap;
 }
 
 async function downloadsView(c) {
