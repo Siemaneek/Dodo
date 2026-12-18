@@ -19,14 +19,14 @@
 
 	"vars": {
 		"ACCOUNTS": "admin",                // off | admin (tylko admini, testy) | on (publikacja kont)
-		"ADMINS": "",                       // np. "discord:123456789012345678,github:Siemaneek" — uzupełnić przed pierwszym logowaniem
+		"ADMINS": "github:Siemaneek",                     // np. "discord:123456789012345678,github:Siemaneek" — uzupełnić przed pierwszym logowaniem
 		"SITE_URL": "https://mods.dodoscompany.com",
 		"MAIL_FROM": ""                     // np. "Dodos Modding <konto@dodoscompany.com>" (domena potwierdzona w Resend)
 	},
 
-	// baza kont w UE: npx wrangler d1 create dodos-modding --jurisdiction eu  → wkleić database_id
+	// baza kont w UE (jurysdykcja EU) — założona 18.12.2026 na koncie Cloudflare Dominika
 	"d1_databases": [
-		{ "binding": "DB", "database_name": "dodos-modding", "database_id": "00000000-0000-0000-0000-000000000000" }
+		{ "binding": "DB", "database_name": "dodos-modding", "database_id": "5f5769c0-d003-444f-92c8-f08172f7b2b4" }
 	],
 
 	// co godzinę: powiadomienia o nowych modach obserwowanych twórców i aktualizacjach ulubionych

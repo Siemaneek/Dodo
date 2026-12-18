@@ -30,6 +30,15 @@ więc osobny magazyn R2 nie jest na start potrzebny. Serwer włącza się tylko 
   Admin wchodzi na `/konto` i się loguje.
 - `on` — publikacja kont dla wszystkich (po polityce prywatności i regulaminie).
 
+## Stan przeprowadzki (18.12.2026)
+
+- [x] Konto Cloudflare (Dominik, logowanie Google), adres `*.kto-niosl-serwer.workers.dev`
+- [x] Baza kont `dodos-modding` w UE (D1, jurysdykcja EU), 15 tabel z `schema.sql`, id wpisane w `wrangler.jsonc`
+- [x] `ADMINS = github:Siemaneek`
+- [ ] Token API Cloudflare w sekretach GitHuba + `CF_DEPLOY = 1` → pierwsza publikacja na `dodos-modding.kto-niosl-serwer.workers.dev` (tryb `admin`, strona dla wszystkich wygląda jak dziś)
+- [ ] Klucze logowania (GitHub OAuth App na start), wpisane jako sekrety Workera
+- [ ] DNS / domena `mods.dodoscompany.com` — decyzja Dominika
+
 ## Kroki przeprowadzki
 
 1. **Konto Cloudflare** i dodanie domeny `dodoscompany.com` (DNS — patrz dokument „hosting i konta”: import rekordów, porównanie, potem serwery nazw).
