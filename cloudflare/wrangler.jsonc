@@ -5,6 +5,7 @@
 	"name": "dodoscompany",
 	"main": "src/index.js",
 	"compatibility_date": "2026-12-01",
+	"workers_dev": true,                 // adres roboczy dodoscompany.kto-niosl-serwer.workers.dev (do testów; strony mają canonical na dodoscompany.com)
 	"observability": { "enabled": true },
 
 	// te same pliki co na GitHub Pages (katalog główny repo); wykluczenia: ../.assetsignore
