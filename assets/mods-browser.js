@@ -150,6 +150,9 @@
 	const markUnseen = () => { if (SINCE > 0) for (const c of $$('.km-card:not(.unseen)')) { const t = c.querySelector('time[datetime]'); if (t && Date.parse(t.dateTime) > SINCE) { c.classList.add('unseen'); c.insertAdjacentHTML('afterbegin', `<span class="km-unseen" title="${UNSEEN}"><span class="sr-only">${UNSEEN}</span></span>`); } } };
 	markUnseen();
 	if (SINCE > 0) new MutationObserver(markUnseen).observe(document.body, { childList: true, subtree: true });
+	// menu producentów: zamknij po kliknięciu obok lub Escape
+	document.addEventListener('click', e => { for (const d of $$('.km-brands[open]')) if (!d.contains(e.target)) d.open = false; });
+	document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const d of $$('.km-brands[open]')) { d.open = false; d.querySelector('summary').focus(); } });
 	const cat = $('[data-catalog]');
 	if (!cat) return;
 	const PER = +cat.dataset.per || 12;
