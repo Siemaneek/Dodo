@@ -1319,3 +1319,32 @@ img[width] { height: auto; }
 .mods-site .mods-bar + section { padding-top: 0; }
 .mods-site .mods-bar + #kontakt { padding-top: 0; }
 .mods-site .crumbs { margin-top: 0; }
+/* ===== telefon: okno moda (arkusz) ===== */
+/* wysokość liczona z widocznej części ekranu (dvh) — bez tego górę okna i przycisk zamknięcia zasłaniał pasek adresu przeglądarki */
+.sheet-panel { max-height: calc(100dvh - 56px); }
+.lightbox img { max-height: calc(100dvh - 140px); }
+.spin-canvas, .veh-big { max-height: calc(100dvh - 220px); }
+@media (max-width: 760px) {
+	.sheet-panel { max-height: calc(100dvh - 12px); }
+	.lightbox img { max-height: calc(100dvh - 200px); }
+	.spin-canvas, .veh-big { max-height: 60dvh; }
+	.sheet-close { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 22px; }
+	.sheet-thumbs { padding: 10px 14px 0; gap: 6px; }
+	.sheet-thumbs button { width: 84px; }
+	.sheet-head { gap: 10px; }
+	.sheet-head h2 { font-size: 24px; }
+	/* fakty: zwarta siatka zamiast dużych pigułek */
+	.sheet-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+	.sheet-facts .fact { justify-content: center; padding: 7px 10px; font-size: 13.5px; border-radius: 12px; }
+	.sheet-facts .fact small { font-size: 12px; }
+	/* jeden pojazd w modzie: karta na całą szerokość (obrazek obok opisu), a nie mały kafelek z pustką obok */
+	.veh-row:has(> .veh:only-child) { overflow: visible; }
+	.veh-row > .veh:only-child { width: 100%; display: grid; grid-template-columns: 44% 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 14px; row-gap: 2px; padding: 10px 14px 10px 10px; }
+	.veh-row > .veh:only-child .veh-img { grid-row: 1 / -1; grid-column: 1; width: 100%; margin: 0; align-self: center; }
+	.veh-row > .veh:only-child .veh-brand { grid-column: 2; grid-row: 2; }
+	.veh-row > .veh:only-child b { grid-column: 2; grid-row: 3; }
+	.veh-row > .veh:only-child small { grid-column: 2; grid-row: 4; }
+	/* tło okna mocniej kryjące — strona pod spodem nie prześwituje przez treść */
+	.sheet-panel, .sheet-panel.glass { background: linear-gradient(to bottom, rgb(26, 28, 38), rgb(12, 13, 19)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+	.veh-row > .veh:only-child b { font-size: 16px; }
+}
