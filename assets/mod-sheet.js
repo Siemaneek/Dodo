@@ -185,7 +185,7 @@
 	   Domyślnie wyłączone — bez przenikania obraz jest ostrzejszy i wygląda płynniej; ?blend=1 w adresie włącza je do porównania. */
 	const BLEND = (() => {
 		const conn = navigator.connection || {};
-		const B = { on: /[?&]blend=1\b/.test(location.search) && !conn.saveData, // domyślnie wyłączone (ostrzej i płynniej bez przenikania); ?blend=1 — do porównania samples: 0, ema: 16.7, draws: 0 };
+		const B = { on: /[?&]blend=1\b/.test(location.search) && !conn.saveData /* domyślnie wyłączone; ?blend=1 — do porównania */, samples: 0, ema: 16.7, draws: 0 };
 		B.frame = (dt, blending) => {
 			if (!B.on || !blending) return;
 			B.ema = B.ema * .92 + dt * .08; B.samples++;
