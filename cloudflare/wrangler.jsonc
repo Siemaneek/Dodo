@@ -30,10 +30,10 @@
 	],
 
 	// co godzinę: powiadomienia o nowych modach obserwowanych twórców i aktualizacjach ulubionych
-	"triggers": { "crons": ["23 * * * *"] }
+	"triggers": { "crons": ["23 * * * *"] },
 
-	// własna domena (dopiero po przeniesieniu DNS na Cloudflare):
-	// "routes": [{ "pattern": "dodoscompany.com", "custom_domain": true }, { "pattern": "www.dodoscompany.com", "custom_domain": true }]
+	// własne domeny (strefa dodoscompany.com na tym samym koncie Cloudflare)
+	"routes": [{ "pattern": "dodoscompany.com", "custom_domain": true }, { "pattern": "www.dodoscompany.com", "custom_domain": true }]
 
 	// sekrety (npx wrangler secret put NAZWA): DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
 	// GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, STEAM_API_KEY, RESEND_API_KEY

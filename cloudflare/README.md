@@ -39,7 +39,8 @@ więc osobny magazyn R2 nie jest na start potrzebny. Serwer włącza się tylko 
 - [x] Decyzja: cała strona na Cloudflare pod `dodoscompany.com` (Worker `dodoscompany`, konta wyłączone `ACCOUNTS = off`), www → bez www
 - [x] Domena dodana w Cloudflare (plan Free), rekordy przeniesione 1:1 (GitHub Pages, poczta Google: MX/SPF/DKIM), SSL „Full”
 - [ ] Serwery nazw w Squarespace → `denver.ns.cloudflare.com`, `nelly.ns.cloudflare.com` (najpierw wyłączyć DNSSEC, jeśli jest włączony)
-- [ ] Publikacja Workera z repo (Cloudflare → Workers → Import repository, katalog `cloudflare`), potem własne domeny `dodoscompany.com` i `www`
+- [x] Worker `dodoscompany` publikowany automatycznie z repo (Cloudflare Workers Builds, katalog `cloudflare`, aplikacja GitHub tylko dla Siemaneek/Dodo) — każdy push na main = nowa wersja, także z bota KingMods
+- [x] Własne domeny `dodoscompany.com` i `www` podpięte pod Worker (stare rekordy GitHub Pages w strefie Cloudflare usunięte: A 185.199.108–111.153, www CNAME siemaneek.github.io)
 - [ ] GitHub Pages zostaje jako zapas do czasu sprawdzenia
 
 ## Kroki przeprowadzki
