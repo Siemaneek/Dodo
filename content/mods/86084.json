@@ -14,7 +14,7 @@
  "rating": 4,
  "version": "1.0.0.2",
  "date": "2026-12-18T08:18:30Z",
- "downloads": 1442,
+ "downloads": 1482,
  "categoryEn": "Small Tractors",
  "credits": [
   "Siemanek",
@@ -44,8 +44,18 @@
    }
   ]
  },
- "commentCount": 2,
+ "commentCount": 3,
  "comments": [
+  {
+   "id": "285732",
+   "author": "Agro Kamilos",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-232758-pmHBXLk3NN.jpg",
+   "date": "2026-12-18T22:01:12Z",
+   "text": "https://www.kingmods.net/pl/fs25/mods/60668/pottinger-vitasem-302aadd lepiej jak byś użył tego siewnika",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "285610",
    "author": "Rheiniii",
@@ -67,5 +77,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-18T21:34:55.677Z"
+ "updated": "2026-12-18T22:01:54.565Z"
 }
