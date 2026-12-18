@@ -26,7 +26,9 @@
 		user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
 		heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
 		bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
-		star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
+		star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+		shield: '<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+		chat: '<path d="M4 5h16v11H9l-5 4z"/>'
 	};
 
 	async function api(path, opts = {}) {
@@ -56,7 +58,8 @@
 		navBtn.replaceChildren();
 		if (ME?.user?.avatar) navBtn.append(h('img', { src: ME.user.avatar, alt: '', width: 26, height: 26, referrerpolicy: 'no-referrer' }));
 		else navBtn.append(svg(ICON.user));
-		if (ME?.unread) navBtn.append(h('span', { class: 'acct-dot', text: ME.unread > 9 ? '9+' : String(ME.unread) }));
+		const n = (ME?.unread || 0) + (ME?.inbox || 0) + (ME?.modInbox || 0);
+		if (n) navBtn.append(h('span', { class: 'acct-dot', text: n > 9 ? '9+' : String(n) }));
 		navBtn.hidden = MODE === 'admin' && !ME?.user && location.hash !== '#konto';
 	}
 	document.querySelector('.nav-actions')?.prepend(navBtn);
@@ -112,6 +115,9 @@
 			u.avatar ? h('img', { src: u.avatar, alt: '', width: 56, height: 56, referrerpolicy: 'no-referrer' }) : h('span', { class: 'acct-ava' }, svg(ICON.user)),
 			h('div', {}, h('h2', { text: u.name }), h('small', { text: { admin: t('Administrator', 'Administrator'), creator: t('Twórca', 'Creator') + (u.creator ? ` · ${u.creator}` : ''), user: t('Gracz', 'Player') }[u.role] || '' })))];
 
+		// admin: skrzynka moderacji na samej górze (najważniejsza codzienna sprawa)
+		if (u.role === 'admin') out.push(section(t('Moderacja', 'Moderation'), await modInboxBox()));
+
 		// powiadomienia
 		const nl = h('ul', { class: 'acct-list' });
 		try {
@@ -129,6 +135,9 @@
 		out.push(section(t('Ulubione mody', 'Favourite mods'), fl));
 		if (ME.follows.length) out.push(section(t('Obserwowani twórcy', 'Followed creators'), h('p', { class: 'acct-tags' }, ME.follows.map(c => h('span', { class: 'acct-tag' }, Object.values(idx).find(m => m.a === c)?.author || c, h('button', { type: 'button', 'aria-label': t('Przestań obserwować', 'Unfollow'), text: '×', onclick: async () => { await api(`/follows/${c}`, { method: 'DELETE' }); openPanel(); } }))))));
 
+		// admin: skrzynka moderacji od razu pod nagłówkiem; zwykły użytkownik: jego wiadomości do moderacji
+		if (u.role !== 'admin') out.push(await inboxSection());
+
 		// ustawienia: nazwa i metody logowania
 		const have = new Set(ME.identities.map(i => i.provider));
 		out.push(section(t('Ustawienia', 'Settings'),
@@ -139,7 +148,7 @@
 			ME.providers.includes('email') && !have.has('email') ? emailForm(location.pathname, true) : null));
 
 		// konto twórcy
-		if (u.role !== 'creator' && !u.creator) {
+		if (u.role === 'user' && !u.creator) {
 			const inp = h('input', { placeholder: 'kingmods.net/en/profile/…', required: true });
 			const note = h('p', { class: 'acct-msg', text: ME.claim ? (ME.claim.status === 'pending' ? t(`Prośba o profil „${ME.claim.creator_slug}” czeka na sprawdzenie.`, `Request for “${ME.claim.creator_slug}” is waiting for review.`) : t('Prośba odrzucona — napisz do nas.', 'Request rejected — contact us.')) : '' });
 			out.push(section(t('Jesteś twórcą?', 'Are you a creator?'),
@@ -183,6 +192,105 @@
 			box.append(h('h4', { text: t('Prośby o konto twórcy', 'Creator requests') }), cll);
 		} catch { box.append(msg(t('Nie udało się wczytać panelu.', 'Could not load the panel.'), 'bad')); }
 		return section(t('Administracja', 'Administration'), box);
+	}
+
+	/* ------------------------------------------------------------ wiadomości do moderacji (czat) */
+	const fmtTime = at => new Date(at * 1000).toLocaleString(PL ? 'pl-PL' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' });
+	let poll = null;
+	dlg.addEventListener('close', () => { clearInterval(poll); poll = null; });
+
+	async function inboxSection() {
+		const list = h('ul', { class: 'acct-list acct-threads' });
+		try {
+			const { threads } = await api('/messages');
+			if (!threads.length) list.append(h('li', { class: 'acct-empty', text: t('Masz pytanie, problem z modem albo coś do zgłoszenia? Napisz do nas.', 'A question, a problem with a mod or something to report? Write to us.') }));
+			for (const th of threads) list.append(h('li', { class: th.unread ? 'unread' : '' },
+				h('button', { type: 'button', class: 'acct-thread', onclick: () => openThread(th.id) },
+					h('b', { text: th.subject }), h('span', { text: (th.status === 'closed' ? t('zamknięta · ', 'closed · ') : '') + (th.last_from === 'mod' ? t('odpowiedź moderacji', 'moderation replied') : t('czeka na odpowiedź', 'waiting for reply')) + ' · ' + fmtTime(th.updated_at) }))));
+		} catch { }
+		return section(t('Wiadomości do moderacji', 'Messages to moderation'), list,
+			h('button', { type: 'button', class: 'btn small', onclick: () => newThread() }, svg(ICON.chat), t('Nowa wiadomość', 'New message')));
+	}
+
+	function newThread(mod) {
+		clearInterval(poll);
+		const subj = h('input', { maxlength: 120, required: true, placeholder: t('Temat, np. „Błąd w modzie Krone BigX”', 'Subject, e.g. “Bug in Krone BigX mod”') });
+		if (mod) subj.value = (idxTitle(mod) || '') ;
+		const ta = h('textarea', { maxlength: 4000, rows: 6, required: true, placeholder: t('Opisz sprawę. Odpowiedź dostaniesz tutaj i w powiadomieniach.', 'Describe the issue. You will get the reply here and in notifications.') });
+		const note = h('p', { class: 'acct-msg' });
+		dlg.replaceChildren(closeBtn(),
+			h('button', { type: 'button', class: 'acct-back', onclick: () => openPanel(), text: '← ' + t('Konto', 'Account') }),
+			h('h2', { text: t('Napisz do moderacji', 'Write to moderation') }),
+			h('p', { class: 'acct-fine', text: t('Wiadomość trafia do całego zespołu Dodos. Odpowie Ci „Moderacja”.', 'Your message goes to the whole Dodos team. “Moderation” will reply.') }),
+			h('form', { class: 'acct-cform', onsubmit: async e => {
+				e.preventDefault(); note.textContent = '…';
+				try { const r = await api('/messages', { method: 'POST', body: { subject: subj.value, body: ta.value, mod } }); openThread(r.id); }
+				catch (er) { note.textContent = ERR[er.code] || t('Nie udało się wysłać.', 'Could not send.'); }
+			} }, subj, ta, h('button', { class: 'btn', type: 'submit', text: t('Wyślij', 'Send') }), note));
+		if (!dlg.open) dlg.showModal();
+		subj.focus();
+	}
+	const idxTitle = id => INDEX?.[id]?.title;
+
+	async function openThread(id) {
+		clearInterval(poll);
+		await index();
+		if (!dlg.open) dlg.showModal();
+		const box = h('div', { class: 'acct-chat', 'aria-live': 'polite' });
+		const ta = h('textarea', { maxlength: 4000, rows: 2, placeholder: t('Napisz wiadomość…', 'Write a message…') });
+		const note = h('p', { class: 'acct-msg' });
+		let data, lastCount = -1;
+		const head = h('div', { class: 'acct-chat-head' });
+		const form = h('form', { class: 'acct-chat-form', onsubmit: async e => {
+			e.preventDefault(); if (!ta.value.trim()) return;
+			try { await api(`/messages/${id}`, { method: 'POST', body: { body: ta.value } }); ta.value = ''; note.textContent = ''; await load(); }
+			catch (er) { note.textContent = er.code === 'watek_zamkniety' ? t('Ta rozmowa jest zamknięta — napisz nową wiadomość.', 'This conversation is closed — start a new message.') : (ERR[er.code] || t('Nie udało się wysłać.', 'Could not send.')); }
+		} }, ta, h('button', { class: 'btn small', type: 'submit', text: t('Wyślij', 'Send') }));
+		ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+		dlg.replaceChildren(closeBtn(), h('button', { type: 'button', class: 'acct-back', onclick: () => openPanel(), text: '← ' + t('Konto', 'Account') }), head, box, form, note);
+
+		async function load() {
+			try { data = await api(`/messages/${id}`); } catch { box.replaceChildren(msg(t('Nie znaleziono rozmowy.', 'Conversation not found.'), 'bad')); clearInterval(poll); return; }
+			const th = data.thread, mod = data.asMod;
+			head.replaceChildren(...[
+				h('div', {}, h('h2', { text: th.subject }), h('small', { text: (mod ? `${th.user.name} · ` : '') + (th.status === 'closed' ? t('rozmowa zamknięta', 'conversation closed') : t('rozmowa otwarta', 'conversation open')) + (th.mod_id ? ' · ' : '') }, th.mod_id ? h('a', { href: `${PREFIX}mod-${th.mod_id}.html`, text: idxTitle(th.mod_id) || `mod ${th.mod_id}` }) : null)),
+				mod ? h('button', { type: 'button', class: 'btn small', text: th.status === 'closed' ? t('Otwórz ponownie', 'Reopen') : t('Zamknij sprawę', 'Close case'), onclick: async () => { await api(`/messages/${id}/${th.status === 'closed' ? 'reopen' : 'close'}`, { method: 'POST' }); load(); } }) : null].filter(Boolean));
+			// zamknięta sprawa: użytkownik nie pisze dalej, tylko może zacząć nową wiadomość
+			const closedForUser = !mod && th.status === 'closed';
+			form.hidden = closedForUser;
+			note.replaceChildren(...(closedForUser ? [t('Sprawa zamknięta przez moderację. ', 'Case closed by moderation. '), h('button', { type: 'button', class: 'acct-linkbtn', onclick: () => newThread(th.mod_id), text: t('Napisz nową wiadomość', 'Write a new message') })] : []));
+			if (data.messages.length === lastCount) return;
+			lastCount = data.messages.length;
+			box.replaceChildren(...data.messages.map(m => {
+				const mine = mod ? m.mod : !m.mod;
+				const who = m.mod ? (mod && m.by ? t(`Moderacja (${m.by})`, `Moderation (${m.by})`) : t('Moderacja', 'Moderation')) : (mod ? th.user.name : t('Ty', 'You'));
+				return h('div', { class: 'acct-bubble' + (mine ? ' mine' : '') + (m.mod ? ' mod' : '') },
+					h('div', { class: 'acct-bubble-who' }, m.mod ? svg(ICON.shield) : null, h('b', { text: who }), h('time', { text: fmtTime(m.at) })),
+					h('p', { text: m.body }));
+			}));
+			box.scrollTop = box.scrollHeight;
+			ME = await api('/me').catch(() => ME); paintNav();
+		}
+		await load();
+		poll = setInterval(() => { if (document.visibilityState === 'visible') load(); }, 10000);
+		ta.focus();
+	}
+
+	async function modInboxBox() {
+		const wrap = h('div');
+		const render = async status => {
+			let list = []; try { list = (await api('/admin/messages?status=' + status)).threads; } catch { }
+			const ul = h('ul', { class: 'acct-list acct-threads' });
+			if (!list.length) ul.append(h('li', { class: 'acct-empty', text: status === 'open' ? t('Brak otwartych spraw.', 'No open cases.') : t('Brak zamkniętych spraw.', 'No closed cases.') }));
+			for (const th of list) ul.append(h('li', { class: th.unread ? 'unread' : '' },
+				h('button', { type: 'button', class: 'acct-thread', onclick: () => openThread(th.id) },
+					h('b', { text: `${th.user_name}: ${th.subject}` }), h('span', { text: th.last }), h('span', { text: (th.last_from === 'mod' ? t('odpowiedziano · ', 'answered · ') : t('czeka · ', 'waiting · ')) + fmtTime(th.updated_at) }))));
+			wrap.replaceChildren(h('h4', {}, t('Skrzynka moderacji', 'Moderation inbox'), ' ',
+				h('button', { type: 'button', class: 'acct-tab' + (status === 'open' ? ' on' : ''), onclick: () => render('open'), text: t('Otwarte', 'Open') }),
+				h('button', { type: 'button', class: 'acct-tab' + (status === 'closed' ? ' on' : ''), onclick: () => render('closed'), text: t('Zamknięte', 'Closed') })), ul);
+		};
+		await render('open');
+		return wrap;
 	}
 
 	const needLogin = () => { if (!ME?.user) { openPanel(); return true; } };
@@ -278,7 +386,7 @@
 			if (!top.length) list.append(h('p', { class: 'acct-empty', text: t('Nikt jeszcze nie skomentował. Bądź pierwszy!', 'No comments yet. Be the first!') }));
 			for (const c of top) { const node = item(c); for (const r of data.comments.filter(x => x.parent === c.id)) node.append(h('div', { class: 'acct-reply' }, item(r))); list.append(node); }
 		}
-		wrap.append(form(null), list);
+		wrap.append(form(null), list, h('p', { class: 'acct-fine' }, h('button', { type: 'button', class: 'acct-linkbtn', onclick: () => { if (needLogin()) return; newThread(id); }, text: t('Problem z tym modem? Napisz do moderacji', 'Problem with this mod? Write to moderation') })));
 		load();
 	}
 
@@ -287,7 +395,9 @@
 		try { ME = await api('/me'); } catch { ME = { user: null }; }
 		if (MODE === 'admin' && ME.user?.role !== 'admin') { if (location.hash === '#konto') { paintNav(); openPanel(); } return; }
 		paintNav();
-		if (location.hash === '#konto') openPanel();
+		const wid = new URLSearchParams(location.search).get('wiadomosc');
+		if (wid && ME.user) openThread(wid);
+		else if (location.hash === '#konto') openPanel();
 		window.addEventListener('hashchange', () => { if (location.hash === '#konto') openPanel(); });
 		const m = /\/mod-(\d+)\.html$/.exec(location.pathname);
 		watchSheet();

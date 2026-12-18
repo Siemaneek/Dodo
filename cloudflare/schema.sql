@@ -127,3 +127,30 @@ CREATE TABLE IF NOT EXISTS kv (
 	k TEXT PRIMARY KEY,
 	v TEXT NOT NULL
 );
+
+-- wiadomości do moderacji (czat jak na KingMods): użytkownik pisze ze swojego konta,
+-- odpowiada „Moderacja” — wątki widzą wszyscy administratorzy
+CREATE TABLE IF NOT EXISTS threads (
+	id TEXT PRIMARY KEY,
+	user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+	subject TEXT NOT NULL,
+	mod_id TEXT,                       -- opcjonalnie: mod, którego dotyczy wiadomość
+	status TEXT NOT NULL DEFAULT 'open', -- open | closed
+	last_from TEXT NOT NULL DEFAULT 'user', -- user | mod
+	created_at INTEGER NOT NULL,
+	updated_at INTEGER NOT NULL,
+	user_read_at INTEGER NOT NULL DEFAULT 0,
+	mod_read_at INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS threads_user ON threads(user_id, updated_at);
+CREATE INDEX IF NOT EXISTS threads_status ON threads(status, updated_at);
+
+CREATE TABLE IF NOT EXISTS messages (
+	id TEXT PRIMARY KEY,
+	thread_id TEXT NOT NULL REFERENCES threads(id) ON DELETE CASCADE,
+	from_mod INTEGER NOT NULL DEFAULT 0, -- 1 = odpowiedź moderacji (użytkownik widzi „Moderacja”)
+	author_id TEXT REFERENCES users(id) ON DELETE SET NULL, -- który admin odpisał (widzą tylko admini)
+	body TEXT NOT NULL,
+	created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS messages_thread ON messages(thread_id, created_at);

@@ -14,6 +14,7 @@ Dokleja je w locie dopiero serwer Cloudflare (`src/index.js`), więc na GitHub P
 | Ulubione, obserwowanie twórców, oceny, komentarze z odpowiedziami, zgłoszenia, moderacja | `src/api.js` | przetestowane lokalnie |
 | Powiadomienia: nowy mod obserwowanego twórcy, aktualizacja ulubionego moda, odpowiedź na komentarz | `src/api.js` (cron co godzinę) | przetestowane lokalnie |
 | Konta twórców: prośba + kod do wklejenia na profilu KingMods + zatwierdzenie przez admina | `src/api.js` | przetestowane lokalnie |
+| Wiadomości do moderacji (czat): użytkownik pisze ze swojego konta, odpowiada „Moderacja”, skrzynkę widzą wszyscy admini (otwarte/zamknięte, kto odpisał) | `src/api.js`, `../assets/account.js` | przetestowane lokalnie |
 | RODO: pobranie wszystkich danych, usunięcie konta jednym przyciskiem | `src/api.js` | przetestowane lokalnie |
 | Interfejs: przycisk konta w nagłówku, panel, serduszko w podglądzie moda, ocena, komentarze | `../assets/account.js`, `../assets/account.css` | przetestowany (komputer i telefon) |
 | Automatyczna publikacja z GitHuba | `../.github/workflows/cloudflare.yml` | uśpiona (zmienna `CF_DEPLOY`) |

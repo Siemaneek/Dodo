@@ -5,7 +5,7 @@
 import { handleApi, scanForNotifications } from './api.js';
 import { cookies } from './util.js';
 
-const ACCOUNT_V = '20261218a';
+const ACCOUNT_V = '20261218b';
 
 // skrypt i styl kont dokleja dopiero ten serwer — w plikach na GitHub Pages ich nie ma
 class Inject {

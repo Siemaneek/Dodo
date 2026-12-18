@@ -39,7 +39,9 @@ export async function handleApi(req, env, url) {
 					db.prepare('SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND read_at IS NULL').bind(user.id).first()
 				]);
 				const claim = await db.prepare('SELECT creator_slug, status FROM creator_claims WHERE user_id = ?').bind(user.id).first();
-				return json({ user: pub(user), identities: ids.results, favorites: favs.results.map(r => r.mod_id), follows: fol.results.map(r => r.creator), unread: unread?.n || 0, claim: claim || null, providers: providers(env) });
+				const inbox = await db.prepare("SELECT COUNT(*) AS n FROM threads WHERE user_id = ? AND last_from = 'mod' AND updated_at > user_read_at").bind(user.id).first();
+				const modInbox = user.role === 'admin' ? await db.prepare("SELECT COUNT(*) AS n FROM threads WHERE status = 'open' AND last_from = 'user' AND updated_at > mod_read_at").first() : null;
+				return json({ user: pub(user), identities: ids.results, favorites: favs.results.map(r => r.mod_id), follows: fol.results.map(r => r.creator), unread: unread?.n || 0, inbox: inbox?.n || 0, modInbox: modInbox?.n || 0, claim: claim || null, providers: providers(env) });
 			}
 			if (M === 'PATCH' && !parts[1]) {
 				const b = await body(req);
@@ -54,7 +56,8 @@ export async function handleApi(req, env, url) {
 				const q = sql => db.prepare(sql).bind(user.id).all().then(r => r.results);
 				const data = { user: await db.prepare('SELECT * FROM users WHERE id = ?').bind(user.id).first(), identities: await q('SELECT provider, subject, label, created_at FROM identities WHERE user_id = ?'),
 					favorites: await q('SELECT * FROM favorites WHERE user_id = ?'), follows: await q('SELECT * FROM follows WHERE user_id = ?'), ratings: await q('SELECT * FROM ratings WHERE user_id = ?'),
-					comments: await q('SELECT * FROM comments WHERE user_id = ?'), notifications: await q('SELECT * FROM notifications WHERE user_id = ?') };
+					comments: await q('SELECT * FROM comments WHERE user_id = ?'), notifications: await q('SELECT * FROM notifications WHERE user_id = ?'),
+					messages: await q("SELECT t.subject, t.created_at AS thread_created, m.body, CASE m.from_mod WHEN 1 THEN 'Moderacja' ELSE 'Ty' END AS author, m.created_at FROM threads t JOIN messages m ON m.thread_id = t.id WHERE t.user_id = ? ORDER BY m.created_at") };
 				return json(data, 200, { 'content-disposition': 'attachment; filename="dodos-modding-konto.json"' });
 			}
 			if (M === 'DELETE' && !parts[1]) {
@@ -173,6 +176,62 @@ export async function handleApi(req, env, url) {
 			break;
 		}
 
+		case 'messages': {
+			// czat z moderacją: /api/messages (moje wątki, nowy wątek), /api/messages/<id> (rozmowa, odpowiedź), /close, /reopen
+			const no = need(); if (no) return no;
+			const admin = user.role === 'admin';
+			if (!parts[1]) {
+				if (M === 'GET') {
+					const r = await db.prepare('SELECT id, subject, mod_id, status, last_from, created_at, updated_at, (last_from = \'mod\' AND updated_at > user_read_at) AS unread FROM threads WHERE user_id = ? ORDER BY updated_at DESC LIMIT 50').bind(user.id).all();
+					return json({ threads: r.results });
+				}
+				if (M === 'POST') {
+					const b = await body(req);
+					const subject = clean(b.subject, 120), text = clean(b.body, 4000);
+					if (subject.length < 3 || text.length < 2) return err(400, 'pusta_wiadomosc');
+					if (!(await rateOk(db, 'th:' + user.id, 3, 3600))) return err(429, 'za_czesto');
+					const id = randomId(10), t = now();
+					await db.batch([
+						db.prepare('INSERT INTO threads (id, user_id, subject, mod_id, created_at, updated_at, user_read_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(id, user.id, subject, modId(b.mod) || null, t, t, t),
+						db.prepare('INSERT INTO messages (id, thread_id, from_mod, author_id, body, created_at) VALUES (?, ?, 0, ?, ?, ?)').bind(randomId(10), id, user.id, text, t)
+					]);
+					return json({ ok: true, id }, 201);
+				}
+				break;
+			}
+			const th = await db.prepare('SELECT t.*, u.name AS user_name, u.avatar AS user_avatar FROM threads t JOIN users u ON u.id = t.user_id WHERE t.id = ?').bind(String(parts[1])).first();
+			if (!th || (th.user_id !== user.id && !admin)) return err(404, 'nie_ma');
+			const asMod = admin && th.user_id !== user.id; // admin we własnym wątku pisze jako użytkownik
+			if (!parts[2] && M === 'GET') {
+				const r = await db.prepare('SELECT m.id, m.from_mod, m.body, m.created_at, a.name AS author_name FROM messages m LEFT JOIN users a ON a.id = m.author_id WHERE m.thread_id = ? ORDER BY m.created_at LIMIT 500').bind(th.id).all();
+				await db.prepare(`UPDATE threads SET ${asMod ? 'mod_read_at' : 'user_read_at'} = ? WHERE id = ?`).bind(now(), th.id).run();
+				return json({
+					thread: { id: th.id, subject: th.subject, mod_id: th.mod_id, status: th.status, created_at: th.created_at, user: asMod ? { id: th.user_id, name: th.user_name, avatar: th.user_avatar } : null },
+					// użytkownik widzi tylko „Moderacja”; admini widzą też, kto odpisał
+					messages: r.results.map(m => ({ id: m.id, mod: !!m.from_mod, body: m.body, at: m.created_at, by: m.from_mod && admin ? m.author_name : null })),
+					asMod
+				});
+			}
+			if (!parts[2] && M === 'POST') {
+				const text = clean((await body(req)).body, 4000);
+				if (text.length < 1) return err(400, 'pusta_wiadomosc');
+				if (!asMod && th.status === 'closed') return err(409, 'watek_zamkniety');
+				if (!(await rateOk(db, 'msg:' + user.id, asMod ? 60 : 10, 60))) return err(429, 'za_czesto');
+				const t = now();
+				await db.batch([
+					db.prepare('INSERT INTO messages (id, thread_id, from_mod, author_id, body, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(randomId(10), th.id, asMod ? 1 : 0, user.id, text, t),
+					db.prepare(`UPDATE threads SET updated_at = ?, last_from = ?, ${asMod ? 'mod_read_at' : 'user_read_at'} = ?, status = CASE WHEN ? THEN status ELSE 'open' END WHERE id = ?`).bind(t, asMod ? 'mod' : 'user', t, asMod ? 1 : 0, th.id)
+				]);
+				if (asMod) await notify(db, th.user_id, 'mod_reply', th.mod_id, `Moderacja odpowiedziała: ${th.subject}`, `/modding-fs25.html?wiadomosc=${th.id}#konto`);
+				return json({ ok: true }, 201);
+			}
+			if ((parts[2] === 'close' || parts[2] === 'reopen') && M === 'POST' && asMod) {
+				await db.prepare('UPDATE threads SET status = ? WHERE id = ?').bind(parts[2] === 'close' ? 'closed' : 'open', th.id).run();
+				return json({ ok: true });
+			}
+			break;
+		}
+
 		case 'admin': {
 			if (user?.role !== 'admin') return err(403, 'tylko_admin');
 			if (parts[1] === 'reports' && M === 'GET') {
@@ -204,6 +263,15 @@ export async function handleApi(req, env, url) {
 				const ban = (await body(req)).banned === false ? 0 : 1;
 				await db.batch([db.prepare("UPDATE users SET banned = ? WHERE id = ? AND role != 'admin'").bind(ban, parts[2]), ...(ban ? [db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(parts[2])] : [])]);
 				return json({ ok: true });
+			}
+			if (parts[1] === 'messages' && M === 'GET') {
+				// skrzynka moderacji: wszystkie wątki, otwarte i nieprzeczytane na górze
+				const status = url.searchParams.get('status') === 'closed' ? 'closed' : 'open';
+				const r = await db.prepare(`SELECT t.id, t.subject, t.mod_id, t.status, t.last_from, t.updated_at, u.name AS user_name, u.avatar AS user_avatar,
+					(t.last_from = 'user' AND t.updated_at > t.mod_read_at) AS unread,
+					(SELECT body FROM messages m WHERE m.thread_id = t.id ORDER BY m.created_at DESC LIMIT 1) AS last
+					FROM threads t JOIN users u ON u.id = t.user_id WHERE t.status = ? ORDER BY unread DESC, t.updated_at DESC LIMIT 100`).bind(status).all();
+				return json({ threads: r.results.map(x => ({ ...x, last: String(x.last || '').slice(0, 140) })) });
 			}
 			if (parts[1] === 'stats' && M === 'GET') {
 				const one = sql => db.prepare(sql).first().then(r => r?.n || 0);
