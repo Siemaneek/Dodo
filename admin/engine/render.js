@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-tidy';
+export const ASSET_V = '20261218-tidy3';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -477,7 +477,6 @@ const buildCatBar = (C, lang) => {
 	return `
 				<nav class="km-cats" aria-label="${pl ? 'Kategorie modów' : 'Mod categories'}">
 					${item(p.mods, pl ? 'Nowe' : 'New', `<i class="km-cat-new" aria-hidden="true">✦</i>`, 0)}
-					${item(`${p.mods}?sort=trend`, pl ? 'Na czasie' : 'Trending', `<i class="km-cat-new trend" aria-hidden="true">↗</i>`, 0)}
 					${(C.modding?.wip || []).some(w => w.visible !== false) ? item(p.wip, pl ? 'W budowie' : 'In progress', `<i class="km-cat-new wip" aria-hidden="true">⚙</i>`, 0) : ''}
 					${(C.modding?.tools || []).length ? item(p.tools, pl ? 'Narzędzia' : 'Tools', `<i class="km-cat-new tools" aria-hidden="true">${I.code}</i>`, 0) : ''}
 					${top.map(([k, e]) => item(`${p.mods}?${pl ? 'kategoria' : 'category'}=${encodeURIComponent(k)}`, name(k, e.m), e.m.ci ? `<img src="${esc(e.m.ci)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : '', e.n)).join('\n\t\t\t\t\t')}
@@ -667,19 +666,7 @@ ${projects}
 				<p class="form-note center">${pl ? 'Stan na' : 'As of'} ${dateFmt(M.updated)}</p>
 			</div>
 		</section>
-${toolList(C).length ? `
-		<section id="${pl ? 'narzedzia' : 'tools'}">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow glass"><i></i>${pl ? 'Dla modderów' : 'For modders'}</span>
-					<h2>${pl ? 'Narzędzia do <span class="grad">modyfikacji</span>' : 'Modding <span class="grad">tools</span>'}</h2>
-				</div>
-				<div class="tool-list two">
-				${toolList(C).map(x => toolCard(x, lang)).join('\n\t\t\t\t')}
-				</div>
-				<div class="actions center reveal"><a class="btn" href="${p.tools}">${pl ? 'Wszystkie narzędzia' : 'All tools'} ${I.arrow}</a></div>
-			</div>
-		</section>` : ''}
+
 
 		<section>
 			<div class="wrap">
@@ -1320,7 +1307,7 @@ ${modTop(lang)}
 		</div></section>
 		<section class="wip-page">
 			<div class="wrap">
-				<nav class="mod-crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span>›</span><a href="${p.wip}">Work in progress</a><span>›</span><span aria-current="page">${esc(w.name)}</span></nav>
+				<nav class="crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span>›</span><a href="${p.wip}">Work in progress</a><span>›</span><span aria-current="page">${esc(w.name)}</span></nav>
 				<header class="wip-hero glass">
 					${wipLogo(w)}
 					<div class="wip-hero-body">
