@@ -107,6 +107,7 @@ export const SECTIONS = [
 				{ k: 'url', t: 'url', label: 'Adres', required: true },
 			] },
 			{ k: 'since', t: 'url', label: 'Pokazuj tylko mody od… (link do moda na KingMods)', placeholder: 'https://www.kingmods.net/en/fs25/mods/75472/amazone-d1', hint: 'Prośba twórcy: pokażą się tylko mody nowsze od tego albo takie, które dostały nową wersję po jego ostatniej wersji (np. Farmtrac V2.0.0.0). Starsze, nieaktualizowane mody się nie pokażą, nawet jeśli są na liście poniżej. Zostaw puste, żeby pokazywać wszystkie.' },
+			{ k: 'sinceUpdated', t: 'date', label: 'Starsze mody pokazuj dopiero po aktualizacji po dniu…', hint: 'Starszy mod (sprzed moda z pola wyżej) pojawi się sam, gdy twórca wyda jego nową wersję po tym dniu. Puste = liczy się ostatnia wersja moda z pola wyżej.' },
 			{ k: 'mods', t: 'list', label: 'Mody na karcie (w tej kolejności)', addLabel: 'Dodaj mod', itemTitle: m => m.title || (m.url || '').replace(/^.*\/mods\/\d+\//, '') || '(nowy)', newItem: () => ({ url: '', title: '', visible: true }), fields: [
 				{ k: 'url', t: 'url', label: 'Link do moda na KingMods', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…', hint: 'Zdjęcie, pobrania, ocena i podgląd moda uzupełnią się same po publikacji (zwykle w ciągu kilku minut).' },
 				{ k: 'title', t: 'text', label: 'Własna nazwa (opcjonalnie)', hint: 'Zostaw puste — weźmie się z KingMods.' },

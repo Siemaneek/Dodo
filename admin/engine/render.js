@@ -250,8 +250,9 @@ export function applyLive(C, K) {
 		// nowe mody z profilu twórcy (bot dodaje je sam), o ile nie ukryto ich w panelu
 		if (L?.mods) { const have = new Set((pt.mods || []).map(x => kmId(x.url))), hid = new Set((pt.hiddenMods || []).map(String));
 			for (const x of Object.values(L.mods)) if (x.auto && !have.has(x.id) && !hid.has(x.id)) (pt.mods ||= []).push({ url: x.url, title: '', visible: true, auto: true }); }
-		const min = Number(kmId(pt.since)) || 0, minDate = (L?.mods?.[String(min)]?.date || '').slice(0, 10);
-		if (min) pt.mods = (pt.mods || []).filter(x => { const id = Number(kmId(x.url)) || 0, d = (L?.mods?.[String(id)]?.date || '').slice(0, 10); return id >= min || !minDate || (d && d >= minDate); });
+		// starsze mody wracają po aktualizacji: po dacie „sinceUpdated” (ustawionej w panelu), a bez niej — po ostatniej wersji moda progowego
+		const min = Number(kmId(pt.since)) || 0, minDate = String(pt.sinceUpdated || L?.mods?.[String(min)]?.date || '').slice(0, 10);
+		if (min) pt.mods = (pt.mods || []).filter(x => { const id = Number(kmId(x.url)) || 0, d = (L?.mods?.[String(id)]?.date || '').slice(0, 10); return id >= min || !minDate || (d && (pt.sinceUpdated ? d > minDate : d >= minDate)); });
 		if (!L) continue;
 		pt.live = { subscribers: L.subscribers, modsCount: L.modsCount, avatar: L.avatar, youtube: L.youtube };
 		pt.mods = (pt.mods || []).map(x => { const id = kmId(x.url), d = id && L.mods?.[id]; return d ? { ...x, title: x.title || d.title, image: x.image || d.image, downloads: d.downloads, rating: d.rating, version: d.version, date: (d.date || '').slice(0, 10), dateFull: d.date, versions: d.versions, first: d.first, categoryEn: d.categoryEn, brand: d.brand } : x; });
