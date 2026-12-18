@@ -5465,6 +5465,91 @@
      ]
     }
    }
+  ],
+  "wip": [
+   {
+    "id": "fs25-raytracing",
+    "name": "FS25 RayTracing",
+    "visible": true,
+    "progress": 35,
+    "images": [],
+    "pl": {
+     "tag": "Grafika · DirectX Raytracing",
+     "lead": "Prawdziwy ray tracing w Farming Simulator 25 — sprzętowe DXR wstrzyknięte w renderer gry, a docelowo pełny path tracing jak w Cyberpunku czy Alan Wake 2.",
+     "stages": [
+      [
+       "Renderer z prawdziwym DXR wstrzyknięty w grę",
+       "done"
+      ],
+      [
+       "Miękkie cienie słońca RT bez migotania",
+       "done"
+      ],
+      [
+       "Ustawienia RT i DLSS w menu grafiki gry",
+       "wip"
+      ],
+      [
+       "Cienie RT dla liści, trawy i upraw",
+       "wip"
+      ],
+      [
+       "NVIDIA Reflex i Ray Reconstruction",
+       "wip"
+      ],
+      [
+       "Własny loader zamiast ReShade",
+       "plan"
+      ],
+      [
+       "FSR obok DLSS — gra działa tak samo u wszystkich",
+       "plan"
+      ],
+      [
+       "Pełny path tracing bez rasteryzacji",
+       "plan"
+      ]
+     ]
+    },
+    "en": {
+     "tag": "Graphics · DirectX Raytracing",
+     "lead": "Real ray tracing in Farming Simulator 25 — hardware DXR injected into the game renderer, with full path tracing like Cyberpunk or Alan Wake 2 as the goal.",
+     "stages": [
+      [
+       "Real DXR renderer injected into the game",
+       "done"
+      ],
+      [
+       "Soft RT sun shadows without flicker",
+       "done"
+      ],
+      [
+       "RT and DLSS options in the game graphics menu",
+       "wip"
+      ],
+      [
+       "RT shadows for leaves, grass and crops",
+       "wip"
+      ],
+      [
+       "NVIDIA Reflex and Ray Reconstruction",
+       "wip"
+      ],
+      [
+       "Own loader instead of ReShade",
+       "plan"
+      ],
+      [
+       "FSR alongside DLSS — the same experience for everyone",
+       "plan"
+      ],
+      [
+       "Full path tracing with no rasterization",
+       "plan"
+      ]
+     ]
+    }
+   }
   ]
  },
  "detailing": {

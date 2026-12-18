@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-tools';
+export const ASSET_V = '20261218-wip';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -477,6 +477,7 @@ const buildCatBar = (C, lang) => {
 	return `
 				<nav class="km-cats" aria-label="${pl ? 'Kategorie modów' : 'Mod categories'}">
 					${item(p.mods, pl ? 'Nowe' : 'New', `<i class="km-cat-new" aria-hidden="true">✦</i>`, 0)}
+					${(C.modding?.wip || []).some(w => w.visible !== false) ? item(`${p.mod}#wip`, pl ? 'W budowie' : 'In progress', `<i class="km-cat-new wip" aria-hidden="true">⚙</i>`, 0) : ''}
 					${(C.modding?.tools || []).length ? item(p.tools, pl ? 'Narzędzia' : 'Tools', `<i class="km-cat-new tools" aria-hidden="true">${I.code}</i>`, 0) : ''}
 					${top.map(([k, e]) => item(`${p.mods}?${pl ? 'kategoria' : 'category'}=${encodeURIComponent(k)}`, name(k, e.m), e.m.ci ? `<img src="${esc(e.m.ci)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : '', e.n)).join('\n\t\t\t\t\t')}
 				</nav>`;
@@ -641,6 +642,7 @@ ${modTop(lang)}
 			</div>
 		</section>
 
+${wipSection(C, lang)}
 		<section>
 			<div class="wrap">
 				<div class="section-head reveal">
@@ -1195,6 +1197,42 @@ ${modSheet(lang)}`;
 	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>
 	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
 	return [fname, shell(C, lang, fname, 'mods', pl ? 'Narzędzia dla modderów FS25 — Dodos Modding' : 'FS25 modding tools — Dodos Modding', pl ? 'Darmowe narzędzia dla modderów Farming Simulator 25: Perf Profiler (co zabiera FPS) i Icon generator (ikony sklepu jednym kliknięciem).' : 'Free tools for Farming Simulator 25 modders: Perf Profiler (what costs FPS) and Icon generator (store icons in one click).', body, 'images/collab/siemanek-x-dodos.jpg', head)];
+}
+
+
+/* ------------------------------------------------------------------ Work in progress: projekty w budowie (np. FS25 RayTracing) — modding.wip w site.json */
+function wipSection(C, lang) {
+	const pl = lang === 'pl', list = (C.modding?.wip || []).filter(w => w.visible !== false);
+	if (!list.length) return '';
+	const st = { done: pl ? 'Gotowe' : 'Done', wip: pl ? 'W trakcie' : 'In progress', plan: pl ? 'Planowane' : 'Planned' };
+	const card = w => {
+		const L = w[lang] || w.pl || {}, stages = L.stages || [], imgs = (w.images || []).filter(Boolean);
+		const pct = Math.max(0, Math.min(100, Number(w.progress) || Math.round(100 * stages.filter(x => x[1] === 'done').length / Math.max(1, stages.length))));
+		return `<article class="wip-card glass reveal">
+					<div class="wip-visual${imgs.length ? '' : ' empty'}">
+						${imgs.length ? imgs.slice(0, 3).map((src, i) => `<img src="${esc(src)}" alt="${esc(w.name)} — ${i + 1}" loading="lazy" referrerpolicy="no-referrer">`).join('') : `<div class="wip-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>RT</b></div>`}
+						<span class="wip-badge"><i></i>Work in progress</span>
+					</div>
+					<div class="wip-body">
+						<span class="tool-tag">${esc(L.tag || '')}</span>
+						<h3>${esc(w.name)}</h3>
+						<p class="tool-pitch">${esc(L.lead || '')}</p>
+						<div class="wip-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pl ? 'Postęp prac' : 'Progress'}"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></div>
+						<ol class="wip-stages">${stages.map(([t, k]) => `<li class="${esc(k)}"><span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><small>${st[k] || ''}</small></li>`).join('')}</ol>
+					</div>
+				</article>`;
+	};
+	return `
+		<section id="wip">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${pl ? 'W budowie' : 'Under construction'}</span>
+					<h2>Work in <span class="grad">progress</span></h2>
+					<p class="muted">${pl ? 'Nad tym pracujemy teraz. Postępy pokazujemy też na YouTube.' : 'What we are working on right now. Progress also goes up on YouTube.'}</p>
+				</div>
+				${list.map(card).join('\n\t\t\t\t')}
+			</div>
+		</section>`;
 }
 
 /* ------------------------------------------------------------------ wszystko naraz */
