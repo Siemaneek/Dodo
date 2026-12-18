@@ -40,7 +40,18 @@
 	const FS = '<img class="km-fs" src="https://www.kingmods.net/uploads/games/farming-simulator-25/fs25-logo-small.png" alt="FS25" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">';
 	const catName = m => PL ? (m.cat?.pl || m.cat?.en || '') : (m.cat?.en || m.cat?.pl || '');
 	const img = (m, cls) => m.image ? `<img class="${cls}" src="${esc(/^https?:/.test(m.image) ? m.image : ROOT + m.image)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer">` : '';
-	const card = m => `<a class="km-card in" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'} data-a="${esc(m.a)}">${img(m, 'km-img')}${FS}<span class="km-shade"><span class="km-tags">${m.upd ? `<span class="km-badge upd">${icon('upd')} ${L.updated}</span>` : m.isNew ? `<span class="km-badge new">${L.fresh}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span><b class="km-title">${esc(m.title)}</b><span class="km-meta"><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}<time datetime="${esc(m.date)}">${rel(m.date)}</time></span></span></a>`;
+	// „Nowe od Twojej ostatniej wizyty” — tylko w tej przeglądarce (localStorage), bez konta i bez wysyłania czegokolwiek
+	const SINCE = (() => {
+		try {
+			let base = sessionStorage.getItem('dodo-since');
+			if (base === null) { base = localStorage.getItem('dodo-last-visit') || ''; sessionStorage.setItem('dodo-since', base); }
+			localStorage.setItem('dodo-last-visit', String(Date.now()));
+			return Number(base) || 0;
+		} catch { return 0; }
+	})();
+	const unseen = m => SINCE > 0 && Date.parse(m.date) > SINCE;
+	const UNSEEN = PL ? 'Nowe od Twojej ostatniej wizyty' : 'New since your last visit';
+	const card = m => `<a class="km-card in${unseen(m) ? ' unseen' : ''}" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'} data-a="${esc(m.a)}">${img(m, 'km-img')}${FS}${unseen(m) ? `<span class="km-unseen" title="${UNSEEN}"><span class="sr-only">${UNSEEN}</span></span>` : ''}<span class="km-shade"><span class="km-tags">${m.upd ? `<span class="km-badge upd">${icon('upd')} ${L.updated}</span>` : m.isNew ? `<span class="km-badge new">${L.fresh}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span><b class="km-title">${esc(m.title)}</b><span class="km-meta"><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}<time datetime="${esc(m.date)}">${rel(m.date)}</time></span></span></a>`;
 	const row = m => `<a class="km-row in" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'}><span class="km-row-img">${img(m, '')}${FS}</span><span class="km-row-body"><b>${esc(m.title)} ${FS}</b><span class="km-meta"><time datetime="${esc(m.date)}">${rel(m.date)}</time><span class="km-dl">${icon('dl')} ${num(m.dl)}</span>${stars(m.rating)}</span><span class="km-author">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i>${esc((m.author || '?').slice(0, 1))}</i>`}${esc(m.author)}</span>${m.ci ? `<span class="km-catname"><img src="${esc(m.ci)}" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">${esc(catName(m))}</span>` : ''}<span class="km-desc">${esc((PL ? m.desc?.pl : m.desc?.en) || m.desc?.pl || m.desc?.en || catName(m))}</span></span></a>`;
 
 	/* ---------- dane ---------- */
@@ -135,6 +146,10 @@
 	}
 
 	/* ---------- podstrona „Mody FS25” ---------- */
+	// karty z HTML strony (bez JS) też dostają kropkę „nowe od ostatniej wizyty”
+	const markUnseen = () => { if (SINCE > 0) for (const c of $$('.km-card:not(.unseen)')) { const t = c.querySelector('time[datetime]'); if (t && Date.parse(t.dateTime) > SINCE) { c.classList.add('unseen'); c.insertAdjacentHTML('afterbegin', `<span class="km-unseen" title="${UNSEEN}"><span class="sr-only">${UNSEEN}</span></span>`); } } };
+	markUnseen();
+	if (SINCE > 0) new MutationObserver(markUnseen).observe(document.body, { childList: true, subtree: true });
 	const cat = $('[data-catalog]');
 	if (!cat) return;
 	const PER = +cat.dataset.per || 12;
