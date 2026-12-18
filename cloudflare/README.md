@@ -67,3 +67,18 @@ npx wrangler dev
 - Steam: odpowiedź weryfikowana bezpośrednio u Steam (`check_authentication`).
 - Komentarze: 5 na minutę i 60 na dobę na konto (atomowy licznik), treść wstawiana jako tekst (bez HTML).
 - Tryb `admin`: całe API, łącznie z odczytem komentarzy, widzą tylko administratorzy.
+
+## Licznik ruchu (można włączyć od razu, bez przeprowadzki)
+
+Mały osobny Worker `cloudflare/stats` na adresie `…workers.dev`. Strona zostaje na GitHub Pages, DNS bez zmian.
+Zlicza wyświetlenia stron i kliknięcia „Pobierz” u nas — bez ciasteczek i bez zapisywania adresów IP
+(unikalnych liczy po skrócie z dzienną solą, którą po 2 dniach kasujemy).
+Podział: **Ty** (urządzenia, na których logowałeś się do panelu jako właściciel repo), **obsługa** (inne konta z dostępem do panelu),
+**odwiedzający**, **boty** (osobno, rozpoznawane po przeglądarce).
+
+1. Darmowe konto na cloudflare.com (bez dodawania domeny). W panelu Workers raz wybrać własny adres `…workers.dev`.
+2. My Profile → API Tokens → Create Token → szablon „Edit Cloudflare Workers” (+ uprawnienie D1: Edit).
+3. GitHub → Siemaneek/Dodo → Settings → Secrets and variables → Actions: sekrety `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, zmienna `CF_STATS = 1`.
+4. GitHub → Actions → „Licznik ruchu (Cloudflare)” → Run workflow. W logu publikacji jest adres, np. `https://dodos-stats.twojanazwa.workers.dev`.
+5. Panel → Ustawienia → Kontakt i linki → „Licznik ruchu” → wkleić ten adres → Opublikuj. Wyniki: panel → Statystyki.
+6. Swój telefon oznaczasz jako „Ty”, logując się na nim raz do panelu.

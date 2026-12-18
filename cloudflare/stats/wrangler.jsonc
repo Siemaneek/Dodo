@@ -1,0 +1,16 @@
+// Licznik ruchu Dodos — osobny mały Worker na workers.dev. Strona zostaje na GitHub Pages, DNS się nie zmienia.
+// Publikuje go automatycznie .github/workflows/cloudflare.yml (zadanie „stats”), gdy w repo jest zmienna CF_STATS = 1.
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "dodos-stats",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"vars": {
+		"ORIGINS": "https://dodoscompany.com,https://www.dodoscompany.com",
+		"REPO": "Siemaneek/Dodo"
+	},
+	// database_id wpisuje automatyczna publikacja (tworzy bazę „dodos-stats”, jeśli jej nie ma)
+	"d1_databases": [{ "binding": "DB", "database_name": "dodos-stats", "database_id": "00000000-0000-0000-0000-000000000000" }],
+	"triggers": { "crons": ["17 3 * * *"] }
+}

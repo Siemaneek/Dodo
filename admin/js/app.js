@@ -212,6 +212,8 @@ async function start(token, remember) {
 	if (!user.canPush) throw new GitHubError(`Konto „${user.login}” nie ma uprawnień do edycji strony. Poproś właściciela (Siemaneek), żeby dodał Cię w GitHub → Siemaneek/Dodo → Settings → Collaborators.`, 403, 'perm');
 	(remember ? localStorage : sessionStorage).setItem(LS.token, token);
 	S.gh = gh; S.user = user;
+	// to urządzenie należy do obsługi — licznik ruchu nie liczy go jako odwiedzającego (właściciel repozytorium = „Ty”)
+	try { localStorage.setItem('dodo-staff', user.login.toLowerCase() === REPO.owner.toLowerCase() ? 'owner' : 'staff'); } catch (_) { }
 	await loadContent();
 }
 
@@ -294,7 +296,7 @@ function appView() {
 		h('div', { class: 'brand' }, h('img', { src: '../images/brand/icon-192.png', alt: '' }), h('div', {}, 'Dodos Company', h('small', { text: 'Panel administracyjny' }))),
 		groups.map(g => [h('h4', { text: g }), SECTIONS.filter(s => s.group === g).map(s => h('button', { class: 'nav-item', 'data-id': s.id, onclick: () => go(s.id) }, svgEl(s.icon), h('span', { text: s.label }), h('span', { class: 'count' })))]),
 		h('h4', { text: 'Inne' }),
-		h('button', { class: 'nav-item', 'data-id': 'downloads', onclick: () => go('downloads') }, svgEl('chart'), h('span', { text: 'Statystyki pobrań' })),
+		h('button', { class: 'nav-item', 'data-id': 'downloads', onclick: () => go('downloads') }, svgEl('chart'), h('span', { text: 'Statystyki' })),
 		h('button', { class: 'nav-item', 'data-id': 'cloudflare', onclick: () => go('cloudflare') }, svgEl('rocket'), h('span', { text: 'Cloudflare (podgląd)' })),
 		h('button', { class: 'nav-item', 'data-id': 'history', onclick: () => go('history') }, svgEl('clock'), h('span', { text: 'Historia zmian' })),
 		h('button', { class: 'nav-item', 'data-id': 'help', onclick: () => go('help') }, svgEl('help'), h('span', { text: 'Pomoc' })),
@@ -1161,8 +1163,43 @@ async function restore(cm) {
 /* ================================================================ statystyki pobrań (content/stats-history.json zapisuje bot KingMods raz dziennie) */
 const SVGNS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v); for (const k of kids.flat()) if (k) e.append(k); return e; };
+/* ================================================================ ruch na stronie (licznik na Cloudflare) */
+// Kto: „Ty” (właściciel repo), „obsługa” (inne konta z dostępem do panelu — urządzenia oznaczone przy logowaniu),
+// „odwiedzający” (reszta), boty osobno. Dane: Worker z cloudflare/stats, czytany kluczem GitHub z panelu.
+async function trafficBox() {
+	const url = (S.draft.site.settings?.statsUrl || '').replace(/\/$/, '');
+	const box = h('div', { class: 'traffic' });
+	if (!url) {
+		box.append(h('div', { class: 'banner info' }, h('span', { text: 'Licznik ruchu na stronie jeszcze nie jest włączony. Po założeniu darmowego konta Cloudflare wklej adres licznika w Ustawienia → Kontakt i linki → „Licznik ruchu”. Instrukcja: cloudflare/README.md.' })));
+		return box;
+	}
+	let range = 30;
+	const KIND = [['user', 'Odwiedzający'], ['owner', 'Ty'], ['staff', 'Obsługa'], ['bot', 'Boty']];
+	const draw = async () => {
+		box.replaceChildren(h('p', { class: 'desc', text: 'Wczytuję ruch…' }));
+		let D;
+		try { const r = await fetch(`${url}/summary?days=${range}`, { headers: { authorization: `Bearer ${S.gh.token}` } }); if (!r.ok) throw new Error(r.status); D = await r.json(); }
+		catch (e) { box.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: `Nie udało się pobrać ruchu z licznika (${e.message}). Sprawdź adres w ustawieniach.` }))); return; }
+		const sum = (rows, k) => rows.filter(x => !k || x.kind === k).reduce((a, x) => a + x.n, 0);
+		const days = [...new Set([...D.daily, ...D.uniq].map(x => x.day))].sort();
+		const series = [['user', 'Odwiedzający (unikalni)'], ['owner', 'Ty'], ['staff', 'Obsługa']].map(([k, name]) => ({ k, name, pts: days.map(d => (D.uniq.find(x => x.day === d && x.kind === k) || {}).n || 0) })).filter(s => s.pts.some(Boolean));
+		const table = (title, rows, col, fmt = x => x) => h('div', {}, h('h3', { text: title }), h('div', { class: 'dl-table' }, rows.length ? rows.map(r => h('div', { class: 'dl-row t2' }, h('span', { text: fmt(r[col]) || '(bezpośrednio / zakładka)', title: fmt(r[col]) || '' }), h('b', { text: fmtNum(r.n) }))) : h('p', { class: 'desc', text: 'Brak danych.' })));
+		box.replaceChildren(
+			h('div', { class: 'toolbar' }, h('div', { class: 'seg' }, [[7, '7 dni'], [30, '30 dni'], [90, '3 miesiące']].map(([n, l]) => h('button', { class: 'btn small' + (n === range ? ' primary' : ''), onclick: () => { range = n; draw(); } }, l)))),
+			h('div', { class: 'stat-cards' }, KIND.map(([k, l]) => h('div', { class: 'stat-card' }, h('small', { text: `${l} — unikalni / wyświetlenia` }), h('b', { text: `${fmtNum(sum(D.uniq, k))} / ${fmtNum(sum(D.daily, k))}` })))),
+			series.length && days.length > 1 ? chart(series, days) : h('div', { class: 'banner info' }, h('span', { text: 'Wykres pojawi się, gdy uzbierają się co najmniej dwa dni.' })),
+			h('div', { class: 'traffic-grid' },
+				table('Najczęściej oglądane (odwiedzający)', D.pages, 'path'),
+				table('Skąd przychodzą', D.refs, 'ref'),
+				table('Kraje', D.countries, 'country'),
+				table('Kliknięcia „Pobierz” u nas', D.downloads, 'path', p => `${p}`)));
+	};
+	draw();
+	return box;
+}
+
 async function downloadsView(c) {
-	c.replaceChildren(h('h1', { text: 'Statystyki pobrań' }), h('p', { class: 'desc', text: 'Pobrania modów z KingMods dzień po dniu — Twoje i współtwórców. Bot zapisuje stan raz dziennie (ostatni odczyt dnia).' }), h('div', { class: 'empty', text: 'Wczytywanie…' }));
+	c.replaceChildren(h('h1', { text: 'Statystyki' }), h('h2', { text: 'Ruch na stronie' }), await trafficBox(), h('h2', { text: 'Pobrania modów z KingMods' }), h('p', { class: 'desc', text: 'Pobrania modów z KingMods dzień po dniu — Twoje i współtwórców. Bot zapisuje stan raz dziennie (ostatni odczyt dnia).' }), h('div', { class: 'empty', text: 'Wczytywanie…' }));
 	let H;
 	try { H = JSON.parse((await S.gh.readText('content/stats-history.json')).text); S.live = (await loadLive()) || S.live; }
 	catch (_) { c.lastChild.replaceWith(h('div', { class: 'banner info' }, h('span', { text: 'Historia pobrań jeszcze się nie zapisała — bot KingMods zrobi to przy najbliższym przebiegu (co 30 minut). Zajrzyj tu za chwilę.' }))); return; }

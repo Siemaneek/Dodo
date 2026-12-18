@@ -39,7 +39,9 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-sets';
+export const ASSET_V = '20261218-stats';
+// licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
+let STATS_URL = '';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -79,7 +81,8 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<meta http-equiv="Content-Security-Policy" content="${CSP}">
+	<meta http-equiv="Content-Security-Policy" content="${STATS_URL ? CSP.replace("connect-src 'self'", `connect-src 'self' ${new URL(STATS_URL).origin}`) : CSP}">${STATS_URL ? `
+	<meta name="dodo-stats" content="${esc(STATS_URL)}">` : ''}
 	<meta name="referrer" content="strict-origin-when-cross-origin">
 	<meta name="color-scheme" content="dark">
 	<meta name="theme-color" content="#05060a">
@@ -663,7 +666,7 @@ ${modTop(lang)}
 				<div class="stats">
 					<div class="glass stat reveal"><b data-count="${allCount}">${allCount}</b><span>${pl ? 'modów na KingMods' : 'mods on KingMods'}${partners.length ? (pl ? ' (wszyscy twórcy)' : ' (all creators)') : ''}</span></div>
 					<div class="glass stat reveal"><b data-count="${allDl}" data-sep="${sep}">${num(allDl, lang)}</b><span>${partners.length ? (pl ? 'pobrań modów z tej strony' : 'downloads of mods listed here') : (pl ? 'pobrań na KingMods' : 'downloads on KingMods')}</span></div>
-					${statCell(M.modsfireDownloads, pl ? 'pobrań na ModsFire' : 'downloads on ModsFire', lang)}
+					${partners.length ? statCell(partners.length + 1, pl ? 'twórców we współpracy' : 'creators working together', lang) : ''}
 					${statCell(partners.length ? allSubs : M.subscribers, partners.length ? (pl ? 'subskrybentów łącznie' : 'subscribers in total') : (pl ? 'subskrybentów' : 'subscribers'), lang)}
 				</div>
 			</div>
@@ -1400,6 +1403,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	{ const m = new Map(); for (const x of allMods(C, DETAILS)) if (x.brand?.slug) { const e = m.get(x.brand.slug) || { ...x.brand, n: 0 }; e.n++; m.set(x.brand.slug, e); }
 		BRANDS = [...m.values()].sort((a, b) => a.name.localeCompare(b.name, 'pl')); }
 	CATBAR = { pl: buildCatBar(C, 'pl'), en: buildCatBar(C, 'en') };
+	STATS_URL = /^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(C.settings?.statsUrl || '') ? C.settings.statsUrl.replace(/\/$/, '') : '';
 	for (const lang of ['pl', 'en']) {
 		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}

@@ -235,6 +235,23 @@
 		if (subj && !subj.value) subj.value = temat.slice(0, 120);
 	})();
 
+	/* Licznik ruchu (gdy włączony w panelu): wyświetlenie strony + kliknięcie „Pobierz”. Bez ciasteczek.
+	   Urządzenia obsługi oznacza panel administracyjny (localStorage „dodo-staff”), żeby nie liczyły się jako odwiedzający. */
+	(() => {
+		const url = document.querySelector('meta[name="dodo-stats"]')?.content;
+		if (!url || !navigator.sendBeacon) return;
+		let k = 'user'; try { k = localStorage.getItem('dodo-staff') || 'user'; } catch (_) { }
+		if (navigator.webdriver) k = 'bot';
+		let ref = ''; try { const r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) ref = r.host; } catch (_) { }
+		const send = d => { try { navigator.sendBeacon(url + '/hit', new Blob([JSON.stringify({ k, ...d })], { type: 'text/plain' })); } catch (_) { } };
+		send({ t: 'pv', p: location.pathname, r: ref });
+		document.addEventListener('click', e => {
+			const a = e.target.closest('a[href]'); if (!a || !a.querySelector('.dl-host')) return;
+			const m = /\/mod-(\d+)/.exec(location.pathname);
+			send({ t: 'dl', p: location.pathname, m: m ? m[1] : '', h: (() => { try { return new URL(a.href).host.replace(/^www\./, ''); } catch (_) { return ''; } })() });
+		}, true);
+	})();
+
 	/* Contact form — sent in the background */
 	$$('form[data-ajax]').forEach(form => {
 		const status = $('.form-status', form);

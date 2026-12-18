@@ -349,3 +349,9 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 .pick b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pick small { color: var(--muted); font-size: 12px; }
 .pick.used { opacity: .55; }
+
+/* Statystyki → ruch na stronie */
+.traffic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 16px; }
+.traffic-grid h3 { margin: 0 0 8px; font-size: 14px; }
+.traffic .dl-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.traffic .dl-row.t2 { grid-template-columns: minmax(0, 1fr) auto; }

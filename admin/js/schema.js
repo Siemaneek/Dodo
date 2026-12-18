@@ -142,7 +142,6 @@ export const SECTIONS = [
 		page: 'modding-fs25.html',
 		fields: [
 			{ k: '_stats', t: 'statsInfo', label: 'Liczone automatycznie' },
-			{ k: 'modsfireDownloads', t: 'text', label: 'Pobrania na ModsFire', placeholder: 'np. 29K', hint: 'Możesz wpisać liczbę (np. 29000) albo skrót (np. 29K).' },
 			{ k: 'subscribers', t: 'number', label: 'Subskrybenci na KingMods', min: 0, hint: 'Aktualizuje się automatycznie z profilu KingMods. Ta wartość jest tylko zapasowa.' },
 			{ k: 'updated', t: 'date', label: 'Data „Stan na…” pod listą modów', hint: 'Ustaw na dzisiaj, gdy aktualizujesz liczby pobrań.', today: true },
 			{ k: 'lead', t: 'i18nArea', label: 'Opis pod logo Siemanek × Dodos', required: 'pl', hint: '**tekst** = pogrubienie.' },
@@ -234,6 +233,7 @@ export const SECTIONS = [
 			{ k: 'kingmodsProfile', t: 'url', label: 'Profil KingMods' },
 			{ k: 'modsfireProfile', t: 'url', label: 'Profil ModsFire' },
 			{ k: 'paypal', t: 'url', label: 'Wsparcie przez PayPal', placeholder: 'https://www.paypal.com/paypalme/…', hint: 'Przycisk „Wesprzyj” na stronie Modding FS25. Zostaw puste, żeby go ukryć.' },
+			{ k: 'statsUrl', t: 'url', label: 'Licznik ruchu (adres Workera na Cloudflare)', placeholder: 'https://dodos-stats.….workers.dev', hint: 'Po włączeniu licznika wklej tu adres z Cloudflare. Puste = strona nie zlicza odwiedzin.' },
 			{ k: 'formspree', t: 'url', label: 'Adres formularza kontaktowego (Formspree)', hint: 'Nie zmieniaj, jeśli nie wiesz, co to jest — tu trafiają wiadomości z formularza.' },
 		],
 	},
