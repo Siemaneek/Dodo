@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-wip2';
+export const ASSET_V = '20261218-wip3';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -1212,9 +1212,9 @@ function wipSection(C, lang) {
 		const pct = Math.max(0, Math.min(100, Number(w.progress) || Math.round(100 * stages.filter(x => x[1] === 'done').length / Math.max(1, stages.length))));
 		return `<article class="wip-card glass reveal">
 					<div class="wip-visual${imgs.length ? '' : ' empty'}" data-wip-gallery>
+						<div class="wip-logo" aria-hidden="true"><span class="wip-rays"><i></i><i></i><i></i><i></i><i></i></span><b>RT</b><sup>25</sup><span class="wip-badge"><i></i>Work in progress</span></div>
 						${imgs.length ? `<figure class="wip-main">${pic(imgs[0], 'wip-big', '(max-width: 860px) 100vw, 640px', false)}<figcaption class="sr-only">${esc(cap(imgs[0]))}</figcaption></figure>
-						${imgs.length > 1 ? `<div class="wip-thumbs" role="tablist" aria-label="${pl ? 'Zdjęcia' : 'Photos'}">${imgs.map((x, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" aria-label="${esc(cap(x))}" data-src="${esc(/^https?:/.test(x.src) ? x.src : x.src + '-1600.webp')}" data-srcset="${esc(/^https?:/.test(x.src) ? '' : `${x.src}-800.webp 800w, ${x.src}-1600.webp 1600w`)}" data-cap="${esc(cap(x))}"${i ? '' : ' class="on"'}><img src="${esc(/^https?:/.test(x.src) ? x.src : x.src + '-320.webp')}" alt="" width="320" height="180" loading="lazy"></button>`).join('')}</div>` : ''}` : `<div class="wip-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>RT</b></div>`}
-						<span class="wip-badge"><i></i>Work in progress</span>
+						${imgs.length > 1 ? `<div class="wip-thumbs" role="tablist" aria-label="${pl ? 'Zdjęcia' : 'Photos'}">${imgs.map((x, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" aria-label="${esc(cap(x))}" data-src="${esc(/^https?:/.test(x.src) ? x.src : x.src + '-1600.webp')}" data-srcset="${esc(/^https?:/.test(x.src) ? '' : `${x.src}-800.webp 800w, ${x.src}-1600.webp 1600w`)}" data-cap="${esc(cap(x))}"${i ? '' : ' class="on"'}><img src="${esc(/^https?:/.test(x.src) ? x.src : x.src + '-320.webp')}" alt="" width="320" height="180" loading="lazy"></button>`).join('')}</div>` : ''}` : ''}
 					</div>
 					<div class="wip-body">
 						<span class="tool-tag">${esc(L.tag || '')}</span>

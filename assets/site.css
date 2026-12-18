@@ -1148,3 +1148,20 @@ img[width] { height: auto; }
 .wip-card { align-items: stretch; }
 .wip-card .wip-visual:not(.empty) { justify-content: center; background: #05060a; }
 @media (max-width: 600px) { .wip-thumbs { grid-template-columns: repeat(4, 1fr); } }
+/* logo projektu RT + 25 nad galerią */
+.wip-logo { position: relative; flex: none; height: 120px; display: flex; align-items: center; justify-content: center; gap: 4px; overflow: hidden; background: radial-gradient(120% 140% at 15% 0%, rgba(90, 200, 250, .35), transparent 55%), radial-gradient(90% 140% at 95% 100%, rgba(175, 82, 222, .38), transparent 60%), #06070c; }
+.wip-visual.empty .wip-logo { height: 100%; min-height: 340px; }
+.wip-logo .wip-rays { position: absolute; inset: 0; }
+.wip-logo .wip-rays i { height: 260%; top: -60%; }
+.wip-logo > b { position: relative; font-size: 84px; line-height: 1; font-weight: 900; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.6px rgba(255, 255, 255, .55); }
+.wip-visual.empty .wip-logo > b { font-size: clamp(6rem, 13vw, 10rem); }
+.wip-logo > sup { position: relative; align-self: flex-start; margin-top: 22px; font-size: 34px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: -.03em; color: transparent; background: linear-gradient(135deg, #ffd27a 0%, #ffb340 45%, #ff6a3d 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 10px rgba(255, 179, 64, .55)); transform: skewX(-6deg); }
+.wip-visual.empty .wip-logo > sup { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-top: clamp(28px, 4vw, 52px); }
+.wip-logo .wip-badge { position: absolute; left: 14px; top: 14px; }
+.wip-card .wip-visual:not(.empty) { justify-content: flex-start; }
+@media (max-width: 600px) {
+	.wip-visual:not(.empty) .wip-logo { height: 96px; justify-content: flex-end; padding-right: 18px; }
+	.wip-visual:not(.empty) .wip-logo > b { font-size: 60px; }
+	.wip-visual:not(.empty) .wip-logo > sup { font-size: 26px; margin-top: 16px; }
+	.wip-visual:not(.empty) .wip-logo .wip-badge { top: 50%; transform: translateY(-50%); font-size: 11px; padding: 6px 10px; }
+}
