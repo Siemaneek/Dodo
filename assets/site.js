@@ -239,11 +239,12 @@
 	   Urządzenia obsługi oznacza panel administracyjny (localStorage „dodo-staff”), żeby nie liczyły się jako odwiedzający. */
 	(() => {
 		const url = document.querySelector('meta[name="dodo-stats"]')?.content;
-		if (!url || !navigator.sendBeacon) return;
+		if (!url || !window.fetch) return;
 		let k = 'user'; try { k = localStorage.getItem('dodo-staff') || 'user'; } catch (_) { }
 		if (navigator.webdriver) k = 'bot';
 		let ref = ''; try { const r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) ref = r.host; } catch (_) { }
-		const send = d => { try { navigator.sendBeacon(url + '/hit', new Blob([JSON.stringify({ k, ...d })], { type: 'text/plain' })); } catch (_) { } };
+		// zwykłe zapytanie z keepalive (sendBeacon blokują blokery reklam); text/plain = bez dodatkowego zapytania CORS
+		const send = d => { try { fetch(url + '/hit', { method: 'POST', body: JSON.stringify({ k, ...d }), keepalive: true, credentials: 'omit' }).catch(() => { }); } catch (_) { } };
 		send({ t: 'pv', p: location.pathname, r: ref });
 		document.addEventListener('click', e => {
 			const a = e.target.closest('a[href]'); if (!a || !a.querySelector('.dl-host')) return;
