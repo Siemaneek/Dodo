@@ -1286,3 +1286,4 @@ img[width] { height: auto; }
 .km-trend { display: inline-flex; align-items: center; gap: 4px; color: #4ade80; font-weight: 700; }
 .km-trend svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .km-cat-new.trend { background: #ff6a3d; color: #fff; font-size: 13px; font-weight: 900; }
+.km-suggest .s-page i { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: #ffb340; color: #05060a; font-style: normal; font-weight: 900; flex: none; } .km-suggest .s-page { display: flex; align-items: center; gap: 10px; } .km-suggest .s-page span { display: flex; flex-direction: column; } .km-suggest .s-page small { color: var(--muted); font-size: 12px; }

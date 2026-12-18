@@ -60,8 +60,10 @@
 	let DATA = null;
 	const load = () => DATA ||= fetch(ROOT + 'content/mods-index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { mods: [] }).then(j => {
 		const mods = (j.mods || []).map(m => ({ ...m, _t: norm(m.title), _b: norm(m.brand?.name), _a: norm(m.author), _c: norm(`${m.cat?.pl} ${m.cat?.en}`), _d: norm(`${m.desc?.pl} ${m.desc?.en}`) }));
+		PAGES_IDX = (j.pages || []).map(p => ({ ...p, _s: norm(`${typeof p.t === 'object' ? `${p.t.pl} ${p.t.en}` : p.t} ${p.k || ''}`) }));
 		return mods;
 	}).catch(() => []);
+	let PAGES_IDX = [];
 
 	/* ---------- wyszukiwanie: każde słowo musi pasować; tytuł waży najwięcej (jak na KingMods) ---------- */
 	function search(mods, q) {
@@ -104,7 +106,10 @@
 				if (m.brand && norm(m.brand.name).includes(nq)) { const e = brands.get(m.brand.slug) || { ...m.brand, n: 0 }; e.n++; brands.set(m.brand.slug, e); }
 				if (norm(m.author).includes(nq)) { const e = creators.get(m.a) || { key: m.a, name: m.author, avatar: m.avatar, n: 0 }; e.n++; creators.set(m.a, e); }
 			}
+			const toks = nq.split(' ').filter(Boolean);
+			const pages = PAGES_IDX.filter(p => toks.every(t => p._s.includes(t))).slice(0, 2);
 			items = [
+				...pages.map(p => `<a role="option" class="s-page" href="${esc((PL ? p.href?.pl : p.href?.en) || p.href?.pl || '#')}"><i>↗</i><span>${esc(typeof p.t === 'object' ? (PL ? p.t.pl : p.t.en) : p.t)}<small>${esc(PL ? p.kind?.pl : p.kind?.en)}</small></span></a>`),
 				...hits.slice(0, 5).map(({ m }) => `<a role="option" class="s-mod" href="${m.id ? `mod-${esc(m.id)}.html` : esc(safe(m.url))}"${m.id ? ` data-mod="${esc(m.id)}"` : ' target="_blank" rel="noopener noreferrer"'}>${esc(m.title)}</a>`),
 				...[...brands.values()].slice(0, 2).map(b => `<a role="option" class="s-brand" href="${MODS}?${P.b}=${encodeURIComponent(b.slug)}">${b.logo ? `<img class="logo" src="${esc(b.logo)}" alt="" referrerpolicy="no-referrer">` : `<i>${esc(b.name.slice(0, 1))}</i>`}<span>${esc(b.name)}<small>${L.brand(b.n)}</small></span>${FS}</a>`),
 				...[...creators.values()].slice(0, 3).map(c => `<a role="option" class="s-user" href="${MODS}?${P.a}=${encodeURIComponent(c.key)}">${c.avatar ? `<img src="${esc(c.avatar)}" alt="" referrerpolicy="no-referrer">` : `<i>${esc(c.name.slice(0, 1))}</i>`}<span>${esc(c.name)}<small>${L.creator(c.n)}</small></span></a>`),

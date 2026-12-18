@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-trend';
+export const ASSET_V = '20261218-search';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -1392,7 +1392,13 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
 	// lista wszystkich modów dla wyszukiwarki i podstrony „Mody FS25”
 	const ALL = allMods(C, DETAILS);
-	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL }) + '\n';
+	// strony do podpowiedzi w wyszukiwarce: projekty w budowie i narzędzia
+	const PAGES_IDX = [
+		...wipList(C).map(w => ({ t: w.name, k: [w.pl?.tag, w.en?.tag, w.logo?.main, w.id].filter(Boolean).join(' '), href: { pl: wipFile('pl', w), en: wipFile('en', w).replace(/^en\//, '') }, kind: { pl: 'Projekt w budowie', en: 'Work in progress' } })),
+		...((C.modding?.tools || []).length ? [{ t: { pl: 'Narzędzia do modyfikacji', en: 'Modding tools' }, k: 'narzedzia tools perf profiler icon generator modding', href: { pl: PAGES.pl.tools, en: PAGES.en.tools }, kind: { pl: 'Strona', en: 'Page' } }] : []),
+		{ t: 'Work in progress', k: 'w budowie projekty wip work in progress', href: { pl: PAGES.pl.wip, en: PAGES.en.wip }, kind: { pl: 'Strona', en: 'Page' } },
+	];
+	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL, pages: PAGES_IDX }) + '\n';
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
