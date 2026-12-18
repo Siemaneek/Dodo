@@ -6,6 +6,15 @@
 	const $ = (s, r = document) => r.querySelector(s);
 	const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+	/* Zdjęcie się nie wczytało (np. KingMods chwilowo nie odpowiada): jedna ponowna próba, potem spokojne tło zamiast ikonki zepsutego obrazka */
+	const imgFail = im => {
+		if (!(im instanceof HTMLImageElement) || im.classList.contains('img-failed') || !im.getAttribute('src')) return;
+		if (!im.dataset.retry && /^https?:/.test(im.getAttribute('src'))) { im.dataset.retry = '1'; const src = im.src; setTimeout(() => { im.src = ''; im.src = src; }, 1500); return; }
+		im.classList.add('img-failed'); im.parentElement?.classList.add('has-img-failed');
+	};
+	document.addEventListener('error', e => imgFail(e.target), true);
+	addEventListener('load', () => $$('img').forEach(im => { if (im.complete && !im.naturalWidth && im.currentSrc) imgFail(im); }));
+
 	/* Nav: scrolled state, mobile menu, sliding liquid pill */
 	const nav = $('.nav');
 	if (nav) {

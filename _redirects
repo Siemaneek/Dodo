@@ -1,0 +1,10 @@
+# Cloudflare: stare adresy → prawdziwe przekierowania 301 (na GitHub Pages robią to strony-zaślepki).
+/Farming1.html /modding-fs25.html 301
+/Farming1_en.html /en/fs25-modding.html 301
+/detailing_en.html /en/detailing.html 301
+/elements.html / 301
+/generic.html /oferta.html 301
+/generic_en.html /en/services.html 301
+/index_en.html /en/ 301
+/fs25/ /en/fs25-modding.html 301
+/fs25/index.html /en/fs25-modding.html 301

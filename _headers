@@ -1,0 +1,23 @@
+# Cloudflare (Workers Static Assets): nagłówki plików. GitHub Pages ten plik pomija.
+# Zdjęcia o unikalnych nazwach (galeria, pojazdy 3D, projekty) — przeglądarka trzyma je 30 dni.
+/images/vehicles/*
+  Cache-Control: public, max-age=2592000
+/images/gallery/*
+  Cache-Control: public, max-age=2592000
+/images/wip/*
+  Cache-Control: public, max-age=2592000
+/images/mods/*
+  Cache-Control: public, max-age=2592000
+# Logo i grafiki, które czasem podmieniamy pod tą samą nazwą — 1 dzień.
+/images/brand/*
+  Cache-Control: public, max-age=86400
+/images/collab/*
+  Cache-Control: public, max-age=86400
+# Style i skrypty: strony wołają je z numerem wersji (?v=…), więc nowa wersja i tak ma nowy adres.
+/assets/*
+  Cache-Control: public, max-age=86400
+# Wszystko: podstawowe zabezpieczenia.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN

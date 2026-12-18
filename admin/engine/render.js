@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-stats2';
+export const ASSET_V = '20261219-a';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
@@ -1069,7 +1069,10 @@ function modDetailPage(C, lang, m, all) {
 	const catName = pl ? (m.cat.pl || m.cat.en) : (m.cat.en || m.cat.pl);
 	const more = all.filter(x => x.id !== m.id && !x.in && !(m.parts || []).includes(String(x.id)) && (x.a === m.a || (m.brand && x.brand?.slug === m.brand.slug))).slice(0, 4);
 	const plainDesc = desc.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
-	const metaDesc = (plainDesc ? plainDesc.slice(0, 150) + (plainDesc.length > 150 ? '…' : '') + ' ' : '') + (pl ? `Mod do Farming Simulator 25 — ${m.author}.` : `Farming Simulator 25 mod by ${m.author}.`);
+	// opis w Google: zawsze zaczyna się od nazwy moda (opisy z KingMods bywają samą listą parametrów)
+	const named = plainDesc.toLowerCase().includes(String(m.title).toLowerCase().slice(0, 18)) ? '' : `${m.title}${catName ? ` (${catName})` : ''} — `;
+	const cut = 150 - named.length;
+	const metaDesc = named + (plainDesc ? plainDesc.slice(0, cut) + (plainDesc.length > cut ? '…' : '') + ' ' : '') + (pl ? `Mod do Farming Simulator 25 — ${m.author}.` : `Farming Simulator 25 mod by ${m.author}.`);
 	const body = `		<section class="mod-page">
 			<div class="wrap">
 ${modTop(lang)}

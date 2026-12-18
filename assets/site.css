@@ -1427,3 +1427,14 @@ img[width] { height: auto; }
 .sheet-set b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sheet-set small { color: var(--muted); font-size: 12.5px; }
 .sheet-set .main { box-shadow: inset 0 0 0 1px rgba(191, 90, 242, .55); }
+
+/* zdjęcie, którego nie udało się wczytać: bez ikonki zepsutego obrazka i bez tekstu zastępczego na karcie */
+img.img-failed { visibility: hidden; }
+img.km-fs.img-failed, .brand img.img-failed { display: none; }
+.has-img-failed { background-image: linear-gradient(135deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); }
+
+/* stopka na telefonie: większe pola dotyku */
+@media (max-width: 720px) {
+	footer.site nav { gap: 4px 6px; }
+	footer.site nav a { padding: 9px 8px; margin: 0 -2px; }
+}

@@ -1310,9 +1310,9 @@ function cloudflareView(c) {
 		const doc = frame.contentDocument; if (!doc || !doc.body || doc.location.href === 'about:blank') return;
 		if (doc.querySelector('script[data-cf-demo]')) return;
 		const base = new URL('../', location.href).href;
-		const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'assets/account.css'; doc.head.append(css);
-		const a = doc.createElement('script'); a.src = base + 'assets/account-demo.js'; a.async = false; a.dataset.cfDemo = '1';
-		const b = doc.createElement('script'); b.src = base + 'assets/account.js'; b.async = false; b.dataset.accounts = 'on';
+		const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'assets/account.css?v=' + Date.now(); doc.head.append(css);
+		const a = doc.createElement('script'); a.src = base + 'assets/account-demo.js?v=' + Date.now(); a.async = false; a.dataset.cfDemo = '1';
+		const b = doc.createElement('script'); b.src = base + 'assets/account.js?v=' + Date.now(); b.async = false; b.dataset.accounts = 'on';
 		a.addEventListener('load', () => { const r = localStorage.getItem(KEY + '-role'); if (r !== null) { demo()?.setRole(r); localStorage.removeItem(KEY + '-role'); } doc.body.append(b); });
 		doc.body.append(a);
 	});
