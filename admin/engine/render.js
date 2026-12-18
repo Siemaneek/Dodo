@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-modsite2';
+export const ASSET_V = '20261218-modsite3';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -72,7 +72,8 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	const links = modsSite ? '' : hrefs.map((h, i) => `<a href="${h}"${i === active ? ' class="active" aria-current="page"' : ''}>${p.nav[i]}</a>`).join('');
 	const other = rel(fname, PAIR[fname]);
 	const plF = lang === 'pl' ? fname : PAIR[fname], enF = lang === 'en' ? fname : PAIR[fname];
-	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Dodos Company', url: SITE, logo: SITE + 'images/brand/apple-touch-icon.png', email: S.email, telephone: S.phone.replace(/\s/g, ''), address: { '@type': 'PostalAddress', streetAddress: S.address.split(',')[0], addressCountry: 'PL' }, sameAs: [S.instagram, S.kingmodsProfile, S.modsfireProfile, S.github].filter(Boolean) }).replace(/</g, '\\u003c');
+	// serwis modderski: bez telefonu, adresu i e-maila właściciela (także w danych dla wyszukiwarek)
+	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: active === 'mods' ? 'Dodos Modding' : 'Dodos Company', url: SITE, logo: SITE + 'images/brand/apple-touch-icon.png', ...(active === 'mods' ? {} : { email: S.email, telephone: S.phone.replace(/\s/g, ''), address: { '@type': 'PostalAddress', streetAddress: S.address.split(',')[0], addressCountry: 'PL' } }), sameAs: [S.instagram, S.kingmodsProfile, S.modsfireProfile, S.github].filter(Boolean) }).replace(/</g, '\\u003c');
 	return `<!DOCTYPE html>
 <html lang="${lang}" class="no-js">
 <head>
@@ -87,7 +88,8 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<link rel="canonical" href="${urlOf(fname)}">
 	<link rel="alternate" hreflang="pl" href="${urlOf(plF)}">
 	<link rel="alternate" hreflang="en" href="${urlOf(enF)}">
-	<link rel="alternate" hreflang="x-default" href="${urlOf(plF)}">
+	<link rel="alternate" hreflang="x-default" href="${urlOf(plF)}">${active === 'mods' ? `
+	<link rel="alternate" type="application/atom+xml" title="${lang === 'pl' ? 'Nowe mody — Dodos Modding' : 'New mods — Dodos Modding'}" href="${SITE}${lang === 'pl' ? '' : 'en/'}feed.xml">` : ''}
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="${esc(pageTitle)}">
 	<meta property="og:description" content="${esc(desc)}">
@@ -130,7 +132,7 @@ ${modsSite ? '' : contact(C, lang)}
 		<div class="wrap">
 			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
 			<nav>${modsSite
-				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="${p.home}">Dodos Company</a>`
+				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="${p.home}">Dodos Company</a>`
 				: hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
 			<div class="social">
 				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
@@ -1108,6 +1110,40 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	const modPages = [];
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
 	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html'];
+
+	// kanał Atom z nowymi i zaktualizowanymi modami (czytniki RSS, Discord/Fluxer, Feedly)
+	const xe = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+	const stamp = m => { const d = new Date(m.upd || m.date || 0); return isNaN(d) ? new Date(0) : d; };
+	const recent = ALL.filter(m => m.id).sort((a, b) => stamp(b) - stamp(a)).slice(0, 40);
+	for (const lang of ['pl', 'en']) {
+		const pl = lang === 'pl', self = SITE + (pl ? '' : 'en/') + 'feed.xml';
+		const T = v => (v && typeof v === 'object') ? (v[lang] || v.pl || v.en || '') : (v || '');
+		out[(pl ? '' : 'en/') + 'feed.xml'] = `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">
+  <title>${pl ? 'Dodos Modding — nowe mody FS25' : 'Dodos Modding — new FS25 mods'}</title>
+  <subtitle>${pl ? 'Nowe i zaktualizowane mody Farming Simulator 25 od Siemanka i współpracujących twórców.' : 'New and updated Farming Simulator 25 mods from Siemanek and partner creators.'}</subtitle>
+  <link rel="self" href="${self}"/>
+  <link rel="alternate" type="text/html" href="${urlOf((pl ? '' : 'en/') + PAGES[lang].mods)}"/>
+  <id>${self}</id>
+  <icon>${SITE}images/brand/icon-192.png</icon>
+  <updated>${(recent[0] ? stamp(recent[0]) : new Date()).toISOString()}</updated>
+${recent.map(m => {
+		const link = urlOf(modFile(lang, m.id)), when = stamp(m).toISOString(), upd = m.upd && m.date && m.upd !== m.date;
+		const desc = T((DETAILS[m.id] || {})[lang]) || T(m.desc) || '';
+		const summary = plain(String(desc)).replace(/\s+/g, " ").trim().slice(0, 400);
+		return `  <entry>
+    <title>${xe((upd ? (pl ? 'Aktualizacja: ' : 'Update: ') : '') + m.title + (m.version ? ' ' + m.version : ''))}</title>
+    <link rel="alternate" type="text/html" href="${link}"/>
+    <id>${link}#${xe(m.version || when)}</id>
+    <updated>${when}</updated>
+    <author><name>${xe(m.author || 'Siemanek')}</name></author>
+    <category term="${xe(T(m.cat))}"/>
+    <summary>${xe(summary)}</summary>${m.image ? `
+    <link rel="enclosure" type="image/jpeg" href="${xe(m.image)}"/>` : ''}
+  </entry>`; }).join('\n')}
+</feed>
+`;
+	}
 	const today = new Date().toISOString().slice(0, 10);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
 		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') +

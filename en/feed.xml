@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Dodos Modding — new FS25 mods</title>
+  <subtitle>New and updated Farming Simulator 25 mods from Siemanek and partner creators.</subtitle>
+  <link rel="self" href="https://dodoscompany.com/en/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
+  <id>https://dodoscompany.com/en/feed.xml</id>
+  <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
+  <updated>2026-12-17T07:36:44.000Z</updated>
+  <entry>
+    <title>FS15 Trees 1.0.0.7</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86030"/>
+    <id>https://dodoscompany.com/en/mod-86030#1.0.0.7</id>
+    <updated>2026-12-17T07:36:44.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Other Decorations"/>
+    <summary>The eight trees of Farming Simulator 15, brought back for Farming Simulator 25. These are the original FS15 trees, not look-alikes from the base game. They work like the base game trees: you can buy and plant them, cut them with a chainsaw or a harvester, and turn the logs into wood. TREES - Spruce 15 m - Spruce 40 m - Pine 27 m - Birch 15 m - Maple 15 m - Oak 20 m - Ash 15 m - Poplar 40 m FEATURE</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-trees-fs25-aoO95.jpg"/>
+  </entry>
+  <entry>
+    <title>FS15 Buildings 1.0.0.3</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86029"/>
+    <id>https://dodoscompany.com/en/mod-86029#1.0.0.3</id>
+    <updated>2026-12-17T07:36:31.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Other Buildings"/>
+    <summary>The buildings of the Farming Simulator 15 maps, brought to Farming Simulator 25 as placeables you can use on any map. 27 buildings to buy in the construction menu. REBUILT FOR FS25 - WITH INTERIORS - Machine hall, with and without loft - sliding gates that open on foot or from the seat of a vehicle - Hayloft - also as a hay and straw store and as a bale and pallet store - Shed and tall shed - the </summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg"/>
+  </entry>
+  <entry>
+    <title>Realistic discharge animation for forage harvesters</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85998"/>
+    <id>https://dodoscompany.com/en/mod-85998#2026-12-16T10:26:59.000Z</id>
+    <updated>2026-12-16T10:26:59.000Z</updated>
+    <author><name>Dor Jannik</name></author>
+    <category term="Scripts"/>
+    <summary>Replaces the smooth crop stream of all forage harvesters with flying chaff: thrown out by the accelerator, fraying, with spray on impact. Less intake means less output. -works only for maize and grass right now -works for every chopper This is only a Beta, there will be improvments Pls let me know about Errors or problems with it Have fun :)</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-VpcoU.jpg"/>
+  </entry>
+  <entry>
+    <title>Ursus 932 934 1132 1134 1034 1035 Pack 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85411"/>
+    <id>https://dodoscompany.com/en/mod-85411#1.0.0.0</id>
+    <updated>2026-12-06T14:57:00.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Small Tractors"/>
+    <summary>This is a pack of 4-cylinder Ursus tractors Ursus 932 -cost 32.000 -power 76 hp -speed 40 km/h configurations: wheels weights wheel weights front fenders cockpit filter old/new headlights additional lights front loader console warning triangle Ursus 934 -cost 32.000 -power 76 hp -speed 40 km/h configurations: wheels weights wheel weights front fenders cockpit decals filter old/new headlights addit</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-932-934-1132-1134-1034-1035-pack-fs25-pltBo.jpg"/>
+  </entry>
+  <entry>
+    <title>SDF Series 7 – 7 TTV, R6 VRT, Mach VRT, Audax 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85095"/>
+    <id>https://dodoscompany.com/en/mod-85095#1.0.0.0</id>
+    <updated>2026-11-30T10:56:34.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Medium Tractors"/>
+    <summary>SDF Pack 7 – SAME Deutz-Fahr Group Twin Tractors, Series 7 (2012-2016) Four tractors, one shared base – just like the real SDF Group 7 series. Every model has its own bonnet, paint, decals, badges and lights, built on one common chassis, MaxiVision cab and interior. Included tractors: - Deutz-Fahr 7210 / 7230 / 7250 TTV (224-263 hp) - Lamborghini R6.210 / R6.230 / R6.250 VRT (224-263 hp) - Lamborg</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/sdf-series-7-7-ttv-r6-vrt-mach-vrt-audax-fs25-kBGUy.jpg"/>
+  </entry>
+  <entry>
+    <title>Krone GPS (Prefab) 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85085"/>
+    <id>https://dodoscompany.com/en/mod-85085#1.0.0.0</id>
+    <updated>2026-11-30T10:39:23.000Z</updated>
+    <author><name>Dor Jannik</name></author>
+    <category term="i3D"/>
+    <summary>It is a Krone GPS receiver that can be mounted on forage harvesters, Krone Big Ms and more. Hope you like it. The i3d and textures for it are included.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/krone-gps-prefab-fs25-DjMuJ.jpg"/>
+  </entry>
+  <entry>
+    <title>Shop Seat Info 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84823"/>
+    <id>https://dodoscompany.com/en/mod-84823#1.0.0.0</id>
+    <updated>2026-11-23T11:29:51.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Scripts"/>
+    <summary>Ever bought a tractor just to find out your friend has nowhere to sit? Shop Seat Info adds one small but handy entry to the vehicle stats in the shop: the number of seats. A new seat icon appears next to power, fuel capacity and top speed, so you can see at a glance whether a vehicle only has a driver seat or also offers room for passengers. How to read it: - &quot;1&quot; - driver seat only - &quot;1 + 1&quot; - dri</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/shop-seat-info-fs25-PNXIW.jpg"/>
+  </entry>
+  <entry>
+    <title>CLAAS XERION TERRA TRAC Prototype 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84530"/>
+    <id>https://dodoscompany.com/en/mod-84530#1.0.0.0</id>
+    <updated>2026-11-16T08:44:07.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Large Tractors"/>
+    <summary>CLAAS XERION TERRA TRAC (TT) Prototype - a fictional tracked concept: the cab and bonnet of the CLAAS XERION 12 on the two-track undercarriage of the Fendt 1100 Vario MT. Technical data: - Power: 585 hp (XERION 12.590) / 653 hp (XERION 12.650) / 666 hp (Volvo Electric 490 kW) - Transmission: CVT (diesel) / electric driveline - Max. speed: 43 km/h forward, 22 km/h reverse - Fuel tank: 1400 l diesel</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/claas-xerion-terra-trac-prototype-fs25-TzbHX.jpg"/>
+  </entry>
+  <entry>
+    <title>CLAAS Xerion 4500/5000 Trac/Trac VC 1.0.1.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84297"/>
+    <id>https://dodoscompany.com/en/mod-84297#1.0.1.0</id>
+    <updated>2026-11-16T08:25:56.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Large Tractors"/>
+    <summary>CLAAS Xerion 4500 / 5000 (2009 - 2017) - the big CLAAS system tractor with the mid-mounted cab, now in Farming Simulator 25. Technical data: - Engine: Caterpillar C13, 12.5 l - Power: 483 hp (Xerion 4500) / 524 hp (Xerion 5000) - Transmission: ZF Eccom 4.5 CVT - Max. speed: 50 km/h (Trac TS: 43 km/h) - Price: 395 000 EUR Configurations: - Engine: Xerion 4500 / Xerion 5000 - Edition: Standard (CLAA</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/claas-xerion-45005000-tractrac-vc-fs25-LIhh5.jpg"/>
+  </entry>
+  <entry>
+    <title>Lamborghini R6 190 DCR 1.0.0.1</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-79171"/>
+    <id>https://dodoscompany.com/en/mod-79171#1.0.0.1</id>
+    <updated>2026-11-15T16:03:58.000Z</updated>
+    <author><name>Dor Jannik</name></author>
+    <category term="Medium Tractors"/>
+    <summary>The Lamborghini R6.190 DCR brings pure Italian elegance, paired with brutal power, directly to your yard! Equipped with a modern Deutz common rail engine (DCR) and continuously variable VRT transmission, this large tractor masters every challenge in the field and during heavy transport work. The unmistakable silver design makes it a real eye-catcher. ⚙️ Technical data Power: 190 HP / 140 kW Maximu</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/lamborghini-r6-190-dcr-fs25-A8aI0.jpg"/>
+  </entry>
+  <entry>
+    <title>Little Pigsty 1.0.0.1</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-79563"/>
+    <id>https://dodoscompany.com/en/mod-79563#1.0.0.1</id>
+    <updated>2026-11-13T06:59:07.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Pigs"/>
+    <summary>price 28000 category animalpens capacity LIQUIDMANURE 70000 capacity TRAW 7000 pojemność chlewa 20 świń</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/little-pigsty-fs25-CsLPJ.jpg"/>
+  </entry>
+  <entry>
+    <title>House 1.2.3.4</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-79118"/>
+    <id>https://dodoscompany.com/en/mod-79118#1.2.3.4</id>
+    <updated>2026-11-13T06:58:41.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Houses"/>
+    <summary>cost 25000 you can sleep</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/house-fs25-2Ts6K.jpg"/>
+  </entry>
+  <entry>
+    <title>Swed Trac Gen 1 1.1.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83886"/>
+    <id>https://dodoscompany.com/en/mod-83886#1.1.0.0</id>
+    <updated>2026-11-13T06:54:10.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Small Tractors"/>
+    <summary>cost: 32 000 power: 270/300 hp speed: 25 km/h configurations: -wheels -wheel color -front weight -engine -fenders -GPS Matrix 430 -front grille -LED bar -cab lights -John Deere navigation -roof horns -triangle on the rear window -add-ons for the front weight -loader console mod has interactive control !Clean LOG!!</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/swed-trac-gen-1-fs25-U7bTb.jpg"/>
+  </entry>
+  <entry>
+    <title>Pronar 1025A 1.0.2.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83690"/>
+    <id>https://dodoscompany.com/en/mod-83690#1.0.2.0</id>
+    <updated>2026-11-11T21:23:35.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Small Tractors"/>
+    <summary>-cost 27,000 -engine power 82/105 -speed 35 km/h configurations: -front axle -engine power -wheel weights -warning beacon -front loader console -colors -horns on the cab -warning triangle Clean Log mod has Interactive control</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/pronar-1025a-fs25-bJQNk.jpg"/>
+  </entry>
+  <entry>
+    <title>Plastered house 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84289"/>
+    <id>https://dodoscompany.com/en/mod-84289#1.0.0.0</id>
+    <updated>2026-11-11T09:35:38.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Houses"/>
+    <summary>Cost: 100 000</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/plastered-house-fs25-24DJC.jpg"/>
+  </entry>
+  <entry>
+    <title>Ursus C-362 1.0.0.2</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83830"/>
+    <id>https://dodoscompany.com/en/mod-83830#1.0.0.2</id>
+    <updated>2026-11-11T08:58:38.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Small Tractors"/>
+    <summary>cost 18 000 speed 28km/h power 52 hp weight 3.4 T configurations: -wheels -front/rear mudguards -seat -front grille -hood -mirrors -decals -driver -loader console color configurations: -body -front fenders -panels -counterweight -roof -wheels mod features interactive controls !!CLEAN LOG!! !!The lights work; if they do not work for you, reinstall the game!!</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-c-362-fs25-fCbbm.jpg"/>
+  </entry>
+  <entry>
+    <title>SDF Series M4 – Agrotron, Iron, R6, XL 1.0.0.1</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84225"/>
+    <id>https://dodoscompany.com/en/mod-84225#1.0.0.1</id>
+    <updated>2026-11-11T08:46:02.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Medium Tractors"/>
+    <summary>SDF Pack M4 – SAME Deutz-Fahr Group Twin Tractors, Series M4 (2005-2007) Four brands, one shared base – just like the real SDF Group tractors. Every brand has its own bonnet, paint, decals and badges, built on one common chassis, cab and interior. Included tractors: - Deutz-Fahr Agrotron 128 / M410 / 150.6 / M420 (126-158 hp) - SAME Iron 130 / 150 (126-150 hp) - Lamborghini R6.130 / R6.150 (126-15</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/sdf-series-m4-agrotron-iron-r6-xl-fs25-f1Tlu.jpg"/>
+  </entry>
+  <entry>
+    <title>Ursus 1x34 Series 1.2.0.8</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-75918"/>
+    <id>https://dodoscompany.com/en/mod-75918#1.2.0.8</id>
+    <updated>2026-11-09T07:13:00.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Small Tractors"/>
+    <summary>Ursus 30 series (1234 - 1734) - Polish tractors from 1990-2009, including the Bison versions. Models: - Ursus 1234 / 1234 De Luxe / Bison 412 - 119 hp - Ursus 1434 / Bison 414 - 136 hp - Ursus 1634 / 1634 De Luxe / Bison 416 - 155-160 hp (steel and plastic hood) - Ursus 1734 / Bison 418 - 170 hp - Stage 2 versions of the 160 and 170 hp models: 205 / 230 hp Features: - many wheel sets: original Mit</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-1x34-series-fs25-vE6dJ.jpg"/>
+  </entry>
+  <entry>
+    <title>SDF Weights – Deutz, SAME, Lamborghini 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84171"/>
+    <id>https://dodoscompany.com/en/mod-84171#1.0.0.0</id>
+    <updated>2026-11-08T14:10:31.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Weights"/>
+    <summary>SDF Pack – Tenwinkel Front Weights for Deutz-Fahr, SAME and Lamborghini Tenwinkel (SDF partner) front weights made to match the SDF Pack tractors. Each brand gets its own weight with its own emblem, listed in the shop of that brand. Included weights: - PAC-750 (750 kg) – Deutz-Fahr / SAME / Lamborghini - PAC-1000 (1000 kg) – Deutz-Fahr / SAME / Lamborghini - PAC-1500 (1500 kg) – Deutz-Fahr / SAME </summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/sdf-weights-deutz-same-lamborghini-fs25-4kASM.jpg"/>
+  </entry>
+  <entry>
+    <title>New Holland T7 275-315 HD 1.0.0.1</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84022"/>
+    <id>https://dodoscompany.com/en/mod-84022#1.0.0.1</id>
+    <updated>2026-11-08T13:36:14.000Z</updated>
+    <author><name>Dor Jannik</name></author>
+    <category term="Medium Tractors"/>
+    <summary>New Holland T7 HD Series Power: 250-340 HP Top speed: 50 km/h Tank capacity: 630/96 L Diesel/AdBlue Tire sizes: 600/70R30-710/55R34 | 710/70R42-900/60R42 (Front axle | Rear axle) Configurations: - Tires - Front PTO - Front fenders - Rear fender extensions - Beacons - Warning signs - Roof headlights - Cameras - New Holland lettering on rear window - Start button - Front wheel reflectors - Additiona</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-275-315-hd-fs25-7hsZU.jpg"/>
+  </entry>
+  <entry>
+    <title>Ursus C-3120/3130 1.0.3.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83758"/>
+    <id>https://dodoscompany.com/en/mod-83758#1.0.3.0</id>
+    <updated>2026-11-07T10:03:51.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Small Tractors"/>
+    <summary>Ursus C-3120 / C-3130 Polish utility tractor Ursus C-3120 with a 4-cylinder 115 hp engine (C-3130: 125 hp) and a 16/16 powershift transmission. Price: 92,000 € Power: 115 – 125 hp Max. speed: 40 km/h Fuel tank: 180 l Features: - Engine: C-3120 (115 hp) or C-3130 (125 hp), with matching hood decals - Two engine hood versions: modern and classic, both with perforated grilles - Front weights: 250 kg </summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-srPFZ.jpg"/>
+  </entry>
+  <entry>
+    <title>SDF Series 6 – Agrotron 6, Fortis, Spark, XL T4i 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84124"/>
+    <id>https://dodoscompany.com/en/mod-84124#1.0.0.0</id>
+    <updated>2026-11-06T08:35:43.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Medium Tractors"/>
+    <summary>SDF Pack 6 – SAME Deutz-Fahr Group Twin Tractors, Series 6 (2013-2017) Four brands, one shared base – just like the real SDF Group tractors. Every brand has its own bonnet, paint, decals, badges and lights, built on one common chassis, cab and interior. Included tractors: - Deutz-Fahr Agrotron 6150 / 6160 / 6180 / 6190 (150-190 hp) - SAME Fortis 150 / 160 / 180 / 190 (150-190 hp) - Lamborghini Spa</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-KX3S7.jpg"/>
+  </entry>
+  <entry>
+    <title>Icon generator 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83877"/>
+    <id>https://dodoscompany.com/en/mod-83877#1.0.0.0</id>
+    <updated>2026-10-31T15:05:01.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="i3D"/>
+    <summary>------Note----- this is a tool for modders of Farming Simulator 25 not a mod for the game itself ------Note----- Re-render every store icon in an FS25 mod ZIP with one click: drag the ZIP in and the icons are rendered by GIANTS Editor and saved back into the mod. FS25 Icons is a simple Windows tool for modders and players who want clean, consistent store icons in Farming Simulator 25. Drag a mod Z</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-KQGAH.jpg"/>
+  </entry>
+  <entry>
+    <title>Polonez Cargo 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-75604"/>
+    <id>https://dodoscompany.com/en/mod-75604#2.0.0.0</id>
+    <updated>2026-10-28T10:01:45.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cars"/>
+    <summary>-cost 8000 -speed 105 km/h -engine power 81 HP -weight 2.1 t -fuel tank 60 l -manual gearbox configuration -engine -rims -superstructures -license plates Interactive control</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-Jy3Fc.jpg"/>
+  </entry>
+  <entry>
+    <title>Nysa 522 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-78083"/>
+    <id>https://dodoscompany.com/en/mod-78083#2.0.0.0</id>
+    <updated>2026-10-27T08:10:08.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cars"/>
+    <summary>Nysa 522 is one of the most recognizable Polish delivery vans of the PRL era — a model that served the militia, emergency services, administration, agriculture and ordinary people for years. cost 5400 power 70km speed 80km/h interactive control</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-J6fLs.jpg"/>
+  </entry>
+  <entry>
+    <title>Trioliet U-165 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83392"/>
+    <id>https://dodoscompany.com/en/mod-83392#1.0.0.0</id>
+    <updated>2026-10-22T07:14:22.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Feed Mixers"/>
+    <summary>cost 2.500 Capacity 4.5M3 Weight 450KG Required power: 30 hp</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/trioliet-u-165-fs25-ZOxAs.jpg"/>
+  </entry>
+  <entry>
+    <title>Czech Barrel 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83389"/>
+    <id>https://dodoscompany.com/en/mod-83389#1.0.0.0</id>
+    <updated>2026-10-22T07:09:39.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Slurry Tanks"/>
+    <summary>cost: 4,350 working width 6m capacity 4.5M3 hose and color configuration</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/czech-barrel-fs25-6017K.jpg"/>
+  </entry>
+  <entry>
+    <title>RCW 3 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83312"/>
+    <id>https://dodoscompany.com/en/mod-83312#1.0.0.0</id>
+    <updated>2026-10-20T07:09:43.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Fertilizer Spreaders"/>
+    <summary>Price: 8500$ Max. working speed: 18 kph Required power: 31 hp Working width: 4m - 6m</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/rcw-3-fs25-aYLo1.jpg"/>
+  </entry>
+  <entry>
+    <title>Lizard K4M 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-77707"/>
+    <id>https://dodoscompany.com/en/mod-77707#2.0.0.0</id>
+    <updated>2026-10-18T19:04:53.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cultivators"/>
+    <summary>width 4m required power 60km cost 5000 color configuration</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/lizard-k4m-fs25-dJqjn.jpg"/>
+  </entry>
+  <entry>
+    <title>FALKE MIX 20D 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83221"/>
+    <id>https://dodoscompany.com/en/mod-83221#1.0.0.0</id>
+    <updated>2026-10-17T16:29:51.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Feed Mixers"/>
+    <summary>FALKE MIX 20D Category: Forage Mixers Price: $24,000/$27,000 Capacity: 12 m³/14 m³</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/falke-mix-20d-fs25-XYxCg.jpg"/>
+  </entry>
+  <entry>
+    <title>Talex Eco CUT 165 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83218"/>
+    <id>https://dodoscompany.com/en/mod-83218#1.0.0.0</id>
+    <updated>2026-10-17T16:26:50.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Mowers"/>
+    <summary>- Price: €3,250 - Required power: 45 HP - Working speed: 20 km/h - Working width: 1.85 m - Weight: 521 kg The mod features terrain following</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/talex-eco-cut-165-fs25-j08Mb.jpg"/>
+  </entry>
+  <entry>
+    <title>Meprozet S107 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83214"/>
+    <id>https://dodoscompany.com/en/mod-83214#1.0.0.0</id>
+    <updated>2026-10-17T16:22:25.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Seeders"/>
+    <summary>Meprozet S107 -cost 15000 -width 3 m -capacity 550 L -required power 50 hp configuration -markers</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/meprozet-s107-fs25-yobjR.jpg"/>
+  </entry>
+  <entry>
+    <title>Custom radio 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83200"/>
+    <id>https://dodoscompany.com/en/mod-83200#1.0.0.0</id>
+    <updated>2026-10-17T09:49:57.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Other Mods"/>
+    <summary>To make the radio work, you need to unpack it and move the file named (radio_by_Agro_Kamilos) to the folder documents/My Games/FarmingSimulator25/music This is a radio created by me Songs: -Ace of Base - All For You -Alen Wizz - Ride It -Kasia Kowalska - Antidotum -Alexandra Stan - Mr. Saxobeat -Gabry Ponte - Vivi Nell'aria -Arthur Brown - Fire -Baracuda - ASS UP -BBX feat. Tony T &amp; Alba Kars - Cr</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/custom-radio-fs25-i0e8C.jpg"/>
+  </entry>
+  <entry>
+    <title>Unia 2.7 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-78040"/>
+    <id>https://dodoscompany.com/en/mod-78040#2.0.0.0</id>
+    <updated>2026-10-17T07:28:05.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cultivators"/>
+    <summary>color configurations cost 7,200 width 2.7m hydropack</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/unia-27-fs25-qeIYb.jpg"/>
+  </entry>
+  <entry>
+    <title>Bomet Herkules 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83111"/>
+    <id>https://dodoscompany.com/en/mod-83111#1.0.0.0</id>
+    <updated>2026-10-15T06:36:31.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cultivators"/>
+    <summary>Price: 10000 $ Maximum working speed: 15 km/h Required power: 80 hp Working width: 3.0 m Configurations: - Roller (front)</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bomet-herkules-fs25-AFrHB.jpg"/>
+  </entry>
+  <entry>
+    <title>GrassRol 600L 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-75587"/>
+    <id>https://dodoscompany.com/en/mod-75587#2.0.0.0</id>
+    <updated>2026-10-15T06:12:15.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Fertilizer Spreaders"/>
+    <summary>-cost 4500 -working width 18M configurations -capacity -color</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/grassrol-600l-fs25-3oxGg.jpg"/>
+  </entry>
+  <entry>
+    <title>Overum 4 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83096"/>
+    <id>https://dodoscompany.com/en/mod-83096#1.0.0.0</id>
+    <updated>2026-10-14T09:47:03.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Plows"/>
+    <summary>cost 4500 working width 2m required power 90hp color configuration !!!CLEAN LOG!!!</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/overum-4-fs25-bRvP9.jpg"/>
+  </entry>
+  <entry>
+    <title>Renault 54 TZ 2.1.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-78039"/>
+    <id>https://dodoscompany.com/en/mod-78039#2.1.0.0</id>
+    <updated>2026-10-13T07:10:13.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Small Tractors"/>
+    <summary>speed 43 km/h weight 8.4 T configuration -engine -wheels -front weight -three-point hitch -front fenders -rear fenders -accessories electronics -steering wheel knob dealer sticker -warning triangle -windows -hitch -front loader -registration -GPS -filter Clean LOG!!!!!!</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/renault-54-tz-fs25-jrDvE.jpg"/>
+  </entry>
+  <entry>
+    <title>Ursus N 265/A 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-82973"/>
+    <id>https://dodoscompany.com/en/mod-82973#1.0.0.0</id>
+    <updated>2026-10-12T08:19:36.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Manure Spreaders"/>
+    <summary>Category: Manure Spreaders Price: $51,500 Required power: 150 hp Working width: 12m Working speed: 16 kph Capacity: 20 m³ Lime and manure can be spread.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-n-265a-fs25-J7JqV.jpg"/>
+  </entry>
+  <entry>
+    <title>Mandam KUS 3.0 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-78087"/>
+    <id>https://dodoscompany.com/en/mod-78087#2.0.0.0</id>
+    <updated>2026-10-10T07:49:03.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cultivators"/>
+    <summary>working width 3 m required power 75 hp working speed 15 km/h color configurations decal configurations</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/mandam-kus-30-fs25-Gp2FY.jpg"/>
+  </entry>
+</feed>
