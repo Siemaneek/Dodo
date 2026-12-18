@@ -1,12 +1,14 @@
 # Automatyczna aktualizacja statystyk modów z KingMods (pobrania, oceny, wersje, nowe mody).
-# Działa co ~30 minut i można go uruchomić ręcznie: GitHub → Actions → "Aktualizacja z KingMods" → Run workflow.
+# GitHub uruchamia zaplanowane zadania nieregularnie (w praktyce co 4–6 godzin zamiast co 30 minut),
+# dlatego zaplanowane uruchomienie pracuje ~5,5 godziny i samo odświeża dane co ~25 minut.
+# Zmiana treści z panelu i uruchomienie ręczne (GitHub → Actions → „Aktualizacja z KingMods” → Run workflow)
+# robią jedną rundę od razu, osobnym torem — nie czekają w kolejce za pętlą.
 name: Aktualizacja z KingMods
 
 on:
   schedule:
     - cron: '8,38 * * * *'
   workflow_dispatch:
-  # zmiana treści z panelu (np. nowy mod współpracującego twórcy) → od razu pobierz dane, bez czekania 30 min
   push:
     branches: [main]
     paths: ['content/site.json']
@@ -16,64 +18,37 @@ permissions:
   pages: write
 
 concurrency:
-  group: kingmods-sync
+  group: kingmods-${{ github.event_name == 'schedule' && 'loop' || 'once' }}
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
 
       - uses: actions/setup-node@v5
         with:
           node-version: 22
 
-      - name: Pobierz dane z KingMods
-        run: |
-          cp content/mods-index.json /tmp/old-index.json 2>/dev/null || true
-          node scripts/kingmods-sync.mjs
-
-      - name: Przebuduj strony
-        run: node admin/engine/build.mjs
-
-      - name: Zapisz zmiany
-        id: commit
+      - name: Aktualizacja (zaplanowana — w pętli co ~25 min, pozostałe — jedna runda)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FLUXER_BOT_TOKEN: ${{ secrets.FLUXER_BOT_TOKEN }}
         run: |
           git config user.name "dodos-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A content/kingmods.json content/mods content/mods-index.json content/stats-history.json '*.html' en sitemap.xml feed.xml
-          if git diff --cached --quiet; then
-            echo "Bez zmian."; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          git commit -m "KingMods: aktualizacja statystyk modów"
-          for i in 1 2 3; do
-            if git push origin HEAD:main; then echo "changed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
-            # ktoś w międzyczasie opublikował zmiany z panelu → weź je i zbuduj strony jeszcze raz
-            cp content/kingmods.json /tmp/kingmods.json; cp content/stats-history.json /tmp/stats-history.json 2>/dev/null || true; cp -r content/mods /tmp/mods
-            git fetch origin main && git reset --hard origin/main
-            cp /tmp/kingmods.json content/kingmods.json; cp /tmp/stats-history.json content/ 2>/dev/null || true; cp -r /tmp/mods/. content/mods/
-            node admin/engine/build.mjs
-            git add -A content/kingmods.json content/mods content/mods-index.json content/stats-history.json '*.html' en sitemap.xml feed.xml
-            git diff --cached --quiet && { echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; }
-            git commit -m "KingMods: aktualizacja statystyk modów"
-            sleep 5
+          ROUNDS=1
+          [ "${{ github.event_name }}" = "schedule" ] && ROUNDS=12
+          START=$(date +%s)
+          for r in $(seq 1 $ROUNDS); do
+            echo "::group::Runda $r/$ROUNDS ($(date -u +%H:%M) UTC)"
+            bash scripts/kingmods-round.sh
+            echo "::endgroup::"
+            # zostaw zapas przed limitem czasu (345 min)
+            [ $r -lt $ROUNDS ] && [ $(( $(date +%s) - START )) -lt 18000 ] || break
+            sleep 1500
           done
-          exit 1
-
-      # commity zrobione przez GITHUB_TOKEN nie zawsze uruchamiają publikację GitHub Pages — wymuszamy ją
-      - name: Opublikuj stronę
-        if: steps.commit.outputs.changed == '1'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages zbuduje się samo."
-
-      # nowe mody i aktualizacje → kanał #new-mods na serwerze Fluxer (gdy jest token bota)
-      - name: Ogłoś nowe mody na Fluxerze
-        if: steps.commit.outputs.changed == '1'
-        env:
-          FLUXER_BOT_TOKEN: ${{ secrets.FLUXER_BOT_TOKEN }}
-        run: |
-          if [ -z "$FLUXER_BOT_TOKEN" ]; then echo "Brak FLUXER_BOT_TOKEN — pomijam ogłoszenia."; exit 0; fi
-          node fluxer-bot/bot.mjs announce --old /tmp/old-index.json --new content/mods-index.json || echo "Ogłoszenia: błąd (strona zaktualizowana normalnie)."

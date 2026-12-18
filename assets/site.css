@@ -1406,3 +1406,9 @@ img[width] { height: auto; }
 	.mods-site .collab .actions .btn.support { grid-column: 1 / -1; }
 	.mods-site .collab .sub { display: none; }
 }
+/* podgląd moda na telefonie: „Pobierz” na całą szerokość, pozostałe przyciski po dwa w rzędzie — opis szybciej na ekranie */
+@media (max-width: 760px) {
+	.sheet-head .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+	.sheet-head .actions > .btn { width: auto; min-width: 0; padding-left: 10px; padding-right: 10px; font-size: 15px; justify-content: center; }
+	.sheet-head .actions > .btn.primary { grid-column: 1 / -1; }
+}
