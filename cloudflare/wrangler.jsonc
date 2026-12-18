@@ -1,0 +1,40 @@
+// Dodos Modding na Cloudflare Workers — gotowe na przeprowadzkę, nieużywane przez GitHub Pages.
+// Instrukcja krok po kroku: cloudflare/README.md
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "dodos-modding",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-01",
+	"observability": { "enabled": true },
+
+	// te same pliki co na GitHub Pages (katalog główny repo); wykluczenia: ../.assetsignore
+	"assets": {
+		"directory": "..",
+		"binding": "ASSETS",
+		"html_handling": "none",            // adresy jak dziś: /mod-85030.html (bez przekierowań na /mod-85030)
+		"not_found_handling": "404-page",
+		// serwer włącza się tylko dla stron HTML i /api — obrazy, skrypty i obroty 3D idą prosto z CDN (nie zużywają limitu zapytań)
+		"run_worker_first": ["/*", "!/images/*", "!/assets/*", "!/content/*", "!/fs25/*", "!/en/images/*", "!/favicon.ico", "!/*.xml", "!/robots.txt", "!/site.webmanifest"]
+	},
+
+	"vars": {
+		"ACCOUNTS": "admin",                // off | admin (tylko admini, testy) | on (publikacja kont)
+		"ADMINS": "",                       // np. "discord:123456789012345678,github:Siemaneek" — uzupełnić przed pierwszym logowaniem
+		"SITE_URL": "https://mods.dodoscompany.com",
+		"MAIL_FROM": ""                     // np. "Dodos Modding <konto@dodoscompany.com>" (domena potwierdzona w Resend)
+	},
+
+	// baza kont w UE: npx wrangler d1 create dodos-modding --jurisdiction eu  → wkleić database_id
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "dodos-modding", "database_id": "00000000-0000-0000-0000-000000000000" }
+	],
+
+	// co godzinę: powiadomienia o nowych modach obserwowanych twórców i aktualizacjach ulubionych
+	"triggers": { "crons": ["23 * * * *"] }
+
+	// własna domena (dopiero po przeniesieniu DNS na Cloudflare):
+	// "routes": [{ "pattern": "mods.dodoscompany.com", "custom_domain": true }]
+
+	// sekrety (npx wrangler secret put NAZWA): DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
+	// GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, STEAM_API_KEY, RESEND_API_KEY
+}

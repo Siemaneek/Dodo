@@ -1,0 +1,68 @@
+# Dodos Modding na Cloudflare — gotowe do przeprowadzki
+
+Ten folder jest **uśpiony**. GitHub Pages go nie używa i nic z niego nie widać na obecnej stronie.
+Skrypt i styl kont (`assets/account.js`, `assets/account.css`) leżą w repo, ale żadna strona ich nie dołącza.
+Dokleja je w locie dopiero serwer Cloudflare (`src/index.js`), więc na GitHub Pages fizycznie nie istnieją.
+
+## Co jest gotowe
+
+| Element | Plik | Stan |
+|---|---|---|
+| Serwer: te same strony co dziś + API | `src/index.js` | przetestowany lokalnie |
+| Baza kont (D1, SQLite) | `schema.sql` | przetestowana lokalnie |
+| Logowanie: Discord, Google, GitHub (OAuth), Steam (OpenID 2.0), link e-mail (Resend) | `src/auth.js` | czeka na klucze |
+| Ulubione, obserwowanie twórców, oceny, komentarze z odpowiedziami, zgłoszenia, moderacja | `src/api.js` | przetestowane lokalnie |
+| Powiadomienia: nowy mod obserwowanego twórcy, aktualizacja ulubionego moda, odpowiedź na komentarz | `src/api.js` (cron co godzinę) | przetestowane lokalnie |
+| Konta twórców: prośba + kod do wklejenia na profilu KingMods + zatwierdzenie przez admina | `src/api.js` | przetestowane lokalnie |
+| RODO: pobranie wszystkich danych, usunięcie konta jednym przyciskiem | `src/api.js` | przetestowane lokalnie |
+| Interfejs: przycisk konta w nagłówku, panel, serduszko w podglądzie moda, ocena, komentarze | `../assets/account.js`, `../assets/account.css` | przetestowany (komputer i telefon) |
+| Automatyczna publikacja z GitHuba | `../.github/workflows/cloudflare.yml` | uśpiona (zmienna `CF_DEPLOY`) |
+
+Obroty 3D i obrazy zostają zwykłymi plikami strony: Workers serwuje pliki statyczne bez limitu transferu,
+więc osobny magazyn R2 nie jest na start potrzebny. Serwer włącza się tylko dla stron HTML i `/api`
+(obrazy, skrypty, obroty 3D idą prosto z CDN i nie zużywają darmowego limitu 100 tys. zapytań dziennie).
+
+## Przełącznik kont (`ACCOUNTS` w `wrangler.jsonc`)
+
+- `off` — zwykła strona, dokładnie jak na GitHub Pages.
+- `admin` — **ustawienie startowe**. Konta działają tylko dla osób z listy `ADMINS`; reszta odwiedzających nic nie widzi.
+  Admin wchodzi na `/konto` i się loguje.
+- `on` — publikacja kont dla wszystkich (po polityce prywatności i regulaminie).
+
+## Kroki przeprowadzki
+
+1. **Konto Cloudflare** i dodanie domeny `dodoscompany.com` (DNS — patrz dokument „hosting i konta”: import rekordów, porównanie, potem serwery nazw).
+2. **Baza w UE:** `cd cloudflare && npx wrangler d1 create dodos-modding --jurisdiction eu` → wkleić `database_id` do `wrangler.jsonc`.
+3. **Admini:** w `wrangler.jsonc` → `ADMINS`, np. `"discord:123456789012345678,github:Siemaneek"`.
+4. **Klucze logowania** (każdy osobno, wystarczy jeden na start):
+   - Discord Developer Portal → aplikacja → OAuth2 → Redirect: `https://mods.dodoscompany.com/api/auth/discord/callback`
+   - Google Cloud → OAuth client → Redirect: `…/api/auth/google/callback`
+   - GitHub → Settings → Developer settings → OAuth App → Callback: `…/api/auth/github/callback`
+   - Steam działa bez klucza; `STEAM_API_KEY` tylko dociąga nick i awatar.
+   - E-mail: konto Resend, potwierdzona domena, `MAIL_FROM` w `wrangler.jsonc`.
+   - Wpisanie: `npx wrangler secret put DISCORD_CLIENT_ID` (i analogicznie pozostałe).
+5. **GitHub → Settings → Secrets and variables → Actions:** sekrety `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, zmienna `CF_DEPLOY = 1`.
+   Od tej chwili każda publikacja strony trafia też na Cloudflare.
+6. **Domena:** odkomentować `routes` w `wrangler.jsonc` (`mods.dodoscompany.com`).
+7. **Testy adminów** w trybie `admin`, potem polityka prywatności i `ACCOUNTS: "on"`.
+
+## Test lokalny
+
+```bash
+cd cloudflare && npm install
+printf 'ACCOUNTS=admin\nDEV_LOGIN=1\nADMINS=dev:admin\n' > .dev.vars
+npm run db:init:local
+npx wrangler dev
+# http://localhost:8787/api/auth/dev/start?name=admin&next=/mod-85030.html  → zalogowany admin
+```
+
+`DEV_LOGIN` działa wyłącznie na `localhost` — na prawdziwej domenie jest wyłączony.
+
+## Bezpieczeństwo w skrócie
+
+- Sesja w ciasteczku `HttpOnly` + `Secure` + `SameSite=Lax`; w bazie tylko skrót tokenu.
+- Każda zmiana (POST/PUT/PATCH/DELETE) wymaga nagłówka `Origin` naszej strony (ochrona przed CSRF).
+- Przekierowania po logowaniu tylko wewnątrz serwisu; stan logowania sprawdzany ciasteczkiem i bazą.
+- Steam: odpowiedź weryfikowana bezpośrednio u Steam (`check_authentication`).
+- Komentarze: 5 na minutę i 60 na dobę na konto (atomowy licznik), treść wstawiana jako tekst (bez HTML).
+- Tryb `admin`: całe API, łącznie z odczytem komentarzy, widzą tylko administratorzy.

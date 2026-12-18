@@ -1,0 +1,82 @@
+/* Dodos Modding — konta. Dołączane tylko przez serwer Cloudflare (nie na GitHub Pages). */
+.acct-nav { position: relative; display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: var(--text); cursor: pointer; }
+.acct-nav[hidden] { display: none; }
+.acct-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.acct-nav img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.acct-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--accent); color: #001018; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+
+.acct-dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); padding: 26px 24px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(to bottom, rgb(26, 28, 38), rgb(12, 13, 19)); color: var(--text); overflow: auto; }
+.acct-dialog::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.acct-dialog h2 { margin: 0 0 10px; font-size: 24px; letter-spacing: -.02em; }
+.acct-dialog h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.acct-dialog h4 { margin: 14px 0 6px; font-size: 15px; }
+.acct-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: var(--text); font-size: 20px; cursor: pointer; }
+.acct-sec { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.acct-head { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
+.acct-head img, .acct-ava { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.acct-ava { display: inline-grid; place-items: center; background: var(--glass-strong); }
+.acct-ava svg { width: 55%; height: 55%; fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.acct-ava.sm { width: 28px; height: 28px; }
+.acct-head h2 { margin: 0; }
+.acct-head small { color: var(--muted); }
+.acct-providers { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.acct-providers .btn { flex: 1 1 46%; justify-content: center; }
+.acct-p-discord { border-color: rgba(88, 101, 242, .55); }
+.acct-p-steam { border-color: rgba(102, 192, 244, .45); }
+.acct-p-google { border-color: rgba(255, 255, 255, .3); }
+.acct-email, .acct-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.acct-dialog input, .acct-cform textarea { flex: 1 1 200px; min-width: 0; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: var(--text); font: inherit; font-size: 15px; }
+.acct-msg { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.acct-msg.bad { color: #ff8a80; }
+.acct-fine { margin: 10px 0 0; font-size: 13px; color: var(--faint); }
+.acct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.acct-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: var(--glass); font-size: 14px; }
+.acct-list li.unread { box-shadow: inset 3px 0 0 var(--accent); }
+.acct-list li time, .acct-list li span { color: var(--muted); font-size: 13px; }
+.acct-list li a { color: var(--text); }
+.acct-list li > :first-child { margin-right: auto; }
+.acct-list code { font-size: 12px; color: var(--accent); }
+.acct-empty { color: var(--faint); font-size: 14px; }
+.acct-favs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.acct-fav { display: grid; gap: 6px; padding: 6px; border-radius: 14px; background: var(--glass); color: var(--text); font-size: 13px; text-decoration: none; }
+.acct-fav img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.acct-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.acct-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--glass-strong); font-size: 13px; }
+.acct-tag button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; }
+.acct-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.acct-danger { border-color: rgba(255, 99, 88, .5); color: #ffb4ab; }
+
+/* strona moda */
+.acct-pair { display: contents; }
+.acct-fav-btn svg, .acct-follow svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.acct-fav-btn.on svg { fill: #ff6b81; stroke: #ff6b81; }
+.acct-follow.on { border-color: rgba(90, 200, 250, .5); }
+.acct-rate { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; color: var(--muted); font-size: 14px; }
+.acct-stars { display: inline-flex; gap: 2px; }
+.acct-stars button { width: 30px; height: 30px; padding: 3px; border: 0; background: none; cursor: pointer; }
+.acct-stars svg { width: 100%; height: 100%; fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 1.6; transition: transform .25s var(--jelly); }
+.acct-stars button.on svg { fill: #ffd60a; stroke: #ffd60a; }
+.acct-stars button:hover svg { transform: scale(1.15); }
+.acct-comments { margin: 0; }
+.acct-cform { display: grid; gap: 8px; margin: 10px 0 16px; }
+.acct-cform textarea { resize: vertical; }
+.acct-cform .btn { justify-self: start; }
+.acct-clist { display: grid; gap: 10px; }
+.acct-c { padding: 12px 14px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line); }
+.acct-c.hidden { opacity: .5; }
+.acct-c p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.acct-cmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.acct-cmeta img { border-radius: 50%; }
+.acct-cmeta time { color: var(--faint); font-size: 12.5px; }
+.acct-badge { padding: 1px 8px; border-radius: 999px; background: rgba(90, 200, 250, .16); color: var(--accent); font-size: 11.5px; font-weight: 600; }
+.acct-ctools { display: flex; gap: 12px; margin-top: 6px; }
+.acct-ctools button { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.acct-ctools button:hover { color: var(--text); }
+.acct-reply { margin: 10px 0 0 18px; }
+
+@media (max-width: 760px) {
+	.acct-dialog { padding: 22px 16px 18px; border-radius: 22px; }
+	.acct-providers .btn { flex-basis: 100%; }
+	.mod-page .actions .acct-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+	.mod-page .actions .acct-pair .btn { width: auto; min-width: 0; padding-left: 10px; padding-right: 10px; font-size: 15px; }
+}
