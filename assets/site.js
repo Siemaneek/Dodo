@@ -234,3 +234,22 @@
 	/* Year */
 	$$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 })();
+
+/* Work in progress: miniatury przełączają duże zdjęcie (strona Modding FS25) */
+(() => {
+	for (const g of document.querySelectorAll('[data-wip-gallery]')) {
+		const big = g.querySelector('.wip-big'), cap = g.querySelector('.wip-main figcaption'), btns = [...g.querySelectorAll('.wip-thumbs button')];
+		if (!big || !btns.length) continue;
+		const show = b => {
+			for (const x of btns) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }
+			if (b.dataset.srcset) big.srcset = b.dataset.srcset; else big.removeAttribute('srcset');
+			big.src = b.dataset.src; big.alt = b.dataset.cap || ''; if (cap) cap.textContent = b.dataset.cap || '';
+		};
+		g.addEventListener('click', e => { const b = e.target.closest('.wip-thumbs button'); if (b) show(b); });
+		g.addEventListener('keydown', e => {
+			if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+			const i = btns.findIndex(x => x.classList.contains('on')), n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length];
+			show(n); n.focus(); e.preventDefault();
+		});
+	}
+})();

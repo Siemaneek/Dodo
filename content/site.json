@@ -5566,8 +5566,44 @@
     "id": "fs25-raytracing",
     "name": "FS25 RayTracing",
     "visible": true,
-    "progress": 35,
-    "images": [],
+    "progress": 45,
+    "images": [
+     {
+      "src": "images/wip/fs25-rt-01-water",
+      "pl": "Odbicia wody z ray tracingu",
+      "en": "Ray-traced water reflections"
+     },
+     {
+      "src": "images/wip/fs25-rt-02-puddles",
+      "pl": "Kałuże i mokra ziemia",
+      "en": "Puddles & wet ground"
+     },
+     {
+      "src": "images/wip/fs25-rt-03-offscreen",
+      "pl": "Odbicia tego, czego nie ma na ekranie",
+      "en": "Reflections beyond the screen"
+     },
+     {
+      "src": "images/wip/fs25-rt-04-foliage",
+      "pl": "Cienie RT i roślinność",
+      "en": "Traced shadows & foliage"
+     },
+     {
+      "src": "images/wip/fs25-rt-05-tree-shadows",
+      "pl": "Cienie drzew co do liścia",
+      "en": "Leaf-accurate tree shadows"
+     },
+     {
+      "src": "images/wip/fs25-rt-06-contact",
+      "pl": "Cienie kontaktowe i okluzja",
+      "en": "Contact shadows & occlusion"
+     },
+     {
+      "src": "images/wip/fs25-rt-07-debug",
+      "pl": "Pod maską: scena RT w widoku debug",
+      "en": "Under the hood: the RT scene in debug view"
+     }
+    ],
     "pl": {
      "tag": "Grafika · DirectX Raytracing",
      "lead": "Prawdziwy ray tracing w Farming Simulator 25 — sprzętowe DXR wstrzyknięte w renderer gry, a docelowo pełny path tracing jak w Cyberpunku czy Alan Wake 2.",
@@ -5577,15 +5613,23 @@
        "done"
       ],
       [
-       "Miękkie cienie słońca RT bez migotania",
+       "Cienie RT: miękkie, co do liścia, bez migotania",
        "done"
       ],
       [
-       "Ustawienia RT i DLSS w menu grafiki gry",
+       "Odbicia RT na wodzie i kałużach, także spoza ekranu",
+       "done"
+      ],
+      [
+       "Opcje RT w menu grafiki: rozdzielczość i skalowanie efektów",
+       "done"
+      ],
+      [
+       "Okluzja i oświetlenie pośrednie (AO / GI) z promieni",
        "wip"
       ],
       [
-       "Cienie RT dla liści, trawy i upraw",
+       "Cienie RT dla trawy i upraw",
        "wip"
       ],
       [
@@ -5593,7 +5637,7 @@
        "wip"
       ],
       [
-       "Własny loader zamiast ReShade",
+       "Światła lokalne RT: latarnie, reflektory, koguty",
        "plan"
       ],
       [
@@ -5615,15 +5659,23 @@
        "done"
       ],
       [
-       "Soft RT sun shadows without flicker",
+       "RT shadows: soft, leaf-accurate, no flicker",
        "done"
       ],
       [
-       "RT and DLSS options in the game graphics menu",
+       "RT reflections on water and puddles, including off-screen",
+       "done"
+      ],
+      [
+       "RT options in the graphics menu: effect resolution and upscaling",
+       "done"
+      ],
+      [
+       "Ray-traced ambient occlusion and indirect light (AO / GI)",
        "wip"
       ],
       [
-       "RT shadows for leaves, grass and crops",
+       "RT shadows for grass and crops",
        "wip"
       ],
       [
@@ -5631,7 +5683,7 @@
        "wip"
       ],
       [
-       "Own loader instead of ReShade",
+       "Local RT lights: street lamps, headlights, beacons",
        "plan"
       ],
       [
@@ -5643,7 +5695,8 @@
        "plan"
       ]
      ]
-    }
+    },
+    "cover": "images/wip/fs25-rt-overview"
    }
   ]
  },
