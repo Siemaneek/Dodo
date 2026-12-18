@@ -263,7 +263,7 @@
 		track.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); return; } open(cur); });
 		function open(i) {
 			if (c.dataset.href) { location.href = c.dataset.href; return; }
-			if (c.hasAttribute('data-lightbox')) lightbox(slides.map(f => ({ src: f.querySelector('img').currentSrc || f.querySelector('img').src, full: (f.querySelector('img').getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0] || f.querySelector('img').src, cap: f.querySelector('figcaption')?.textContent || '' })), i, j => go(j, false));
+			if (c.hasAttribute('data-full')) lightbox(slides.map(f => ({ src: f.querySelector('img').currentSrc || f.querySelector('img').src, full: (f.querySelector('img').getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0] || f.querySelector('img').src, cap: f.querySelector('figcaption')?.textContent || '' })), i, j => go(j, false));
 		}
 		addEventListener('resize', () => go(cur, false));
 	}

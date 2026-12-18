@@ -5890,7 +5890,7 @@
     ],
     "pl": {
      "tag": "Mapa · Remake FS15",
-     "lead": "Klasyczna skandynawska mapa z Farming Simulator 15 odbudowana dla FS25 — z wyglądem oryginału i standardami dzisiejszej gry. Wersja beta jest grywalna, ale do wersji 1.0 brakuje jeszcze kilku ważnych rzeczy.",
+     "lead": "Klasyczna skandynawska mapa z Farming Simulator 15 odbudowana dla FS25 — z wyglądem oryginału i standardami dzisiejszej gry. Beta jest już do pobrania i w pełni grywalna, ale do wersji 1.0 brakuje jeszcze kilku ważnych rzeczy.",
      "stages": [
       [
        "Układ 2×2 km, 41 pól, teren i malowane skały jak w FS15",
@@ -5914,6 +5914,10 @@
       ],
       [
        "Dwie mapy w modzie + osobna edycja Row Crop System i wersje wydajnościowe",
+       "done"
+      ],
+      [
+       "Beta 1.0.6.2 do pobrania",
        "done"
       ],
       [
@@ -5970,7 +5974,7 @@
       {
        "h": "Potrzebne mody",
        "p": [
-        "Mapa korzysta z kilku naszych modów, które wychodzą po kolei na KingMods: FS15 Trees (drzewa z FS15 do ścinania i kupowania), FS15 Buildings (budynki), Bjornholm Farmhouse (dom gospodarstwa) i FS15 Classics Pack (maszyny startowe z FS15). Edycja RCS wymaga dodatkowo moda Row Crop System."
+        "Mapa korzysta z kilku naszych modów — wszystkie są w ramce „Pobierz betę” na tej stronie: dom gospodarstwa (Bjornholm Farmhouse), budynki (FS15 Buildings), drzewa do ścinania i kupowania (FS15 Trees) i maszyny startowe (FS15 Classics Pack). FS15 Trees i FS15 Buildings są też na KingMods."
        ]
       },
       {
@@ -5983,7 +5987,7 @@
     },
     "en": {
      "tag": "Map · FS15 remake",
-     "lead": "The classic Scandinavian map from Farming Simulator 15 rebuilt for FS25 — with the look of the original and the standards of today. The beta is playable, but a few important things are still missing before 1.0.",
+     "lead": "The classic Scandinavian map from Farming Simulator 15 rebuilt for FS25 — with the look of the original and the standards of today. The beta can already be downloaded and is fully playable, but a few important things are still missing before 1.0.",
      "stages": [
       [
        "2×2 km layout, 41 fields, terrain and painted rock as in FS15",
@@ -6007,6 +6011,10 @@
       ],
       [
        "Two maps per mod + a separate Row Crop System edition and performance versions",
+       "done"
+      ],
+      [
+       "Beta 1.0.6.2 available to download",
        "done"
       ],
       [
@@ -6063,7 +6071,7 @@
       {
        "h": "Required mods",
        "p": [
-        "The map uses a few of our mods that go up on KingMods one by one: FS15 Trees (FS15 trees you can cut and buy), FS15 Buildings, Bjornholm Farmhouse and FS15 Classics Pack (FS15 starting machines). The RCS edition also needs the Row Crop System mod."
+        "The map uses a few of our mods — all of them are in the “Download the beta” box on this page: the farmhouse (Bjornholm Farmhouse), the buildings (FS15 Buildings), trees you can cut and buy (FS15 Trees) and the starting machines (FS15 Classics Pack). FS15 Trees and FS15 Buildings are also on KingMods."
        ]
       },
       {
@@ -6073,6 +6081,58 @@
        ]
       }
      ]
+    },
+    "downloads": [
+     {
+      "name": "Bjornholm FS15 Remake",
+      "file": "FS25_Bjornholm.zip",
+      "url": "https://modsfire.com/xH4jIsJvUX2DaKN",
+      "main": true,
+      "pl": "Mapa — zwykłe uprawy",
+      "en": "Map — standard crops"
+     },
+     {
+      "name": "Bjornholm FS15 Remake RCS",
+      "file": "FS25_BjornholmRCS.zip",
+      "url": "https://modsfire.com/rRCeAN79GMvsqjR",
+      "main": true,
+      "pl": "Mapa — Row Crop System",
+      "en": "Map — Row Crop System"
+     },
+     {
+      "name": "Bjornholm Farmhouse",
+      "file": "FS25_BjornholmFarmhouse.zip",
+      "url": "https://modsfire.com/XH8hU1L2mm12BdE",
+      "pl": "Dom gospodarstwa (wymagany)",
+      "en": "Farmhouse (required)"
+     },
+     {
+      "name": "FS15 Buildings",
+      "file": "FS25_FS15Buildings.zip",
+      "url": "https://modsfire.com/ZJNRKkRKTav1FhV",
+      "mod": "86029",
+      "pl": "Budynki z FS15 (wymagane)",
+      "en": "FS15 buildings (required)"
+     },
+     {
+      "name": "FS15 Trees",
+      "file": "FS25_FS15Trees.zip",
+      "url": "https://modsfire.com/MdJZ7Uz5u3iCWE0",
+      "mod": "86030",
+      "pl": "Drzewa z FS15 (wymagane)",
+      "en": "FS15 trees (required)"
+     },
+     {
+      "name": "FS15 Classics Pack",
+      "file": "FS25_FS15ClassicsPack.zip",
+      "url": "https://modsfire.com/7w12WCcSvUXOw3p",
+      "pl": "Maszyny startowe z FS15 (wymagane)",
+      "en": "FS15 starting machines (required)"
+     }
+    ],
+    "extraReq": {
+     "pl": "Do mapy potrzebny jest też mod PlanET BGA Modular (biogazownia), a do edycji RCS — Row Crop System (FS25_0_THRowCropSystem).",
+     "en": "The map also needs the PlanET BGA Modular mod (biogas plant), and the RCS edition needs Row Crop System (FS25_0_THRowCropSystem)."
     }
    }
   ]

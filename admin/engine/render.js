@@ -21,7 +21,7 @@ const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${c
 const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
 
 /* ------------------------------------------------------------------ adresy */
-const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html' };
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
 const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : /(^|\/)mod-\d+\.html$/.test(f) ? f.slice(0, -5) : f); // strony modów bez .html: dodoscompany.com/mod-85411
 function rel(from, to) {
@@ -31,15 +31,15 @@ function rel(from, to) {
 	return (up + to2) || './';
 }
 const PAGES = {
-	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', tools: 'narzedzia-fs25.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
-	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', tools: 'fs25-tools.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', tools: 'narzedzia-fs25.html', wip: 'w-budowie.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', tools: 'fs25-tools.html', wip: 'work-in-progress.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
 };
 const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-wip5';
+export const ASSET_V = '20261218-wip6';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -132,7 +132,7 @@ ${modsSite ? '' : contact(C, lang)}
 		<div class="wrap">
 			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
 			<nav>${modsSite
-				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.tools}">${lang === 'pl' ? 'Narzędzia' : 'Tools'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="${p.home}">Dodos Company</a>`
+				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.wip}">${lang === 'pl' ? 'W budowie' : 'In progress'}</a><a href="${p.tools}">${lang === 'pl' ? 'Narzędzia' : 'Tools'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="${p.home}">Dodos Company</a>`
 				: hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
 			<div class="social">
 				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
@@ -477,7 +477,7 @@ const buildCatBar = (C, lang) => {
 	return `
 				<nav class="km-cats" aria-label="${pl ? 'Kategorie modów' : 'Mod categories'}">
 					${item(p.mods, pl ? 'Nowe' : 'New', `<i class="km-cat-new" aria-hidden="true">✦</i>`, 0)}
-					${(C.modding?.wip || []).some(w => w.visible !== false) ? item(`${p.mod}#wip`, pl ? 'W budowie' : 'In progress', `<i class="km-cat-new wip" aria-hidden="true">⚙</i>`, 0) : ''}
+					${(C.modding?.wip || []).some(w => w.visible !== false) ? item(p.wip, pl ? 'W budowie' : 'In progress', `<i class="km-cat-new wip" aria-hidden="true">⚙</i>`, 0) : ''}
 					${(C.modding?.tools || []).length ? item(p.tools, pl ? 'Narzędzia' : 'Tools', `<i class="km-cat-new tools" aria-hidden="true">${I.code}</i>`, 0) : ''}
 					${top.map(([k, e]) => item(`${p.mods}?${pl ? 'kategoria' : 'category'}=${encodeURIComponent(k)}`, name(k, e.m), e.m.ci ? `<img src="${esc(e.m.ci)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : '', e.n)).join('\n\t\t\t\t\t')}
 				</nav>`;
@@ -642,7 +642,6 @@ ${modTop(lang)}
 			</div>
 		</section>
 
-${wipSection(C, lang)}
 		<section>
 			<div class="wrap">
 				<div class="section-head reveal">
@@ -1232,7 +1231,7 @@ function wipCarousel(w, lang, { href = '', big = false } = {}) {
 	const cap = x => x[lang] || x.pl || w.name;
 	const ext = x => /^https?:/.test(x.src);
 	const sizes = big ? '(max-width: 1180px) 100vw, 1100px' : '(max-width: 860px) 100vw, 640px';
-	return `<div class="wip-carousel${big ? ' big' : ''}" data-wip-carousel${href ? ` data-href="${esc(href)}"` : ' data-lightbox'}>
+	return `<div class="wip-carousel${big ? ' big' : ''}" data-wip-carousel${href ? ` data-href="${esc(href)}"` : ' data-full'}>
 						<div class="wip-track" tabindex="0" aria-label="${pl ? 'Zdjęcia projektu — przewiń w bok' : 'Project photos — scroll sideways'}">
 							${imgs.map((x, i) => `<figure class="wip-slide"><img src="${esc(ext(x) ? x.src : x.src + '-1600.webp')}"${ext(x) ? ' referrerpolicy="no-referrer"' : ` srcset="${esc(x.src)}-800.webp 800w, ${esc(x.src)}-1600.webp 1600w" sizes="${sizes}"`} alt="${esc(cap(x))}" width="1600" height="900" loading="${i ? 'lazy' : 'eager'}" decoding="async" draggable="false"><figcaption>${esc(cap(x))}</figcaption></figure>`).join('')}
 						</div>
@@ -1261,6 +1260,42 @@ function wipCard(w, lang) {
 					</div>
 				</article>`;
 }
+
+/* lista projektów „Work in progress”: miniatury artykułów */
+function wipIndexPage(C, lang) {
+	const p = PAGES[lang], pl = lang === 'pl', fname = (pl ? '' : 'en/') + p.wip, list = wipList(C);
+	const tile = w => {
+		const L = w[lang] || w.pl || {}, stages = L.stages || [], pct = wipPct(w, stages), i0 = wipImgs(w)[0], href = wipFile(lang, w).replace(/^en\//, ''), done = stages.filter(x => x[1] === 'done').length;
+		const next = stages.find(x => x[1] === 'wip');
+		return `<a class="wip-tile glass reveal" href="${href}">
+					<span class="wip-tile-img">${i0 ? `<img src="${esc(/^https?:/.test(i0.src) ? i0.src : i0.src + '-800.webp')}" alt="" width="800" height="450" loading="lazy">` : ''}${wipLogo(w, false)}<span class="wip-badge"><i></i>${(w.downloads || []).length ? (pl ? 'Beta do pobrania' : 'Beta available') : 'Work in progress'}</span></span>
+					<span class="wip-tile-body">
+						<span class="tool-tag">${esc(L.tag || '')}</span>
+						<b>${esc(w.name)}</b>
+						<span class="muted">${esc(L.lead || '')}</span>
+						<span class="wip-progress"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></span>
+						<span class="wip-tile-meta"><span>${pl ? `${done} z ${stages.length} etapów gotowe` : `${done} of ${stages.length} stages done`}</span>${next ? `<span>${pl ? 'Teraz' : 'Now'}: ${esc(next[0])}</span>` : ''}</span>
+						<span class="wip-tile-cta">${pl ? 'Czytaj więcej' : 'Read more'} ${I.arrow}</span>
+					</span>
+				</a>`;
+	};
+	const body = `		<section class="mods-bar"><div class="wrap">
+${modTop(lang)}
+		</div></section>
+		<section class="wip-index">
+			<div class="wrap">
+				<div class="section-head">
+					<span class="eyebrow glass"><i></i>${pl ? 'W budowie' : 'Under construction'}</span>
+					<h1>Work in <span class="grad">progress</span></h1>
+					<p class="muted">${pl ? 'Projekty, nad którymi teraz pracujemy. Kliknij, żeby przeczytać, o co w nich chodzi, co już działa i co jeszcze przed nami.' : 'Projects we are working on right now. Click one to read what it is about, what already works and what is still ahead.'}</p>
+				</div>
+				<div class="wip-tiles">
+				${list.map(tile).join('\n\t\t\t\t')}
+				</div>
+			</div>
+		</section>`;
+	return [fname, shell(C, lang, fname, 'mods', pl ? 'Work in progress — projekty w budowie | Dodos Modding' : 'Work in progress — projects under construction | Dodos Modding', pl ? 'Projekty Dodos Modding w budowie: FS25 RayTracing, Bjornholm FS15 Remake i inne.' : 'Dodos Modding projects under construction: FS25 RayTracing, Bjornholm FS15 Remake and more.', body, (wipImgs(list[0] || {})[0]?.src || 'images/collab/siemanek-x-dodos') + (wipImgs(list[0] || {})[0] ? '-1600.webp' : '.jpg'))];
+}
 /* strona projektu WIP: pełny artykuł */
 function wipPage(C, lang, w) {
 	const p = PAGES[lang], pl = lang === 'pl', L = w[lang] || w.pl || {}, stages = L.stages || [], st = wipStatus(lang), pct = wipPct(w, stages);
@@ -1268,6 +1303,13 @@ function wipPage(C, lang, w) {
 	PAIR[fname] = other; PAIR[other] = fname;
 	const yt = ytUrl(C), imgs = wipImgs(w), others = wipList(C).filter(x => x !== w);
 	const para = s => `<p>${esc(s)}</p>`;
+	const dls = (w.downloads || []).filter(d => /^https:\/\//.test(d.url || ''));
+	const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+	const dlBox = dls.length ? `<div class="glass wip-box dl" id="${pl ? 'pobierz' : 'download'}">
+							<h2>${pl ? 'Pobierz betę' : 'Download the beta'}</h2>
+							<ul class="wip-dl">${dls.map(d => `<li class="${d.main ? 'main' : ''}"><a class="btn${d.main ? ' primary' : ''}" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${esc(d.name)}</a><small>${esc(d[lang] || d.pl || '')}${d.mod ? ` · <a href="${modFile(lang, d.mod).replace(/^en\//, '')}">${pl ? 'strona moda' : 'mod page'}</a>` : ''} · ${esc(host(d.url))}</small></li>`).join('')}</ul>
+							${w.extraReq ? `<p class="muted small">${esc(w.extraReq[lang] || w.extraReq.pl)}</p>` : ''}
+						</div>` : '';
 	const art = (L.article || []).map(s => `
 					<section class="wip-sec">
 						<h2>${esc(s.h)}</h2>
@@ -1279,7 +1321,7 @@ ${modTop(lang)}
 		</div></section>
 		<section class="wip-page">
 			<div class="wrap">
-				<nav class="mod-crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span>›</span><a href="${p.mod}#wip">Work in progress</a><span>›</span><span aria-current="page">${esc(w.name)}</span></nav>
+				<nav class="mod-crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span>›</span><a href="${p.wip}">Work in progress</a><span>›</span><span aria-current="page">${esc(w.name)}</span></nav>
 				<header class="wip-hero glass">
 					${wipLogo(w)}
 					<div class="wip-hero-body">
@@ -1287,6 +1329,7 @@ ${modTop(lang)}
 						<h1>${esc(w.name)}</h1>
 						<p class="lead">${esc(L.lead || '')}</p>
 						<div class="wip-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pl ? 'Postęp prac' : 'Progress'}"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></div>
+						${dls.length ? `<div class="actions"><a class="btn primary" href="#${pl ? 'pobierz' : 'download'}">${I.dl || ''} ${pl ? 'Pobierz betę' : 'Download the beta'}</a></div>` : ''}
 					</div>
 				</header>
 				${wipCarousel(w, lang, { big: true })}
@@ -1294,6 +1337,7 @@ ${modTop(lang)}
 					<article class="wip-article">${art}
 					</article>
 					<aside class="wip-side">
+						${dlBox}
 						<div class="glass wip-box">
 							<h2>${pl ? 'Etapy' : 'Stages'}</h2>
 							<ol class="wip-stages">${stages.map(([t, k]) => `<li class="${esc(k)}"><span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><small>${st[k] || ''}</small></li>`).join('')}</ol>
@@ -1341,7 +1385,8 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
 	// strony projektów „Work in progress”
 	for (const w of wipList(C)) for (const lang of ['pl', 'en']) { const [f, h] = wipPage(C, lang, w); out[f] = fixPaths(f, h); modPages.push([f, '']); }
-	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html'];
+	for (const lang of ['pl', 'en']) { const [f, h] = wipIndexPage(C, lang); out[f] = fixPaths(f, h); }
+	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html'];
 
 	// kanał Atom z nowymi i zaktualizowanymi modami (czytniki RSS, Discord/Fluxer, Feedly)
 	const xe = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
