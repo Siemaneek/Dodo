@@ -38,11 +38,21 @@ export default {
 
 		// adresy folderów jak na GitHub Pages: / → /index.html, /en/ → /en/index.html
 		const res = url.pathname.endsWith('/') ? await env.ASSETS.fetch(new Request(new URL(url.pathname + 'index.html' + url.search, url.origin), req)) : await env.ASSETS.fetch(req);
+		// adresy bez „.html” (tak wyglądają adresy kanoniczne i mapa strony): /mod-85030 → plik mod-85030.html, jak na GitHub Pages
+		if (res.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
+			const page = await env.ASSETS.fetch(new Request(new URL(url.pathname + '.html' + url.search, url.origin), req));
+			if (page.ok) return this.page(page, req, env, url);
+		}
 		// /en (bez ukośnika) → /en/ — jak na GitHub Pages
 		if (res.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
 			const idx = await env.ASSETS.fetch(new Request(new URL(url.pathname + '/index.html', url.origin)));
 			if (idx.ok) { url.pathname += '/'; return Response.redirect(url.toString(), 301); }
 		}
+		return this.page(res, req, env, url);
+	},
+
+	// strona HTML: gdy konta są włączone, dokleja ich skrypt i styl
+	page(res, req, env, url) {
 		const mode = env.ACCOUNTS || 'off';
 		const type = res.headers.get('content-type') || '';
 		if (mode === 'off' || !type.includes('text/html')) return res;
