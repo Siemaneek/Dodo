@@ -21,7 +21,7 @@ const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${c
 const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
 
 /* ------------------------------------------------------------------ adresy */
-const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html' };
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
 const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : /(^|\/)mod-\d+\.html$/.test(f) ? f.slice(0, -5) : f); // strony modów bez .html: dodoscompany.com/mod-85411
 function rel(from, to) {
@@ -31,15 +31,15 @@ function rel(from, to) {
 	return (up + to2) || './';
 }
 const PAGES = {
-	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
-	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', tools: 'narzedzia-fs25.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', tools: 'fs25-tools.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
 };
 const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-dl';
+export const ASSET_V = '20261218-tools';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -132,11 +132,12 @@ ${modsSite ? '' : contact(C, lang)}
 		<div class="wrap">
 			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
 			<nav>${modsSite
-				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="${p.home}">Dodos Company</a>`
+				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.tools}">${lang === 'pl' ? 'Narzędzia' : 'Tools'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="${p.home}">Dodos Company</a>`
 				: hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
 			<div class="social">
 				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
 				${S.github ? `<a href="${esc(S.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${I.github}</a>` : ''}
+				${modsSite && /^https:\/\//.test(S.youtube || '') ? `<a href="${esc(S.youtube)}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">${I.play}</a>` : ''}
 			</div>
 		</div>
 	</footer>
@@ -476,6 +477,7 @@ const buildCatBar = (C, lang) => {
 	return `
 				<nav class="km-cats" aria-label="${pl ? 'Kategorie modów' : 'Mod categories'}">
 					${item(p.mods, pl ? 'Nowe' : 'New', `<i class="km-cat-new" aria-hidden="true">✦</i>`, 0)}
+					${(C.modding?.tools || []).length ? item(p.tools, pl ? 'Narzędzia' : 'Tools', `<i class="km-cat-new tools" aria-hidden="true">${I.code}</i>`, 0) : ''}
 					${top.map(([k, e]) => item(`${p.mods}?${pl ? 'kategoria' : 'category'}=${encodeURIComponent(k)}`, name(k, e.m), e.m.ci ? `<img src="${esc(e.m.ci)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : '', e.n)).join('\n\t\t\t\t\t')}
 				</nav>`;
 };
@@ -619,6 +621,7 @@ ${modTop(lang)}
 					<div class="actions">
 						${ext(S.kingmodsProfile, 'KingMods ' + I.ext, 'btn primary')}
 						${ext(S.modsfireProfile, 'ModsFire ' + I.ext, 'btn')}
+						${ext(ytUrl(C), `${I.play} YouTube`, 'btn yt')}
 						${S.paypal && /^https:\/\/(www\.)?paypal\.(com|me)\//i.test(S.paypal) ? ext(S.paypal, `${I.heart} ${pl ? 'Wesprzyj przez PayPal' : 'Support on PayPal'}`, 'btn support') : ''}
 					</div>
 					${partners.length ? `<div class="actions collab-more"><a class="btn more-collabs" href="${p.collab}">${I.users || ''} ${pl ? 'Więcej współprac' : 'More collabs'} <span class="n">${partners.length}</span> ${I.arrow}</a></div>` : ''}
@@ -663,6 +666,19 @@ ${projects}
 				<p class="form-note center">${pl ? 'Stan na' : 'As of'} ${dateFmt(M.updated)}</p>
 			</div>
 		</section>
+${toolList(C).length ? `
+		<section id="${pl ? 'narzedzia' : 'tools'}">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${pl ? 'Dla modderów' : 'For modders'}</span>
+					<h2>${pl ? 'Narzędzia do <span class="grad">modyfikacji</span>' : 'Modding <span class="grad">tools</span>'}</h2>
+				</div>
+				<div class="tool-list two">
+				${toolList(C).map(x => toolCard(x, lang)).join('\n\t\t\t\t')}
+				</div>
+				<div class="actions center reveal"><a class="btn" href="${p.tools}">${pl ? 'Wszystkie narzędzia' : 'All tools'} ${I.arrow}</a></div>
+			</div>
+		</section>` : ''}
 
 		<section>
 			<div class="wrap">
@@ -1118,6 +1134,61 @@ ${modTop(lang)}
 	return [fname, shell(C, lang, fname, 'mods', pl ? 'Kontakt — Dodos Modding' : 'Contact — Dodos Modding', pl ? 'Napisz do Dodos Modding: współpraca przy modach FS25, błędy, zgłoszenia kradzieży modów.' : 'Contact Dodos Modding: FS25 mod collaboration, bugs, stolen mod reports.', body, 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 
+/* ------------------------------------------------------------------ narzędzia dla modderów (Perf Profiler, Icon generator…) — osobna podstrona + karty */
+const ytUrl = C => /^https:\/\//.test(C.settings?.youtube || '') ? C.settings.youtube : 'https://www.youtube.com/@Siemaneek';
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+function toolList(C) {
+	const all = allMods(C, DETAILS), byId = new Map(all.map(m => [String(m.id), m]));
+	return (C.modding?.tools || []).map(t => ({ t, m: byId.get(String(t.id)), d: (DETAILS[t.id] || {}).d || {} })).filter(x => x.m);
+}
+function toolCard({ t, m, d }, lang, big = false) {
+	const pl = lang === 'pl', L = t[lang] || t.pl || {}, dl = /^https:\/\//.test(d.download || '') ? d.download : '';
+	const img = (d.images && d.images[0]) || m.image;
+	return `<article class="tool-card glass reveal${big ? ' big' : ''}">
+					<a class="tool-img" href="${modFile(lang, m.id).replace(/^en\//, '')}" data-mod="${esc(m.id)}"><img src="${esc(img)}" alt="${esc(t.name || m.title)}" loading="lazy" referrerpolicy="no-referrer" width="640" height="360"></a>
+					<div class="tool-body">
+						<span class="tool-tag">${pl ? 'Narzędzie · Windows' : 'Tool · Windows'}</span>
+						<h3>${esc(t.name || m.title)}</h3>
+						<p class="tool-pitch">${esc(L.pitch || '')}</p>
+						${big && L.points?.length ? `<ul class="tool-points">${L.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+						<p class="tool-facts">${m.version ? `<span>v${esc(m.version)}</span>` : ''}<span>${I.dl || ''} ${num(m.dl, lang)} ${pl ? 'pobrań' : 'downloads'}</span>${m.rating != null ? `<span>★ ${Number(m.rating).toFixed(1)}</span>` : ''}</p>
+						<div class="actions">
+							${dl ? `<a class="btn primary" href="${esc(dl)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(hostOf(dl))})</small></a>` : ''}
+							<a class="btn" href="${modFile(lang, m.id).replace(/^en\//, '')}">${pl ? 'Opis i zdjęcia' : 'Details & photos'}</a>
+						</div>
+					</div>
+				</article>`;
+}
+function toolsPage(C, lang) {
+	const p = PAGES[lang], pl = lang === 'pl', list = toolList(C), yt = ytUrl(C);
+	const fname = (pl ? '' : 'en/') + p.tools;
+	const body = `		<section class="mods-bar"><div class="wrap">
+${modTop(lang)}
+		</div></section>
+		<section class="tools-page">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${pl ? 'Dla modderów' : 'For modders'}</span>
+					<h1>${pl ? 'Narzędzia do <span class="grad">modyfikacji</span>' : 'Modding <span class="grad">tools</span>'}</h1>
+					<p class="muted">${pl ? 'Darmowe programy, których sami używamy przy tworzeniu modów do Farming Simulator 25. To nie mody do gry, tylko pomoc przy ich robieniu i testowaniu.' : 'Free programs we use ourselves when making Farming Simulator 25 mods. They are not game mods — they help you build and test them.'}</p>
+				</div>
+				<div class="tool-list">
+				${list.map(x => toolCard(x, lang, true)).join('\n\t\t\t\t')}
+				</div>
+				<div class="yt-band glass reveal">
+					<span class="yt-ico" aria-hidden="true">${I.play || '▶'}</span>
+					<div><b>${pl ? 'Animacje 3D i podglądy modów na YouTube' : '3D animations and mod previews on YouTube'}</b><span class="muted">${pl ? 'Każdy nowy mod dostaje krótką animację 3D — subskrybuj, żeby niczego nie przegapić.' : 'Every new mod gets a short 3D animation — subscribe so you never miss one.'}</span></div>
+					<a class="btn primary" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">YouTube ${I.ext}</a>
+				</div>
+			</div>
+		</section>
+${modSheet(lang)}`;
+	const head = `
+	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>
+	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
+	return [fname, shell(C, lang, fname, 'mods', pl ? 'Narzędzia dla modderów FS25 — Dodos Modding' : 'FS25 modding tools — Dodos Modding', pl ? 'Darmowe narzędzia dla modderów Farming Simulator 25: Perf Profiler (co zabiera FPS) i Icon generator (ikony sklepu jednym kliknięciem).' : 'Free tools for Farming Simulator 25 modders: Perf Profiler (what costs FPS) and Icon generator (store icons in one click).', body, 'images/collab/siemanek-x-dodos.jpg', head)];
+}
+
 /* ------------------------------------------------------------------ wszystko naraz */
 let DETAILS = {};
 export function renderSite(C, images = {}, live = null, details = {}) {
@@ -1129,7 +1200,7 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 		BRANDS = [...m.values()].sort((a, b) => a.name.localeCompare(b.name, 'pl')); }
 	CATBAR = { pl: buildCatBar(C, 'pl'), en: buildCatBar(C, 'en') };
 	for (const lang of ['pl', 'en']) {
-		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
@@ -1139,7 +1210,7 @@ export function renderSite(C, images = {}, live = null, details = {}) {
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
-	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html'];
+	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html'];
 
 	// kanał Atom z nowymi i zaktualizowanymi modami (czytniki RSS, Discord/Fluxer, Feedly)
 	const xe = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
