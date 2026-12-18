@@ -5612,6 +5612,54 @@
      }
     ],
     "visible": true
+   },
+   {
+    "name": "RadeON24",
+    "profile": "https://www.kingmods.net/en/profile/radeon24",
+    "youtube": "https://www.youtube.com/@RadeON24",
+    "support": "",
+    "avatar": "",
+    "intro": {
+     "pl": "Twórca modów do Farming Simulator 25 — polskie maszyny (Bizon, Ursus), mapa Bobrowo i dodatki na pole.",
+     "en": "Farming Simulator 25 modder — Polish machinery (Bizon, Ursus), the Bobrowo map and field add-ons."
+    },
+    "links": [
+     {
+      "label": {
+       "pl": "Discord twórcy",
+       "en": "Creator Discord"
+      },
+      "url": "https://discord.gg/QQqHft9t"
+     }
+    ],
+    "mods": [
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85392/bobrowo",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85395/bizon-grzesia-elbordo-edit",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85401/field-birds-farm-friends",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/84756/madafaker-v2-ursus-1614-150250hp",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/84518/madafaker-v2-ez-1700-kg-underbody-ballast",
+      "title": "",
+      "visible": true
+     }
+    ],
+    "visible": true
    }
   ],
   "tools": [
