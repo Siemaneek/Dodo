@@ -211,6 +211,13 @@
 		setTimeout(() => { const n = $('input[name="name"]', f); (n && !n.value ? n : msg).focus({ preventScroll: true }); }, reduce ? 0 : 650);
 	});
 
+	/* Link z innej strony z gotowym tematem (…kontakt-modding.html?temat=…) → wypełniony temat w formularzu */
+	(() => {
+		const temat = new URLSearchParams(location.search).get('temat');
+		const subj = temat && $('#kontakt form input[name="subject"]');
+		if (subj && !subj.value) subj.value = temat.slice(0, 120);
+	})();
+
 	/* Contact form — sent in the background */
 	$$('form[data-ajax]').forEach(form => {
 		const status = $('.form-status', form);
