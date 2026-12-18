@@ -68,7 +68,9 @@ npx wrangler dev
 - Komentarze: 5 na minutę i 60 na dobę na konto (atomowy licznik), treść wstawiana jako tekst (bez HTML).
 - Tryb `admin`: całe API, łącznie z odczytem komentarzy, widzą tylko administratorzy.
 
-## Licznik ruchu (można włączyć od razu, bez przeprowadzki)
+## Licznik ruchu
+> **Stan (18.12.2026):** licznik działa na koncie Cloudflare Dominika (logowanie Google): Worker `dodos-stats` → https://dodos-stats.kto-niosl-serwer.workers.dev, baza D1 `dodos-stats`, cron `17 3 * * *`. Założony ręcznie w panelu Cloudflare, więc kroki z tokenem i `CF_STATS` poniżej nie są potrzebne. Po zmianie `cloudflare/stats/src/index.js` wklej nowy kod w Cloudflare → Workers → dodos-stats → Edit code → Deploy.
+ (można włączyć od razu, bez przeprowadzki)
 
 Mały osobny Worker `cloudflare/stats` na adresie `…workers.dev`. Strona zostaje na GitHub Pages, DNS bez zmian.
 Zlicza wyświetlenia stron i kliknięcia „Pobierz” u nas — bez ciasteczek i bez zapisywania adresów IP
