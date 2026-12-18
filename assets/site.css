@@ -1030,7 +1030,7 @@ img[width] { height: auto; }
 .km-brands-panel span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .km-brands-panel small { opacity: .55; font-weight: 500; font-size: 12px; }
 @media (max-width: 600px) { .km-brands > summary span { display: none; } .km-brands > summary { padding-right: 10px; } .km-brands > summary::before { content: ''; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E") center/contain no-repeat; } }
-.km-search .km-brands-panel.glass { background: rgba(14, 16, 22, .97); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 24px 60px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.km-search .km-brands-panel { background: rgba(14, 16, 22, .97); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 24px 60px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .1); }
 .km-search { min-width: 0; }
 .km-search input { width: 100%; }
 @media (max-width: 680px) { .km-top > .km-search.wide { flex: 1 1 100%; } }
@@ -1039,3 +1039,6 @@ img[width] { height: auto; }
 	html[lang="en"] .km-brands > summary { width: 138px; justify-content: space-between; }
 	html[lang="pl"] .km-brands > summary { width: 150px; justify-content: space-between; }
 }
+.km-brands-panel { border: 1px solid rgba(255, 255, 255, .12); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+.km-brands-panel img, .km-brands-panel i { width: 46px; height: 30px; padding: 3px 4px; border-radius: 8px; object-fit: contain; box-sizing: border-box; }
+.km-brands-panel { width: min(720px, calc(100vw - 32px)); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
