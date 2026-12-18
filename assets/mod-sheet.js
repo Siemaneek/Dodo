@@ -180,10 +180,26 @@
 	}
 
 	// przeglądarka obrotu: klatki co N stopni, przeciąganie z rozpędem, strzałki, jeden obrót na start
+	/* Przenikanie klatek: włączone, chyba że urządzenie nie nadąża. Mierzymy faktyczną płynność strony (odstępy między
+	   klatkami ekranu) w czasie przenikania; jeśli spada poniżej ok. 40 kl./s, wyłączamy je na tę wizytę — zostaje zwykły obrót.
+	   ?blend=0 w adresie: porównanie bez przenikania. */
+	const BLEND = (() => {
+		const conn = navigator.connection || {};
+		const B = { on: !conn.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]blend=0\b/.test(location.search), samples: 0, ema: 16.7, draws: 0 };
+		B.frame = (dt, blending) => {
+			if (!B.on || !blending) return;
+			B.ema = B.ema * .92 + dt * .08; B.samples++;
+			if (B.samples > 45 && B.ema > 25) B.on = false; // średnio wolniej niż ~40 kl./s
+		};
+		B.note = () => { B.draws++; window.__spinStats = { blend: B.on, frameMs: +B.ema.toFixed(1), draws: B.draws }; };
+		return B;
+	})();
+
 	function spinViewer(spin, init = {}) {
 		const angles = [...spin.angles].sort((a, b) => a - b), n = angles.length;
 		const step = n > 1 ? Math.min(...angles.slice(1).map((x, i) => x - angles[i])) : 360;
 		const full = n > 2 && angles[n - 1] + step >= 359.9;
+		const idxBelow = t => { let lo = 0, hi = n - 1; if (t < angles[0]) return full ? n - 1 : 0; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (angles[m] <= t) lo = m; else hi = m - 1; } return lo; };
 		const imgs = new Map(), ready = new Set(); let loaded = 0;
 		// Kolejność ładowania od ogółu do szczegółu: co 45°, 15°, 5°, potem reszta. Obrót działa od pierwszych klatek,
 		// a gęstsze dochodzą w tle (przy 360 klatkach co 1° nie czeka się na wszystkie). Przy oszczędzaniu danych: co 5°.
@@ -201,7 +217,7 @@
 		const bar = h('div', { class: 'spin-load' }, h('i'));
 		const hint = h('div', { class: 'spin-hint', text: L.drag });
 		const ctx = cv.getContext('2d');
-		let a = angles[0], shown = null, vel = 0, raf = 0, alive = true, last = 0;
+		let a = angles[0], shown = null, vel = 0, raf = 0, alive = true, last = 0, blending = false;
 		// stały, powolny obrót (pełny obrót w ok. 18 s), dopóki użytkownik nie przejmie kontroli
 		const SPEED = 360 / 18000;
 		let spinning = init.spinning ?? (full && !matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -237,8 +253,24 @@
 			if (!ready.size) return;
 			if (!crop && !measured) return; // pierwsze klatki dopiero się mierzą
 			const t = full ? ((a % 360) + 360) % 360 : Math.min(angles[n - 1], Math.max(angles[0], a));
-			const k = nearest([...ready], t), im = imgs.get(k);
-			if (!im || k === shown) return;
+			// płynne przejście: między dwiema sąsiednimi klatkami (np. co 3°) rysujemy obie, następną półprzezroczystą —
+			// obrót wygląda płynniej bez dodatkowych plików. Tylko gdy obie są już wczytane i leżą tuż obok siebie.
+			let k = nearest([...ready], t), k2 = null, f = 0;
+			if (BLEND.on) {
+				const i0 = idxBelow(t), wrap = i0 + 1 >= n;
+				if (!wrap || full) {
+					const A = angles[i0], kB = wrap ? angles[0] : angles[i0 + 1], B = wrap ? angles[0] + 360 : kB;
+					const tt = t < A ? t + 360 : t; // przed pierwszą klatką przy pełnym obrocie
+					if (ready.has(A) && ready.has(kB) && B - A <= step * 1.5) {
+						f = Math.round((tt - A) / (B - A) * 4) / 4; // 4 kroki między klatkami (co 0,75° przy 120 klatkach) — mało rysowania, dalej płynnie
+						k = A; k2 = kB;
+						if (f >= 1) { k = kB; k2 = null; f = 0; } else if (f <= 0) { k2 = null; f = 0; }
+					}
+				}
+			}
+			const key = k2 != null ? `${k}+${f}` : k;
+			const im = imgs.get(k);
+			if (!im || key === shown) return;
 			const W = im.naturalWidth, H = im.naturalHeight, c = crop || { x: 0, y: 0, w: 1, h: 1 };
 			const sx = c.x * W, sy = c.y * H, sw = c.w * W, sh = c.h * H;
 			// rozdzielczość płótna = rozmiar na ekranie × gęstość pikseli, żeby logo było ostre (klatka skaluje się tak samo jak wcześniej robiła to przeglądarka)
@@ -250,11 +282,13 @@
 			const cw = cv.width, ch = cv.height;
 			ctx.imageSmoothingQuality = 'high';
 			ctx.clearRect(0, 0, cw, ch); ctx.drawImage(im, sx, sy, sw, sh, 0, 0, cw, ch);
+			if (k2 != null) { ctx.globalAlpha = f; ctx.drawImage(imgs.get(k2), sx, sy, sw, sh, 0, 0, cw, ch); ctx.globalAlpha = 1; }
 			if (crop && LOGO.complete && LOGO.naturalWidth) {
 				const lw = Math.round(Math.min(cw, ch * 1.6) * .13), lh = Math.round(LOGO.naturalHeight * lw / LOGO.naturalWidth), mg = Math.round(lw * .12);
 				ctx.globalAlpha = .9; ctx.drawImage(LOGO, cw - lw - mg, ch - lh - mg, lw, lh); ctx.globalAlpha = 1;
 			}
-			shown = k; cv.classList.add('in');
+			shown = key; cv.classList.add('in');
+			BLEND.note(); blending = k2 != null;
 		};
 		let measured = false;
 		const ro = 'ResizeObserver' in window ? new ResizeObserver(() => { shown = null; kick(); }) : null; ro && ro.observe(cv);
@@ -264,6 +298,7 @@
 		const loop = () => {
 			raf = 0; if (!alive) return;
 			const now = performance.now(), dt = last ? Math.min(64, now - last) : 16; last = now;
+			if (last && dt) BLEND.frame(dt, blending);
 			if (spinning) a += dt * SPEED;
 			else if (Math.abs(vel) > .05) { a += vel; vel *= .93; }
 			if (!full) a = Math.min(angles[n - 1], Math.max(angles[0], a));
