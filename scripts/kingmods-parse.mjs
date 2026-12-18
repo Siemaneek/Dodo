@@ -17,7 +17,8 @@ export function parseProfile(html) {
 // profil innego twórcy (współpraca): subskrybenci, awatar, liczba modów
 export function parseProfileMeta(html) {
 	const t = strip(html);
-	const subs = /([\d][\d\s,.]*)\s*subscribers/i.exec(t);
+	// liczba musi zaczynać się zaraz po tagu — inaczej cyfry z końca nicku (np. „RadeON24”) doklejały się do subskrybentów
+	const subs = /(?:>|^)\s*(\d[\d\s,.]*?)\s*(?:<[^>]*>\s*)*subscribers/i.exec(html.replace(/&nbsp;|&#160;/g, ' ')) || /(?:^|[^\w])(\d[\d,.]*(?: \d{3})*)\s*subscribers/i.exec(t);
 	const cnt = /\bMods\s*\(?\s*(\d[\d\s,.]*?)\s*\)?\s*Work-In-Progress/i.exec(t);
 	const av = /<img[^>]+src="(https:\/\/www\.kingmods\.net\/uploads\/members\/avatars\/[^"]+)"/i.exec(html);
 	const yt = /href="(https:\/\/(?:www\.)?youtube\.com\/(?!c\/KingModsNet)[^"]+)"/i.exec(html);
