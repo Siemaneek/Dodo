@@ -649,12 +649,67 @@ async function readModVehicles(list) {
 }
 
 /* ================================================================ widok listy */
+/* ================================================================ Najnowsze projekty: dodawanie z KingMods / ModsFire */
+// Wybierasz swój mod z listy albo wklejasz link z KingMods lub ModsFire — kafelek wypełnia się sam
+// (tytuł, opis, zdjęcie, wersja, data) i prowadzi do strony moda u nas (mod-<id>.html), gdzie jest pobieranie.
+async function projectFromMod(sec, redraw) {
+	if (!S.live) S.live = await loadLive();
+	const mods = Object.values(S.live?.mods || {}).filter(m => m.title).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+	const used = new Set((getPath(S.draft.site, sec.path) || []).map(p => (/^mod-(\d+)\.html/.exec(p.url || '') || [])[1] || kmId(p.url)).filter(Boolean));
+	const fmtD = d => d ? d.slice(0, 10).split('-').reverse().join('.') : '';
+	const host = m => /modsfire/i.test(m.download || '') ? 'ModsFire' : 'KingMods';
+	const list = h('div', { class: 'pick-list' });
+	const note = h('p', { class: 'desc' });
+	const link = h('input', { type: 'url', class: 'grow', placeholder: 'albo wklej link: https://www.kingmods.net/… lub https://modsfire.com/…' });
+	const search = h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj moda…' });
+	let m;
+	const add = async mod => {
+		note.textContent = 'Przygotowuję kafelek…';
+		// opis: pierwsze zdania opisu moda (PL i EN), bez list i pustych linii
+		let D = null; try { D = JSON.parse((await S.gh.readText(`content/mods/${mod.id}.json`)).text); } catch (_) { }
+		const lead = t => { const x = String(t || '').split(/\n\s*\n/).map(v => v.replace(/\s+/g, ' ').trim()).find(v => v.length > 25 && !/^[-•*]/.test(v)) || ''; if (x.length <= 200) return x; const cut = x.slice(0, 200); const dot = cut.lastIndexOf('. '); return (dot > 80 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '…'); };
+		const pl = lead(D?.description?.pl) || lead(D?.description?.en), en = lead(D?.description?.en) || pl;
+		const upd = (mod.versions || 1) > 1 || (mod.first && mod.date && mod.first.slice(0, 10) !== mod.date.slice(0, 10));
+		const tag = `${fmtD(mod.date)} · ${host(mod)}`;
+		const item = { status: upd ? 'upd' : 'new', tag: { pl: tag, en: tag }, title: { pl: mod.title, en: mod.title }, text: { pl, en },
+			image: mod.image || '', imageLabel: { pl: '', en: '' }, chip: { pl: mod.version ? 'v' + mod.version : '', en: mod.version ? 'v' + mod.version : '' },
+			button: { pl: 'Szczegóły i pobieranie', en: 'Details and download' }, url: `mod-${mod.id}.html`, primary: true, visible: true };
+		getPath(S.draft.site, sec.path).unshift(item);
+		saveDraft(); m.close(); redraw();
+		toast(`Dodano „${mod.title}” na początek projektów. Sprawdź opis i kliknij „Opublikuj”.`);
+		editItem(sec, 0);
+	};
+	const draw = () => {
+		const q = search.value;
+		const rows = mods.filter(x => matchQ(q, x.title, x.categoryEn, x.version)).slice(0, 60);
+		list.replaceChildren(...(rows.length ? rows.map(x => h('button', { class: 'pick' + (used.has(String(x.id)) ? ' used' : ''), onclick: () => add(x) },
+			h('img', { src: x.image || '', alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }),
+			h('span', {}, h('b', { text: x.title }), h('small', { text: [fmtD(x.date), x.version ? 'v' + x.version : '', host(x), used.has(String(x.id)) ? 'już jest w projektach' : ''].filter(Boolean).join(' · ') })))) : [h('p', { class: 'desc', text: 'Nic nie pasuje.' })]));
+	};
+	search.addEventListener('input', draw);
+	const fromLink = () => {
+		const u = link.value.trim(); if (!u) return;
+		const id = kmId(u);
+		const hit = id ? mods.find(x => String(x.id) === String(id)) : mods.find(x => x.download && (x.download === u || u.startsWith(x.download) || x.download.startsWith(u.replace(/[?#].*$/, ''))));
+		if (hit) return add(hit);
+		note.textContent = /modsfire/i.test(u) ? 'Nie znam tego linku ModsFire — żaden mod na KingMods go nie używa. Dodaj projekt ręcznie („Dodaj projekt”) i wklej link w polu „Link przycisku”.' : 'Nie znalazłem tego moda wśród Twoich modów z KingMods. Jeśli jest nowy, bot dociągnie go w ciągu pół godziny — spróbuj wtedy jeszcze raz.';
+	};
+	m = openModal([
+		h('h2', { text: 'Dodaj projekt z KingMods / ModsFire' }),
+		h('p', { class: 'desc', text: 'Kliknij mod — kafelek w „Co nowego na farmie” wypełni się sam (tytuł, opis, zdjęcie, wersja, data) i będzie prowadził do strony moda u nas, gdzie jest pobieranie. Usuwasz go ikoną kosza na liście projektów.' }),
+		h('div', { class: 'toolbar' }, link, h('button', { class: 'btn primary', onclick: fromLink }, 'Dodaj z linku')),
+		h('div', { class: 'toolbar' }, search),
+		note, list], { wide: true });
+	draw(); search.focus();
+}
+
 function listView(c, sec) {
 	const arr = () => getPath(S.draft.site, sec.path);
 	const baseSet = new Set((getPath(S.base.site, sec.path) || []).map(x => JSON.stringify(x)));
 	const head = [h('h1', { text: sec.label }), h('p', { class: 'desc', text: sec.desc })];
 	const toolbar = h('div', { class: 'toolbar' },
 		h('button', { class: 'btn primary', onclick: () => editItem(sec, -1) }, svgEl('plus'), sec.addLabel),
+		sec.id === 'projects' ? h('button', { class: 'btn', onclick: () => projectFromMod(sec, () => draw()) }, svgEl('upload'), 'Dodaj z KingMods / ModsFire') : null,
 		sec.multiUpload ? h('label', { class: 'btn' }, svgEl('upload'), 'Wgraj kilka zdjęć naraz', h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: e => multiUpload(sec, e.target.files) })) : null,
 		sec.searchable ? h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj…', value: S.search, oninput: e => { S.search = e.target.value; draw(); } }) : h('span', { class: 'grow' }),
 		sec.sorters ? h('select', { 'aria-label': 'Sortowanie', onchange: e => { const s = sec.sorters.find(x => x[0] === e.target.value); if (s) { arr().sort(s[2]); saveDraft(); draw(); toast('Posortowano. Kolejność zmieni się na stronie po opublikowaniu.'); } e.target.value = ''; } }, h('option', { value: '', text: 'Sortuj…' }), sec.sorters.map(s => h('option', { value: s[0], text: s[1] }))) : null);
