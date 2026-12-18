@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-tidy2';
+export const ASSET_V = '20261218-hdr';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -115,7 +115,10 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<div class="grain" aria-hidden="true"></div>
 
 	<header class="nav glass">
-		<a class="brand" href="${p.home}"><img src="images/brand/dodo-logo.png" alt="" width="30" height="30">Dodos Company</a>
+		${modsSite
+			// część modderska: w górnym pasku od razu „Dodos Modding” (jeden nagłówek zamiast dwóch); Dodos Company jest w stopce
+			? `<a class="brand" href="${p.mod}"><img src="images/brand/dodo-logo.png" alt="" width="30" height="30">Dodos Modding<img class="km-fs" src="${FS25_LOGO}" alt="FS25" width="20" height="20"></a>`
+			: `<a class="brand" href="${p.home}"><img src="images/brand/dodo-logo.png" alt="" width="30" height="30">Dodos Company</a>`}
 		${modsSite ? '' : `<nav class="nav-links" aria-label="Menu"><span class="nav-pill" aria-hidden="true"></span>${links}</nav>`}
 		<div class="nav-actions">
 			<a class="lang" href="${other}" hreflang="${lang === 'pl' ? 'en' : 'pl'}">${lang === 'pl' ? 'EN' : 'PL'}</a>
@@ -464,8 +467,6 @@ function kmCard(m, lang, IMG) {
 						</span>
 					</a>`;
 }
-// „Dodos Modding” — strona główna części modderskiej (najnowsze mody), jak logo KingMods
-const modHome = lang => `<a class="mod-home glass" href="${PAGES[lang].mod}" aria-label="Dodos Modding — ${lang === 'pl' ? 'strona główna modów' : 'mods home'}"><img src="images/brand/dodo-logo.png" alt="" width="24" height="24"><b>Dodos Modding</b><img class="km-fs" src="${FS25_LOGO}" alt="FS25" width="28" height="28" referrerpolicy="no-referrer"></a>`;
 // pasek kategorii pod wyszukiwarką, jak na KingMods: „Nowe” + najczęstsze kategorie → katalog z filtrem
 let CATBAR = { pl: '', en: '' };
 const buildCatBar = (C, lang) => {
@@ -483,7 +484,6 @@ const buildCatBar = (C, lang) => {
 				</nav>`;
 };
 const modTop = lang => `				<div class="km-top">
-					${modHome(lang)}
 					${searchBox(lang, 'wide')}
 				</div>${CATBAR[lang] || ''}`;
 // wyszukiwarka jak na KingMods: pole z podpowiedziami (działa w assets/mods-browser.js)

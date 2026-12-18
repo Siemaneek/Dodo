@@ -1371,3 +1371,38 @@ img[width] { height: auto; }
 @media (min-width: 761px) { .partner-mods { grid-template-columns: repeat(3, 1fr); } }
 .mod-desc.clamp { max-height: 22em; overflow: hidden; -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); }
 .desc-toggle { margin: 2px 0 18px; }
+
+/* część modderska: jeden nagłówek „Dodos Modding” zamiast paska Dodos Company + osobnej pigułki */
+.brand img.km-fs { position: static; width: 20px; height: 20px; border-radius: 5px; margin-left: -2px; transition: none; }
+.brand:hover img.km-fs { transform: none; }
+@media (max-width: 760px) {
+	.mods-site .km-top { margin-bottom: 12px; }
+	.mods-site .km-cats { margin-bottom: 18px; }
+}
+/* podgląd moda na telefonie: fakty w jednej zwartej linii (jak na KingMods) zamiast 4 pudełek */
+@media (max-width: 760px) {
+	.sheet-facts { display: flex; flex-wrap: wrap; gap: 4px 0; }
+	.sheet-facts .fact { padding: 0; background: none; box-shadow: none; border-radius: 0; font-size: 14px; gap: 5px; }
+	.sheet-facts .fact + .fact::before { content: '·'; margin: 0 9px; color: var(--faint); }
+	.sheet-facts .fact small { font-size: 13px; }
+}
+@media (max-width: 760px) {
+	/* fakty moda bez kropek (przy zawinięciu linii kropka lądowała na początku) */
+	.sheet-facts { gap: 6px 16px; }
+	.sheet-facts .fact + .fact::before { content: none; }
+
+	/* strona główna modów: zwarta karta Siemanek × Dodos — logotypy w jednym rzędzie, przyciski 2 w rzędzie, mody szybciej na ekranie */
+	.mods-site .page-hero .collab { padding: 22px 16px 18px; }
+	.mods-site .collab .eyebrow { margin-bottom: 6px; }
+	.mods-site .collab-logos { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 4px; }
+	.mods-site .collab-logos .siem { width: 58%; max-width: 230px; height: auto; margin: 0; }
+	.mods-site .collab-logos .x { font-size: 20px; margin: 0; }
+	.mods-site .collab-logos .dodo { gap: 4px; }
+	.mods-site .collab-logos .dodo img { width: 54px; height: 54px; }
+	.mods-site .collab-logos .dodo b { font-size: 9.5px; letter-spacing: .12em; }
+	.mods-site .collab .lead { font-size: 15px; margin: 10px 0 14px; }
+	.mods-site .collab .actions:not(.collab-more) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+	.mods-site .collab .actions:not(.collab-more) .btn { width: auto; min-width: 0; justify-content: center; padding-left: 10px; padding-right: 10px; }
+	.mods-site .collab .actions .btn.support { grid-column: 1 / -1; }
+	.mods-site .collab .sub { display: none; }
+}
