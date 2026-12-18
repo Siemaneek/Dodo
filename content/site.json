@@ -2275,6 +2275,32 @@
      }
     ]
    },
+   "79171": {
+    "zip": "FS25_Lamborghini_R6_190.zip",
+    "vehicles": [
+     {
+      "key": "lamborghini-lamborghini-r6-190-vrt",
+      "brand": "Lamborghini",
+      "name": "Lamborghini R6 190 VRT",
+      "category": "tractorsM",
+      "power": 190,
+      "maxSpeed": 50,
+      "models": [
+       {
+        "name": "R6 190",
+        "hp": 190
+       }
+      ],
+      "thumb": "images/vehicles/lamborghini-lamborghini-r6-190-vrt-shecm.webp",
+      "spin": null,
+      "options": [
+       "None",
+       "Muller"
+      ],
+      "configs": []
+     }
+    ]
+   },
    "79654": {
     "zip": "FS25_caseIH_Magnum7240Pro_Black.zip",
     "vehicles": [
@@ -5501,5 +5527,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-18T03:35:10.299Z Siemaneek"
+ "_version": "2026-12-18T04:47:15.827Z Siemaneek"
 }
