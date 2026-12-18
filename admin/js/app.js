@@ -295,6 +295,7 @@ function appView() {
 		groups.map(g => [h('h4', { text: g }), SECTIONS.filter(s => s.group === g).map(s => h('button', { class: 'nav-item', 'data-id': s.id, onclick: () => go(s.id) }, svgEl(s.icon), h('span', { text: s.label }), h('span', { class: 'count' })))]),
 		h('h4', { text: 'Inne' }),
 		h('button', { class: 'nav-item', 'data-id': 'downloads', onclick: () => go('downloads') }, svgEl('chart'), h('span', { text: 'Statystyki pobrań' })),
+		h('button', { class: 'nav-item', 'data-id': 'cloudflare', onclick: () => go('cloudflare') }, svgEl('rocket'), h('span', { text: 'Cloudflare (podgląd)' })),
 		h('button', { class: 'nav-item', 'data-id': 'history', onclick: () => go('history') }, svgEl('clock'), h('span', { text: 'Historia zmian' })),
 		h('button', { class: 'nav-item', 'data-id': 'help', onclick: () => go('help') }, svgEl('help'), h('span', { text: 'Pomoc' })),
 		h('a', { class: 'nav-item', href: '../', target: '_blank', rel: 'noopener' }, svgEl('globe'), h('span', { text: 'Otwórz stronę' })));
@@ -333,6 +334,7 @@ function go(id) {
 	const c = $('#content');
 	if (id === 'history') historyView(c);
 	else if (id === 'downloads') downloadsView(c);
+	else if (id === 'cloudflare') cloudflareView(c);
 	else if (id === 'help') helpView(c);
 	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'list' ? listView(c, s) : s.kind === 'vehicles' ? vehiclesView(c, s) : objectView(c, s); }
 	refreshChrome();
@@ -1144,6 +1146,64 @@ async function downloadsView(c) {
 	};
 	draw();
 }
+/* ================================================================ Cloudflare — podgląd przyszłej wersji z kontami */
+// Prawdziwe strony serwisu w ramce + prawdziwy interfejs kont (assets/account.js); serwer kont udaje assets/account-demo.js.
+// Nic z tego nie jest widoczne dla odwiedzających — podgląd działa tylko tutaj, a jego dane zostają w tej przeglądarce.
+const CF_STEPS = [
+	['ok', 'Serwer na Cloudflare Workers', 'Te same strony co dziś + API kont (cloudflare/src).'],
+	['ok', 'Baza kont (D1)', 'Konta, ulubione, oceny, komentarze, powiadomienia, wiadomości (cloudflare/schema.sql).'],
+	['ok', 'Ulubione, oceny, obserwowanie twórców, komentarze', 'Z odpowiedziami, zgłaszaniem i limitem spamu.'],
+	['ok', 'Czat z moderacją', 'Użytkownik pisze z konta, odpowiada „Moderacja”, skrzynkę widzą wszyscy admini.'],
+	['ok', 'Konta twórców', 'Prośba + kod na profilu KingMods + zatwierdzenie przez admina.'],
+	['ok', 'Powiadomienia', 'Nowy mod obserwowanego twórcy, aktualizacja ulubionego, odpowiedź na komentarz lub wiadomość.'],
+	['ok', 'RODO', 'Pobranie swoich danych i usunięcie konta jednym przyciskiem.'],
+	['sleep', 'Automatyczna publikacja z GitHuba', 'Uśpiona — włącza ją zmienna CF_DEPLOY = 1 w ustawieniach repo.'],
+	['wait', 'Konto Cloudflare i przeniesienie DNS', 'Twoja decyzja; dopiero gdy obecny hosting przestanie wystarczać.'],
+	['wait', 'Baza w UE i lista adminów', 'npx wrangler d1 create … --jurisdiction eu; ADMINS w wrangler.jsonc.'],
+	['wait', 'Klucze logowania', 'Discord, Google, GitHub, Resend (e-mail). Steam działa bez klucza.'],
+	['wait', 'Polityka prywatności i regulamin', 'Przed włączeniem kont dla wszystkich (ACCOUNTS: "on").']
+];
+function cloudflareView(c) {
+	const PAGES = [['mod-85030.html', 'Strona moda (Krone BigX)'], ['modding-fs25.html', 'Strona główna modów'], ['mody-fs25.html', 'Katalog modów'], ['en/mod-85030.html', 'Strona moda (EN)']];
+	const ROLES = [['', 'Gość (niezalogowany)'], ['gracz', 'Gracz'], ['admin', 'Administrator']];
+	const st = { page: PAGES[0][0], role: 'gracz', phone: true };
+	const frame = h('iframe', { class: 'cf-frame phone', title: 'Podgląd wersji z kontami', src: 'about:blank' });
+	const demo = () => frame.contentWindow?.__dodoDemo;
+	const KEY = 'dodo-cf-demo';
+	const setRole = r => { let d; try { d = JSON.parse(localStorage.getItem(KEY)); } catch { } if (d) { d.session = r || null; localStorage.setItem(KEY, JSON.stringify(d)); } else localStorage.setItem(KEY + '-role', r); };
+	// po wczytaniu strony w ramce dokładamy skrypt podglądu, styl i prawdziwy skrypt kont
+	frame.addEventListener('load', () => {
+		const doc = frame.contentDocument; if (!doc || !doc.body || doc.location.href === 'about:blank') return;
+		if (doc.querySelector('script[data-cf-demo]')) return;
+		const base = new URL('../', location.href).href;
+		const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'assets/account.css'; doc.head.append(css);
+		const a = doc.createElement('script'); a.src = base + 'assets/account-demo.js'; a.async = false; a.dataset.cfDemo = '1';
+		const b = doc.createElement('script'); b.src = base + 'assets/account.js'; b.async = false; b.dataset.accounts = 'on';
+		a.addEventListener('load', () => { const r = localStorage.getItem(KEY + '-role'); if (r !== null) { demo()?.setRole(r); localStorage.removeItem(KEY + '-role'); } doc.body.append(b); });
+		doc.body.append(a);
+	});
+	const open = () => { setRole(st.role); frame.src = '../' + st.page + (st.page.includes('?') ? '&' : '?') + 'podglad=' + Date.now(); };
+	const seg = (items, cur, on) => h('div', { class: 'seg' }, items.map(([v, l]) => h('button', { class: 'btn small' + (v === cur() ? ' primary' : ''), onclick: e => { on(v); e.currentTarget.parentNode.querySelectorAll('.btn').forEach(x => x.classList.toggle('primary', x === e.currentTarget)); } }, l)));
+	const icon = k => ({ ok: '✓', sleep: '◐', wait: '…' })[k];
+	c.replaceChildren(
+		h('h1', { text: 'Cloudflare (podgląd)' }),
+		h('p', { class: 'desc', text: 'Tak będzie wyglądał serwis po przeprowadzce na Cloudflare: konta, ulubione, oceny, komentarze i czat z moderacją. Poniżej prawdziwe strony z prawdziwym interfejsem kont — tylko serwer jest udawany, a dane podglądu zostają w tej przeglądarce. Odwiedzający stronę nic z tego nie widzą.' }),
+		h('div', { class: 'cf-grid' },
+			h('div', { class: 'cf-side' },
+				h('h2', { text: 'Stan przeprowadzki' }),
+				h('ul', { class: 'cf-steps' }, CF_STEPS.map(([k, t, d]) => h('li', { class: 'cf-' + k }, h('i', { text: icon(k) }), h('div', {}, h('b', { text: t }), h('small', { text: d }))))),
+				h('p', { class: 'desc', text: 'Szczegóły i kroki: cloudflare/README.md w repozytorium oraz dokument „Serwis modderski Dodos — hosting i konta”.' })),
+			h('div', { class: 'cf-main' },
+				h('div', { class: 'toolbar cf-tools' },
+					h('select', { 'aria-label': 'Strona', onchange: e => { st.page = e.target.value; open(); } }, PAGES.map(([v, l]) => h('option', { value: v, text: l }))),
+					seg(ROLES, () => st.role, v => { st.role = v; open(); }),
+					seg([[true, 'Telefon'], [false, 'Komputer']], () => st.phone, v => { st.phone = v; frame.classList.toggle('phone', v); }),
+					h('button', { class: 'btn small ghost', onclick: async () => { if (await confirmBox('Wyczyścić dane podglądu?', 'Komentarze, ulubione i wiadomości z podglądu wrócą do przykładowych.', { ok: 'Wyczyść' })) { localStorage.removeItem(KEY); open(); } } }, svgEl('undo'), 'Wyczyść podgląd')),
+				h('p', { class: 'cf-hint', text: 'Wskazówki: kliknij ikonę konta w prawym górnym rogu strony. Jako Gracz napisz do moderacji (link pod komentarzami), a potem przełącz na Administratora i odpowiedz — zobaczysz obie strony rozmowy.' }),
+				h('div', { class: 'cf-stage' }, frame))));
+	open();
+}
+
 // wykres liniowy (SVG): łączne pobrania każdego twórcy dzień po dniu
 function chart(series, labels) {
 	const W = 900, Hh = 300, L = 70, R = 16, T = 16, B = 34, n = labels.length;
