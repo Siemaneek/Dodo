@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-noblend';
+export const ASSET_V = '20261218-modsite';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -66,7 +66,10 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	const p = PAGES[lang], u = UI[lang], S = C.settings;
 	const pre = fname.includes('/') ? 'en/' : '';
 	const hrefs = [p.home, p.plan, p.mod, '#kontakt'];
-	const links = hrefs.map((h, i) => `<a href="${h}"${i === active ? ' class="active" aria-current="page"' : ''}>${p.nav[i]}</a>`).join('');
+	// serwis modderski (katalog, strony modów, współprace): jak osobna strona w stylu KingMods — w nagłówku tylko
+	// „Dodos Company” (powrót na stronę firmy), bez menu reszty strony; stroną główną części modderskiej jest „Dodos Modding”
+	const modsSite = active === 'mods';
+	const links = modsSite ? '' : hrefs.map((h, i) => `<a href="${h}"${i === active ? ' class="active" aria-current="page"' : ''}>${p.nav[i]}</a>`).join('');
 	const other = rel(fname, PAIR[fname]);
 	const plF = lang === 'pl' ? fname : PAIR[fname], enF = lang === 'en' ? fname : PAIR[fname];
 	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Dodos Company', url: SITE, logo: SITE + 'images/brand/apple-touch-icon.png', email: S.email, telephone: S.phone.replace(/\s/g, ''), address: { '@type': 'PostalAddress', streetAddress: S.address.split(',')[0], addressCountry: 'PL' }, sameAs: [S.instagram, S.kingmodsProfile, S.modsfireProfile, S.github].filter(Boolean) }).replace(/</g, '\\u003c');
@@ -111,22 +114,24 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 
 	<header class="nav glass">
 		<a class="brand" href="${p.home}"><img src="images/brand/dodo-logo.png" alt="" width="30" height="30">Dodos Company</a>
-		<nav class="nav-links" aria-label="Menu"><span class="nav-pill" aria-hidden="true"></span>${links}</nav>
+		${modsSite ? '' : `<nav class="nav-links" aria-label="Menu"><span class="nav-pill" aria-hidden="true"></span>${links}</nav>`}
 		<div class="nav-actions">
 			<a class="lang" href="${other}" hreflang="${lang === 'pl' ? 'en' : 'pl'}">${lang === 'pl' ? 'EN' : 'PL'}</a>
-			<button class="menu-btn" aria-label="${u.menu}" aria-expanded="false"><span></span><span></span><span></span></button>
+			${modsSite ? '' : `<button class="menu-btn" aria-label="${u.menu}" aria-expanded="false"><span></span><span></span><span></span></button>`}
 		</div>
 	</header>
 
-	<main>
+	<main${modsSite ? ' class="mods-site"' : ''}>
 ${body}
-${contact(C, lang)}
+${modsSite ? '' : contact(C, lang)}
 	</main>
 
 	<footer class="site">
 		<div class="wrap">
 			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
-			<nav>${hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
+			<nav>${modsSite
+				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.home}">Dodos Company</a>`
+				: hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
 			<div class="social">
 				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
 				${S.github ? `<a href="${esc(S.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${I.github}</a>` : ''}
@@ -456,6 +461,12 @@ function kmCard(m, lang, IMG) {
 						</span>
 					</a>`;
 }
+// „Dodos Modding” — strona główna części modderskiej (najnowsze mody), jak logo KingMods
+const modHome = lang => `<a class="mod-home glass" href="${PAGES[lang].mod}" aria-label="Dodos Modding — ${lang === 'pl' ? 'strona główna modów' : 'mods home'}"><img src="images/brand/dodo-logo.png" alt="" width="24" height="24"><b>Dodos Modding</b><img class="km-fs" src="${FS25_LOGO}" alt="FS25" width="28" height="28" referrerpolicy="no-referrer"></a>`;
+const modTop = lang => `				<div class="km-top">
+					${modHome(lang)}
+					${searchBox(lang, 'wide')}
+				</div>`;
 // wyszukiwarka jak na KingMods: pole z podpowiedziami (działa w assets/mods-browser.js)
 const searchBox = (lang, cls = '') => `<form class="km-search ${cls}" action="${PAGES[lang].mods}" method="get" role="search" data-ms>
 					<input type="search" name="q" placeholder="${lang === 'pl' ? 'Szukaj modów…' : 'Search mods...'}" autocomplete="off" aria-label="${lang === 'pl' ? 'Szukaj modów' : 'Search mods'}" role="combobox" aria-autocomplete="list" aria-expanded="false">
@@ -659,10 +670,7 @@ function modsPage(C, lang, IMG) {
 	const pagination = n => `<nav class="km-pages" aria-label="${pl ? 'Strony' : 'Pages'}">${Array.from({ length: Math.min(pages, 7) }, (_, i) => i + 1).map(i => i === n ? `<span aria-current="page">${i}</span>` : `<a href="${p.mods}?page=${i}" data-page="${i}">${i}</a>`).join('')}${pages > 7 ? `<span class="dots">…</span><a href="${p.mods}?page=${pages}" data-page="${pages}">${pages}</a>` : ''}${n < pages ? `<a class="next" href="${p.mods}?page=${n + 1}" data-page="${n + 1}" aria-label="${pl ? 'Następna strona' : 'Next page'}">${I.chevR}</a>` : ''}</nav>`;
 	const body = `		<section class="km-page" data-catalog data-per="${PER}">
 			<div class="wrap">
-				<div class="km-top">
-					<a class="btn small" href="${p.mod}">${I.arrowL} Modding FS25</a>
-					${searchBox(lang, 'wide')}
-				</div>
+${modTop(lang)}
 				<div class="km-layout">
 					<div class="km-main">
 						<div class="km-head">
@@ -706,14 +714,17 @@ ${modSheet(lang)}`;
 	<link rel="preconnect" href="${K}">
 	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>
 	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
-	return [fname, shell(C, lang, fname, 2, pl ? 'Mody FS25 — Siemanek × Dodos Company' : 'FS25 mods — Siemanek × Dodos Company',
+	return [fname, shell(C, lang, fname, 'mods', pl ? 'Mody FS25 — Siemanek × Dodos Company' : 'FS25 mods — Siemanek × Dodos Company',
 		pl ? `Wszystkie mody FS25 na naszej stronie (${all.length}) — Siemanek i twórcy, z którymi współpracujemy. Szukaj, filtruj i pobieraj.` : `All FS25 mods on our site (${all.length}) — Siemanek and the creators we work with. Search, filter and download.`, body, 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 /* ------------------------------------------------------------------ współprace: osobny profil każdego twórcy */
 function collabPage(C, lang, IMG) {
 	const p = PAGES[lang], M = C.modding, pl = lang === 'pl';
 	const list = (M.partners || []).filter(x => x.visible !== false && x.name);
-	const body = `		<section class="page-hero">
+	const body = `		<section class="mods-bar"><div class="wrap">
+${modTop(lang)}
+		</div></section>
+		<section class="page-hero">
 			<div class="wrap center">
 				<span class="eyebrow glass reveal"><i></i>Siemanek × Dodos Company</span>
 				<h1 data-split>${pl ? 'Nasze <span class="grad">współprace</span>' : 'Our <span class="grad">collabs</span>'}</h1>
@@ -735,9 +746,10 @@ ${modSheet(lang)}`;
 	const fname = (pl ? '' : 'en/') + p.collab;
 	const head = `
 	<link rel="preconnect" href="${K}">
-	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>`;
+	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>
+	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
 	const names = list.map(x => x.name).join(', ');
-	return [fname, shell(C, lang, fname, 2, pl ? 'Współprace FS25 — Siemanek × Dodos Company' : 'FS25 collabs — Siemanek × Dodos Company',
+	return [fname, shell(C, lang, fname, 'mods', pl ? 'Współprace FS25 — Siemanek × Dodos Company' : 'FS25 collabs — Siemanek × Dodos Company',
 		pl ? `Twórcy modów FS25, z którymi współpracujemy${names ? ': ' + names : ''}.` : `FS25 modders we work with${names ? ': ' + names : ''}.`, body, 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 /* ------------------------------------------------------------------ galeria */
@@ -991,7 +1003,8 @@ function modDetailPage(C, lang, m, all) {
 	const metaDesc = (plainDesc ? plainDesc.slice(0, 150) + (plainDesc.length > 150 ? '…' : '') + ' ' : '') + (pl ? `Mod do Farming Simulator 25 — ${m.author}.` : `Farming Simulator 25 mod by ${m.author}.`);
 	const body = `		<section class="mod-page">
 			<div class="wrap">
-				<nav class="crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Modding FS25</a><span aria-hidden="true">›</span><a href="${p.mods}">${pl ? 'Wszystkie mody' : 'All mods'}</a><span aria-hidden="true">›</span><span aria-current="page">${esc(m.title)}</span></nav>
+${modTop(lang)}
+				<nav class="crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span aria-hidden="true">›</span><a href="${p.mods}">${pl ? 'Wszystkie mody' : 'All mods'}</a><span aria-hidden="true">›</span><span aria-current="page">${esc(m.title)}</span></nav>
 				<article class="glass card mod-static">
 					${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
 					<div class="mod-static-body">
@@ -1023,8 +1036,9 @@ ${modSheet(lang, m.id)}`;
 	<link rel="preconnect" href="${K}">
 	<meta property="og:type" content="article">
 	<script type="application/ld+json">${ld}</script>
-	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>`;
-	const html = shell(C, lang, fname, 2, `${m.title} — ${pl ? 'mod FS25' : 'FS25 mod'} | ${m.author} × Dodos Company`, metaDesc, body, imgs[0] || 'images/collab/siemanek-x-dodos.jpg', head)
+	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>
+	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
+	const html = shell(C, lang, fname, 'mods', `${m.title} — ${pl ? 'mod FS25' : 'FS25 mod'} | ${m.author} × Dodos Company`, metaDesc, body, imgs[0] || 'images/collab/siemanek-x-dodos.jpg', head)
 		.replace('<meta property="og:type" content="website">\n', '');
 	return [fname, html];
 }

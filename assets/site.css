@@ -986,3 +986,15 @@ img[width] { height: auto; }
 @media (max-width: 600px) { .mod-page { padding-top: 90px; } .mod-static-body { padding: 18px 16px 22px; } }
 .mod-page .wrap { max-width: 1040px; }
 .mod-hero { max-height: 520px; }
+
+/* serwis modderski: „Dodos Modding” jako strona główna części modderskiej (katalog, strony modów, współprace) */
+.mod-home { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 14px 0 10px; border-radius: 99px; color: var(--text); text-decoration: none; white-space: nowrap; flex: 0 0 auto; transition: transform .25s var(--liquid), background .2s; }
+.mod-home b { font-size: 15px; letter-spacing: -.01em; }
+.mod-home img:first-child { width: 24px; height: 24px; }
+.mod-home .km-fs { width: 26px; height: 26px; }
+.mod-home:hover, .mod-home:focus-visible { transform: translateY(-1px); background: rgba(255, 255, 255, .12); }
+.mods-bar { padding-top: 104px; }
+.mods-bar + .page-hero { padding-top: 40px; }
+.mod-page .km-top { margin-bottom: 14px; }
+@media (max-width: 600px) { .mod-home b { font-size: 14px; } .mods-bar { padding-top: 86px; } }
+.mod-home .km-fs { position: static; inset: auto; margin: 0; flex: 0 0 auto; box-shadow: none; }
