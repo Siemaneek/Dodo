@@ -182,10 +182,10 @@
 	// przeglądarka obrotu: klatki co N stopni, przeciąganie z rozpędem, strzałki, jeden obrót na start
 	/* Przenikanie klatek: włączone, chyba że urządzenie nie nadąża. Mierzymy faktyczną płynność strony (odstępy między
 	   klatkami ekranu) w czasie przenikania; jeśli spada poniżej ok. 40 kl./s, wyłączamy je na tę wizytę — zostaje zwykły obrót.
-	   ?blend=0 w adresie: porównanie bez przenikania. */
+	   Domyślnie wyłączone — bez przenikania obraz jest ostrzejszy i wygląda płynniej; ?blend=1 w adresie włącza je do porównania. */
 	const BLEND = (() => {
 		const conn = navigator.connection || {};
-		const B = { on: !conn.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]blend=0\b/.test(location.search), samples: 0, ema: 16.7, draws: 0 };
+		const B = { on: /[?&]blend=1\b/.test(location.search) && !conn.saveData, // domyślnie wyłączone (ostrzej i płynniej bez przenikania); ?blend=1 — do porównania samples: 0, ema: 16.7, draws: 0 };
 		B.frame = (dt, blending) => {
 			if (!B.on || !blending) return;
 			B.ema = B.ema * .92 + dt * .08; B.samples++;
