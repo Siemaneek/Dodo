@@ -4905,11 +4905,6 @@
       "visible": true
      },
      {
-      "url": "https://www.kingmods.net/en/fs25/mods/75418/farmtrac-675-dt",
-      "title": "",
-      "visible": true
-     },
-     {
       "url": "https://www.kingmods.net/en/fs25/mods/77425/sipma-n2191",
       "title": "",
       "visible": true
@@ -5561,7 +5556,10 @@
      }
     ],
     "visible": true,
-    "since": "https://www.kingmods.net/en/fs25/mods/75472/amazone-d1"
+    "since": "https://www.kingmods.net/en/fs25/mods/75472/amazone-d1",
+    "hiddenMods": [
+     "75418"
+    ]
    },
    {
     "name": "Dor Jannik",
