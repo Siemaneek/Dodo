@@ -11,7 +11,7 @@
  "rating": 4.9,
  "version": "1.0.0.0",
  "date": "2026-12-18T06:58:55Z",
- "downloads": 4041,
+ "downloads": 5090,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -36,8 +36,18 @@
    }
   ]
  },
- "commentCount": 31,
+ "commentCount": 33,
  "comments": [
+  {
+   "id": "285670",
+   "author": "ModelFarmingLads7911",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-277842-OusxMnzE4y.jpg",
+   "date": "2026-12-18T17:32:45Z",
+   "text": "Cant seem to get the menu for it up and no controls in settings or keybinds",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
   {
    "id": "285423",
    "author": "thomas BY srt",
@@ -127,17 +137,7 @@
    "likes": 1,
    "version": null,
    "replies": 1
-  },
-  {
-   "id": "285040",
-   "author": "Mit3h",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
-   "date": "2026-12-16T10:32:51Z",
-   "text": "Does this cause the FPS to drop significantly?",
-   "likes": 1,
-   "version": null,
-   "replies": 4
   }
  ],
- "updated": "2026-12-18T07:17:50.037Z"
+ "updated": "2026-12-18T18:38:56.930Z"
 }
