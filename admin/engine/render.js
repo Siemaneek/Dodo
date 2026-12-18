@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261218-cta';
+export const ASSET_V = '20261218-tidy2';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -519,15 +519,16 @@ function modCard(m, lang, IMG) {
 	if (!m.category && m.categoryEn) { const c = catOf(m.categoryEn); m = { ...m, category: { pl: c[0], en: m.categoryEn }, filter: m.filter || c[1] }; }
 		const chip = m.badge && TAGS[m.badge] ? `<span class="chip tl ${m.badge}"><i></i>${T(TAGS[m.badge][1])}</span>` : '';
 		const stars = m.rating != null ? `<span class="chip br" title="${pl ? 'Średnia ocena na KingMods' : 'Average rating on KingMods'}">★ ${Number(m.rating).toFixed(1)}</span>` : '';
-		const desc = T(m.description) || (pl ? `${T(m.category)} do Farming Simulator 25.` : `${T(m.category)} for Farming Simulator 25.`);
+		// opis tylko prawdziwy — bez sztucznego „<kategoria> do Farming Simulator 25.”, które powtarzało kategorię z góry karty
+		const desc = T(m.description);
 		const by = m.author ? `<span class="by${m.partner ? ' partner' : ''}">${pl ? 'Autor' : 'By'}: <b>${esc(m.author)}</b></span>` : '';
 		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${m.authorKey ? ` data-a="${esc(m.authorKey)}"` : ''}${catKey(m) ? ` data-k="${esc(catKey(m))}"` : ''}${m.brand?.slug ? ` data-b="${esc(m.brand.slug)}"` : ''}${kmId(m.url) ? ` data-mod="${kmId(m.url)}" href="mod-${kmId(m.url)}.html"` : ` href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer"`}>
 						<div class="media">${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}${chip}<span class="chip bl">⬇ ${num(m.downloads, lang)}</span>${stars}</div>
 						<div class="body">
 							<div class="meta"><span>${esc(catName(m, lang) || T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span>${m.version ? `<span>·</span><span>v${esc(m.version)}</span>` : ''}</div>
 							${by}<h3>${esc(m.title)}</h3>
-							<p>${fmt(desc)}</p>
-							<div class="meta"><span>${num(m.downloads, lang)} ${pl ? 'pobrań' : 'downloads'}</span><span class="more">${/kingmods/i.test(m.url) ? 'KingMods' : (pl ? 'Zobacz' : 'View')} ${I.ext}</span></div>
+							${desc ? `<p>${fmt(desc)}</p>` : ''}
+
 						</div>
 					</a>
 `;
@@ -800,7 +801,7 @@ function galItem(g, IMG, lang, i = 99) {
 	const when = g.taken ? dateFmt(g.taken.slice(0, 10)) : '';
 	const wm = !!IMG[g.image]?.wm; // znak wodny wtopiony w plik; bez niego logo Siemanek leży nad zdjęciem
 	const cls = [i > 2 ? 'reveal' : '', wm ? '' : 'wm-over'].filter(Boolean).join(' ');
-	return `<a${cls ? ` class="${cls}"` : ''} href="${esc(big)}" data-lightbox="${esc(g.caption || '')}"${when ? ` data-date="${esc(when)}"` : ''}${wm ? '' : ' data-wm="0"'}>${imgTag(g.image, g.caption || '', { lazy: i > 2, high: i === 0, IMG, extra: 'data-g', sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 400px' })}<span class="chip bl" aria-hidden="true">${esc(g.caption || '')}</span></a>`;
+	return `<a${cls ? ` class="${cls}"` : ''} href="${esc(big)}" data-lightbox="${esc(g.caption || '')}"${when ? ` data-date="${esc(when)}"` : ''}${wm ? '' : ' data-wm="0"'}>${imgTag(g.image, g.caption || '', { lazy: i > 2, high: i === 0, IMG, extra: 'data-g', sizes: '(max-width: 760px) 48vw, (max-width: 1180px) 46vw, 400px' })}<span class="chip bl" aria-hidden="true">${esc(g.caption || '')}</span></a>`;
 }
 function galleryPage(C, lang, IMG) {
 	const p = PAGES[lang], M = C.modding, T = v => tr(v, lang), pl = lang === 'pl';

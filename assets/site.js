@@ -211,6 +211,23 @@
 		setTimeout(() => { const n = $('input[name="name"]', f); (n && !n.value ? n : msg).focus({ preventScroll: true }); }, reduce ? 0 : 650);
 	});
 
+	/* Strona moda: długi opis zwinięty do kilkunastu linii z przyciskiem „Pokaż cały opis” */
+	$$('.mod-desc').forEach(d => {
+		if (d.scrollHeight < 560) return;
+		const pl = document.documentElement.lang !== 'en';
+		d.classList.add('clamp');
+		const btn = document.createElement('button');
+		btn.type = 'button'; btn.className = 'link-btn desc-toggle'; btn.textContent = pl ? 'Pokaż cały opis' : 'Show full description';
+		btn.setAttribute('aria-expanded', 'false');
+		btn.addEventListener('click', () => {
+			const open = d.classList.toggle('clamp') === false;
+			btn.textContent = open ? (pl ? 'Zwiń opis' : 'Collapse') : (pl ? 'Pokaż cały opis' : 'Show full description');
+			btn.setAttribute('aria-expanded', String(open));
+			if (!open) d.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+		});
+		d.after(btn);
+	});
+
 	/* Link z innej strony z gotowym tematem (…kontakt-modding.html?temat=…) → wypełniony temat w formularzu */
 	(() => {
 		const temat = new URLSearchParams(location.search).get('temat');
