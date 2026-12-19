@@ -58,7 +58,9 @@
 
 	/* ---------- dane ---------- */
 	let DATA = null;
-	const load = () => DATA ||= fetch(ROOT + 'content/mods-index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { mods: [] }).then(j => {
+	// jeden wspólny odczyt indeksu dla katalogu i podglądu moda (assets/mod-sheet.js)
+	const rawIndex = () => window.__dodoIdx ||= fetch(ROOT + 'content/mods-index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { mods: [] }).catch(() => ({ mods: [] }));
+	const load = () => DATA ||= rawIndex().then(j => {
 		const mods = (j.mods || []).map(m => ({ ...m, _t: norm(m.title), _b: norm(m.brand?.name), _a: norm(m.author), _c: norm(`${m.cat?.pl} ${m.cat?.en}`), _d: norm(`${m.desc?.pl} ${m.desc?.en}`) }));
 		PAGES_IDX = (j.pages || []).map(p => ({ ...p, _s: norm(`${typeof p.t === 'object' ? `${p.t.pl} ${p.t.en}` : p.t} ${p.k || ''}`) }));
 		return mods;
@@ -244,5 +246,10 @@
 	addEventListener('popstate', () => { if (/^#mod-/.test(location.hash) || /\/mod-\d+(\.html)?$/.test(location.pathname)) return; fromUrl(); render(false); });
 	fromUrl();
 	if (st.q || st.page > 1 || st.sort !== 'new' || Object.values(st.f).some(s => s.size)) render(false);
-	else load().then(() => { $$('time[datetime]', grid).forEach(t => { t.textContent = rel(t.getAttribute('datetime')); }); });
+	else {
+		// zwykłe wejście: lista jest już w HTML — odświeżamy tylko „2 dni temu”; indeks (ok. 170 KB) pobieramy dopiero przy pierwszym dotknięciu strony, nie przy ładowaniu
+		$$('time[datetime]', grid).forEach(t => { t.textContent = rel(t.getAttribute('datetime')); });
+		const warm = () => { load(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => removeEventListener(ev, warm)); };
+		['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, warm, { passive: true }));
+	}
 })();

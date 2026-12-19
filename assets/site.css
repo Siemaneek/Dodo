@@ -1443,7 +1443,7 @@ img[width] { height: auto; }
 /* zdjęcie, którego nie udało się wczytać: bez ikonki zepsutego obrazka i bez tekstu zastępczego na karcie */
 img.img-failed { visibility: hidden; }
 img.km-fs.img-failed, .brand img.img-failed { display: none; }
-.has-img-failed { background-image: linear-gradient(135deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); }
+:is(.km-card, .km-row-img, .media-card, .media, .wip-tile-img, .wip-main, .gallery a, figure, picture).has-img-failed { background-image: linear-gradient(135deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); }
 
 /* stopka na telefonie: większe pola dotyku */
 @media (max-width: 720px) {
@@ -1531,3 +1531,17 @@ html:not(.js) .look-btn { display: none; }
 	.look-back[hidden] { display: none; }
 }
 @media (min-width: 721px) { .look-back { display: none; } }
+
+/* ================= Część modderska: ciaśniejszy układ — mody wyżej, mniej pustych przerw ================= */
+.mods-site .page-hero .collab .lead { margin-inline: auto; }
+.mods-site > section:not([class]) { padding: clamp(30px, 4.5vw, 56px) 0; }
+.mods-site > section:not([class]) .section-head { margin-bottom: clamp(20px, 3vw, 30px); }
+@media (min-width: 761px) {
+	.mods-site .page-hero .collab { padding: clamp(24px, 3vw, 38px) clamp(24px, 4vw, 48px); }
+	.mods-site .collab-logos { margin: 12px 0 8px; gap: clamp(18px, 3vw, 44px); }
+	.mods-site .collab-logos .siem { width: min(330px, 60vw); }
+	.mods-site .collab-logos .dodo img { width: clamp(96px, 10vw, 132px); }
+	.mods-site .collab-logos .dodo b { font-size: clamp(15px, 1.5vw, 18px); }
+	.mods-site .collab-logos .x { font-size: clamp(32px, 4vw, 52px); }
+}
+.mods-site .mod-more-h { font-size: clamp(22px, 2.6vw, 30px); margin: 34px 0 16px; letter-spacing: -.02em; }

@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261219-e';
+export const ASSET_V = '20261219-g';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -55,7 +55,7 @@ function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-wid
 		a[0] = `src="${esc(best)}"`;
 		a.push(`srcset="${v.map(([w, p]) => `${esc(p)} ${w}w`).join(', ')}"`, `sizes="${sizes}"`, `width="${d.w}"`, `height="${d.h}"`);
 		if (!high) a.push('decoding="async"');
-	} else if (/^https?:/i.test(src)) a.push('referrerpolicy="no-referrer"');
+	} else if (/^https?:/i.test(src)) { a.push('referrerpolicy="no-referrer"'); if (!high) a.push('decoding="async"'); }
 	if (cls) a.unshift(`class="${cls}"`);
 	if (extra) a.unshift(extra);
 	a.push(`alt="${esc(alt)}"`);
@@ -109,7 +109,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<meta property="og:site_name" content="Dodos Company">
 	<meta property="og:locale" content="${lang === 'pl' ? 'pl_PL' : 'en_US'}">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:image" content="${/^https?:/.test(ogImg) ? esc(ogImg) : SITE + esc(ogImg)}">${extraHead}
+	<meta name="twitter:image" content="${/^https?:/.test(ogImg) ? esc(ogImg) : SITE + esc(ogImg)}">${extraHead}${modsSite && !extraHead.includes('rel="preconnect"') ? `\n\t<link rel="preconnect" href="${K}">` : ''}
 	<script type="application/ld+json">${ld}</script>${ldSite}
 	<script src="assets/boot.js?v=${ASSET_V}"></script>
 	<link rel="stylesheet" href="assets/site.css?v=${ASSET_V}">
@@ -489,10 +489,10 @@ const relTime = (iso, lang) => {
 };
 const starsHtml = r => r == null ? '' : `<span class="km-stars" role="img" aria-label="${Number(r).toFixed(1)} / 5">${[1, 2, 3, 4, 5].map(i => `<i class="${r >= i - .25 ? 'f' : r >= i - .75 ? 'h' : ''}"></i>`).join('')}</span>`;
 // karta jak na KingMods: zdjęcie 16:9, tytuł na zdjęciu, pobrania, gwiazdki, czas; u nas jeszcze autor
-function kmCard(m, lang, IMG) {
+function kmCard(m, lang, IMG, first = 0) { // first: 2 = pierwsza karta listy (wysoki priorytet), 1 = widoczna od razu (bez lazy)
 	const pl = lang === 'pl';
 	return `<a class="km-card" href="${m.id ? `mod-${m.id}.html` : esc(safeUrl(m.url))}"${m.id ? ` data-mod="${m.id}"` : ' target="_blank" rel="noopener noreferrer"'} data-a="${esc(m.a)}">
-						${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, 560px', cls: 'km-img' })}
+						${imgTag(m.image, m.title, { lazy: !first, high: first === 2, IMG, sizes: '(max-width: 760px) 92vw, 560px', cls: 'km-img' })}
 						${fsBadge}
 						<span class="km-shade">
 							<span class="km-tags">${m.upd ? `<span class="km-badge upd">${I.refresh} ${pl ? 'Zaktualizowano' : 'Updated'}</span>` : m.isNew ? `<span class="km-badge new">${pl ? 'Nowość' : 'New'}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span>
@@ -751,7 +751,7 @@ ${modTop(lang)}
 						</div>
 						<div class="km-active" data-active hidden></div>
 						<div class="km-grid" data-grid>
-							${all.slice(0, PER).map(m => kmCard(m, lang, IMG)).join('\n\t\t\t\t\t\t\t')}
+							${all.slice(0, PER).map((m, i) => kmCard(m, lang, IMG, i === 0 ? 2 : i < 2 ? 1 : 0)).join('\n\t\t\t\t\t\t\t')}
 						</div>
 						<p class="mods-empty center muted" data-empty hidden>${pl ? 'Nic nie znaleziono. Spróbuj innych słów albo wyczyść filtry.' : 'Nothing found. Try other words or clear the filters.'} <button type="button" class="link-btn" data-reset>${pl ? 'Wyczyść filtry' : 'Clear filters'}</button></p>
 						<div data-pages>${pages > 1 ? pagination(1) : ''}</div>

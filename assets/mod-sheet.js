@@ -139,7 +139,7 @@
 	const LOGO = new Image(); // logo Siemanek na przyciętym kadrze 3D (ładowane przy pierwszym otwarciu)
 	// indeks wszystkich modów (kategoria, marka, twórca) — do chipów prowadzących do katalogu z filtrem
 	let IDX = null;
-	const loadIndex = () => IDX ||= fetch(`${ROOT}content/mods-index.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : { mods: [] }).then(j => new Map((j.mods || []).map(m => [String(m.id), m]))).catch(() => new Map());
+	const loadIndex = () => IDX ||= (window.__dodoIdx ||= fetch(`${ROOT}content/mods-index.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : { mods: [] }).catch(() => ({ mods: [] }))).then(j => new Map((j.mods || []).map(m => [String(m.id), m]))).catch(() => new Map());
 	const CAT_URL = ROOT + (PL ? 'mody-fs25.html' : 'en/fs25-mods.html'), PRM = PL ? { a: 'tworca', k: 'kategoria', b: 'marka' } : { a: 'creator', k: 'category', b: 'brand' };
 	function tagRow(m) {
 		const link = (k, v, pic, text, cls) => h('a', { class: 'sheet-tag glass' + (cls ? ' ' + cls : ''), href: `${CAT_URL}?${PRM[k]}=${encodeURIComponent(v)}` }, pic ? h('img', { src: pic, alt: '', width: 20, height: 20, loading: 'lazy', referrerpolicy: 'no-referrer' }) : null, text);
