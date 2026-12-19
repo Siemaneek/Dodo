@@ -24,6 +24,15 @@ export default {
 		// www → adres bez www (jeden adres strony, bez duplikatów w Google)
 		if (url.hostname === 'www.dodoscompany.com') { url.hostname = 'dodoscompany.com'; return Response.redirect(url.toString(), 301); }
 
+		// licznik ruchu pod własnym adresem strony: przeglądarka nie musi łączyć się z *.workers.dev (u części osób ten adres się nie otwiera —
+		// zawodny DNS albo bloker), a zapytanie jest „swoje”, więc nie potrzebuje CORS. Idzie wewnętrznym połączeniem do Workera dodos-stats.
+		if (url.pathname === '/api/m/v' || url.pathname === '/api/m/s') {
+			if (!env.STATS) return new Response(JSON.stringify({ error: 'nie_ma' }), { status: 404, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+			const to = new URL(req.url); to.pathname = url.pathname.endsWith('/v') ? '/hit' : '/summary';
+			try { return await env.STATS.fetch(new Request(to, req)); }
+			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'licznik_niedostepny' }), { status: 502, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
+		}
+
 		// czat ze strony kontaktowej działa niezależnie od kont (ma własne tabele i własne zabezpieczenia)
 		if (url.pathname.startsWith('/api/chat/')) {
 			try { return await handleChat(req, env, ctx, url); }

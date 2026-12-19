@@ -1516,8 +1516,12 @@ async function trafficBox() {
 		let err = null;
 		for (let i = 0; i < 3 && !D; i++) {
 			if (i) await new Promise(r => setTimeout(r, 900 * i));
-			try { const r = await fetch(`${url}/summary?days=${range}`, { headers: { authorization: `Bearer ${S.gh.token}` }, cache: 'no-store' }); if (!r.ok) { err = { http: r.status }; if (r.status < 500) break; continue; } D = await r.json(); }
-			catch (e) { err = { net: e.message }; }
+			// najpierw adres własny strony (/api/m/s), potem licznik bezpośrednio — u części osób *.workers.dev się nie otwiera
+			for (const to of [`${location.origin}/api/m/s`, `${url}/summary`]) {
+				try { const r = await fetch(`${to}?days=${range}`, { headers: { authorization: `Bearer ${S.gh.token}` }, cache: 'no-store' }); if (!r.ok) { if (r.status !== 404 && r.status !== 405) err = { http: r.status }; continue; } D = await r.json(); break; }
+				catch (e) { err ||= { net: e.message }; }
+			}
+			if (err?.http && err.http < 500) break;
 		}
 		if (!D) {
 			const why = err?.http === 401 ? 'licznik nie rozpoznał Twojego klucza GitHub (kod 401) — wyloguj się i zaloguj ponownie kluczem z prawem zapisu do repozytorium'

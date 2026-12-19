@@ -261,7 +261,9 @@
 		if (navigator.webdriver) k = 'bot';
 		let ref = ''; try { const r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) ref = r.host; } catch (_) { }
 		// zwykłe zapytanie z keepalive (sendBeacon blokują blokery reklam); text/plain = bez dodatkowego zapytania CORS
-		const send = d => { try { fetch(url + '/hit', { method: 'POST', body: JSON.stringify({ k, ...d }), keepalive: true, credentials: 'omit' }).catch(() => { }); } catch (_) { } };
+		// najpierw adres własny strony (/api/m/v — działa też tam, gdzie *.workers.dev jest blokowane), a gdy go nie ma (kopia na GitHub Pages) — licznik bezpośrednio
+		const post = (to, d) => fetch(to, { method: 'POST', body: JSON.stringify({ k, ...d }), keepalive: true, credentials: 'omit' });
+		const send = d => { try { post('/api/m/v', d).then(r => { if (!r.ok) return post(url + '/hit', d); }).catch(() => post(url + '/hit', d)).catch(() => { }); } catch (_) { } };
 		// jeden zapis na stronę: /mod-85030 i /mod-85030.html to ta sama strona, /index.html to /
 		const page = location.pathname.replace(/\/index\.html$/, '/').replace(/^(.*\/[^/.]+)$/, '$1.html');
 		send({ t: 'pv', p: $('[data-404]') ? '/404' : page, r: ref });

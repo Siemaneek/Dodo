@@ -36,6 +36,9 @@
 	],
 
 	// co godzinę: powiadomienia o nowych modach obserwowanych twórców i aktualizacjach ulubionych
+	// licznik ruchu (osobny Worker) dostępny też pod adresem strony: /api/m/v (zgłoszenie) i /api/m/s (podsumowanie dla panelu)
+	"services": [{ "binding": "STATS", "service": "dodos-stats" }],
+
 	// co minutę: most czatu (wiadomości zespołu z Fluxera i Discorda)
 	"triggers": { "crons": ["23 * * * *", "* * * * *"] },
 
