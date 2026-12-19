@@ -11,10 +11,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-LJQF5.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-9FNGz.jpg"
  ],
- "rating": 4.1,
+ "rating": 4.2,
  "version": "1.0.0.9",
  "date": "2026-12-15T07:23:58Z",
- "downloads": 12116,
+ "downloads": 12344,
  "categoryEn": "Forage Harvesters",
  "credits": [
   "Dor Jannik",
@@ -130,8 +130,18 @@
    }
   ]
  },
- "commentCount": 32,
+ "commentCount": 33,
  "comments": [
+  {
+   "id": "285832",
+   "author": "Spikko90",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-19T11:42:56Z",
+   "text": "Beim Häckseln wirft kein Material aus",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "285260",
    "author": "fendtfahreralex926",
@@ -221,17 +231,7 @@
    "likes": 1,
    "version": "1.0.0.2",
    "replies": 1
-  },
-  {
-   "id": "281288",
-   "author": "Omen",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
-   "date": "2026-11-29T14:18:04Z",
-   "text": "Possible Krone Big X650 with old cabin 2007 model in future?",
-   "likes": 1,
-   "version": "1.0.0.2",
-   "replies": 2
   }
  ],
- "updated": "2026-12-17T22:33:19.482Z"
+ "updated": "2026-12-19T12:05:30.536Z"
 }
