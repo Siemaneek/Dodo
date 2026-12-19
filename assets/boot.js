@@ -1,6 +1,13 @@
 /* JS is on: enable entrance animations (content stays visible without JS) */
 document.documentElement.classList.add('js');
 
+/* Cienkie krawędzie szkła: dokładnie 1 piksel ekranu także przy skalowaniu 110/125/150% (inaczej „1px” wypada między pikselami i krawędź się strzępi). */
+(function () {
+	var root = document.documentElement;
+	function hair() { var d = window.devicePixelRatio || 1, px = Math.max(1, Math.round(d)) / d; if (Math.abs(px - 1) > .01) root.style.setProperty('--hair', px.toFixed(4) + 'px'); else root.style.removeProperty('--hair'); }
+	hair(); window.addEventListener('resize', hair);
+})();
+
 /* Wygląd części modderskiej (motyw, własne kolory, poświata, animacje) — wybór gościa zapisany w jego przeglądarce.
    Wczytywany tutaj, przed stylami, żeby strona nie mignęła domyślnymi kolorami. Strona firmowa tego nie używa. */
 (function () {
@@ -9,6 +16,9 @@ document.documentElement.classList.add('js');
 	var KEY = 'dodo-mods-look', THEMES = ['aurora', 'farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern', 'custom'];
 	var DEF = THEMES.indexOf(root.dataset.look) > 0 && root.dataset.look !== 'custom' ? root.dataset.look : 'aurora'; // motyw startowy ustawiony w panelu strony
 	var VARS = ['--accent', '--acc', '--accent-2', '--acc2', '--au1', '--au2', '--au3'];
+	var GLASS = ['--gt', '--gso', '--gov', '--gbf'];
+	// suwak 0–100, środek (50) = ustawienie fabryczne
+	function lvl(v) { return typeof v === 'number' && v >= 0 && v <= 100 ? v : 50; }
 	function rgb(hex) { var m = /^#([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return null; var n = parseInt(m[1], 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 	function dim(c, k) { return c.map(function (v) { return Math.round(v * k); }).join(', '); }
 	function read() { try { var s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } }
@@ -29,6 +39,16 @@ document.documentElement.classList.add('js');
 			st.setProperty('--au1', dim(a, .72)); st.setProperty('--au2', dim(b, .72));
 			st.setProperty('--au3', dim(a.map(function (v, i) { return (v + b[i]) / 2; }), .6));
 		}
+		// szkło: przezroczystość (gt) i jasność (gb) to zmienne CSS; załamanie (gr) czyta assets/glass.js
+		GLASS.forEach(function (v) { st.removeProperty(v); });
+		var t = lvl(s.gt), l = lvl(s.gb);
+		if (t > 50) st.setProperty('--gt', (1 - (t - 50) / 50 * .88).toFixed(3));
+		if (t < 50) st.setProperty('--gso', ((50 - t) / 50 * .86).toFixed(3));
+		if (l > 50) st.setProperty('--gov', 'rgba(255, 255, 255, ' + ((l - 50) / 50 * .13).toFixed(3) + ')');
+		if (l < 50) st.setProperty('--gov', 'rgba(0, 0, 0, ' + ((50 - l) / 50 * .5).toFixed(3) + ')');
+		if (l !== 50) st.setProperty('--gbf', (1 + (l - 50) / 50 * .5).toFixed(3));
+		if (lvl(s.gr) !== 50) root.dataset.refract = String(lvl(s.gr)); else delete root.dataset.refract;
+		try { window.dispatchEvent(new Event('dodo-look')); } catch (e) { }
 		flag('glow', s.glow === 0); flag('motion', s.motion === 0);
 		if (s.dense === 1) root.dataset.dense = 'on'; else delete root.dataset.dense;
 	}

@@ -3,7 +3,10 @@
    - mapa soczewki liczona w rozdzielczości ekranu (devicePixelRatio), bez rozciągania — ostre załamanie,
    - profil krawędzi jak wypukłe szkło (squircle): mocne ugięcie tuż przy krawędzi, płynnie znika do środka,
    - odbicie (specular) liczone z wysokości powierzchni soczewki — świecąca, kierunkowa krawędź,
-   - delikatna aberracja chromatyczna (R/G/B lekko różnie załamane).
+   - delikatna aberracja chromatyczna (R/G/B lekko różnie załamane),
+   - wygładzanie: mapa soczewki liczona z nadpróbkowaniem, a relief do odbić lekko rozmyty — krawędź odbicia
+     na łukach nie „schodkuje” (ważne przy skalowaniu ekranu 100–125%),
+   - siła załamania z suwaka w okienku „Wygląd” (html[data-refract], 0–100; 0 = sama mgiełka z CSS).
    Działa w przeglądarkach Chromium (backdrop-filter + filtr SVG); w pozostałych zostaje szkło z CSS. */
 (() => {
 	'use strict';
@@ -21,6 +24,11 @@
 	document.body.appendChild(svg);
 
 	const DPR = Math.min(2, window.devicePixelRatio || 1);
+	// nadpróbkowanie mapy: na ekranach poniżej 2× liczymy ją 2 razy gęściej, przeglądarka zmniejsza ją z wygładzaniem
+	const SS = DPR < 1.75 ? 2 : 1;
+	// suwak „Załamanie”: 50 = fabrycznie (×1), 100 = ×2, 0 = wyłączone
+	const refr = () => { const v = parseFloat(document.documentElement.dataset.refract); return (v >= 0 && v <= 100 ? v : 50) / 50; };
+	let REFR = refr();
 	const cache = new Map();
 	let uid = 0;
 
@@ -29,10 +37,11 @@
 
 	// Mapa: R/G = kierunek i siła ugięcia (128 = brak), B = wysokość powierzchni (do odbić), A = 255.
 	function lensMap(w, h, rad, bezelCss) {
-		const key = [w, h, rad, bezelCss, DPR].join('|');
+		const q = w * h * DPR * DPR * SS * SS > 4e6 ? DPR : DPR * SS; // bardzo duże tafle bez nadpróbkowania
+		const key = [w, h, rad, bezelCss, q].join('|');
 		if (cache.has(key)) return cache.get(key);
-		const W = Math.round(w * DPR), H = Math.round(h * DPR);
-		const r = Math.min(rad * DPR, W / 2, H / 2), bez = Math.max(2, bezelCss * DPR);
+		const W = Math.round(w * q), H = Math.round(h * q);
+		const r = Math.min(rad * q, W / 2, H / 2), bez = Math.max(2, bezelCss * q);
 		const c = document.createElement('canvas'); c.width = W; c.height = H;
 		const ctx = c.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
 		const cx = W / 2, cy = H / 2, hx = W / 2 - r, hy = H / 2 - r;
@@ -52,7 +61,8 @@
 				const i = (y * W + x) * 4;
 				d[i] = 128 - nx * m * 127;
 				d[i + 1] = 128 - ny * m * 127;
-				d[i + 2] = Math.round(height(t) * 255);
+				// wysokość z miękkim wejściem na samym brzegu (pół piksela ekranu) — bez ostrego progu, który dawał schodki na łukach
+				d[i + 2] = Math.round(height(t) * Math.min(1, Math.max(0, dist / q + .5)) * 255);
 				d[i + 3] = 255;
 			}
 		}
@@ -80,20 +90,22 @@
 		if (o.ca > 0) {
 			const ch = [['1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 1], ['0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 1 - o.ca], ['0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 1 - 2 * o.ca]];
 			ch.forEach(([m, kk], i) => {
-				el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: (o.strength * kk * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' + i }, f);
+				el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: (o.strength * REFR * kk * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' + i }, f);
 				el('feColorMatrix', { in: 'd' + i, type: 'matrix', values: m, result: 'c' + i }, f);
 			});
 			el('feComposite', { in: 'c0', in2: 'c1', operator: 'arithmetic', k2: 1, k3: 1, result: 'rg' }, f);
 			el('feComposite', { in: 'rg', in2: 'c2', operator: 'arithmetic', k2: 1, k3: 1, result: 'refr' }, f);
 		} else {
-			el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: (o.strength * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: 'refr' }, f);
+			el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: (o.strength * REFR * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: 'refr' }, f);
 		}
 		// odbicie: wysokość powierzchni (kanał B mapy) jako relief oświetlony z lewej-góry
-		el('feColorMatrix', { in: 'map', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0', result: 'bump' }, f);
+		el('feColorMatrix', { in: 'map', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0', result: 'bump0' }, f);
+		el('feGaussianBlur', { in: 'bump0', stdDeviation: (0.55 * k).toFixed(2), result: 'bump' }, f); // wygładzenie reliefu = gładka linia odbicia
 		const spec = el('feSpecularLighting', { in: 'bump', surfaceScale: o.relief * k, specularConstant: o.spec, specularExponent: o.shine, 'lighting-color': '#ffffff', result: 'spec' }, f);
 		el('feDistantLight', { azimuth: 235, elevation: 32 }, spec);
 		el('feComposite', { in: 'refr', in2: 'spec', operator: 'arithmetic', k2: 1, k3: o.specMix }, f);
-		return `url(#${id}) blur(${o.blur}px) saturate(${o.sat}%) brightness(${o.bri})`;
+		// jasność mnożona przez suwak „Jasność” (zmienna --gbf z assets/boot.js)
+		return `url(#${id}) blur(${o.blur}px) saturate(${o.sat}%) brightness(calc(${o.bri} * var(--gbf, 1)))`;
 	}
 
 	// dwa warianty: pełny (z tęczową aberracją) gdy strona stoi, szybki podczas przewijania
@@ -103,8 +115,11 @@
 		if (w < 16 || h < 16 || w * h * DPR * DPR > 3.5e6) return;
 		const rad = parseFloat(getComputedStyle(node).borderTopLeftRadius) || 14;
 		const bezel = Math.min(o.bezel, Math.min(w, h) / 2);
-		const id = node.dataset.lg || ('lg' + (++uid));
-		node.dataset.lg = id;
+		const base = node.dataset.lg || (node.dataset.lg = 'lg' + (++uid));
+		// każda przebudowa dostaje nowe id filtra — przeglądarka na pewno przerysuje tło (stare filtry sprzątamy)
+		(node._lgIds || []).forEach(x => { const f = document.getElementById(x); f && f.remove(); });
+		const id = base + '-' + (node._lgV = (node._lgV || 0) + 1);
+		node._lgIds = [id, id + 'f'];
 		node._lgFull = makeFilter(id, node, w, h, rad, bezel, o);
 		node._lgFast = makeFilter(id + 'f', node, w, h, rad, bezel, Object.assign({}, o, { ca: 0 }));
 		node.style.backdropFilter = scrolling ? node._lgFast : node._lgFull;
@@ -136,7 +151,7 @@
 		if (!e.isIntersecting) return;
 		const n = e.target, key = n.offsetWidth + 'x' + n.offsetHeight;
 		if (done.get(n) === key) return;
-		idle(() => { build(n, presetOf(n)); done.set(n, key); });
+		idle(() => { if (REFR > 0) build(n, presetOf(n)); done.set(n, key); });
 	}), { rootMargin: '400px 0px' });
 	const seen = new WeakSet();
 	const scan = () => targets().forEach(n => { if (!seen.has(n)) { seen.add(n); io.observe(n); } });
@@ -147,6 +162,21 @@
 	addEventListener('resize', () => {
 		clearTimeout(t);
 		t = setTimeout(() => targets().forEach(n => { done.delete(n); io.unobserve(n); io.observe(n); }), 300);
+	});
+	// suwak „Załamanie” zmieniony w okienku „Wygląd” (także w innej karcie) → przebuduj soczewki; 0 = wróć do samego szkła z CSS
+	function strip(n) { (n._lgIds || []).forEach(x => { const f = document.getElementById(x); f && f.remove(); }); n._lgIds = []; n.style.backdropFilter = ''; n.classList.remove('lg-on'); built.delete(n); }
+	let rT;
+	addEventListener('dodo-look', () => {
+		const v = refr();
+		if (v === REFR) return;
+		REFR = v;
+		clearTimeout(rT);
+		rT = setTimeout(() => {
+			if (REFR <= 0) { [...built].forEach(strip); return; }
+			// tafle już raz obsłużone przebudowujemy od razu; pozostałe i tak czekają w obserwatorze na pojawienie się na ekranie
+			targets().forEach(n => { if (done.has(n)) build(n, presetOf(n)); });
+			scan();
+		}, 70);
 	});
 	document.documentElement.classList.add('lg-refract');
 })();

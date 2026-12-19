@@ -1524,6 +1524,20 @@ html:not(.js) .look-btn { display: none; }
 .look-row[aria-checked="true"] .sw { background: var(--accent-3); }
 .look-row[aria-checked="true"] .sw::after { transform: translateX(18px); }
 .look-toggles { margin-top: 14px; }
+/* suwaki szkła */
+.look-glass { display: grid; gap: 4px; }
+.look-range { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 7px 2px; font-size: 14px; font-weight: 600; }
+.look-range output { font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
+.look-range input { grid-column: 1 / -1; width: 100%; height: 22px; margin: 0; padding: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; --p: 50%; }
+.look-range input::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--accent) var(--p), rgba(255, 255, 255, .16) var(--p)); }
+.look-range input::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .16); }
+.look-range input::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--accent); }
+.look-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
+.look-range input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
+.look-range input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 999px; }
+.look-range input:disabled { opacity: .4; cursor: not-allowed; }
+.look-hint { margin: 0 2px 4px; font-size: 12.5px; color: var(--muted); }
+.look-hint[hidden] { display: none; }
 .look-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 12.5px; color: var(--muted); }
 .look-reset { border: 0; background: none; padding: 6px 0; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 @media (max-width: 720px) {
@@ -1553,14 +1567,23 @@ html:not(.js) .look-btn { display: none; }
    Wcześniej: jasna „szyba” w górnych 60 px + ciemne fazowanie u dołu = wygląd Windows Aero.
    Teraz jak w Apple Liquid Glass / HyperGlass: równa, przejrzysta tafla; światło zbiera się na krawędzi
    (cienki refleks w lewym górnym i prawym dolnym rogu, delikatna poświata przy brzegu = grubość szkła),
-   miękki rozproszony cień, ciągłe zaokrąglenia (squircle) i prawdziwe załamanie tam, gdzie szkło leży na treści.
+   miękki rozproszony cień i prawdziwe załamanie tam, gdzie szkło leży na treści.
+   Suwaki z okienka „Wygląd” (część modderska) sterują trzema zmiennymi ustawianymi w assets/boot.js:
+   --gt  mnożnik przyciemnienia tafli (mniej = bardziej przejrzysta),  --gso  krycie „mlecznej” warstwy (mniej przejrzysta),
+   --gov kolor nakładki jasności,  --gbf  jasność tego, co widać przez szkło.
    ===================================================================== */
+:root {
+	--g-over: linear-gradient(var(--gov, transparent), var(--gov, transparent));
+	--g-solid: linear-gradient(rgba(30, 33, 46, var(--gso, 0)), rgba(30, 33, 46, var(--gso, 0)));
+}
 .glass:not(.nav) {
 	background:
+		var(--g-over),
 		radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .075), rgba(255, 255, 255, 0) 58%),
 		radial-gradient(110% 80% at 100% 100%, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0) 60%),
 		linear-gradient(rgba(255, 255, 255, .03), rgba(255, 255, 255, .03)),
-		rgba(18, 20, 28, .3);
+		var(--g-solid),
+		rgba(18, 20, 28, calc(.3 * var(--gt, 1)));
 	box-shadow:
 		inset 0 0 0 1px rgba(255, 255, 255, .04),
 		inset 1px 1px 0 rgba(255, 255, 255, .13),
@@ -1571,7 +1594,7 @@ html:not(.js) .look-btn { display: none; }
 }
 /* krawędź: światło z lewej-góry, słabsze odbicie w prawym dolnym rogu, reszta ledwie widoczna */
 .glass::after, .chip::after {
-	corner-shape: inherit;
+	padding: var(--hair, 1px); /* dokładnie 1 piksel ekranu także przy skalowaniu 110/125/150% — równa, niepostrzępiona krawędź */
 	background:
 		radial-gradient(160px circle at var(--mx, 30%) var(--my, -10%), rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 70%),
 		conic-gradient(from 315deg,
@@ -1579,51 +1602,46 @@ html:not(.js) .look-btn { display: none; }
 			rgba(255, 255, 255, .05) 150deg, rgba(255, 255, 255, .3) 178deg, rgba(255, 255, 255, .3) 200deg, rgba(255, 255, 255, .06) 245deg,
 			rgba(255, 255, 255, .05) 305deg, rgba(255, 255, 255, .7) 360deg);
 }
-.glass::before { corner-shape: inherit; }
 
 /* przyciski: kapsuła z równego szkła, bez pionowego połysku */
 .btn {
 	border-color: rgba(255, 255, 255, .13); border-top-color: rgba(255, 255, 255, .13);
-	background: radial-gradient(120% 150% at 0% 0%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 60%), rgba(255, 255, 255, .075);
+	background: var(--g-over), radial-gradient(120% 150% at 0% 0%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 60%), var(--g-solid), rgba(255, 255, 255, calc(.075 * var(--gt, 1)));
 	box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .3), inset -1px -1px 0 rgba(255, 255, 255, .1), inset 0 0 14px -4px rgba(255, 255, 255, .12), 0 8px 22px -10px rgba(0, 0, 0, .55);
 }
 .btn:not(.primary):not(.support):hover {
 	border-color: rgba(255, 255, 255, .22); border-top-color: rgba(255, 255, 255, .22);
-	background: radial-gradient(120% 150% at 0% 0%, rgba(255, 255, 255, .15), rgba(255, 255, 255, 0) 60%), rgba(255, 255, 255, .1);
+	background: var(--g-over), radial-gradient(120% 150% at 0% 0%, rgba(255, 255, 255, .15), rgba(255, 255, 255, 0) 60%), var(--g-solid), rgba(255, 255, 255, calc(.1 * var(--gt, 1)));
 }
 .btn.primary { box-shadow: 0 10px 30px -10px rgba(255, 255, 255, .32), inset 0 -1px 0 rgba(0, 0, 0, .06); }
 
 /* pasek nawigacji: przejrzystszy, mocniej nasycone tło pod spodem (jak w systemie), bez połysku */
 .nav {
-	-webkit-backdrop-filter: blur(20px) saturate(180%) brightness(.82); backdrop-filter: blur(20px) saturate(180%) brightness(.82);
-	background: radial-gradient(120% 170% at 0% 0%, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 55%), rgba(12, 14, 20, .4);
+	-webkit-backdrop-filter: blur(20px) saturate(180%) brightness(calc(.82 * var(--gbf, 1))); backdrop-filter: blur(20px) saturate(180%) brightness(calc(.82 * var(--gbf, 1)));
+	background: var(--g-over), radial-gradient(120% 170% at 0% 0%, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 55%), var(--g-solid), rgba(12, 14, 20, calc(.4 * var(--gt, 1)));
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 18px -6px rgba(255, 255, 255, .1), 0 1px 2px rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(0, 0, 0, .55);
 }
 .nav.lg-on {
-	background: radial-gradient(120% 170% at 0% 0%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 55%), rgba(8, 10, 16, .14);
+	background: var(--g-over), radial-gradient(120% 170% at 0% 0%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 55%), var(--g-solid), rgba(8, 10, 16, calc(.14 * var(--gt, 1)));
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 18px -6px rgba(255, 255, 255, .1), 0 1px 2px rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(0, 0, 0, .55);
 }
 
 /* małe szkło na zdjęciach: etykiety, strzałki, zamykanie — równa tafla; z soczewką (lg-on) prawie przezroczyste */
-.chip { background: linear-gradient(rgba(255, 255, 255, .09), rgba(255, 255, 255, .09)), rgba(14, 16, 24, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 10px -3px rgba(255, 255, 255, .12), 0 4px 16px -4px rgba(0, 0, 0, .45); }
-.chip.lens { background: linear-gradient(rgba(255, 255, 255, .06), rgba(255, 255, 255, .06)), rgba(16, 18, 26, .16); -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(.85); backdrop-filter: blur(10px) saturate(180%) brightness(.85); }
+.chip { background: var(--g-over), linear-gradient(rgba(255, 255, 255, .09), rgba(255, 255, 255, .09)), var(--g-solid), rgba(14, 16, 24, calc(.5 * var(--gt, 1))); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 10px -3px rgba(255, 255, 255, .12), 0 4px 16px -4px rgba(0, 0, 0, .45); }
+.chip.lens { background: var(--g-over), linear-gradient(rgba(255, 255, 255, .06), rgba(255, 255, 255, .06)), var(--g-solid), rgba(16, 18, 26, calc(.16 * var(--gt, 1))); -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(calc(.85 * var(--gbf, 1))); backdrop-filter: blur(10px) saturate(180%) brightness(calc(.85 * var(--gbf, 1))); }
 .lb-nav, .lb-close, .sheet-close, .sheet-nav {
 	border-color: rgba(255, 255, 255, .14); border-top-color: rgba(255, 255, 255, .14);
-	background: linear-gradient(rgba(255, 255, 255, .08), rgba(255, 255, 255, .08)), rgba(16, 18, 26, .46);
+	background: var(--g-over), linear-gradient(rgba(255, 255, 255, .08), rgba(255, 255, 255, .08)), var(--g-solid), rgba(16, 18, 26, calc(.46 * var(--gt, 1)));
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 12px -3px rgba(255, 255, 255, .12), 0 10px 28px -10px rgba(0, 0, 0, .6);
 }
-.lb-nav.lg-on, .lb-close.lg-on, .sheet-close.lg-on, .sheet-nav.lg-on, .wip-nav.lg-on { background: linear-gradient(rgba(255, 255, 255, .05), rgba(255, 255, 255, .05)), rgba(12, 14, 20, .2); border-color: rgba(255, 255, 255, .12); }
-.copy-toast { background: linear-gradient(rgba(255, 255, 255, .07), rgba(255, 255, 255, .07)), rgba(16, 18, 26, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+.lb-nav.lg-on, .lb-close.lg-on, .sheet-close.lg-on, .sheet-nav.lg-on, .wip-nav.lg-on { background: var(--g-over), linear-gradient(rgba(255, 255, 255, .05), rgba(255, 255, 255, .05)), var(--g-solid), rgba(12, 14, 20, calc(.2 * var(--gt, 1))); border-color: rgba(255, 255, 255, .12); }
+.copy-toast { background: var(--g-over), linear-gradient(rgba(255, 255, 255, .07), rgba(255, 255, 255, .07)), var(--g-solid), rgba(16, 18, 26, calc(.72 * var(--gt, 1))); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
 
 /* okienko „Wygląd”: szkło na treści strony (z soczewką w Chromium) zamiast pełnego tła */
-.look-panel { background: radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 55%), rgba(16, 18, 26, .74); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 26px -8px rgba(255, 255, 255, .08), 0 30px 70px -22px rgba(0, 0, 0, .85); }
-.look-panel.lg-on { background: radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 55%), rgba(14, 16, 22, .5); }
+.look-panel { background: var(--g-over), radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 55%), var(--g-solid), rgba(16, 18, 26, clamp(.42, calc(.74 * var(--gt, 1)), .9)); -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(var(--gbf, 1)); backdrop-filter: blur(26px) saturate(180%) brightness(var(--gbf, 1)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 26px -8px rgba(255, 255, 255, .08), 0 30px 70px -22px rgba(0, 0, 0, .85); }
+.look-panel.lg-on { background: var(--g-over), radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 55%), var(--g-solid), rgba(14, 16, 22, clamp(.3, calc(.5 * var(--gt, 1)), .9)); }
 
-/* ciągłe zaokrąglenia (squircle) dużych paneli i kart — jak w systemach Apple; starsze przeglądarki zostają przy zwykłych łukach */
-@supports (corner-shape: squircle) {
-	:is(.glass.card, .glass.stat, .glass.step, .glass.quote, .glass.collab, .glass.cta, .glass.contact-info, .glass.km-box, .glass.wip-tile, .glass.tool-card, .glass.yt-band, form.glass) { corner-shape: squircle; border-radius: calc(var(--radius) * 1.45); }
-	.glass.stat, .glass.km-box { border-radius: calc(var(--radius-sm) * 1.9); }
-	.km-card { corner-shape: squircle; border-radius: 32px; }
-	.sheet-panel { corner-shape: squircle; }
-}
-.lb-close:hover, .lb-nav:hover, .sheet-close:hover { background: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .16)), rgba(16, 18, 26, .42); }
+/* Zaokrąglenia: zwykłe łuki. „Squircle” (corner-shape) wyglądał ładniej, ale Chromium przycina nim zdjęcia bez wygładzania —
+   rogi kart i okna moda były postrzępione, a zdjęcie w oknie moda nie pokrywało się z ramką. Zwykły łuk jest wygładzany zawsze. */
+.km-card { border-radius: 24px; }
+.lb-close:hover, .lb-nav:hover, .sheet-close:hover { background: var(--g-over), linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .16)), var(--g-solid), rgba(16, 18, 26, calc(.42 * var(--gt, 1))); }

@@ -6,8 +6,8 @@
 	if (!L || !btn) return;
 	const pl = document.documentElement.lang !== 'en';
 	const T = pl
-		? { title: 'Wygląd', theme: 'Motyw', names: { aurora: 'Aurora', farma: 'Farma', zachod: 'Zachód słońca', ocean: 'Ocean', karmazyn: 'Karmazyn', korupcja: 'Korupcja', czern: 'Czerń', custom: 'Własny' }, a: 'Kolor główny', b: 'Kolor dodatkowy', glow: 'Poświata tła', glowS: 'Kolorowe tło za treścią', motion: 'Animacje', motionS: 'Płynne przejścia i efekty', dense: 'Gęstsza lista modów', denseS: 'Więcej modów na ekranie', reset: 'Przywróć domyślne', note: 'Zapisane tylko w tej przeglądarce.', close: 'Zamknij' }
-		: { title: 'Appearance', theme: 'Theme', names: { aurora: 'Aurora', farma: 'Farm', zachod: 'Sunset', ocean: 'Ocean', karmazyn: 'Crimson', korupcja: 'Corruption', czern: 'Black', custom: 'Custom' }, a: 'Main colour', b: 'Second colour', glow: 'Background glow', glowS: 'Coloured backdrop behind content', motion: 'Animations', motionS: 'Smooth transitions and effects', dense: 'Denser mod list', denseS: 'More mods on screen', reset: 'Reset to default', note: 'Saved in this browser only.', close: 'Close' };
+		? { title: 'Wygląd', theme: 'Motyw', names: { aurora: 'Aurora', farma: 'Farma', zachod: 'Zachód słońca', ocean: 'Ocean', karmazyn: 'Karmazyn', korupcja: 'Korupcja', czern: 'Czerń', custom: 'Własny' }, a: 'Kolor główny', b: 'Kolor dodatkowy', glow: 'Poświata tła', glowS: 'Kolorowe tło za treścią', motion: 'Animacje', motionS: 'Płynne przejścia i efekty', dense: 'Gęstsza lista modów', denseS: 'Więcej modów na ekranie', glass: 'Szkło', gt: 'Przezroczystość', gb: 'Jasność', gr: 'Załamanie', off: 'wył.', grHint: 'Załamanie obrazu działa w Chrome, Edge i Helium na komputerze z włączonymi animacjami.', reset: 'Przywróć domyślne', note: 'Zapisane tylko w tej przeglądarce.', close: 'Zamknij' }
+		: { title: 'Appearance', theme: 'Theme', names: { aurora: 'Aurora', farma: 'Farm', zachod: 'Sunset', ocean: 'Ocean', karmazyn: 'Crimson', korupcja: 'Corruption', czern: 'Black', custom: 'Custom' }, a: 'Main colour', b: 'Second colour', glow: 'Background glow', glowS: 'Coloured backdrop behind content', motion: 'Animations', motionS: 'Smooth transitions and effects', dense: 'Denser mod list', denseS: 'More mods on screen', glass: 'Glass', gt: 'Transparency', gb: 'Brightness', gr: 'Refraction', off: 'off', grHint: 'Refraction works in Chrome, Edge and Helium on a computer with animations turned on.', reset: 'Reset to default', note: 'Saved in this browser only.', close: 'Close' };
 	const h = (tag, attrs = {}, ...kids) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') el.textContent = v; else if (v !== null && v !== false) el.setAttribute(k, v === true ? '' : v); } el.append(...kids.filter(Boolean)); return el; };
 	let S = L.read(), panel, back;
 
@@ -24,7 +24,17 @@
 		panel.querySelector('[data-k="glow"]').setAttribute('aria-checked', String(S.glow !== 0));
 		panel.querySelector('[data-k="motion"]').setAttribute('aria-checked', String(S.motion !== 0));
 		panel.querySelector('[data-k="dense"]').setAttribute('aria-checked', String(S.dense === 1));
+		const lens = document.documentElement.classList.contains('lg-refract');
+		panel.querySelectorAll('[data-g]').forEach(i => {
+			const k = i.dataset.g, v = typeof S[k] === 'number' ? S[k] : 50;
+			if (k === 'gr') i.disabled = !lens;
+			i.value = v; paint(i, v);
+		});
+		panel.querySelector('.look-hint').hidden = lens;
 	}
+
+	// podpis i wypełnienie suwaka (CSSOM — zgodne z CSP strony)
+	const paint = (i, v) => { i.style.setProperty('--p', v + '%'); i.parentNode.querySelector('output').textContent = i.dataset.g === 'gr' && v === 0 ? T.off : v + '%'; };
 
 	function build() {
 		const themes = h('div', { class: 'look-themes' }, ...L.themes.map(t => h('button', { type: 'button', class: 'look-theme', 'data-t': t, 'aria-pressed': 'false' }, h('i', { 'aria-hidden': 'true' }), T.names[t])));
@@ -36,6 +46,14 @@
 		});
 		const color = (k, label) => { const i = h('input', { type: 'color', 'data-c': k, 'aria-label': label }); i.addEventListener('input', () => { S[k] = i.value; S.theme = 'custom'; L.apply(S); }); i.addEventListener('change', commit); return h('label', { class: 'look-color' }, i, label); };
 		const toggle = (k, label, sub, onVal, offVal, def) => { const b = h('button', { type: 'button', class: 'look-row', role: 'switch', 'data-k': k, 'aria-checked': 'false' }, h('span', {}, label, h('small', { text: sub })), h('span', { class: 'sw', 'aria-hidden': 'true' })); b.addEventListener('click', () => set(k, b.getAttribute('aria-checked') === 'true' ? offVal : onVal, def)); return b; };
+		// suwaki szkła: podczas przeciągania zmiana jest od razu widoczna, zapis po puszczeniu
+		const range = (k, label) => {
+			const i = h('input', { type: 'range', min: '0', max: '100', step: '5', 'data-g': k, 'aria-label': label });
+			const upd = () => { const v = Number(i.value); if (v === 50) delete S[k]; else S[k] = v; paint(i, v); };
+			i.addEventListener('input', () => { upd(); L.apply(S); });
+			i.addEventListener('change', () => { upd(); commit(); });
+			return h('label', { class: 'look-range' }, h('span', { text: label }), h('output', {}), i);
+		};
 		const x = h('button', { type: 'button', class: 'look-x', 'aria-label': T.close, text: '×' });
 		x.addEventListener('click', () => close(true));
 		const reset = h('button', { type: 'button', class: 'look-reset', text: T.reset });
@@ -44,6 +62,8 @@
 			h('div', { class: 'look-head' }, h('h2', { text: T.title }), x),
 			h('p', { class: 'look-label', text: T.theme }), themes,
 			h('div', { class: 'look-custom', hidden: true }, color('a', T.a), color('b', T.b)),
+			h('p', { class: 'look-label', text: T.glass }),
+			h('div', { class: 'look-glass' }, range('gt', T.gt), range('gb', T.gb), range('gr', T.gr), h('p', { class: 'look-hint', hidden: true, text: T.grHint })),
 			h('div', { class: 'look-toggles' }, toggle('glow', T.glow, T.glowS, 1, 0, 1), toggle('motion', T.motion, T.motionS, 1, 0, 1), toggle('dense', T.dense, T.denseS, 1, 0, 0)),
 			h('div', { class: 'look-foot' }, h('span', { text: T.note }), reset));
 		back = h('div', { class: 'look-back', hidden: true });
