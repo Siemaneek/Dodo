@@ -6,6 +6,14 @@
 	const $ = (s, r = document) => r.querySelector(s);
 	const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+	/* 404: właściwa wersja tekstu wg adresu (zanim ruszą animacje) */
+	const nf = $$('[data-404]');
+	if (nf.length) {
+		const path = location.pathname, key = (/^\/en(\/|$)/.test(path) ? 'en' : 'pl') + (/\/mod-\d+/.test(path) ? '-mod' : '');
+		nf.forEach(el => { el.hidden = el.dataset[404] !== key; });
+		if (key.startsWith('en')) document.documentElement.lang = 'en';
+	}
+
 	/* Zdjęcie się nie wczytało (np. KingMods chwilowo nie odpowiada): jedna ponowna próba, potem spokojne tło zamiast ikonki zepsutego obrazka */
 	const imgFail = im => {
 		if (!(im instanceof HTMLImageElement) || im.classList.contains('img-failed') || !im.getAttribute('src')) return;
@@ -254,7 +262,9 @@
 		let ref = ''; try { const r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) ref = r.host; } catch (_) { }
 		// zwykłe zapytanie z keepalive (sendBeacon blokują blokery reklam); text/plain = bez dodatkowego zapytania CORS
 		const send = d => { try { fetch(url + '/hit', { method: 'POST', body: JSON.stringify({ k, ...d }), keepalive: true, credentials: 'omit' }).catch(() => { }); } catch (_) { } };
-		send({ t: 'pv', p: location.pathname, r: ref });
+		// jeden zapis na stronę: /mod-85030 i /mod-85030.html to ta sama strona, /index.html to /
+		const page = location.pathname.replace(/\/index\.html$/, '/').replace(/^(.*\/[^/.]+)$/, '$1.html');
+		send({ t: 'pv', p: $('[data-404]') ? '/404' : page, r: ref });
 		document.addEventListener('click', e => {
 			const a = e.target.closest('a[href]'); if (!a || !a.querySelector('.dl-host')) return;
 			const m = /\/mod-(\d+)/.exec(location.pathname);

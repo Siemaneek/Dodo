@@ -31,12 +31,13 @@
 	<meta name="twitter:image" content="https://dodoscompany.com/images/mods/bjornholm-1.jpg">
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dodos Company","url":"https://dodoscompany.com/","logo":"https://dodoscompany.com/images/brand/icon-512.png","email":"dodo@dodoscompany.com","telephone":"+48571359094","address":{"@type":"PostalAddress","streetAddress":"Leśna 40G","addressCountry":"PL"},"sameAs":["https://www.instagram.com/oliwier.dodoscompany/","https://www.kingmods.net/en/profile/siemanek","https://modsfire.com/authors/siemanek","https://github.com/Siemaneek"]}</script>
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Dodos Company","alternateName":["Dodos","dodoscompany.com"],"url":"https://dodoscompany.com/"}</script>
-	<script src="assets/boot.js?v=20261219-c"></script>
-	<link rel="stylesheet" href="assets/site.css?v=20261219-c">
-	<script src="assets/site.js?v=20261219-c" defer></script>
-	<script src="assets/glass.js?v=20261219-c" defer></script>
+	<script src="assets/boot.js?v=20261219-d"></script>
+	<link rel="stylesheet" href="assets/site.css?v=20261219-d">
+	<script src="assets/site.js?v=20261219-d" defer></script>
+	<script src="assets/glass.js?v=20261219-d" defer></script>
 </head>
 <body>
+	<a class="skip-link" href="#tresc">Przejdź do treści</a>
 	<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 	<div class="grain" aria-hidden="true"></div>
 
@@ -49,13 +50,30 @@
 		</div>
 	</header>
 
-	<main>
+	<main id="tresc">
 		<section class="page-hero">
 			<div class="wrap center">
 				<span class="eyebrow glass reveal"><i></i>404</span>
-				<h1 data-split>Ups — <span class="grad">tej strony nie ma.</span></h1>
-				<p class="lead reveal">Strona mogła zostać przeniesiona. Page not found — it may have moved.</p>
-				<div class="actions reveal"><a class="btn primary" href="/">Strona główna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="/modding-fs25.html">Modding FS25</a><a class="btn" href="/en/">English</a></div>
+				<div data-404="pl">
+					<h1 data-split>Ups — <span class="grad">tej strony nie ma.</span></h1>
+					<p class="lead reveal">Strona mogła zostać przeniesiona albo usunięta.</p>
+					<div class="actions reveal"><a class="btn primary" href="/">Strona główna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="/modding-fs25.html">Modding FS25</a><a class="btn" href="/en/">English</a></div>
+				</div>
+				<div data-404="en" hidden>
+					<h1>Oops — <span class="grad">this page doesn’t exist.</span></h1>
+					<p class="lead reveal">It may have been moved or removed.</p>
+					<div class="actions reveal"><a class="btn primary" href="/en/">Home <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="/en/fs25-modding.html">FS25 Modding</a><a class="btn" href="/">Polski</a></div>
+				</div>
+				<div data-404="pl-mod" hidden>
+					<h1>Tego moda <span class="grad">już tu nie ma.</span></h1>
+					<p class="lead reveal">Mógł zostać ukryty albo usunięty przez twórcę. Zajrzyj do aktualnej listy modów.</p>
+					<div class="actions reveal"><a class="btn primary" href="/mody-fs25.html">Wszystkie mody <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="/modding-fs25.html">Dodos Modding</a><a class="btn" href="/wspolpraca-fs25.html">Twórcy</a></div>
+				</div>
+				<div data-404="en-mod" hidden>
+					<h1>This mod <span class="grad">is no longer here.</span></h1>
+					<p class="lead reveal">It may have been hidden or removed by its creator. Check the current list of mods.</p>
+					<div class="actions reveal"><a class="btn primary" href="/en/fs25-mods.html">All mods <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="/en/fs25-modding.html">Dodos Modding</a><a class="btn" href="/en/fs25-collabs.html">Creators</a></div>
+				</div>
 			</div>
 		</section>
 

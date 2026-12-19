@@ -1439,3 +1439,10 @@ img.km-fs.img-failed, .brand img.img-failed { display: none; }
 	footer.site nav { gap: 4px 6px; }
 	footer.site nav a { padding: 9px 8px; margin: 0 -2px; }
 }
+
+[data-404][hidden] { display: none; }
+
+/* klawiatura: pierwszy Tab pokazuje skrót do treści (omija menu) */
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 1000; padding: 10px 16px; border-radius: 12px; background: #fff; color: #05060a; font-weight: 600; text-decoration: none; transform: translateY(-200%); transition: transform .15s; }
+.skip-link:focus { transform: none; outline: 2px solid var(--accent, #5ac8fa); outline-offset: 2px; }
+main:focus { outline: none; }

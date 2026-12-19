@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261219-c';
+export const ASSET_V = '20261219-d';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
@@ -116,6 +116,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<script src="assets/glass.js?v=${ASSET_V}" defer></script>
 </head>
 <body>
+	<a class="skip-link" href="#tresc">${lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
 	<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 	<div class="grain" aria-hidden="true"></div>
 
@@ -131,7 +132,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 		</div>
 	</header>
 
-	<main${modsSite ? ' class="mods-site"' : ''}>
+	<main id="tresc"${modsSite ? ' class="mods-site"' : ''}>
 ${body}
 ${modsSite ? '' : contact(C, lang)}
 	</main>
@@ -1003,12 +1004,20 @@ ${(D.services || []).map(s => card('span-2', s.icon, s.color, T(s.title), T(s.te
 }
 
 function notFound(C) {
+	// cztery wersje tekstu; assets/site.js pokazuje właściwą wg adresu (/en/… → angielska, /mod-123 → „tego moda już tu nie ma”)
+	const v = (key, hidden, h1, lead, btns) => `				<div data-404="${key}"${hidden ? ' hidden' : ''}>
+					<h1${hidden ? '' : ' data-split'}>${h1}</h1>
+					<p class="lead reveal">${lead}</p>
+					<div class="actions reveal">${btns.map(([href, t], n) => `<a class="btn${n ? '' : ' primary'}" href="${href}">${t}${n ? '' : ' ' + I.arrow}</a>`).join('')}</div>
+				</div>`;
+	const P = PAGES.pl, E = PAGES.en;
 	const body = `		<section class="page-hero">
 			<div class="wrap center">
 				<span class="eyebrow glass reveal"><i></i>404</span>
-				<h1 data-split>Ups — <span class="grad">tej strony nie ma.</span></h1>
-				<p class="lead reveal">Strona mogła zostać przeniesiona. Page not found — it may have moved.</p>
-				<div class="actions reveal"><a class="btn primary" href="/">Strona główna ${I.arrow}</a><a class="btn" href="/modding-fs25.html">Modding FS25</a><a class="btn" href="/en/">English</a></div>
+${v('pl', false, 'Ups — <span class="grad">tej strony nie ma.</span>', 'Strona mogła zostać przeniesiona albo usunięta.', [['/', 'Strona główna'], ['/' + P.mod, 'Modding FS25'], ['/en/', 'English']])}
+${v('en', true, 'Oops — <span class="grad">this page doesn’t exist.</span>', 'It may have been moved or removed.', [['/en/', 'Home'], ['/en/' + E.mod, 'FS25 Modding'], ['/', 'Polski']])}
+${v('pl-mod', true, 'Tego moda <span class="grad">już tu nie ma.</span>', 'Mógł zostać ukryty albo usunięty przez twórcę. Zajrzyj do aktualnej listy modów.', [['/' + P.mods, 'Wszystkie mody'], ['/' + P.mod, 'Dodos Modding'], ['/' + P.collab, 'Twórcy']])}
+${v('en-mod', true, 'This mod <span class="grad">is no longer here.</span>', 'It may have been hidden or removed by its creator. Check the current list of mods.', [['/en/' + E.mods, 'All mods'], ['/en/' + E.mod, 'Dodos Modding'], ['/en/' + E.collab, 'Creators']])}
 			</div>
 		</section>
 `;
