@@ -1,4 +1,6 @@
-// Konta panelu administracyjnego: e‑mail + hasło zakładane ręcznie przez właściciela strony.
+// Konta panelu administracyjnego: e‑mail + JEDNORAZOWE hasło zakładane ręcznie przez właściciela strony.
+// Hasło działa raz: po udanym logowaniu serwer je kasuje, a osoba zostaje zalogowana na tym urządzeniu (sesja odnawia się sama,
+// wygasa po 90 dniach nieużywania). Na nowe urządzenie właściciel wydaje nowe hasło jednorazowe; niewykorzystane wygasa po 7 dniach.
 // Po co: żeby ktoś z obsługi mógł wejść do panelu bez konta na GitHubie i bez własnego klucza.
 // Jak: właściciel (zalogowany kluczem GitHub z prawami administratora repozytorium) dodaje w panelu e‑mail i hasło — hasło idzie raz
 // na serwer i zostaje tu tylko jako skrót (PBKDF2‑SHA256 z solą). Osoba z kontem loguje się e‑mailem i hasłem, dostaje sesję na 7 dni,
@@ -7,7 +9,7 @@
 // nie da się przez niego ruszyć kodu serwera, panelu, skryptów ani automatyzacji, a więc także dobrać się do sekretów.
 import { now, randomId, sha256, json, err, body, rateOk, clean, sameOrigin } from './util.js';
 
-const SESSION_DAYS = 7, ITER = 100000, MIN_PASS = 10, MAX_PASS = 200;
+const SESSION_DAYS = 90, CODE_DAYS = 7, ITER = 100000, MIN_PASS = 10, MAX_PASS = 200;
 const REPO = env => env.ADMIN_REPO || 'Siemaneek/Dodo';
 const BRANCH = env => env.ADMIN_BRANCH || 'main';
 const GH = env => (env.GITHUB_API || 'https://api.github.com').replace(/\/$/, '');
@@ -31,7 +33,11 @@ const SCHEMA = [
 	`CREATE TABLE IF NOT EXISTS panel_ok (sha TEXT PRIMARY KEY, exp INTEGER NOT NULL)`,
 ];
 let ready = null;
-const ensure = db => (ready ||= db.batch(SCHEMA.map(s => db.prepare(s))).catch(e => { ready = null; throw e; }));
+const ensure = db => (ready ||= (async () => {
+	await db.batch(SCHEMA.map(s => db.prepare(s)));
+	// hasło jednorazowe: do kiedy można go użyć (0 = brak ważnego hasła)
+	if (!(await db.prepare("SELECT 1 AS x FROM pragma_table_info('panel_users') WHERE name = 'code_exp'").first())) await db.prepare('ALTER TABLE panel_users ADD COLUMN code_exp INTEGER NOT NULL DEFAULT 0').run().catch(() => { });
+})().catch(e => { ready = null; throw e; }));
 
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -54,7 +60,9 @@ export async function sessionUser(req, env) {
 	const k = await sha256(t), hit = sessCache.get(k);
 	if (hit && hit.t > Date.now()) return hit.u;
 	await ensure(env.DB);
-	const u = await env.DB.prepare('SELECT u.id, u.email, u.name FROM panel_sessions s JOIN panel_users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2 AND u.active = 1').bind(k, now()).first() || null;
+	const u = await env.DB.prepare('SELECT u.id, u.email, u.name, s.expires_at AS exp FROM panel_sessions s JOIN panel_users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2 AND u.active = 1').bind(k, now()).first() || null;
+	// używana sesja się odnawia (zapis najwyżej raz na dobę) — kto korzysta z panelu, nie zostanie wylogowany
+	if (u && u.exp - now() < (SESSION_DAYS - 1) * 86400) await env.DB.prepare('UPDATE panel_sessions SET expires_at = ?1 WHERE token_hash = ?2').bind(now() + SESSION_DAYS * 86400, k).run().catch(() => { });
 	if (sessCache.size > 500) sessCache.clear();
 	sessCache.set(k, { u, t: Date.now() + 20e3 }); // krótko: wyłączenie konta ma działać prawie od razu
 	return u;
@@ -84,9 +92,13 @@ async function login(req, env, url) {
 	const ip = (await sha256('panel|' + (req.headers.get('cf-connecting-ip') || '?') + '|' + (env.SITE_URL || ''))).slice(0, 24);
 	if (!(await rateOk(db, 'pl_ip:' + ip, 12, 900)) || !(await rateOk(db, 'pl_em:' + (await sha256(email)).slice(0, 24), 6, 900))) return err(429, 'za_duzo_prob');
 	const u = await db.prepare('SELECT * FROM panel_users WHERE email = ?1').bind(email).first();
-	// nieistniejące konto też liczy skrót — odpowiedź trwa tyle samo, więc nie zdradza, czy e‑mail jest w bazie
-	const got = await kdf(pass, u?.salt || 'AAAAAAAAAAAAAAAAAAAAAA==', u?.iters || ITER);
-	if (!u || !u.active || !same(got, u.hash)) return err(401, 'zle_haslo');
+	const live = u && u.active && u.hash && u.code_exp > now();
+	// nieistniejące konto i zużyte hasło też liczą skrót — odpowiedź trwa tyle samo, więc nie zdradza, czy e‑mail jest w bazie
+	const got = await kdf(pass, live ? u.salt : 'AAAAAAAAAAAAAAAAAAAAAA==', live ? u.iters : ITER);
+	if (!live || !same(got, u.hash)) return err(401, 'zle_haslo');
+	// hasło jednorazowe: kasujemy je warunkowo — dwa równoczesne logowania tym samym hasłem nie dadzą dwóch sesji
+	const burn = await db.prepare("UPDATE panel_users SET hash = '', salt = '', code_exp = 0 WHERE id = ?1 AND hash = ?2").bind(u.id, u.hash).run();
+	if (!burn.meta?.changes) return err(401, 'zle_haslo');
 	const token = 'dps_' + randomId(32), exp = now() + SESSION_DAYS * 86400;
 	await db.batch([
 		db.prepare('INSERT INTO panel_sessions (token_hash, user_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)').bind(await sha256(token), u.id, now(), exp),
@@ -102,7 +114,7 @@ async function users(req, env, action) {
 	if (!me) return err(isSessionToken(bearer(req)) ? 403 : 401, 'tylko_wlasciciel');
 	const db = env.DB;
 	if (req.method === 'GET' && !action) {
-		const rows = await db.prepare('SELECT id, email, name, active, created_at, created_by, last_login, (SELECT COUNT(*) FROM panel_sessions s WHERE s.user_id = u.id AND s.expires_at > ?1) AS sessions FROM panel_users u ORDER BY email').bind(now()).all();
+		const rows = await db.prepare("SELECT id, email, name, active, created_at, created_by, last_login, CASE WHEN hash != '' AND code_exp > ?1 THEN code_exp ELSE 0 END AS code_exp, (SELECT COUNT(*) FROM panel_sessions s WHERE s.user_id = u.id AND s.expires_at > ?1) AS sessions FROM panel_users u ORDER BY email").bind(now()).all();
 		// szybki test: czy klucz serwera do GitHuba działa i ma prawo zapisu
 		let gh = 'brak';
 		if (env.PANEL_GH_TOKEN) {
@@ -110,7 +122,7 @@ async function users(req, env, action) {
 			const j = r && r.ok ? await r.json().catch(() => null) : null;
 			gh = j?.permissions?.push ? 'ok' : r && r.status === 401 ? 'zly' : j ? 'bez_zapisu' : 'blad';
 		}
-		return json({ github: gh, minPass: MIN_PASS, sessionDays: SESSION_DAYS, users: rows.results.map(u => ({ id: u.id, email: u.email, name: u.name, active: !!u.active, created: u.created_at, by: u.created_by, lastLogin: u.last_login, sessions: u.sessions })) });
+		return json({ github: gh, minPass: MIN_PASS, sessionDays: SESSION_DAYS, codeDays: CODE_DAYS, users: rows.results.map(u => ({ id: u.id, email: u.email, name: u.name, active: !!u.active, created: u.created_at, by: u.created_by, lastLogin: u.last_login, codeUntil: u.code_exp, sessions: u.sessions })) });
 	}
 	if (req.method !== 'POST') return err(405, 'zla_metoda');
 	const b = await body(req);
@@ -123,8 +135,8 @@ async function users(req, env, action) {
 		if (await db.prepare('SELECT 1 AS x FROM panel_users WHERE email = ?1').bind(email).first()) return err(409, 'juz_jest');
 		if ((await db.prepare('SELECT COUNT(*) AS n FROM panel_users').first()).n >= 50) return err(400, 'za_duzo_kont');
 		const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
-		await db.prepare('INSERT INTO panel_users (email, name, salt, hash, iters, created_at, created_by) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)').bind(email, name, salt, await kdf(b.password, salt, ITER), ITER, now(), me.login).run();
-		return json({ ok: true });
+		await db.prepare('INSERT INTO panel_users (email, name, salt, hash, iters, created_at, created_by, code_exp) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)').bind(email, name, salt, await kdf(b.password, salt, ITER), ITER, now(), me.login, now() + CODE_DAYS * 86400).run();
+		return json({ ok: true, codeUntil: now() + CODE_DAYS * 86400 });
 	}
 	const u = await db.prepare('SELECT id FROM panel_users WHERE id = ?1').bind(parseInt(b.id, 10) || 0).first();
 	if (!u) return err(404, 'brak_konta');
@@ -132,10 +144,12 @@ async function users(req, env, action) {
 	sessCache.clear();
 	if (action === 'password') {
 		if (!passOk(b.password)) return err(400, 'slabe_haslo', { min: MIN_PASS });
+		sessCache.clear();
 		const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
-		await db.batch([db.prepare('UPDATE panel_users SET salt = ?1, hash = ?2, iters = ?3 WHERE id = ?4').bind(salt, await kdf(b.password, salt, ITER), ITER, u.id), kick]);
-		return json({ ok: true });
+		await db.prepare('UPDATE panel_users SET salt = ?1, hash = ?2, iters = ?3, code_exp = ?4 WHERE id = ?5').bind(salt, await kdf(b.password, salt, ITER), ITER, now() + CODE_DAYS * 86400, u.id).run();
+		return json({ ok: true, codeUntil: now() + CODE_DAYS * 86400 }); // nie wylogowuje: nowe hasło służy zwykle do zalogowania kolejnego urządzenia
 	}
+	if (action === 'logout') { await db.batch([kick, db.prepare("UPDATE panel_users SET hash = '', salt = '', code_exp = 0 WHERE id = ?1").bind(u.id)]); return json({ ok: true }); }
 	if (action === 'active') { await db.batch([db.prepare('UPDATE panel_users SET active = ?1 WHERE id = ?2').bind(b.active ? 1 : 0, u.id), kick]); return json({ ok: true }); }
 	if (action === 'name') { await db.prepare('UPDATE panel_users SET name = ?1 WHERE id = ?2').bind(clean(b.name, 40), u.id).run(); return json({ ok: true }); }
 	if (action === 'delete') { await db.batch([kick, db.prepare('DELETE FROM panel_users WHERE id = ?1').bind(u.id)]); return json({ ok: true }); }

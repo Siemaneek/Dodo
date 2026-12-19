@@ -179,7 +179,7 @@ function sectionSig(sec, site) {
 const changedSections = () => SECTIONS.filter(s => sectionSig(s, S.base.site) !== sectionSig(s, S.draft.site));
 
 /* ================================================================ logowanie */
-const PANEL_ERR = { zle_haslo: 'Nieprawidłowy e‑mail albo hasło.', za_duzo_prob: 'Za dużo prób logowania. Odczekaj kwadrans i spróbuj ponownie.', zle_dane: 'Wpisz e‑mail i hasło.', obce_zrodlo: 'Otwórz panel pod adresem dodoscompany.com/admin/.', tylko_wlasciciel: 'Kontami zarządza tylko właściciel strony (logowanie kluczem GitHub z prawami administratora repozytorium).', zly_email: 'To nie wygląda na adres e‑mail.', slabe_haslo: 'Hasło jest za krótkie — minimum 10 znaków.', juz_jest: 'Konto z tym adresem e‑mail już istnieje.', za_duzo_kont: 'Limit kont został osiągnięty (50).', brak_konta: 'Nie ma już takiego konta.', brak_bazy: 'Serwer strony nie ma bazy kont.' };
+const PANEL_ERR = { zle_haslo: 'Nieprawidłowy e‑mail albo hasło. Hasło jest jednorazowe — jeśli zostało już użyte albo minęło 7 dni, poproś właściciela o nowe.', za_duzo_prob: 'Za dużo prób logowania. Odczekaj kwadrans i spróbuj ponownie.', zle_dane: 'Wpisz e‑mail i hasło.', obce_zrodlo: 'Otwórz panel pod adresem dodoscompany.com/admin/.', tylko_wlasciciel: 'Kontami zarządza tylko właściciel strony (logowanie kluczem GitHub z prawami administratora repozytorium).', zly_email: 'To nie wygląda na adres e‑mail.', slabe_haslo: 'Hasło jest za krótkie — minimum 10 znaków.', juz_jest: 'Konto z tym adresem e‑mail już istnieje.', za_duzo_kont: 'Limit kont został osiągnięty (50).', brak_konta: 'Nie ma już takiego konta.', brak_bazy: 'Serwer strony nie ma bazy kont.' };
 async function panelApi(path, body, token) {
 	let r;
 	try { r = await fetch('/api/panel/' + path, { method: body ? 'POST' : 'GET', headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); }
@@ -199,11 +199,11 @@ function loginView(errMsg = '') {
 		e.preventDefault();
 		if (!mailIn.value.trim() || !passIn.value) { err.textContent = 'Wpisz e‑mail i hasło.'; return; }
 		btn2.disabled = true; btn2.textContent = 'Sprawdzanie…'; err.textContent = '';
-		try { const j = await panelApi('login', { email: mailIn.value.trim(), password: passIn.value }); passIn.value = ''; await start(j.token, remember.checked); }
+		try { const j = await panelApi('login', { email: mailIn.value.trim(), password: passIn.value }); passIn.value = ''; await start(j.token, true); } // hasło już zużyte — sesję trzeba zapamiętać, inaczej zamknięcie przeglądarki by wylogowało
 		catch (ex) { err.textContent = ex.message; btn2.disabled = false; btn2.textContent = 'Zaloguj się'; }
 	} },
 		h('div', { class: 'field' }, h('label', { for: 'lmail', text: 'E‑mail' }), mailIn),
-		h('div', { class: 'field' }, h('label', { for: 'lpass', text: 'Hasło' }), passIn, h('span', { class: 'hint', text: 'Konto zakłada właściciel strony i to on przekazuje Ci e‑mail oraz hasło.' })),
+		h('div', { class: 'field' }, h('label', { for: 'lpass', text: 'Hasło jednorazowe' }), passIn, h('span', { class: 'hint', text: 'Dostajesz je od właściciela strony. Działa tylko raz: po zalogowaniu przestaje działać, a Ty zostajesz zalogowany na tym urządzeniu.' })),
 		h('div', { class: 'acts' }, btn2));
 	// 2) klucz GitHub (właściciel i osoby z dostępem do repozytorium)
 	const tokenIn = h('input', { type: 'password', id: 'tok', placeholder: 'ghp_… albo github_pat_…', autocomplete: 'off', spellcheck: 'false' });
@@ -231,7 +231,7 @@ function loginView(errMsg = '') {
 				h('li', {}, h('b', { text: 'Utwórz klucz dostępu: ' }), h('a', { href: tokenUrl, target: '_blank', rel: 'noopener' }, 'kliknij tutaj'), ' — otworzy się GitHub z gotowymi ustawieniami. W polu „Expiration” wybierz np. 90 dni, przewiń na sam dół i kliknij zielony przycisk ', h('b', { text: 'Generate token' }), '.'),
 				h('li', {}, h('b', { text: 'Skopiuj klucz ' }), '(zaczyna się od ', h('code', { text: 'ghp_' }), ') i wklej go poniżej. To wszystko — przy następnej wizycie panel Cię zapamięta.')),
 			form),
-		h('label', { class: 'switch login-rem' }, remember, 'Zapamiętaj mnie na tym komputerze'),
+		h('label', { class: 'switch login-rem' }, remember, 'Zapamiętaj mnie na tym komputerze (logowanie kluczem)'),
 		err)));
 }
 
@@ -329,14 +329,14 @@ function accountsView(c) {
 	const note = h('div'), listEl = h('div'), once = h('div');
 	const mail = h('input', { type: 'email', placeholder: 'np. anna@dodoscompany.com', autocomplete: 'off', spellcheck: 'false' });
 	const name = h('input', { type: 'text', placeholder: 'np. Anna (widoczne w historii zmian i na czacie)', maxlength: 40, autocomplete: 'off' });
-	const pass = h('input', { type: 'text', class: 'grow', placeholder: 'minimum 10 znaków', autocomplete: 'off', spellcheck: 'false' });
+	const pass = h('input', { type: 'text', class: 'grow', placeholder: 'np. 13249871894093 — minimum 10 znaków', autocomplete: 'off', spellcheck: 'false' });
 	// mocne hasło losowane w przeglądarce (bez podobnych znaków: 0/O, 1/l/I)
 	const gen = () => { const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', out = []; for (const b of crypto.getRandomValues(new Uint8Array(20))) out.push(abc[b % abc.length]); return out.join('').replace(/(.{5})(?=.)/g, '$1-'); };
 	const fmt = t => t ? new Date(t * 1000).toLocaleString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'nigdy';
 	// dane do przekazania pokazujemy raz — serwer trzyma tylko skrót hasła i nie potrafi go odtworzyć
 	const showOnce = (email, password, title) => {
-		const txt = `Panel: https://dodoscompany.com/admin/\nE‑mail: ${email}\nHasło: ${password}`;
-		once.replaceChildren(h('div', { class: 'banner ok once-box' }, h('div', {}, h('b', { text: title }), h('br'), 'Przekaż te dane tej osobie bezpiecznym kanałem. Hasła nie da się potem odczytać — jeśli zginie, ustaw nowe.', h('pre', { text: txt })),
+		const txt = `Panel: https://dodoscompany.com/admin/\nE‑mail: ${email}\nHasło jednorazowe: ${password}\n(działa raz, przez 7 dni — po zalogowaniu zostajesz zalogowany na tym urządzeniu)`;
+		once.replaceChildren(h('div', { class: 'banner ok once-box' }, h('div', {}, h('b', { text: title }), h('br'), 'Przekaż te dane tej osobie. Hasło zadziała raz (najpóźniej w ciągu 7 dni) i po zalogowaniu zniknie — tej osoby nie trzeba potem logować ponownie na tym urządzeniu.', h('pre', { text: txt })),
 			h('div', { class: 'acts' }, h('button', { class: 'btn small', onclick: async e => { try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Skopiowano'; } catch (_) { toast('Nie udało się skopiować — zaznacz tekst ręcznie.', 'err'); } } }, 'Kopiuj'), h('button', { class: 'btn small', onclick: () => once.replaceChildren() }, 'Ukryj'))));
 	};
 	const add = h('button', { class: 'btn primary', type: 'submit' }, svgEl('plus'), 'Dodaj konto');
@@ -353,7 +353,7 @@ function accountsView(c) {
 		h('div', { class: 'acc-grid' },
 			h('div', { class: 'field' }, h('label', { class: 'lbl', text: 'E‑mail (login)' }), mail),
 			h('div', { class: 'field' }, h('label', { class: 'lbl', text: 'Nazwa' }), name),
-			h('div', { class: 'field' }, h('label', { class: 'lbl', text: 'Hasło' }), h('div', { class: 'row-inline' }, pass, h('button', { type: 'button', class: 'btn', onclick: () => { pass.value = gen(); } }, 'Wylosuj')), h('span', { class: 'hint', text: 'Hasło idzie raz na serwer i zostaje tam tylko jako skrót — nikt, także Ty, nie odczyta go później.' }))),
+			h('div', { class: 'field' }, h('label', { class: 'lbl', text: 'Hasło jednorazowe' }), h('div', { class: 'row-inline' }, pass, h('button', { type: 'button', class: 'btn', onclick: () => { pass.value = gen(); } }, 'Wylosuj')), h('span', { class: 'hint', text: 'Wpisz własne albo wylosuj. Działa jeden raz, najpóźniej przez 7 dni; po zalogowaniu znika, a osoba zostaje zalogowana na swoim urządzeniu. Na serwerze jest tylko skrót hasła.' }))),
 		h('div', { class: 'acts' }, add));
 	async function load() {
 		let D;
@@ -365,19 +365,20 @@ function accountsView(c) {
 			: D.github === 'bez_zapisu' ? 'Klucz serwera (PANEL_GH_TOKEN) nie ma prawa zapisu do repozytorium — konta nie opublikują zmian. Utwórz nowy z uprawnieniem Contents: Read and write.'
 			: 'Klucz serwera (PANEL_GH_TOKEN) nie działa — wygasł albo jest błędny. Utwórz nowy i podmień sekret w Cloudflare.' })));
 		listEl.replaceChildren(h('h2', { text: `Konta (${D.users.length})` }), D.users.length ? h('div', { class: 'items' }, D.users.map(u => h('div', { class: 'item' + (u.active ? '' : ' hidden-item') }, h('span'), h('span', { class: 'user-ini', text: (u.name || u.email).slice(0, 1).toUpperCase() }),
-			h('div', { class: 'tt' }, h('b', { text: u.name ? `${u.name} · ${u.email}` : u.email }), h('div', { class: 'meta' }, h('span', { text: u.active ? 'aktywne' : '🚫 wyłączone' }), h('span', { text: `założone ${fmt(u.created)}${u.by ? ' przez ' + u.by : ''}` }), h('span', { text: `ostatnie logowanie: ${fmt(u.lastLogin)}` }), u.sessions ? h('span', { text: `zalogowane teraz na ${u.sessions} urządz.` }) : null)),
+			h('div', { class: 'tt' }, h('b', { text: u.name ? `${u.name} · ${u.email}` : u.email }), h('div', { class: 'meta' }, h('span', { text: !u.active ? '🚫 wyłączone' : u.sessions ? `✅ zalogowane na ${u.sessions} urządz.` : u.codeUntil ? '⏳ czeka na pierwsze logowanie' : '— niezalogowane, brak hasła' }), u.codeUntil ? h('span', { text: `hasło jednorazowe ważne do ${fmt(u.codeUntil)}` }) : null, h('span', { text: `założone ${fmt(u.created)}${u.by ? ' przez ' + u.by : ''}` }), h('span', { text: `ostatnie logowanie: ${fmt(u.lastLogin)}` }))),
 			h('div', { class: 'acts' },
-				h('button', { class: 'btn small', title: 'Ustaw nowe hasło (stare przestaje działać, konto zostaje wylogowane)', onclick: async () => {
+				h('button', { class: 'btn small', title: 'Nowe hasło jednorazowe — np. do zalogowania kolejnego urządzenia. Już zalogowane urządzenia zostają zalogowane.', onclick: async () => {
 					const pw = gen();
-					if (!(await confirmBox(`Nowe hasło dla ${u.email}?`, 'Wylosuję nowe hasło i pokażę je raz. Stare przestanie działać, a konto zostanie wylogowane ze wszystkich urządzeń.', { ok: 'Ustaw nowe hasło' }))) return;
-					try { await api('users/password', { id: u.id, password: pw }); showOnce(u.email, pw, 'Nowe hasło ustawione.'); await load(); } catch (ex) { toast(ex.message, 'err'); }
+					if (!(await confirmBox(`Nowe hasło jednorazowe dla ${u.email}?`, 'Wylosuję hasło i pokażę je raz. Zadziała jeden raz w ciągu 7 dni (np. na nowym urządzeniu). Poprzednie niewykorzystane hasło przestanie działać; zalogowane urządzenia zostają zalogowane.', { ok: 'Wydaj hasło' }))) return;
+					try { await api('users/password', { id: u.id, password: pw }); showOnce(u.email, pw, 'Nowe hasło jednorazowe.'); await load(); } catch (ex) { toast(ex.message, 'err'); }
 				} }, 'Nowe hasło'),
+				u.sessions || u.codeUntil ? h('button', { class: 'btn small', title: 'Wylogowuje ze wszystkich urządzeń i unieważnia niewykorzystane hasło', onclick: async () => { if (!(await confirmBox(`Wylogować ${u.email} ze wszystkich urządzeń?`, 'Ta osoba zostanie wylogowana, a niewykorzystane hasło przestanie działać. Żeby znowu weszła, wydasz jej nowe hasło jednorazowe.', { ok: 'Wyloguj' }))) return; try { await api('users/logout', { id: u.id }); toast('Wylogowano.', 'ok'); await load(); } catch (ex) { toast(ex.message, 'err'); } } }, 'Wyloguj') : null,
 				h('button', { class: 'btn small', onclick: async () => { try { await api('users/active', { id: u.id, active: !u.active }); toast(u.active ? `Konto ${u.email} wyłączone i wylogowane.` : `Konto ${u.email} znowu działa.`, 'ok'); await load(); } catch (ex) { toast(ex.message, 'err'); } } }, u.active ? 'Wyłącz' : 'Włącz'),
 				icoBtn('trash', 'Usuń konto', async () => { if (!(await confirmBox(`Usunąć konto ${u.email}?`, 'Ta osoba straci dostęp do panelu. Tego nie da się cofnąć (można założyć konto od nowa).', { ok: 'Usuń', danger: true }))) return; try { await api('users/delete', { id: u.id }); toast('Konto usunięte.', 'ok'); await load(); } catch (ex) { toast(ex.message, 'err'); } })))))
 			: h('div', { class: 'empty', text: 'Nie ma jeszcze żadnego konta. Dodaj pierwsze formularzem powyżej.' }));
 	}
 	c.replaceChildren(h('h1', { text: 'Konta panelu' }),
-		h('p', { class: 'desc', text: 'Konta dla osób, które mają pracować w panelu bez własnego konta na GitHubie. Wpisujesz e‑mail i hasło, przekazujesz je tej osobie, a ona loguje się nimi na stronie logowania panelu. Takie konto może edytować i publikować treść strony, odpisywać na czacie i oglądać statystyki — nie może zarządzać kontami ani zmieniać niczego poza treścią. Sesja trwa 7 dni.' }),
+		h('p', { class: 'desc', text: 'Konta dla osób, które mają pracować w panelu bez własnego konta na GitHubie. Wpisujesz e‑mail i hasło jednorazowe, przekazujesz je tej osobie, a ona loguje się nimi na ekranie logowania panelu. Hasło działa raz (najpóźniej przez 7 dni) i po użyciu znika, a osoba zostaje zalogowana na tym urządzeniu — sesja odnawia się sama i wygasa dopiero po 90 dniach nieużywania. Na kolejne urządzenie wydajesz nowe hasło. Takie konto edytuje i publikuje treść strony, odpisuje na czacie i widzi statystyki — nie zarządza kontami i nie zmienia niczego poza treścią.' }),
 		note, once, form, listEl);
 	load();
 }
@@ -1688,7 +1689,7 @@ function trafficChart(D, range) {
 const CHAT = { timer: null, bg: null, open: null, dead: false };
 async function chatApi(path, body) {
 	const r = await fetch('/api/chat/admin/' + path, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${S.gh.token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
-	if (!r.ok) { const e = new Error(r.status === 401 ? (S.user?.panel ? 'Sesja wygasła albo konto zostało wyłączone — zaloguj się ponownie.' : 'Brak dostępu — klucz GitHub musi mieć prawo zapisu do repozytorium strony.') : r.status === 404 ? 'Czat nie odpowiada pod tym adresem. Otwórz panel na dodoscompany.com/admin/ (czat działa na serwerze Cloudflare).' : `Błąd serwera czatu (${r.status}).`); e.status = r.status; throw e; }
+	if (!r.ok) { const e = new Error(r.status === 401 ? (S.user?.panel ? 'Zostałeś wylogowany — poproś właściciela strony o nowe hasło jednorazowe.' : 'Brak dostępu — klucz GitHub musi mieć prawo zapisu do repozytorium strony.') : r.status === 404 ? 'Czat nie odpowiada pod tym adresem. Otwórz panel na dodoscompany.com/admin/ (czat działa na serwerze Cloudflare).' : `Błąd serwera czatu (${r.status}).`); e.status = r.status; throw e; }
 	return r.json();
 }
 const chatWhen = t => { const d = new Date(t * 1000), n = new Date(); const hm = d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }) + ', ' + hm; };
@@ -1917,7 +1918,7 @@ function helpView(c) {
 		h('h2', { text: 'Ten sam mod dwa razy? Połącz' }),
 		P('Gdy mod został opublikowany dwa razy (np. ponownie wrzucony na KingMods albo najpierw dodany u nas ręcznie, a potem wykryty na KingMods), kliknij ikonę ', B('łańcucha'), ' przy modzie, który ma zostać, i wybierz duplikat. Duplikat znika z list, jego stary adres prowadzi do moda głównego, a pobrania się sumują. ', B('Rozłącz'), ' cofa połączenie.'),
 		h('h2', { text: 'Konta dla obsługi (e‑mail i hasło)' }),
-		P('Właściciel strony (logowanie kluczem GitHub) ma w menu zakładkę ', B('Konta panelu'), '. Dodaje tam e‑mail i hasło dla osoby z obsługi i przekazuje jej te dane — ta osoba loguje się nimi na ekranie logowania panelu, bez konta na GitHubie. Takie konto edytuje i publikuje treść strony, odpisuje na czacie i widzi statystyki; nie zarządza kontami. Hasło jest na serwerze tylko jako skrót, więc zgubionego nie da się odczytać — ustawia się nowe. Konto można w każdej chwili wyłączyć albo usunąć.'),
+		P('Właściciel strony (logowanie kluczem GitHub) ma w menu zakładkę ', B('Konta panelu'), '. Dodaje tam e‑mail i hasło jednorazowe dla osoby z obsługi i przekazuje jej te dane — ta osoba loguje się nimi raz na ekranie logowania panelu i zostaje zalogowana na swoim urządzeniu (hasło po użyciu znika). Takie konto edytuje i publikuje treść strony, odpisuje na czacie i widzi statystyki; nie zarządza kontami. Na kolejne urządzenie albo po wylogowaniu wydaje się nowe hasło jednorazowe. Konto można w każdej chwili wylogować, wyłączyć albo usunąć.'),
 		h('h2', { text: 'Zdjęcia' }),
 		P('Przeciągnij zdjęcie na pole albo kliknij ', B('Wgraj z komputera'), '. Panel sam je zmniejszy i przygotuje lekkie wersje dla telefonów — nie musisz niczego obrabiać. W galerii możesz wgrać kilka zdjęć naraz.'),
 		h('h2', { text: 'Formatowanie tekstu' }),

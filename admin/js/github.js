@@ -34,7 +34,7 @@ export class GitHub {
 		} catch (e) {
 			throw new GitHubError(this.panel ? 'Brak połączenia z serwerem strony. Sprawdź internet i spróbuj ponownie.' : 'Brak połączenia z GitHubem. Sprawdź internet i spróbuj ponownie.', 0, 'network');
 		}
-		if (r.status === 401) throw new GitHubError(this.panel ? 'Sesja wygasła albo konto zostało wyłączone. Zaloguj się ponownie e‑mailem i hasłem.' : 'Klucz dostępu jest nieprawidłowy albo wygasł. Wygeneruj nowy i zaloguj się ponownie.', 401, 'auth');
+		if (r.status === 401) throw new GitHubError(this.panel ? 'Zostałeś wylogowany (konto wyłączone albo sesja wygasła). Poproś właściciela strony o nowe hasło jednorazowe.' : 'Klucz dostępu jest nieprawidłowy albo wygasł. Wygeneruj nowy i zaloguj się ponownie.', 401, 'auth');
 		if (this.panel && r.status === 503) throw new GitHubError('Konta e‑mail nie są jeszcze podłączone do GitHuba — właściciel musi dodać sekret PANEL_GH_TOKEN w Cloudflare.', 503, 'other');
 		if (this.panel && r.status === 403) { let j = {}; try { j = await r.json(); } catch (_) { /* */ } throw new GitHubError(j.error === 'niedozwolony_plik' ? `To konto nie może zmieniać pliku „${j.path || '?'}”. Konta e‑mail publikują tylko treść strony.` : 'Ta operacja jest dostępna tylko dla właściciela (logowanie kluczem GitHub).', 403, 'perm'); }
 		if ((r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0') || r.status === 429) { const e = new GitHubError('GitHub chwilowo ogranicza liczbę zapytań. Odczekaj kilka minut.', r.status, 'rate'); e.retryAfter = +r.headers.get('retry-after') || 0; throw e; }
