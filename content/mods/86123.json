@@ -1,0 +1,57 @@
+{
+ "id": "86123",
+ "title": "HORSCH AgroVation Map Edit",
+ "url": "https://www.kingmods.net/en/fs25/mods/86123/horsch-agrovation-map-edit",
+ "download": "https://modsfire.com/xjDI7LewPnxEpWS",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-jgiu6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-NpPee.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-hZU7x.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-wSSBs.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-P79Xz.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-rSw9S.jpg"
+ ],
+ "rating": 5,
+ "version": "1.0.0.0",
+ "date": "2026-12-19T14:40:48Z",
+ "downloads": 99,
+ "categoryEn": "European Maps",
+ "credits": [
+  "GIANTS Software",
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "AgroVation map inspired by the original Kněžmost map in the Czech Republic.\n\n\n\nNumber of purchasable fields: 18\n\nAverage field size: 14.92 ha\n\nNumber of purchasable forest areas: 6\n\nWater can be taken from the large pond and smaller streams.\n\n\n\nThe map has undergone a thorough transformation to best capture the atmosphere of the Polish countryside and the former State Agricultural Farms (PGR).\n\n\n\nNew textures have been introduced, giving the surroundings a more realistic, familiar look characteristic of rural Poland. Care has been taken with details referring to the past – the atmosphere of old farms, farm buildings, neglected areas and the characteristic infrastructure of the PGRs.\n\n\n\nThe aim of this edition was to create a unique atmosphere inspired by the realities of Poland, evoking memories of former agricultural farms and rural life. Thanks to the new textures and visual changes, the map has gained a more authentic, familiar character that allows you to feel the atmosphere of an old Polish PGR.",
+  "pl": "Mapa AgroVation wzorowana na oryginalnej mapie Kněžmost w Czechach.\n\n\n\nLiczba pól możliwych do kupienia: 18\n\nŚrednia powierzchnia pola: 14,92 ha\n\nLiczba obszarów leśnych możliwych do kupienia: 6\n\nPobieranie wody jest możliwe z dużego stawu i mniejszych strumieni.\n\n\n\nMapa przeszła gruntowną przemianę, aby jak najlepiej oddać klimat polskiej wsi oraz dawnych Państwowych Gospodarstw Rolnych (PGR).\n\n\n\nWprowadzono nowe tekstury, które nadają otoczeniu bardziej realistyczny, swojski i charakterystyczny dla polskich terenów wiejskich wygląd. Zadbano o detale nawiązujące do dawnych lat – klimat starych gospodarstw, zabudowań gospodarczych, zaniedbanych terenów oraz charakterystycznej infrastruktury PGR-ów.\n\n\n\nCelem edycji było stworzenie wyjątkowego klimatu inspirowanego polską rzeczywistością, przywołującego wspomnienia dawnych gospodarstw rolnych i wiejskiego życia. Dzięki nowym teksturom oraz zmianom wizualnym mapa zyskała bardziej autentyczny, swojski charakter, który pozwala poczuć atmosferę starego polskiego PGR-u."
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-12-19T14:40:48Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-12-19T14:40:48Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "285874",
+   "author": "Astina",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-19T14:48:23Z",
+   "text": "Poland invades Czechia, makes it their own.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-19T14:54:00.546Z"
+}

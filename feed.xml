@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/mody-fs25.html"/>
   <id>https://dodoscompany.com/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-19T14:13:57.000Z</updated>
+  <updated>2026-12-19T14:40:48.000Z</updated>
+  <entry>
+    <title>HORSCH AgroVation Map Edit 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86123"/>
+    <id>https://dodoscompany.com/mod-86123#1.0.0.0</id>
+    <updated>2026-12-19T14:40:48.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="European Maps"/>
+    <summary>Mapa AgroVation wzorowana na oryginalnej mapie Kněžmost w Czechach. Liczba pól możliwych do kupienia: 18 Średnia powierzchnia pola: 14,92 ha Liczba obszarów leśnych możliwych do kupienia: 6 Pobieranie wody jest możliwe z dużego stawu i mniejszych strumieni. Mapa przeszła gruntowną przemianę, aby jak najlepiej oddać klimat polskiej wsi oraz dawnych Państwowych Gospodarstw Rolnych (PGR). Wprowadzono</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-jgiu6.jpg"/>
+  </entry>
   <entry>
     <title>Unia Tytan (rust) 1.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86107"/>
@@ -396,15 +406,5 @@
     <category term="Rozsiewacze nawozu"/>
     <summary>Cena: 8500$ Maks. prędkość robocza: 18 km/h Wymagana moc: 31 KM Szerokość robocza: 4 m - 6 m</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/rcw-3-fs25-aYLo1.jpg"/>
-  </entry>
-  <entry>
-    <title>Ursus &quot;MISIO&quot; 1624 and 1/2 1.6.2.4</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-81979"/>
-    <id>https://dodoscompany.com/mod-81979#1.6.2.4</id>
-    <updated>2026-10-19T06:45:16.000Z</updated>
-    <author><name>RadeON24</name></author>
-    <category term="Małe ciągniki"/>
-    <summary>Kultowy traktor znanego twórcy internetowego Gra o Plon. - Moc 155-200HP - Prędkość 38KM/H Konfiguracji jest mało, gdyż mod ten ma na celu odwzorowanie jednego konkretnego traktora. Modyfikacja jest w wersji 0.9, brakuje w niej trochę wyposażenia środka, dodatkowych świateł roboczych oraz kilku mniejszych szczegółów, które zostaną uzupełnione w wersji 1.0 wraz z redukcją wagi samego moda. Log jest</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-RaLCA.jpg"/>
   </entry>
 </feed>

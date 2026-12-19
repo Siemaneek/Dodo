@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-19T14:13:57.000Z</updated>
+  <updated>2026-12-19T14:40:48.000Z</updated>
+  <entry>
+    <title>HORSCH AgroVation Map Edit 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86123"/>
+    <id>https://dodoscompany.com/en/mod-86123#1.0.0.0</id>
+    <updated>2026-12-19T14:40:48.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="European Maps"/>
+    <summary>AgroVation map inspired by the original Kněžmost map in the Czech Republic. Number of purchasable fields: 18 Average field size: 14.92 ha Number of purchasable forest areas: 6 Water can be taken from the large pond and smaller streams. The map has undergone a thorough transformation to best capture the atmosphere of the Polish countryside and the former State Agricultural Farms (PGR). New textures</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-jgiu6.jpg"/>
+  </entry>
   <entry>
     <title>Unia Tytan (rust) 1.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86107"/>
@@ -396,15 +406,5 @@
     <category term="Fertilizer Spreaders"/>
     <summary>Price: 8500$ Max. working speed: 18 kph Required power: 31 hp Working width: 4m - 6m</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/rcw-3-fs25-aYLo1.jpg"/>
-  </entry>
-  <entry>
-    <title>Ursus &quot;MISIO&quot; 1624 and 1/2 1.6.2.4</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-81979"/>
-    <id>https://dodoscompany.com/en/mod-81979#1.6.2.4</id>
-    <updated>2026-10-19T06:45:16.000Z</updated>
-    <author><name>RadeON24</name></author>
-    <category term="Small Tractors"/>
-    <summary>The iconic tractor of the well-known content creator Gra o Plon. - Power: 155–200 HP - Speed: 38 km/h There are few configurations, as this mod is intended to recreate one specific tractor. The mod is currently version 0.9 and is missing some interior equipment, additional work lights and a few minor details. These will be added in version 1.0, along with a reduction in the mod's file size. The lo</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-RaLCA.jpg"/>
   </entry>
 </feed>
