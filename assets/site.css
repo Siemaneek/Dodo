@@ -1661,14 +1661,16 @@ html:not(.js) .look-btn { display: none; }
 /* okno moda: tło strony nie jest już rozmywane „z góry” — rozmywa i ugina je samo szkło okna */
 html.lg-glass .sheet-scrim { background: rgba(3, 4, 8, .42); -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.lg-glass .sheet-panel { -webkit-backdrop-filter: blur(14px) saturate(160%) brightness(.6); backdrop-filter: blur(14px) saturate(160%) brightness(.6); } /* zanim soczewka się policzy */
-html.lg-glass .sheet-panel.lg-on { background: var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.22 * var(--gt, 1))); box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 50px 140px -30px rgba(0, 0, 0, .85); }
+html.lg-glass .sheet-panel.lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.22 * var(--gt, 1))); box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 50px 140px -30px rgba(0, 0, 0, .85); }
 html.lg-glass .sheet-panel.lg-on::after { background: rgba(255, 255, 255, .16); } /* równa, cienka linia dookoła — obejmuje też zdjęcie u góry */
-html.lg-glass .look-panel.lg-on { background: var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.2 * var(--gt, 1))); box-shadow: inset 0 0 0 var(--hair, 1px) rgba(255, 255, 255, .15), 0 1px 2px rgba(0, 0, 0, .3), 0 30px 70px -22px rgba(0, 0, 0, .85); }
-html.lg-glass .nav.lg-on { background: var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.12 * var(--gt, 1))); box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(0, 0, 0, .55); }
+html.lg-glass .look-panel.lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.2 * var(--gt, 1))); box-shadow: inset 0 0 0 var(--hair, 1px) rgba(255, 255, 255, .15), 0 1px 2px rgba(0, 0, 0, .3), 0 30px 70px -22px rgba(0, 0, 0, .85); }
+html.lg-glass .nav.lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.12 * var(--gt, 1))); box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(0, 0, 0, .55); }
 html.lg-glass .nav.lg-on::after, html.lg-glass .chip.lens.lg-on::after { background: rgba(255, 255, 255, .15); } /* równa, cienka linia; kierunkowe światło krawędzi rysuje filtr */
-html.lg-glass .chip.lens.lg-on { background: var(--g-over), var(--g-solid), rgba(255, 255, 255, .05); box-shadow: 0 4px 16px -4px rgba(0, 0, 0, .45); }
-html.lg-glass :is(.lb-nav, .lb-close, .sheet-close, .sheet-nav, .wip-nav).lg-on { background: var(--g-over), var(--g-solid), rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .6); }
-html.lg-glass :is(.lb-nav, .lb-close, .sheet-close).lg-on:hover { background: var(--g-over), var(--g-solid), rgba(255, 255, 255, .14); }
+html.lg-glass .chip.lens.lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(255, 255, 255, .05); box-shadow: 0 4px 16px -4px rgba(0, 0, 0, .45); }
+html.lg-glass :is(.lb-nav, .lb-close, .sheet-close, .sheet-nav, .wip-nav).lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .6); }
+html.lg-glass :is(.lb-nav, .lb-close, .sheet-close).lg-on:hover { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(255, 255, 255, .14); }
 /* tekst na przejrzystym szkle: cień, żeby dał się czytać także nad jasnym zdjęciem */
 html.lg-glass .look-panel.lg-on, html.lg-glass .sheet-panel.lg-on .sheet-head, html.lg-glass .sheet-panel.lg-on .sheet-sec { text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
 html.lg-glass .sheet-panel.lg-on .btn.primary { text-shadow: none; }
+/* soczewki w zamkniętym oknie moda i zamkniętej galerii nie pracują (inaczej filtr liczyłby się co klatkę dla niewidocznych przycisków) */
+.sheet:not(.on) .lg-on, .lightbox:not(.on) .lg-on { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

@@ -16,7 +16,7 @@
          promienia na grubości szkła. Przy samej krawędzi obraz jest czytany nawet ~75 px głębiej — stąd „zaokrąglanie” się
          obiektów pod oknem;
        · kierunek ugięcia z łagodniejszego łuku niż obrys (bez szwu w narożnikach), głębokość z prawdziwego obrysu;
-       · mgiełka (rozmycie) PRZED załamaniem, przy samej krawędzi prawie jej nie ma — ugięty obraz na brzegu jest ostry;
+       · mgiełka (rozmycie) tylko w środku tafli, przy samej krawędzi jej nie ma — ugięty obraz na brzegu jest ostry;
        · światło krawędzi: cienka linia + miękka poświata od strony światła (lewy górny róg), delikatna ciemna linia naprzeciw.
    Działa w przeglądarkach Chromium (backdrop-filter + filtr SVG); w pozostałych zostaje szkło z CSS. */
 (() => {
@@ -142,14 +142,15 @@
 		node._lgFull = makeFilter(id, node, w, h, rad, bezel, o);
 		node._lgFast = makeFilter(id + 'f', node, w, h, rad, bezel, Object.assign({}, o, { ca: 0 }));
 		node.style.backdropFilter = scrolling ? node._lgFast : node._lgFull;
+		node.style.removeProperty('--lgl');
 		node.classList.add('lg-on');
 		built.add(node);
 	}
 	let scrolling = false, sT;
 	addEventListener('scroll', () => {
-		if (!scrolling) { scrolling = true; built.forEach(n => { n.style.backdropFilter = n._lgFast; }); }
+		if (!scrolling) { scrolling = true; built.forEach(n => { if (n._lgFast !== n._lgFull) n.style.backdropFilter = n._lgFast; }); }
 		clearTimeout(sT);
-		sT = setTimeout(() => { scrolling = false; built.forEach(n => { n.style.backdropFilter = n._lgFull; }); }, 220);
+		sT = setTimeout(() => { scrolling = false; built.forEach(n => { if (n._lgFast !== n._lgFull) n.style.backdropFilter = n._lgFull; }); }, 220);
 	}, { passive: true });
 
 	// przejrzyste szkło: mało rozmycia, żeby było widać ostre załamanie treści pod spodem
@@ -183,85 +184,94 @@
 		return Math.max(qx, qy) - r;
 	}
 	const gcache = new Map();
-	// Dwie mapy jednej tafli: „map” (R, G = dokąd sięga promień; B = ile mgiełki w tym miejscu) i „light” (światło krawędzi).
+	// WYDAJNOŚĆ (zmierzone w Chromium na karcie graficznej): rozmycie, przesunięcie i korekty koloru w filtrze są praktycznie
+	// darmowe, ale KAŻDE użycie obrazka (feImage) kosztuje co klatkę proporcjonalnie do jego liczby pikseli — przy mapie okna moda
+	// w pełnej rozdzielczości było to ~8 ms na użycie, cztery użycia dawały 19 kl./s. Dlatego:
+	//   · mapa załamania jest mała (do ~60 tys. punktów; pole przesunięć jest gładkie, przeglądarka je dociąga) i użyta w filtrze RAZ,
+	//   · światło krawędzi nie siedzi w filtrze — jest zwykłym tłem tafli (zmienna CSS --lgl), rysowanym raz,
+	//   · mieszanie „ostry brzeg / mgiełka w środku” robi rozmyty prostokąt z feFlood, bez obrazka.
 	function glassMaps(w, h, rad, o, depth) {
 		const kd = window.devicePixelRatio || 1;
-		const q = Math.min(DPR * SS, Math.sqrt(7.5e5 / (w * h))); // duże okna: mapa do ~0,75 mln punktów, przeglądarka ją dociąga
-		const key = [w, h, rad, o.rimMax, o.rimFrac, depth.toFixed(3), o.zoom, o.rimFrost, o.gain, o.shade, q.toFixed(3), kd].join('|');
+		const key = [w, h, rad, o.rimMax, o.rimFrac, depth.toFixed(3), o.zoom, o.gain, o.shade, kd].join('|');
 		if (gcache.has(key)) return gcache.get(key);
-		const W = Math.max(1, Math.round(w * q)), H = Math.max(1, Math.round(h * q));
-		const hx = w / 2, hy = h / 2, hmin = Math.min(hx, hy), r = Math.min(rad, hmin);
-		const short = 2 * hmin;
+		const hx = w / 2, hy = h / 2, hmin = Math.min(hx, hy), r = Math.min(rad, hmin), short = 2 * hmin;
 		// mała tafla (pasek, wyspa): obwódka najwyżej 1/3 krótszego boku, żeby został czysty środek
 		const B = Math.max(4, Math.min(o.rimMax, short * (short < 160 ? Math.min(o.rimFrac, 1 / 3 + (o.small || 0)) : o.rimFrac)));
 		const T = B * depth, lut = rimTable(B, T), rO = Math.min(Math.max(r, B), hmin), zk = 1 - 1 / o.zoom;
-		const vx = new Float32Array(W * H), vy = new Float32Array(W * H), fw = new Uint8ClampedArray(W * H);
-		const cl = document.createElement('canvas'); cl.width = W; cl.height = H;
-		const lctx = cl.getContext('2d'), limg = lctx.createImageData(W, H), ld = limg.data;
-		const nrm = [0, 0], nT = [0, 0], Lx = -Math.SQRT1_2, Ly = -Math.SQRT1_2; // światło z lewego górnego rogu
-		const rw = Math.max(0.3 * kd, 1), glow = 0.55 * B * kd, far = 5 * glow;
+		const nrm = [0, 0], nT = [0, 0];
+
+		// --- mapa załamania: R, G = dokąd sięga promień
+		const qm = Math.min(2, Math.sqrt(6e4 / (w * h)));
+		const W = Math.max(2, Math.round(w * qm)), H = Math.max(2, Math.round(h * qm));
+		const vx = new Float32Array(W * H), vy = new Float32Array(W * H);
 		let vmax = 0.5;
 		for (let y = 0; y < H; y++) {
-			const py = (y + 0.5) / q - hy;
+			const py = (y + 0.5) * h / H - hy;
 			for (let x = 0; x < W; x++) {
-				const px = (x + 0.5) / q - hx, i = y * W + x;
+				const px = (x + 0.5) * w / W - hx, i = y * W + x;
 				const D = -box(px, py, hx, hy, r, nT);
-				box(px, py, hx, hy, rO, nrm);
 				const t = D <= 0 ? 0 : D >= B ? 1 : D / B;
 				let sx = -px * zk, sy = -py * zk;
-				if (t < 1) { const f = t * 512, k0 = f | 0, rim = lut[k0] + (lut[k0 + 1] - lut[k0]) * (f - k0); sx -= nrm[0] * rim; sy -= nrm[1] * rim; }
+				if (t < 1) { box(px, py, hx, hy, rO, nrm); const f = t * 512, k0 = f | 0, rim = lut[k0] + (lut[k0 + 1] - lut[k0]) * (f - k0); sx -= nrm[0] * rim; sy -= nrm[1] * rim; }
 				vx[i] = sx; vy[i] = sy;
 				const ax = Math.abs(sx), ay = Math.abs(sy); if (ax > vmax) vmax = ax; if (ay > vmax) vmax = ay;
-				fw[i] = 255 * (o.rimFrost + (1 - o.rimFrost) * t * t * (3 - 2 * t));
-				// światło krawędzi (w pikselach ekranu)
-				const Dd = D * kd;
-				if (Dd > -1 && Dd < far) {
-					const facing = nrm[0] * Lx + nrm[1] * Ly, lit = facing > 0 ? Math.pow(facing, 1.6) : 0, back = facing < 0 ? Math.pow(-facing, 2.2) * 0.55 : 0;
-					const aa = Math.min(1, Dd + 1), e = Dd / rw;
-					const al = Math.min(1, (Math.exp(-e * e) * (0.22 + 0.78 * (lit + back)) + Math.exp(-Dd / glow) * 0.22 * (lit + 0.6 * back)) * aa * o.gain);
-					const dz = (Dd - 1.6 * rw) / (0.9 * rw), sh = Math.exp(-dz * dz) * o.shade * aa * (1 - lit);
-					const A = 1 - (1 - al) * (1 - sh), c = A > 0 ? al * (1 - sh) / A : 0, j = i * 4;
-					ld[j] = ld[j + 1] = ld[j + 2] = 255 * c; ld[j + 3] = 255 * A;
-				}
 			}
 		}
-		lctx.putImageData(limg, 0, 0);
 		const S = 2 * vmax; // feDisplacementMap: przesunięcie = scale × (kanał − 0,5)
 		const cm = document.createElement('canvas'); cm.width = W; cm.height = H;
 		const mctx = cm.getContext('2d'), mimg = mctx.createImageData(W, H), md = mimg.data;
-		for (let i = 0, j = 0; i < W * H; i++, j += 4) { md[j] = 127.5 + vx[i] / S * 255; md[j + 1] = 127.5 + vy[i] / S * 255; md[j + 2] = fw[i]; md[j + 3] = 255; }
+		for (let i = 0, j = 0; i < W * H; i++, j += 4) { md[j] = 127.5 + vx[i] / S * 255; md[j + 1] = 127.5 + vy[i] / S * 255; md[j + 2] = 128; md[j + 3] = 255; }
 		mctx.putImageData(mimg, 0, 0);
-		const res = { map: cm.toDataURL(), light: cl.toDataURL(), S };
+
+		// --- światło krawędzi (w pikselach ekranu, z nadpróbkowaniem): cienka linia + poświata od strony światła, ciemna linia naprzeciw
+		const ql = Math.min(DPR * SS, Math.sqrt(7.5e5 / (w * h)));
+		const LW = Math.max(2, Math.round(w * ql)), LH = Math.max(2, Math.round(h * ql));
+		const cl = document.createElement('canvas'); cl.width = LW; cl.height = LH;
+		const lctx = cl.getContext('2d'), limg = lctx.createImageData(LW, LH), ld = limg.data;
+		const Lx = -Math.SQRT1_2, Ly = -Math.SQRT1_2; // światło z lewego górnego rogu
+		const rw = Math.max(0.3 * kd, 1), glow = 0.55 * B * kd, far = 5 * glow, farCss = far / kd + 1;
+		for (let y = 0; y < LH; y++) {
+			const py = (y + 0.5) * h / LH - hy, ey = hy - Math.abs(py);
+			for (let x = 0; x < LW; x++) {
+				const px = (x + 0.5) * w / LW - hx;
+				if (ey > farCss && hx - Math.abs(px) > farCss) continue; // środek tafli: bez światła
+				const Dd = -box(px, py, hx, hy, r, nT) * kd;
+				if (Dd <= -1 || Dd >= far) continue;
+				box(px, py, hx, hy, rO, nrm);
+				const facing = nrm[0] * Lx + nrm[1] * Ly, lit = facing > 0 ? Math.pow(facing, 1.6) : 0, back = facing < 0 ? Math.pow(-facing, 2.2) * 0.55 : 0;
+				const aa = Math.min(1, Dd + 1), e = Dd / rw;
+				const al = Math.min(1, (Math.exp(-e * e) * (0.22 + 0.78 * (lit + back)) + Math.exp(-Dd / glow) * 0.22 * (lit + 0.6 * back)) * aa * o.gain);
+				const dz = (Dd - 1.6 * rw) / (0.9 * rw), sh = Math.exp(-dz * dz) * o.shade * aa * (1 - lit);
+				const A = 1 - (1 - al) * (1 - sh), c = A > 0 ? al * (1 - sh) / A : 0, j = (y * LW + x) * 4;
+				ld[j] = ld[j + 1] = ld[j + 2] = 255 * c; ld[j + 3] = 255 * A;
+			}
+		}
+		lctx.putImageData(limg, 0, 0);
+		const res = { map: cm.toDataURL(), light: cl.toDataURL(), S, B };
 		if (gcache.size > 40) gcache.clear();
 		gcache.set(key, res);
 		return res;
 	}
 
-	// Łańcuch filtra: mgiełka → załamanie (wersja z mgiełką i ostra, zmieszane mapą: przy krawędzi ostra) → nasycenie → światło krawędzi.
+	// Łańcuch filtra: lekkie rozmycie → załamanie (jedno użycie mapy) → mgiełka nałożona tylko w środku tafli (przy krawędzi ugięty obraz zostaje ostry).
 	function glassFilter(id, w, h, m, o, sigma) {
-		const k = window.devicePixelRatio || 1, W = w * k, H = h * k, sc = (m.S * k).toFixed(2);
+		const k = window.devicePixelRatio || 1, W = w * k, H = h * k;
 		const f = el('filter', { id, x: 0, y: 0, width: W, height: H, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, svg);
-		const im = { x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'none' };
-		el('feImage', Object.assign({ href: m.map, result: 'map' }, im), f);
-		el('feImage', Object.assign({ href: m.light, result: 'light' }, im), f);
-		const disp = (src, res) => el('feDisplacementMap', { in: src, in2: 'map', scale: sc, xChannelSelector: 'R', yChannelSelector: 'G', result: res }, f);
-		if (sigma * k >= 0.35) {
-			el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: (sigma * k).toFixed(2), edgeMode: 'duplicate', result: 'fr' }, f);
-			// „ostra” wersja też dostaje odrobinę rozmycia: w obwódce obraz jest mocno ściśnięty i bez tego by się iskrzył
-			el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: (Math.max(0.8, sigma * o.rimFrost) * k).toFixed(2), edgeMode: 'duplicate', result: 'sh' }, f);
-			disp('fr', 'frd'); disp('sh', 'shd');
-			el('feColorMatrix', { in: 'map', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0', result: 'mix' }, f);
-			el('feComposite', { in: 'frd', in2: 'mix', operator: 'in', result: 'a' }, f);
-			el('feComposite', { in: 'shd', in2: 'mix', operator: 'out', result: 'b' }, f);
-			el('feComposite', { in: 'a', in2: 'b', operator: 'arithmetic', k2: 1, k3: 1, result: 'refr' }, f);
-		} else {
-			el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: (0.6 * k).toFixed(2), edgeMode: 'duplicate', result: 'sh' }, f);
-			disp('sh', 'refr');
+		el('feImage', { href: m.map, x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'none', result: 'map' }, f);
+		const frost = sigma * k >= 0.35;
+		// w obwódce obraz jest mocno ściśnięty — bez odrobiny rozmycia by się iskrzył
+		el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: ((frost ? Math.max(0.8, sigma * o.rimFrost) : 0.6) * k).toFixed(2), edgeMode: 'duplicate', result: 'sh' }, f);
+		el('feDisplacementMap', { in: 'sh', in2: 'map', scale: (m.S * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: 'bent' }, f);
+		const b = 0.55 * m.B * k; // środek tafli: od połowy obwódki w głąb, z miękkim przejściem
+		if (frost && W - 2 * b > 4 && H - 2 * b > 4) {
+			el('feGaussianBlur', { in: 'bent', stdDeviation: (sigma * k).toFixed(2), edgeMode: 'duplicate', result: 'fr' }, f);
+			el('feFlood', { 'flood-color': '#000', x: b.toFixed(1), y: b.toFixed(1), width: (W - 2 * b).toFixed(1), height: (H - 2 * b).toFixed(1), result: 'core' }, f);
+			el('feGaussianBlur', { in: 'core', stdDeviation: (0.2 * m.B * k).toFixed(2), result: 'mix' }, f);
+			el('feComposite', { in: 'fr', in2: 'mix', operator: 'in', result: 'frm' }, f);
+			const mg = el('feMerge', {}, f);
+			el('feMergeNode', { in: 'bent' }, mg); el('feMergeNode', { in: 'frm' }, mg);
 		}
-		el('feColorMatrix', { in: 'refr', type: 'saturate', values: o.sat, result: 'graded' }, f);
-		const mg = el('feMerge', {}, f);
-		el('feMergeNode', { in: 'graded' }, mg); el('feMergeNode', { in: 'light' }, mg);
-		return `url(#${id}) brightness(calc(${o.bri} * var(--gbf, 1)))`;
+		return `url(#${id}) saturate(${o.sat}) brightness(calc(${o.bri} * var(--gbf, 1)))`;
 	}
 
 	function buildGlass(node, o, w, h, rad) {
@@ -274,6 +284,7 @@
 		node._lgIds = [id];
 		node._lgFull = node._lgFast = glassFilter(id, w, h, m, o, o.frost * FROST);
 		node.style.backdropFilter = node._lgFull;
+		node.style.setProperty('--lgl', `url("${m.light}")`); // światło krawędzi jako tło tafli (patrz site.css, „Materiał szkło”)
 		node.classList.add('lg-on');
 		built.add(node);
 	}
@@ -323,7 +334,7 @@
 		t = setTimeout(() => targets().forEach(n => { done.delete(n); io.unobserve(n); io.observe(n); }), 300);
 	});
 	// suwak „Załamanie” zmieniony w okienku „Wygląd” (także w innej karcie) → przebuduj soczewki; 0 = wróć do samego szkła z CSS
-	function strip(n) { (n._lgIds || []).forEach(x => { const f = document.getElementById(x); f && f.remove(); }); n._lgIds = []; n.style.backdropFilter = ''; n.classList.remove('lg-on'); built.delete(n); }
+	function strip(n) { (n._lgIds || []).forEach(x => { const f = document.getElementById(x); f && f.remove(); }); n._lgIds = []; n.style.backdropFilter = ''; n.style.removeProperty('--lgl'); n.classList.remove('lg-on'); built.delete(n); }
 	let rT;
 	addEventListener('dodo-look', () => {
 		const v = refr(), m = matNow(), fr = frostNow();
