@@ -6,7 +6,27 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-18T08:18:50.000Z</updated>
+  <updated>2026-12-19T14:13:57.000Z</updated>
+  <entry>
+    <title>Unia Tytan (rust) 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86107"/>
+    <id>https://dodoscompany.com/en/mod-86107#1.0.0.0</id>
+    <updated>2026-12-19T14:13:57.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Plows"/>
+    <summary>-cost 16000 -working width 3 m -required power 120 HP configurations -wheels</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/unia-tytan-rust-fs25-eVMGU.jpg"/>
+  </entry>
+  <entry>
+    <title>Lemtech Gruber RS 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86105"/>
+    <id>https://dodoscompany.com/en/mod-86105#1.0.0.0</id>
+    <updated>2026-12-19T14:11:01.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cultivators"/>
+    <summary>Lemtech Gruber RS cost 15,000 required power: 140 HP working width: 3 m working speed: 15 km/h This is an edition in which the textures have been made more similar to those in real life. The cultivator has 2 working modes: shallow and deep.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/lemtech-gruber-rs-fs25-Yfzrc.jpg"/>
+  </entry>
   <entry>
     <title>Bjornholm FS15 Remake RCS</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86086"/>
@@ -386,25 +406,5 @@
     <category term="Small Tractors"/>
     <summary>The iconic tractor of the well-known content creator Gra o Plon. - Power: 155–200 HP - Speed: 38 km/h There are few configurations, as this mod is intended to recreate one specific tractor. The mod is currently version 0.9 and is missing some interior equipment, additional work lights and a few minor details. These will be added in version 1.0, along with a reduction in the mod's file size. The lo</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-RaLCA.jpg"/>
-  </entry>
-  <entry>
-    <title>Ursus MADAFAKER 1614 250HP 3.6.6.6</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-80813"/>
-    <id>https://dodoscompany.com/en/mod-80813#3.6.6.6</id>
-    <updated>2026-10-18T19:05:29.000Z</updated>
-    <author><name>RadeON24</name></author>
-    <category term="Small Tractors"/>
-    <summary>Ursus 6-cylinder in the MADAFAKER edition, bro Price of the basic version: 49 500 Power: 155-250 KM Category: Small tractors Maximum speed: 38 km/h or 52 km/h (0 errors, 0 warnings, clean as a whistle). The mod has the following configurations: - Engine model and power - Transmission speed - Front loader console (Tura) - Tire size and width, as well as rim type - Weights or front three-point hitch</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-madafaker-1614-250hp-fs25-ELaK3.jpg"/>
-  </entry>
-  <entry>
-    <title>Lizard K4M 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-77707"/>
-    <id>https://dodoscompany.com/en/mod-77707#2.0.0.0</id>
-    <updated>2026-10-18T19:04:53.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Cultivators"/>
-    <summary>width 4m required power 60km cost 5000 color configuration</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/lizard-k4m-fs25-dJqjn.jpg"/>
   </entry>
 </feed>

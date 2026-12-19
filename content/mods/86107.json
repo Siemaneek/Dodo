@@ -1,0 +1,45 @@
+{
+ "id": "86107",
+ "title": "Unia Tytan (rust)",
+ "url": "https://www.kingmods.net/en/fs25/mods/86107/unia-tytan-rust",
+ "download": "https://modsfire.com/clFgEYGLuctcv8W",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/unia-tytan-rust-fs25-eVMGU.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-tytan-rust-fs25-Gk4bt.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-tytan-rust-fs25-fyhiW.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-tytan-rust-fs25-TmHYv.jpg"
+ ],
+ "rating": 3.9,
+ "version": "1.0.0.0",
+ "date": "2026-12-19T14:13:57Z",
+ "downloads": 58,
+ "categoryEn": "Plows",
+ "credits": [
+  "Puszkap",
+  "kasztan18m",
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 16000\n\n-working width 3 m\n\n-required power 120 HP\n\nconfigurations\n\n-wheels",
+  "pl": "-koszt 16000\n\n-szerokość robocza 3M\n\n-wymagana moc 120KM\n\nkonfiguracje\n\n-kół"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-12-19T14:13:57Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-12-19T14:13:57Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-19T14:26:33.559Z"
+}
