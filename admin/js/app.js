@@ -1621,7 +1621,7 @@ async function chatView(c) {
 			h('span', { class: 'ca-meta' }, h('span', { class: 'ca-tag', text: t.origin === 'modding' ? 'Modding' : 'Firma' }), h('span', { class: 'ca-tag', text: t.lang.toUpperCase() }), t.status !== 'open' ? h('span', { class: 'ca-tag ' + t.status, text: t.status === 'closed' ? 'zamknięta' : 'zablokowana' }) : null, h('span', { class: 'ca-n', text: t.n + ' wiad.' })))) : [h('p', { class: 'desc ca-empty', text: 'Nie ma jeszcze żadnych rozmów. Pojawią się tu, gdy ktoś napisze na czacie na stronie Kontakt.' })]));
 		chatBadge(threads);
 	};
-	const bubble = m => h('div', { class: 'ca-msg ' + (m.s === 'v' ? 'guest' : 'team') }, h('small', { text: (m.s === 'v' ? 'Gość' : (m.a || 'Zespół') + (m.via === 'fluxer' ? ' · z Fluxera' : '')) + ' · ' + chatWhen(m.t) }), h('p', { text: m.b }));
+	const bubble = m => h('div', { class: 'ca-msg ' + (m.s === 'v' ? 'guest' : 'team') }, h('small', { text: (m.s === 'v' ? 'Gość' : (m.a || 'Zespół') + (m.via === 'fluxer' ? ' · z Fluxera' : m.via === 'discord' ? ' · z Discorda' : '')) + ' · ' + chatWhen(m.t) }), h('p', { text: m.b }));
 	async function openThread(id, quiet) {
 		let T;
 		try { T = await chatApi('thread?id=' + encodeURIComponent(id)); } catch (e) { if (!quiet) toast(e.message, 'err'); return; }
@@ -1666,9 +1666,12 @@ async function chatView(c) {
 		try { D = await chatApi('list'); }
 		catch (e) { if (!quiet) note.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: e.message }))); return false; }
 		threads = D.threads;
-		note.replaceChildren(D.fluxer
-			? h('div', { class: 'banner ok' }, h('span', { text: 'Most do Fluxera działa: wiadomości trafiają też na prywatny kanał #site-chat. Żeby odpisać stamtąd, użyj „Odpowiedz” na wiadomości bota.' }))
-			: h('div', { class: 'banner info' }, h('span', { text: 'Most do Fluxera jest jeszcze wyłączony — brakuje tokenu bota w Cloudflare (Workers → dodoscompany → Settings → Variables and Secrets → sekret FLUXER_BOT_TOKEN). Do tego czasu czat działa w tym panelu.' })));
+		// stan mostów: prywatne kanały zespołu na Fluxerze i Discordzie (oba połączone też ze sobą)
+		const on = [D.fluxer ? 'Fluxer (#site-chat)' : '', D.discord ? 'Discord (#integracja-fluxer-strona)' : ''].filter(Boolean);
+		const off = [D.fluxer ? '' : 'Fluxera — sekret FLUXER_BOT_TOKEN', D.discord ? '' : 'Discorda — sekret DISCORD_BOT_TOKEN'].filter(Boolean);
+		note.replaceChildren(
+			on.length ? h('div', { class: 'banner ok' }, h('span', { text: `Most działa: ${on.join(' i ')}. Wiadomości gości trafiają też tam; żeby odpisać stamtąd, użyj „Odpowiedz” na wiadomości bota albo zacznij wiadomość od #KODU rozmowy.${on.length === 2 ? ' Oba kanały są połączone: co napiszesz na jednym, bot przepisze na drugi (do minuty).' : ''}` })) : '',
+			off.length ? h('div', { class: 'banner info' }, h('span', { text: `Wyłączony most do ${off.join(' oraz do ')} (Cloudflare → Workers → dodoscompany → Settings → Variables and Secrets). ${on.length ? '' : 'Do tego czasu czat działa w tym panelu.'}` })) : '');
 		drawList();
 		return true;
 	}

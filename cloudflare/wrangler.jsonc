@@ -26,6 +26,7 @@
 		"ADMIN_REPO": "Siemaneek/Dodo",     // kto może publikować w tym repozytorium, ten czyta i odpisuje na czat w panelu
 		"FLUXER_GUILD": "1583210470108569601", // serwer „Dodos Company Modding Team”
 		"FLUXER_CHAT_CHANNEL": "site-chat", // prywatny kanał zarządu (zakłada go bot z fluxer-bot/server.json); token bota = sekret FLUXER_BOT_TOKEN w panelu Cloudflare
+		"DISCORD_CHAT_CHANNEL": "1583942458457325601", // Discord „Dodo's Company” → prywatny kanał #integracja-fluxer-strona; token bota = sekret DISCORD_BOT_TOKEN w panelu Cloudflare
 		"MAIL_FROM": ""                     // np. "Dodos Modding <konto@dodoscompany.com>" (domena potwierdzona w Resend)
 	},
 
@@ -35,7 +36,8 @@
 	],
 
 	// co godzinę: powiadomienia o nowych modach obserwowanych twórców i aktualizacjach ulubionych
-	"triggers": { "crons": ["23 * * * *"] },
+	// co minutę: most czatu (wiadomości zespołu z Fluxera i Discorda)
+	"triggers": { "crons": ["23 * * * *", "* * * * *"] },
 
 	// własne domeny (strefa dodoscompany.com na tym samym koncie Cloudflare)
 	// własne domeny (strefa dodoscompany.com aktywna w Cloudflare od 19.12.2026)

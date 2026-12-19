@@ -1,9 +1,10 @@
 // Czat ze strony kontaktowej (wspólny dla strony firmowej i Dodos Modding).
 // Gość pisze bez konta: podaje nazwę albo zostaje anonimowy. Zespół czyta i odpisuje w dwóch miejscach naraz:
 //   · w panelu administratora strony (zakładka „Czat”) — dostęp ma każdy, kto może publikować w repozytorium (jak statystyki),
-//   · na prywatnym kanale serwera Fluxer (server.json → „site-chat”): bot wkleja tam wiadomości gości, a odpowiedź
-//     zespołu to zwykłe „Odpowiedz” (Reply) na wiadomość bota albo wiadomość zaczynająca się od #KOD rozmowy.
-// Bez tokenu bota (sekret FLUXER_BOT_TOKEN w Cloudflare) most do Fluxera po prostu śpi — czat działa przez panel.
+//   · na prywatnym kanale serwera Fluxer (server.json → „site-chat”) i na prywatnym kanale Discorda (DISCORD_CHAT_CHANNEL):
+//     bot wkleja tam wiadomości gości, a odpowiedź zespołu to zwykłe „Odpowiedz” (Reply) na wiadomość bota albo wiadomość
+//     zaczynająca się od #KOD rozmowy. Oba kanały są też połączone ze sobą: co zespół napisze na jednym, bot przepisze na drugi.
+// Bez tokenu bota (sekrety FLUXER_BOT_TOKEN / DISCORD_BOT_TOKEN w Cloudflare) dany most po prostu śpi — czat działa przez panel.
 //
 // Prywatność: nie zapisujemy adresów IP (do limitów tempa służy ich skrót z solą), rozmowy starsze niż 180 dni są kasowane.
 import { now, randomId, sha256, json, err, body, rateOk, clean, sameOrigin } from './util.js';
@@ -40,7 +41,12 @@ const SCHEMA = [
 	`CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_fx ON chat_msgs(fx_id) WHERE fx_id IS NOT NULL`,
 ];
 let ready = null;
-const ensure = db => (ready ||= db.batch(SCHEMA.map(s => db.prepare(s))).catch(e => { ready = null; throw e; }));
+const ensure = db => (ready ||= (async () => {
+	await db.batch(SCHEMA.map(s => db.prepare(s)));
+	// most do Discorda doszedł później: kolumna z id wiadomości na Discordzie (w nowej bazie i w tej już działającej)
+	if (!(await db.prepare("SELECT 1 AS x FROM pragma_table_info('chat_msgs') WHERE name = 'dc_id'").first())) await db.prepare('ALTER TABLE chat_msgs ADD COLUMN dc_id TEXT').run().catch(() => { });
+	await db.prepare('CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_dc ON chat_msgs(dc_id) WHERE dc_id IS NOT NULL').run();
+})().catch(e => { ready = null; throw e; }));
 
 const kvGet = async (db, k) => (await db.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first())?.v ?? null;
 const kvSet = (db, k, v) => db.prepare('INSERT INTO kv (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = ?2').bind(k, String(v)).run();
@@ -49,69 +55,101 @@ const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // bez 0/O i 1/I — kod ro
 const newCode = () => [...crypto.getRandomValues(new Uint8Array(5))].map(b => CODE_ABC[b % CODE_ABC.length]).join('');
 const pubMsg = m => ({ id: m.id, s: m.sender, a: m.sender === 's' ? (m.author || '') : '', b: m.body, t: m.created_at });
 
-/* ------------------------------------------------------------------ most do Fluxera */
-const fxOn = env => !!(env.FLUXER_BOT_TOKEN && env.FLUXER_GUILD);
-async function fx(env, method, path, payload) {
-	const r = await fetch((env.FLUXER_API || 'https://api.fluxer.app/v1').replace(/\/$/, '') + path, {
-		method, headers: { authorization: `Bot ${env.FLUXER_BOT_TOKEN}`, 'content-type': 'application/json', 'user-agent': 'DodosCompanyModdingBOT (https://dodoscompany.com, 1.0)' },
+/* ------------------------------------------------------------------ mosty do Fluxera i Discorda
+   Oba serwery mają takie samo API wiadomości, więc most jest jeden, a „sieci” dwie. Na każdej jest jeden prywatny kanał zespołu:
+     · gość pisze na stronie → bot wkleja wiadomość na oba kanały,
+     · zespół odpowiada gościowi („Odpowiedz” na wiadomość bota albo #KOD rozmowy) z dowolnego kanału → odpowiedź trafia na stronę i na drugi kanał,
+     · zwykła wiadomość zespołu na jednym kanale (nie do gościa) → bot przepisuje ją na drugi kanał (most w obie strony).
+   Bez tokenu danej sieci jej most po prostu śpi. */
+const NETS = {
+	fluxer: { label: 'Fluxer', from: 'z Fluxera', col: 'fx_id', kv: 'chat_fx', max: 3900, ua: 'DodosCompanyModdingBOT (https://dodoscompany.com, 1.0)',
+		on: env => !!(env.FLUXER_BOT_TOKEN && env.FLUXER_GUILD), api: env => env.FLUXER_API || 'https://api.fluxer.app/v1', token: env => env.FLUXER_BOT_TOKEN },
+	discord: { label: 'Discord', from: 'z Discorda', col: 'dc_id', kv: 'chat_dc', max: 1950, ua: 'DiscordBot (https://dodoscompany.com, 1.0)',
+		on: env => !!(env.DISCORD_BOT_TOKEN && /^\d{5,25}$/.test(env.DISCORD_CHAT_CHANNEL || '')), api: env => env.DISCORD_API || 'https://discord.com/api/v10', token: env => env.DISCORD_BOT_TOKEN },
+};
+const netsOn = env => Object.keys(NETS).filter(n => NETS[n].on(env));
+async function net(env, n, method, path, payload) {
+	const N = NETS[n];
+	const r = await fetch(N.api(env).replace(/\/$/, '') + path, {
+		method, headers: { authorization: `Bot ${N.token(env)}`, 'content-type': 'application/json', 'user-agent': N.ua },
 		body: payload ? JSON.stringify(payload) : undefined,
 	}).catch(() => null);
-	if (!r || !r.ok) { if (r) console.warn('fluxer', method, path.split('?')[0], r.status); return null; }
+	if (!r || !r.ok) { if (r) console.warn(n, method, path.split('?')[0], r.status); return null; }
 	return r.status === 204 ? {} : r.json().catch(() => null);
 }
-// kanał szukamy po nazwie (zakłada go bot z fluxer-bot/server.json) i zapamiętujemy jego id
-async function fxChannel(env) {
+// Fluxer: kanał szukamy po nazwie (zakłada go bot z fluxer-bot/server.json) i zapamiętujemy jego id; Discord: id kanału jest w ustawieniach
+async function netChannel(env, n) {
+	if (n === 'discord') return env.DISCORD_CHAT_CHANNEL;
 	const db = env.DB, name = (env.FLUXER_CHAT_CHANNEL || 'site-chat').toLowerCase();
 	const hit = await kvGet(db, 'chat_fx_channel');
-	if (hit) { const [n, id] = hit.split('|'); if (n === name && id) return id; }
-	const list = await fx(env, 'GET', `/guilds/${env.FLUXER_GUILD}/channels`);
+	if (hit) { const [nm, id] = hit.split('|'); if (nm === name && id) return id; }
+	const list = await net(env, n, 'GET', `/guilds/${env.FLUXER_GUILD}/channels`);
 	const ch = Array.isArray(list) ? list.find(c => String(c.name || '').toLowerCase() === name) : null;
 	if (!ch) return null;
 	await kvSet(db, 'chat_fx_channel', name + '|' + ch.id);
 	return ch.id;
 }
 const quote = s => String(s).split('\n').map(l => '> ' + l).join('\n');
-const who = t => `**#${t.code}** · ${t.name ? t.name.replace(/[*_`~|>\\]/g, '') : 'Anonim'} · ${t.origin === 'modding' ? 'Dodos Modding' : 'Dodos Company'} (${t.lang.toUpperCase()})`;
-async function fxPost(env, content, msgId) {
-	if (!fxOn(env)) return;
-	const ch = await fxChannel(env); if (!ch) return;
-	const m = await fx(env, 'POST', `/channels/${ch}/messages`, { content: content.slice(0, 3900), allowed_mentions: { parse: [] } });
-	if (m?.id && msgId) await env.DB.prepare('UPDATE chat_msgs SET fx_id = ?1 WHERE id = ?2 AND fx_id IS NULL').bind(String(m.id), msgId).run().catch(() => { });
-	// pierwsza wiadomość w ogóle: od niej zaczynamy nasłuch odpowiedzi (żeby nie zgubić odpowiedzi wysłanej, zanim ktokolwiek odpytał czat)
-	if (m?.id && !(await kvGet(env.DB, 'chat_fx_after'))) await kvSet(env.DB, 'chat_fx_after', String(m.id));
+const plainName = s => String(s || '').replace(/[*_`~|>\\@#]/g, '').trim();
+const who = t => `**#${t.code}** · ${t.name ? plainName(t.name) : 'Anonim'} · ${t.origin === 'modding' ? 'Dodos Modding' : 'Dodos Company'} (${t.lang.toUpperCase()})`;
+const cut = (s, max) => s.length > max ? s.slice(0, max - 1) + '…' : s;
+// wiadomość bota na kanale jednej sieci; msgId = wiersz rozmowy, do którego ją przypinamy (dzięki temu działa „Odpowiedz”)
+async function netPost(env, n, content, msgId) {
+	const N = NETS[n];
+	if (!N.on(env)) return null;
+	const ch = await netChannel(env, n); if (!ch) return null;
+	const m = await net(env, n, 'POST', `/channels/${ch}/messages`, { content: cut(content, N.max), allowed_mentions: { parse: [] } });
+	if (m?.id && msgId) await env.DB.prepare(`UPDATE chat_msgs SET ${N.col} = ?1 WHERE id = ?2 AND ${N.col} IS NULL`).bind(String(m.id), msgId).run().catch(() => { });
+	// pierwsza wiadomość w ogóle: od niej zaczynamy nasłuch (żeby nie zgubić odpowiedzi wysłanej, zanim ktokolwiek odpytał czat)
+	if (m?.id && !(await kvGet(env.DB, N.kv + '_after'))) await kvSet(env.DB, N.kv + '_after', String(m.id));
+	return m?.id || null;
 }
-// odpowiedzi zespołu z kanału → rozmowy na stronie; wołane przy odpytywaniu czatu i z crona
+const relay = (env, content, msgId, skip) => Promise.all(netsOn(env).filter(n => n !== skip).map(n => netPost(env, n, content, msgId).catch(e => { console.error(e); return null; })));
+// nowe wiadomości zespołu z kanałów: odpowiedzi do gości → rozmowy na stronie (i drugi kanał), reszta → drugi kanał
 let lastSync = 0;
-export async function fxSync(env, force = false) {
-	if (!fxOn(env)) return;
-	const db = env.DB;
+export async function netSync(env, force = false) {
+	const on = netsOn(env);
+	if (!on.length) return;
 	// najwyżej raz na 4 s; licznik w pamięci, nie w bazie — odpytywanie czatu nie może zużywać dziennego limitu zapisów D1
 	if (!force && Date.now() - lastSync < 4000) return;
 	lastSync = Date.now();
-	const ch = await fxChannel(env); if (!ch) return;
-	const after = await kvGet(db, 'chat_fx_after');
-	const list = await fx(env, 'GET', `/channels/${ch}/messages?limit=50${after ? '&after=' + after : ''}`);
-	if (!Array.isArray(list) || !list.length) return;
-	list.sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
-	const newest = list[list.length - 1].id;
-	if (!after) { await kvSet(db, 'chat_fx_after', newest); return; } // pierwsze uruchomienie: startujemy od teraz, starych wiadomości nie wciągamy
-	for (const m of list) {
-		if (m.author?.bot || !m.content) continue;
-		let t = null;
-		const ref = m.message_reference?.message_id || m.referenced_message?.id;
-		if (ref) t = await db.prepare('SELECT t.* FROM chat_msgs m JOIN chat_threads t ON t.id = m.thread_id WHERE m.fx_id = ?1').bind(String(ref)).first();
-		let text = m.content;
-		if (!t) { const c = /^#([A-Z2-9]{5})\b[\s:,-]*/i.exec(text); if (c) { t = await db.prepare('SELECT * FROM chat_threads WHERE code = ?1').bind(c[1].toUpperCase()).first(); text = text.slice(c[0].length); } }
-		text = clean(text, MAX_TEXT);
-		if (!t || !text) continue;
-		const author = clean(m.member?.nick || m.author?.global_name || m.author?.username || 'Zespół', MAX_NAME);
-		const ins = await db.prepare('INSERT OR IGNORE INTO chat_msgs (thread_id, sender, author, via, body, fx_id, created_at) VALUES (?1, \'s\', ?2, \'fluxer\', ?3, ?4, ?5)').bind(t.id, author, text, String(m.id), now()).run();
-		if (ins.meta?.changes) {
-			await db.prepare('UPDATE chat_threads SET updated_at = ?1, last_from = \'s\', staff_read_at = ?1, status = CASE WHEN status = \'closed\' THEN \'open\' ELSE status END WHERE id = ?2').bind(now(), t.id).run();
-			await fx(env, 'PUT', `/channels/${ch}/messages/${m.id}/reactions/${encodeURIComponent('✅')}/@me`); // znak dla zespołu: odpowiedź doszła na stronę
+	const db = env.DB;
+	for (const n of on) {
+		const N = NETS[n], ch = await netChannel(env, n); if (!ch) continue;
+		const key = N.kv + '_after', after = await kvGet(db, key);
+		const list = await net(env, n, 'GET', `/channels/${ch}/messages?limit=50${after && after !== '0' ? '&after=' + after : ''}`);
+		if (!Array.isArray(list)) continue;
+		list.sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
+		// pierwsze uruchomienie: startujemy od teraz, starych wiadomości nie wciągamy (pusty kanał = od zera)
+		if (!after) { await kvSet(db, key, list.length ? list[list.length - 1].id : '0'); continue; }
+		if (!list.length) continue;
+		// najpierw przesuwamy znacznik (warunkowo): gdy dwa wywołania trafią na tę samą paczkę, obsłuży ją tylko jedno — bez dubli na drugim kanale
+		const claim = await db.prepare('UPDATE kv SET v = ?1 WHERE k = ?2 AND v = ?3').bind(String(list[list.length - 1].id), key, after).run();
+		if (!claim.meta?.changes) continue;
+		for (const m of list) {
+			if (m.author?.bot || m.webhook_id || (m.type != null && ![0, 19].includes(m.type))) continue; // tylko zwykłe wiadomości i odpowiedzi ludzi
+			const author = clean(m.member?.nick || m.author?.global_name || m.author?.username || 'Zespół', MAX_NAME);
+			let t = null, text = String(m.content || '');
+			const ref = m.message_reference?.message_id || m.referenced_message?.id;
+			if (ref) t = await db.prepare(`SELECT t.* FROM chat_msgs m JOIN chat_threads t ON t.id = m.thread_id WHERE m.${N.col} = ?1`).bind(String(ref)).first();
+			if (!t) { const c = /^#([A-Z2-9]{5})\b[\s:,-]*/i.exec(text); if (c) { const th = await db.prepare('SELECT * FROM chat_threads WHERE code = ?1').bind(c[1].toUpperCase()).first(); if (th) { t = th; text = text.slice(c[0].length); } } }
+			if (t) { // odpowiedź do gościa
+				text = clean(text, MAX_TEXT);
+				if (!text) continue;
+				const ins = await db.prepare(`INSERT OR IGNORE INTO chat_msgs (thread_id, sender, author, via, body, ${N.col}, created_at) VALUES (?1, 's', ?2, ?3, ?4, ?5, ?6) RETURNING id`).bind(t.id, author, n, text, String(m.id), now()).first();
+				if (!ins?.id) continue;
+				await db.prepare('UPDATE chat_threads SET updated_at = ?1, last_from = \'s\', staff_read_at = ?1, status = CASE WHEN status = \'closed\' THEN \'open\' ELSE status END WHERE id = ?2').bind(now(), t.id).run();
+				await net(env, n, 'PUT', `/channels/${ch}/messages/${m.id}/reactions/${encodeURIComponent('✅')}/@me`); // znak dla zespołu: odpowiedź doszła na stronę
+				await relay(env, `↩️ ${who(t)} — odpowiedź ${N.from} (${plainName(author)})\n${quote(text)}`, ins.id, n);
+				continue;
+			}
+			// zwykła wiadomość zespołu → drugi kanał
+			const files = (m.attachments || []).map(a => a?.url).filter(u => /^https:\/\/\S+$/.test(u || '')).slice(0, 6);
+			const bodyText = [text.trim(), ...files].filter(Boolean).join('\n');
+			if (!bodyText || on.length < 2) continue;
+			await relay(env, `**${plainName(author) || 'Zespół'}** · ${N.label}\n${bodyText}`, null, n);
 		}
 	}
-	await kvSet(db, 'chat_fx_after', newest);
 }
 
 /* ------------------------------------------------------------------ gość */
@@ -143,14 +181,14 @@ async function send(req, env, ctx, url) {
 	}
 	const ins = await db.prepare('INSERT INTO chat_msgs (thread_id, sender, via, body, created_at) VALUES (?1, \'v\', \'site\', ?2, ?3) RETURNING id, created_at').bind(t.id, text, now()).first();
 	await db.prepare('UPDATE chat_threads SET updated_at = ?1, last_from = \'v\', status = CASE WHEN status = \'closed\' THEN \'open\' ELSE status END WHERE id = ?2').bind(now(), t.id).run();
-	ctx.waitUntil(fxPost(env, `💬 ${who(t)}\n${quote(text)}\n-# Odpowiedz (Reply) na tę wiadomość, żeby odpisać gościowi · panel: ${env.SITE_URL || ''}/admin/`, ins.id).catch(e => console.error(e)));
+	ctx.waitUntil(relay(env, `💬 ${who(t)}\n${quote(text)}\n-# Odpowiedz (Reply) na tę wiadomość, żeby odpisać gościowi · panel: ${env.SITE_URL || ''}/admin/`, ins.id).catch(e => console.error(e)));
 	return json({ ok: true, id: t.id, code: t.code, ...(token ? { token } : {}), msg: { id: ins.id, s: 'v', a: '', b: text, t: ins.created_at } });
 }
 
 async function poll(req, env, ctx, url) {
 	const db = env.DB, t = await threadOf(db, url.searchParams.get('id'), url.searchParams.get('token'));
 	if (!t) return err(404, 'brak_rozmowy');
-	await fxSync(env).catch(e => console.error(e));
+	await netSync(env).catch(e => console.error(e));
 	const after = Math.max(0, parseInt(url.searchParams.get('after'), 10) || 0);
 	const rows = await db.prepare('SELECT id, sender, author, body, created_at FROM chat_msgs WHERE thread_id = ?1 AND id > ?2 ORDER BY id LIMIT 200').bind(t.id, after).all();
 	const st = (await db.prepare('SELECT status FROM chat_threads WHERE id = ?1').bind(t.id).first())?.status || t.status;
@@ -178,17 +216,17 @@ async function admin(req, env, ctx, url, action) {
 	if (!me) return err(401, 'brak_dostepu');
 	const db = env.DB;
 	if (req.method === 'GET' && action === 'list') {
-		await fxSync(env).catch(e => console.error(e));
+		await netSync(env).catch(e => console.error(e));
 		const rows = await db.prepare(`SELECT t.id, t.code, t.name, t.lang, t.origin, t.status, t.last_from, t.created_at, t.updated_at, t.staff_read_at,
 			(SELECT body FROM chat_msgs m WHERE m.thread_id = t.id ORDER BY m.id DESC LIMIT 1) AS last,
 			(SELECT COUNT(*) FROM chat_msgs m WHERE m.thread_id = t.id) AS n
 			FROM chat_threads t ORDER BY t.updated_at DESC LIMIT 150`).all();
-		return json({ fluxer: fxOn(env), threads: rows.results.map(t => ({ id: t.id, code: t.code, name: t.name, lang: t.lang, origin: t.origin, status: t.status, n: t.n, last: String(t.last || '').slice(0, 140), created: t.created_at, updated: t.updated_at, unread: t.last_from === 'v' && t.updated_at > t.staff_read_at })) });
+		return json({ fluxer: NETS.fluxer.on(env), discord: NETS.discord.on(env), threads: rows.results.map(t => ({ id: t.id, code: t.code, name: t.name, lang: t.lang, origin: t.origin, status: t.status, n: t.n, last: String(t.last || '').slice(0, 140), created: t.created_at, updated: t.updated_at, unread: t.last_from === 'v' && t.updated_at > t.staff_read_at })) });
 	}
 	if (req.method === 'GET' && action === 'thread') {
 		const t = await db.prepare('SELECT * FROM chat_threads WHERE id = ?1').bind(url.searchParams.get('id') || '').first();
 		if (!t) return err(404, 'brak_rozmowy');
-		await fxSync(env).catch(e => console.error(e));
+		await netSync(env).catch(e => console.error(e));
 		const rows = await db.prepare('SELECT id, sender, author, via, body, created_at FROM chat_msgs WHERE thread_id = ?1 ORDER BY id LIMIT 500').bind(t.id).all();
 		await db.prepare('UPDATE chat_threads SET staff_read_at = ?1 WHERE id = ?2').bind(now(), t.id).run();
 		return json({ id: t.id, code: t.code, name: t.name, lang: t.lang, origin: t.origin, status: t.status, created: t.created_at, msgs: rows.results.map(m => ({ id: m.id, s: m.sender, a: m.author, via: m.via, b: m.body, t: m.created_at })) });
@@ -202,7 +240,7 @@ async function admin(req, env, ctx, url, action) {
 		if (!text) return err(400, 'pusta_wiadomosc');
 		const ins = await db.prepare('INSERT INTO chat_msgs (thread_id, sender, author, via, body, created_at) VALUES (?1, \'s\', ?2, \'panel\', ?3, ?4) RETURNING id, created_at').bind(t.id, me.name, text, now()).first();
 		await db.prepare('UPDATE chat_threads SET updated_at = ?1, last_from = \'s\', staff_read_at = ?1, status = CASE WHEN status = \'closed\' THEN \'open\' ELSE status END WHERE id = ?2').bind(now(), t.id).run();
-		ctx.waitUntil(fxPost(env, `↩️ ${who(t)} — odpowiedź z panelu (${me.name})\n${quote(text)}`, ins.id).catch(e => console.error(e)));
+		ctx.waitUntil(relay(env, `↩️ ${who(t)} — odpowiedź z panelu (${me.name})\n${quote(text)}`, ins.id).catch(e => console.error(e)));
 		return json({ ok: true, msg: { id: ins.id, s: 's', a: me.name, via: 'panel', b: text, t: ins.created_at } });
 	}
 	if (action === 'status') {
@@ -231,11 +269,17 @@ export async function handleChat(req, env, ctx, url) {
 	return err(404, 'nie_ma');
 }
 
-// cron: wciągnij odpowiedzi z Fluxera (gdy nikt akurat nie ma otwartego czatu) i skasuj stare rozmowy
+// cron co minutę: wiadomości zespołu z Fluxera i Discorda (odpowiedzi do gości i most między kanałami), także gdy nikt nie ma otwartego czatu
+export async function chatTick(env) {
+	if ((env.CHAT || 'on') === 'off' || !env.DB || !netsOn(env).length) return;
+	await ensure(env.DB);
+	await netSync(env, true);
+}
+// cron co godzinę: to samo + skasowanie starych rozmów
 export async function chatCron(env) {
 	if ((env.CHAT || 'on') === 'off' || !env.DB) return;
 	await ensure(env.DB);
-	await fxSync(env, true).catch(e => console.error(e));
+	await netSync(env, true).catch(e => console.error(e));
 	const old = now() - KEEP_DAYS * 86400;
 	await env.DB.batch([
 		env.DB.prepare('DELETE FROM chat_msgs WHERE thread_id IN (SELECT id FROM chat_threads WHERE updated_at < ?1)').bind(old),

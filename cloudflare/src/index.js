@@ -3,7 +3,7 @@
 //                                      admin — konta działają tylko dla adminów z listy ADMINS (testy)
 //                                      on    — konta dla wszystkich (publikacja)
 import { handleApi, scanForNotifications } from './api.js';
-import { handleChat, chatCron } from './chat.js';
+import { handleChat, chatCron, chatTick } from './chat.js';
 import { cookies } from './util.js';
 
 const ACCOUNT_V = '20261218b';
@@ -75,6 +75,8 @@ export default {
 
 	// cron (wrangler.jsonc → triggers): powiadomienia o nowych modach i aktualizacjach
 	async scheduled(event, env, ctx) {
+		// co minutę: tylko most czatu (Fluxer ⇄ Discord ⇄ strona); reszta raz na godzinę
+		if (event.cron === '* * * * *') { ctx.waitUntil(chatTick(env).catch(e => console.error(e))); return; }
 		ctx.waitUntil(chatCron(env).catch(e => console.error(e))); // czat: odpowiedzi z Fluxera + sprzątanie starych rozmów
 		if ((env.ACCOUNTS || 'off') === 'off') return; // konta wyłączone — nie ma kogo powiadamiać
 		ctx.waitUntil(scanForNotifications(env, env.SITE_URL || 'https://dodoscompany.com'));

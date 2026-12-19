@@ -178,7 +178,9 @@ CREATE TABLE IF NOT EXISTS chat_msgs (
 	via TEXT NOT NULL DEFAULT 'site',     -- site | panel | fluxer
 	body TEXT NOT NULL,
 	fx_id TEXT,                           -- id wiadomości na Fluxerze (do odpowiedzi przez Reply)
+	dc_id TEXT,                           -- id wiadomości na Discordzie (to samo; w działającej bazie kolumnę dokłada sam serwer)
 	created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS chat_msgs_thread ON chat_msgs(thread_id, id);
 CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_fx ON chat_msgs(fx_id) WHERE fx_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_dc ON chat_msgs(dc_id) WHERE dc_id IS NOT NULL;
