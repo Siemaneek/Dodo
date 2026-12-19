@@ -63,6 +63,8 @@ document.documentElement.classList.add('js');
 		// szkło: przezroczystość (gt) i jasność (gb) to zmienne CSS; załamanie (gr) czyta assets/glass.js
 		GLASS.forEach(function (v) { st.removeProperty(v); });
 		var t = lvl(s.gt), l = lvl(s.gb);
+		// tryb jasny: tekst jest ciemny, więc suwak „Jasność” przyciemnia taflę tylko lekko (inaczej ciemny tekst znikałby na ciemnym szkle)
+		if (root.dataset.mode === 'light' && l < 50) l = 50 - (50 - l) * .3;
 		if (t > 50) st.setProperty('--gt', (1 - (t - 50) / 50 * .88).toFixed(3));
 		if (t < 50) st.setProperty('--gso', ((50 - t) / 50 * .86).toFixed(3));
 		if (l > 50) st.setProperty('--gov', 'rgba(255, 255, 255, ' + ((l - 50) / 50 * .13).toFixed(3) + ')');
@@ -77,4 +79,5 @@ document.documentElement.classList.add('js');
 	}
 	window.dodoLook = { themes: THEMES, def: DEF, read: read, save: save, apply: apply };
 	apply(read());
+	window.addEventListener('dodo-mode', function () { apply(read()); }); // zmiana trybu jasny/ciemny przelicza suwaki szkła
 })();
