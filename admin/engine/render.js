@@ -366,7 +366,7 @@ function home(C, lang, IMG) {
 					<p class="lead reveal">${fmt(T(H.lead))}</p>
 					<div class="actions reveal">
 						<a class="btn primary" href="${p.plan}">${esc(T(H.buttonPrimary))} ${I.arrow}</a>
-						<a class="btn" href="#kontakt">${esc(T(H.buttonSecondary))}</a>
+						<a class="btn" href="${p.contact}">${esc(T(H.buttonSecondary))}</a>
 					</div>
 				</div>
 				<div class="orb-wrap reveal" aria-hidden="true">
