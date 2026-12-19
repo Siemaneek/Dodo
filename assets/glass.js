@@ -54,7 +54,8 @@
 
 	// Mapa: R/G = kierunek i siła ugięcia (128 = brak), B = wysokość powierzchni (do odbić), A = 255.
 	function lensMap(w, h, rad, bezelCss) {
-		const q = w * h * DPR * DPR * SS * SS > 4e6 ? DPR : DPR * SS; // bardzo duże tafle bez nadpróbkowania
+		// mapa do ~60 tys. punktów: każde użycie obrazka w filtrze kosztuje co klatkę proporcjonalnie do jego wielkości (patrz „WYDAJNOŚĆ” niżej)
+		const q = Math.min(DPR * SS, Math.sqrt(6e4 / (w * h)));
 		const key = [w, h, rad, bezelCss, q].join('|');
 		if (cache.has(key)) return cache.get(key);
 		const W = Math.round(w * q), H = Math.round(h * q);
