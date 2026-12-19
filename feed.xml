@@ -48,16 +48,6 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-veOuf.jpg"/>
   </entry>
   <entry>
-    <title>Realistic discharge animation for forage harvesters 1.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-85998"/>
-    <id>https://dodoscompany.com/mod-85998#1.0.0.0</id>
-    <updated>2026-12-18T06:58:55.000Z</updated>
-    <author><name>Dor Jannik</name></author>
-    <category term="Skrypty"/>
-    <summary>Zastępuje płynny strumień materiału roślinnego ze wszystkich sieczkarni latającą sieczką: wyrzucaną przez przyspieszacz, rozwarstwiającą się i rozpryskującą przy uderzeniu. Mniejszy pobór oznacza mniejszy wyrzut. -działa obecnie tylko dla kukurydzy i trawy -działa z każdą sieczkarnią To dopiero wersja beta, będą dalsze usprawnienia Dajcie znać o błędach lub problemach Miłej zabawy :)</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-Q1H31.jpg"/>
-  </entry>
-  <entry>
     <title>FS15 Trees 1.0.0.7</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86030"/>
     <id>https://dodoscompany.com/mod-86030#1.0.0.7</id>
@@ -406,5 +396,15 @@
     <category term="Małe ciągniki"/>
     <summary>Ursus 6 - cylindrowy w wydaniu MADAFAKER ziom Cena wersji podstawowej: 49 500 Moc: 155-250KM Kategoria: Małe ciągniki Prędkość maksymalna: 38 km/h lub 52 km/h (0 błędów, 0 ostrzeżeń, czysty jak łza). Mod posiada następujące konfiguracje: - Model i moc silnika - Prędkość skrzyni biegów - Konsola ładowacza czołowego (Tura) - Rozmiar i szerokość opon oraz typ felg - Obciążniki lub przedni tuz (podnoś</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-madafaker-1614-250hp-fs25-ELaK3.jpg"/>
+  </entry>
+  <entry>
+    <title>Lizard K4M 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-77707"/>
+    <id>https://dodoscompany.com/mod-77707#2.0.0.0</id>
+    <updated>2026-10-18T19:04:53.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Kultywatory"/>
+    <summary>szerokość 4m wymagana moc 60km koszt 5000 konfiguracja koloru</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/lizard-k4m-fs25-dJqjn.jpg"/>
   </entry>
 </feed>

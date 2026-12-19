@@ -1,0 +1,67 @@
+{
+ "id": "75463",
+ "title": "Warfama T670",
+ "url": "https://www.kingmods.net/en/fs25/mods/75463/warfama-t670",
+ "download": "https://modsfire.com/qaBY3RBVZlm2EI3",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-xk4cv.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-uf6T4.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-wu6uY.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-CnOPe.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-Murpo.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-TKc1u.jpg"
+ ],
+ "rating": 1.5,
+ "version": "2.0.0.0",
+ "date": "2026-12-19T08:27:57Z",
+ "downloads": 4855,
+ "categoryEn": "Trailers",
+ "credits": [
+  "GIANTS Software",
+  "Agro Kamilos"
+ ],
+ "description": {
+  "en": "-cost 6000\n\n-capacity 8000L\n\n-weight 4.9T\n\nconfiguration\n\n-wheels\n\n-spare wheel\n\n\n\nmod has interactive control\n\n!!!CLEAN LOG!!!\n\n!!Lights work; if they do not work for you, reinstall the game!!",
+  "pl": "-koszt 6000\n\n-pojemność 8000L\n\n-waga 4,9T\n\nkonfigurację\n\n-kół\n\n-koła zapasowego\n\n\n\nmod posiadają interactive control\n\n!!!CZYSTY LOG!!!\n\n!!Światła działają jeżeli u ciebie nie działają reinstaluj grę!!"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-19T08:27:57Z",
+    "text": "Updated to FS25 materials\n\nAdded new lights\n\nImproved unloading\n\nFixed all errors in the log\n\nAdded interactive controls\n\nImproved wheel configuration names\n\nNew mod and shop icons\n\nAdded license plates"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-07T10:11:31Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-19T08:27:57Z",
+    "text": "Zaaktualizwano do materiałów z fs25\n\ndodano nowe światła\n\npoprawiono wysypywanie\n\nNaprawiono wszystkie błędy w logu\n\nDodano interaktywne sterowanie\n\npoprawiono nazwy konfiguracji kół\n\nnowe ikony modu oraz w sklepie\n\ndodano rejestracje"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-03-07T10:11:31Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "234437",
+   "author": "FarmJonasz3",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-04-15T09:37:33Z",
+   "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-19T08:29:56.431Z"
+}

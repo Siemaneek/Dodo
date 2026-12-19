@@ -48,16 +48,6 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-veOuf.jpg"/>
   </entry>
   <entry>
-    <title>Realistic discharge animation for forage harvesters 1.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85998"/>
-    <id>https://dodoscompany.com/en/mod-85998#1.0.0.0</id>
-    <updated>2026-12-18T06:58:55.000Z</updated>
-    <author><name>Dor Jannik</name></author>
-    <category term="Scripts"/>
-    <summary>Replaces the smooth crop stream of all forage harvesters with flying chaff: thrown out by the accelerator, fraying, with spray on impact. Less intake means less output. -works only for maize and grass right now -works for every chopper This is only a Beta, there will be improvments Pls let me know about Errors or problems with it Have fun :)</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-Q1H31.jpg"/>
-  </entry>
-  <entry>
     <title>FS15 Trees 1.0.0.7</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86030"/>
     <id>https://dodoscompany.com/en/mod-86030#1.0.0.7</id>
@@ -406,5 +396,15 @@
     <category term="Small Tractors"/>
     <summary>Ursus 6-cylinder in the MADAFAKER edition, bro Price of the basic version: 49 500 Power: 155-250 KM Category: Small tractors Maximum speed: 38 km/h or 52 km/h (0 errors, 0 warnings, clean as a whistle). The mod has the following configurations: - Engine model and power - Transmission speed - Front loader console (Tura) - Tire size and width, as well as rim type - Weights or front three-point hitch</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-madafaker-1614-250hp-fs25-ELaK3.jpg"/>
+  </entry>
+  <entry>
+    <title>Lizard K4M 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-77707"/>
+    <id>https://dodoscompany.com/en/mod-77707#2.0.0.0</id>
+    <updated>2026-10-18T19:04:53.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cultivators"/>
+    <summary>width 4m required power 60km cost 5000 color configuration</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/lizard-k4m-fs25-dJqjn.jpg"/>
   </entry>
 </feed>

@@ -2,16 +2,16 @@
  "id": "85998",
  "title": "Realistic discharge animation for forage harvesters",
  "url": "https://www.kingmods.net/en/fs25/mods/85998/realistic-discharge-animation-for-forage-harvesters",
- "download": "https://workupload.com/file/R9qyRQNjPLG",
+ "download": "https://workupload.com/file/Yrh53gMZA5A",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-Q1H31.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-UGBps.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-IGCkC.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-P0V9m.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-lyj6Z.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-4lQd0.jpg"
  ],
  "rating": 4.9,
- "version": "1.0.0.0",
- "date": "2026-12-18T06:58:55Z",
- "downloads": 5090,
+ "version": "1.0.0.1",
+ "date": "2026-12-19T08:28:40Z",
+ "downloads": 5855,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -23,12 +23,22 @@
  "changelog": {
   "en": [
    {
+    "version": "1.0.0.1",
+    "date": "2026-12-19T08:28:40Z",
+    "text": "- keys work now"
+   },
+   {
     "version": "1.0.0.0",
     "date": "2026-12-18T06:58:55Z",
     "text": "- menu added to control the discharge"
    }
   ],
   "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-12-19T08:28:40Z",
+    "text": "- klawisze teraz działają"
+   },
    {
     "version": "1.0.0.0",
     "date": "2026-12-18T06:58:55Z",
@@ -45,7 +55,7 @@
    "date": "2026-12-18T17:32:45Z",
    "text": "Cant seem to get the menu for it up and no controls in settings or keybinds",
    "likes": 1,
-   "version": null,
+   "version": "1.0.0.0",
    "replies": 1
   },
   {
@@ -139,5 +149,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-18T18:38:56.930Z"
+ "updated": "2026-12-19T08:30:04.987Z"
 }
