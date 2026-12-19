@@ -233,7 +233,7 @@ export const SECTIONS = [
 			{ k: 'kingmodsProfile', t: 'url', label: 'Profil KingMods' },
 			{ k: 'modsfireProfile', t: 'url', label: 'Profil ModsFire' },
 			{ k: 'paypal', t: 'url', label: 'Wsparcie przez PayPal', placeholder: 'https://www.paypal.com/paypalme/…', hint: 'Przycisk „Wesprzyj” na stronie Modding FS25. Zostaw puste, żeby go ukryć.' },
-			{ k: 'modsTheme', t: 'select', label: 'Motyw startowy strony Modding FS25', options: [['', 'Aurora — niebiesko-fioletowy (domyślny)'], ['farma', 'Farma — zielony'], ['zachod', 'Zachód słońca — pomarańczowy'], ['ocean', 'Ocean — morski'], ['karmazyn', 'Karmazyn — czerwony'], ['czern', 'Czerń — bez poświaty']], hint: 'Tak wygląda część modderska dla nowych gości. Każdy może potem wybrać własny motyw przyciskiem palety w nagłówku — jego wybór zostaje w jego przeglądarce.' },
+			{ k: 'modsTheme', t: 'select', label: 'Motyw startowy strony Modding FS25', options: [['', 'Aurora — niebiesko-fioletowy (domyślny)'], ['farma', 'Farma — zielony'], ['zachod', 'Zachód słońca — pomarańczowy'], ['ocean', 'Ocean — morski'], ['karmazyn', 'Karmazyn — czerwony'], ['korupcja', 'Korupcja — fioletowy'], ['czern', 'Czerń — bez poświaty']], hint: 'Tak wygląda część modderska dla nowych gości. Każdy może potem wybrać własny motyw przyciskiem palety w nagłówku — jego wybór zostaje w jego przeglądarce.' },
 			{ k: 'statsUrl', t: 'url', label: 'Licznik ruchu (adres Workera na Cloudflare)', placeholder: 'https://dodos-stats.….workers.dev', hint: 'Po włączeniu licznika wklej tu adres z Cloudflare. Puste = strona nie zlicza odwiedzin.' },
 			{ k: 'formspree', t: 'url', label: 'Adres formularza kontaktowego (Formspree)', hint: 'Nie zmieniaj, jeśli nie wiesz, co to jest — tu trafiają wiadomości z formularza.' },
 		],

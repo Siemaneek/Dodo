@@ -123,8 +123,12 @@
 		nav:  { bezel: 24, strength: 46, ca: 0.07, relief: 3.2, spec: 0.95, shine: 28, specMix: 0.34, blur: 1.1, sat: 180, bri: 0.9 },
 		chip: { bezel: 13, strength: 26, ca: 0.06, relief: 2.4, spec: 0.85, shine: 24, specMix: 0.3, blur: 1.6, sat: 175, bri: 0.84 },
 	};
-	const targets = () => [...document.querySelectorAll('.nav, .chip.lens')];
-	const presetOf = n => n.classList.contains('nav') ? PRESETS.nav : PRESETS.chip;
+	// szkło, które leży NA treści (tam załamanie widać): pasek, etykiety na zdjęciach, okrągłe przyciski galerii, okienko „Wygląd”
+	PRESETS.btn = { bezel: 12, strength: 24, ca: 0.05, relief: 2.4, spec: 0.85, shine: 24, specMix: 0.3, blur: 2.2, sat: 175, bri: 0.86 };
+	PRESETS.panel = { bezel: 22, strength: 40, ca: 0.05, relief: 3, spec: 0.9, shine: 26, specMix: 0.28, blur: 14, sat: 180, bri: 0.62 };
+	const SEL = '.nav, .chip.lens, .lb-nav, .lb-close, .sheet-close, .sheet-nav, .wip-nav, .look-panel';
+	const targets = () => [...document.querySelectorAll(SEL)];
+	const presetOf = n => n.classList.contains('nav') ? PRESETS.nav : n.classList.contains('look-panel') ? PRESETS.panel : n.classList.contains('chip') ? PRESETS.chip : PRESETS.btn;
 
 	const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
 	const done = new WeakMap();
@@ -134,7 +138,11 @@
 		if (done.get(n) === key) return;
 		idle(() => { build(n, presetOf(n)); done.set(n, key); });
 	}), { rootMargin: '400px 0px' });
-	idle(() => targets().forEach(n => io.observe(n)));
+	const seen = new WeakSet();
+	const scan = () => targets().forEach(n => { if (!seen.has(n)) { seen.add(n); io.observe(n); } });
+	idle(scan);
+	// elementy tworzone później (podgląd moda, okienko ustawień) dołączają po pierwszym kliknięciu, które je otwiera
+	addEventListener('click', () => setTimeout(scan, 120), { passive: true });
 	let t;
 	addEventListener('resize', () => {
 		clearTimeout(t);

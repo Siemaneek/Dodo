@@ -1464,6 +1464,7 @@ html[data-theme="farma"] { --accent: #4ade80; --acc: 74, 222, 128; --accent-2: #
 html[data-theme="zachod"] { --accent: #ffa94d; --acc: 255, 169, 77; --accent-2: #ff6b9a; --acc2: 255, 107, 154; --au1: 234, 88, 12; --au2: 190, 24, 93; --au3: 245, 158, 11; --bg: #0a0705; --bgc: 10, 7, 5; }
 html[data-theme="ocean"] { --accent: #2dd4bf; --acc: 45, 212, 191; --accent-2: #60a5fa; --acc2: 96, 165, 250; --au1: 8, 145, 178; --au2: 37, 99, 235; --au3: 13, 148, 136; --bg: #04080b; --bgc: 4, 8, 11; }
 html[data-theme="karmazyn"] { --accent: #ff6b6b; --acc: 255, 107, 107; --accent-2: #ff9f0a; --acc2: 255, 159, 10; --au1: 190, 30, 45; --au2: 120, 20, 60; --au3: 220, 90, 30; --bg: #0a0506; --bgc: 10, 5, 6; }
+html[data-theme="korupcja"] { --accent: #b388ff; --acc: 179, 136, 255; --accent-2: #e879f9; --acc2: 232, 121, 249; --au1: 109, 40, 217; --au2: 76, 29, 149; --au3: 162, 28, 175; --bg: #07050c; --bgc: 7, 5, 12; }
 html[data-theme="czern"] { --bg: #000; --bgc: 0, 0, 0; }
 html[data-theme="czern"] .aurora, html[data-glow="off"] .aurora { display: none; }
 /* animacje wyłączone przez gościa — to samo, co systemowe „ogranicz ruch” */
@@ -1506,6 +1507,7 @@ html:not(.js) .look-btn { display: none; }
 .look-theme[data-t="zachod"] i { background: linear-gradient(135deg, #ffa94d, #ea580c 50%, #be185d); }
 .look-theme[data-t="ocean"] i { background: linear-gradient(135deg, #2dd4bf, #0891b2 50%, #2563eb); }
 .look-theme[data-t="karmazyn"] i { background: linear-gradient(135deg, #ff6b6b, #be1e2d 55%, #ff9f0a); }
+.look-theme[data-t="korupcja"] i { background: linear-gradient(135deg, #b388ff, #6d28d9 50%, #a21caf); }
 .look-theme[data-t="czern"] i { background: #000; }
 .look-theme[data-t="custom"] i { background: conic-gradient(#ff6b6b, #facc15, #4ade80, #2dd4bf, #60a5fa, #bf5af2, #ff6b6b); }
 .look-custom { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -1545,3 +1547,83 @@ html:not(.js) .look-btn { display: none; }
 	.mods-site .collab-logos .x { font-size: clamp(32px, 4vw, 52px); }
 }
 .mods-site .mod-more-h { font-size: clamp(22px, 2.6vw, 30px); margin: 34px 0 16px; letter-spacing: -.02em; }
+
+/* =====================================================================
+   Liquid Glass 2 — materiał zamiast połysku
+   Wcześniej: jasna „szyba” w górnych 60 px + ciemne fazowanie u dołu = wygląd Windows Aero.
+   Teraz jak w Apple Liquid Glass / HyperGlass: równa, przejrzysta tafla; światło zbiera się na krawędzi
+   (cienki refleks w lewym górnym i prawym dolnym rogu, delikatna poświata przy brzegu = grubość szkła),
+   miękki rozproszony cień, ciągłe zaokrąglenia (squircle) i prawdziwe załamanie tam, gdzie szkło leży na treści.
+   ===================================================================== */
+.glass:not(.nav) {
+	background:
+		radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .075), rgba(255, 255, 255, 0) 58%),
+		radial-gradient(110% 80% at 100% 100%, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0) 60%),
+		linear-gradient(rgba(255, 255, 255, .03), rgba(255, 255, 255, .03)),
+		rgba(18, 20, 28, .3);
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 255, 255, .04),
+		inset 1px 1px 0 rgba(255, 255, 255, .13),
+		inset -1px -1px 0 rgba(255, 255, 255, .05),
+		inset 0 0 26px -8px rgba(255, 255, 255, .085),
+		0 1px 2px rgba(0, 0, 0, .22),
+		0 22px 54px -20px rgba(0, 0, 0, .62);
+}
+/* krawędź: światło z lewej-góry, słabsze odbicie w prawym dolnym rogu, reszta ledwie widoczna */
+.glass::after, .chip::after {
+	corner-shape: inherit;
+	background:
+		radial-gradient(160px circle at var(--mx, 30%) var(--my, -10%), rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 70%),
+		conic-gradient(from 315deg,
+			rgba(255, 255, 255, .7) 0deg, rgba(255, 255, 255, .18) 40deg, rgba(255, 255, 255, .06) 95deg,
+			rgba(255, 255, 255, .05) 150deg, rgba(255, 255, 255, .3) 178deg, rgba(255, 255, 255, .3) 200deg, rgba(255, 255, 255, .06) 245deg,
+			rgba(255, 255, 255, .05) 305deg, rgba(255, 255, 255, .7) 360deg);
+}
+.glass::before { corner-shape: inherit; }
+
+/* przyciski: kapsuła z równego szkła, bez pionowego połysku */
+.btn {
+	border-color: rgba(255, 255, 255, .13); border-top-color: rgba(255, 255, 255, .13);
+	background: radial-gradient(120% 150% at 0% 0%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 60%), rgba(255, 255, 255, .075);
+	box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .3), inset -1px -1px 0 rgba(255, 255, 255, .1), inset 0 0 14px -4px rgba(255, 255, 255, .12), 0 8px 22px -10px rgba(0, 0, 0, .55);
+}
+.btn:not(.primary):not(.support):hover {
+	border-color: rgba(255, 255, 255, .22); border-top-color: rgba(255, 255, 255, .22);
+	background: radial-gradient(120% 150% at 0% 0%, rgba(255, 255, 255, .15), rgba(255, 255, 255, 0) 60%), rgba(255, 255, 255, .1);
+}
+.btn.primary { box-shadow: 0 10px 30px -10px rgba(255, 255, 255, .32), inset 0 -1px 0 rgba(0, 0, 0, .06); }
+
+/* pasek nawigacji: przejrzystszy, mocniej nasycone tło pod spodem (jak w systemie), bez połysku */
+.nav {
+	-webkit-backdrop-filter: blur(20px) saturate(180%) brightness(.82); backdrop-filter: blur(20px) saturate(180%) brightness(.82);
+	background: radial-gradient(120% 170% at 0% 0%, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 55%), rgba(12, 14, 20, .4);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 18px -6px rgba(255, 255, 255, .1), 0 1px 2px rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(0, 0, 0, .55);
+}
+.nav.lg-on {
+	background: radial-gradient(120% 170% at 0% 0%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 55%), rgba(8, 10, 16, .14);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 18px -6px rgba(255, 255, 255, .1), 0 1px 2px rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(0, 0, 0, .55);
+}
+
+/* małe szkło na zdjęciach: etykiety, strzałki, zamykanie — równa tafla; z soczewką (lg-on) prawie przezroczyste */
+.chip { background: linear-gradient(rgba(255, 255, 255, .09), rgba(255, 255, 255, .09)), rgba(14, 16, 24, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 10px -3px rgba(255, 255, 255, .12), 0 4px 16px -4px rgba(0, 0, 0, .45); }
+.chip.lens { background: linear-gradient(rgba(255, 255, 255, .06), rgba(255, 255, 255, .06)), rgba(16, 18, 26, .16); -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(.85); backdrop-filter: blur(10px) saturate(180%) brightness(.85); }
+.lb-nav, .lb-close, .sheet-close, .sheet-nav {
+	border-color: rgba(255, 255, 255, .14); border-top-color: rgba(255, 255, 255, .14);
+	background: linear-gradient(rgba(255, 255, 255, .08), rgba(255, 255, 255, .08)), rgba(16, 18, 26, .46);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 12px -3px rgba(255, 255, 255, .12), 0 10px 28px -10px rgba(0, 0, 0, .6);
+}
+.lb-nav.lg-on, .lb-close.lg-on, .sheet-close.lg-on, .sheet-nav.lg-on, .wip-nav.lg-on { background: linear-gradient(rgba(255, 255, 255, .05), rgba(255, 255, 255, .05)), rgba(12, 14, 20, .2); border-color: rgba(255, 255, 255, .12); }
+.copy-toast { background: linear-gradient(rgba(255, 255, 255, .07), rgba(255, 255, 255, .07)), rgba(16, 18, 26, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+
+/* okienko „Wygląd”: szkło na treści strony (z soczewką w Chromium) zamiast pełnego tła */
+.look-panel { background: radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 55%), rgba(16, 18, 26, .74); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 26px -8px rgba(255, 255, 255, .08), 0 30px 70px -22px rgba(0, 0, 0, .85); }
+.look-panel.lg-on { background: radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 55%), rgba(14, 16, 22, .5); }
+
+/* ciągłe zaokrąglenia (squircle) dużych paneli i kart — jak w systemach Apple; starsze przeglądarki zostają przy zwykłych łukach */
+@supports (corner-shape: squircle) {
+	:is(.glass.card, .glass.stat, .glass.step, .glass.quote, .glass.collab, .glass.cta, .glass.contact-info, .glass.km-box, .glass.wip-tile, .glass.tool-card, .glass.yt-band, form.glass) { corner-shape: squircle; border-radius: calc(var(--radius) * 1.45); }
+	.glass.stat, .glass.km-box { border-radius: calc(var(--radius-sm) * 1.9); }
+	.km-card { corner-shape: squircle; border-radius: 32px; }
+	.sheet-panel { corner-shape: squircle; }
+}
+.lb-close:hover, .lb-nav:hover, .sheet-close:hover { background: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .16)), rgba(16, 18, 26, .42); }

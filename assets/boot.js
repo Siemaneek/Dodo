@@ -6,7 +6,7 @@ document.documentElement.classList.add('js');
 (function () {
 	var root = document.documentElement;
 	if (root.dataset.site !== 'mods') return;
-	var KEY = 'dodo-mods-look', THEMES = ['aurora', 'farma', 'zachod', 'ocean', 'karmazyn', 'czern', 'custom'];
+	var KEY = 'dodo-mods-look', THEMES = ['aurora', 'farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern', 'custom'];
 	var DEF = THEMES.indexOf(root.dataset.look) > 0 && root.dataset.look !== 'custom' ? root.dataset.look : 'aurora'; // motyw startowy ustawiony w panelu strony
 	var VARS = ['--accent', '--acc', '--accent-2', '--acc2', '--au1', '--au2', '--au3'];
 	function rgb(hex) { var m = /^#([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return null; var n = parseInt(m[1], 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
