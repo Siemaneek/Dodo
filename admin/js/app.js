@@ -196,7 +196,7 @@ function loginView(errMsg = '') {
 		h('div', { class: 'acts' }, btn), err);
 	const tokenUrl = 'https://github.com/settings/tokens/new?scopes=public_repo&description=Panel%20Dodos%20Company';
 	$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' },
-		h('img', { class: 'logo', src: '../images/brand/icon-192.png', alt: '' }),
+		h('img', { class: 'logo', src: '../images/brand/dodo-logo.png', alt: '' }),
 		h('h1', { text: 'Panel Dodos Company' }),
 		h('p', { class: 'hint', text: 'Tutaj zmienisz treść strony dodoscompany.com — mody, projekty, zdjęcia, teksty i dane kontaktowe.' }),
 		h('ol', { class: 'steps-list' },
@@ -293,7 +293,7 @@ function logout() {
 function appView() {
 	const groups = [...new Set(SECTIONS.map(s => s.group))];
 	const side = h('aside', { class: 'side', id: 'side' },
-		h('div', { class: 'brand' }, h('img', { src: '../images/brand/icon-192.png', alt: '' }), h('div', {}, 'Dodos Company', h('small', { text: 'Panel administracyjny' }))),
+		h('div', { class: 'brand' }, h('img', { src: '../images/brand/dodo-logo.png', alt: '' }), h('div', {}, 'Dodos Company', h('small', { text: 'Panel administracyjny' }))),
 		groups.map(g => [h('h4', { text: g }), SECTIONS.filter(s => s.group === g).map(s => h('button', { class: 'nav-item', 'data-id': s.id, onclick: () => go(s.id) }, svgEl(s.icon), h('span', { text: s.label }), h('span', { class: 'count' })))]),
 		h('h4', { text: 'Inne' }),
 		h('button', { class: 'nav-item', 'data-id': 'downloads', onclick: () => go('downloads') }, svgEl('chart'), h('span', { text: 'Statystyki' })),

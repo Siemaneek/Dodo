@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261219-b';
+export const ASSET_V = '20261219-c';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
@@ -75,7 +75,9 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	const other = rel(fname, PAIR[fname]);
 	const plF = lang === 'pl' ? fname : PAIR[fname], enF = lang === 'en' ? fname : PAIR[fname];
 	// serwis modderski: bez telefonu, adresu i e-maila właściciela (także w danych dla wyszukiwarek)
-	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: active === 'mods' ? 'Dodos Modding' : 'Dodos Company', url: SITE, logo: SITE + 'images/brand/apple-touch-icon.png', ...(active === 'mods' ? {} : { email: S.email, telephone: S.phone.replace(/\s/g, ''), address: { '@type': 'PostalAddress', streetAddress: S.address.split(',')[0], addressCountry: 'PL' } }), sameAs: [S.instagram, S.kingmodsProfile, S.modsfireProfile, S.github].filter(Boolean) }).replace(/</g, '\\u003c');
+	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: active === 'mods' ? 'Dodos Modding' : 'Dodos Company', url: SITE, logo: SITE + 'images/brand/icon-512.png', ...(active === 'mods' ? {} : { email: S.email, telephone: S.phone.replace(/\s/g, ''), address: { '@type': 'PostalAddress', streetAddress: S.address.split(',')[0], addressCountry: 'PL' } }), sameAs: [S.instagram, S.kingmodsProfile, S.modsfireProfile, S.github].filter(Boolean) }).replace(/</g, '\\u003c');
+	// strona główna: nazwa serwisu dla Google (pokazywana nad wynikiem obok ikony)
+	const ldSite = fname === 'index.html' ? `\n\t<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Dodos Company', alternateName: ['Dodos', 'dodoscompany.com'], url: SITE })}</script>` : '';
 	return `<!DOCTYPE html>
 <html lang="${lang}" class="no-js">
 <head>
@@ -107,7 +109,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<meta property="og:locale" content="${lang === 'pl' ? 'pl_PL' : 'en_US'}">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="${/^https?:/.test(ogImg) ? esc(ogImg) : SITE + esc(ogImg)}">${extraHead}
-	<script type="application/ld+json">${ld}</script>
+	<script type="application/ld+json">${ld}</script>${ldSite}
 	<script src="assets/boot.js?v=${ASSET_V}"></script>
 	<link rel="stylesheet" href="assets/site.css?v=${ASSET_V}">
 	<script src="assets/site.js?v=${ASSET_V}" defer></script>
