@@ -31,13 +31,14 @@ export const FILTERS = [['tractor', 'Ciągniki i maszyny'], ['script', 'Skrypty 
 const today = () => new Date().toISOString().slice(0, 10);
 const T = (pl = '', en = '') => ({ pl, en });
 
-/* pozycja moda współtwórcy (sekcja „Mody” → „Mody współtwórców” → „Edytuj”): wszystko opcjonalne — puste pole = dane z KingMods */
+/* pozycja moda współtwórcy (sekcja „Mody” → „Mody współtwórców” → „Edytuj”): formularz otwiera się z aktualnymi danymi z KingMods,
+   a do pliku strony trafia tylko to, co się od nich różni */
 export const PARTNER_MOD_FIELDS = [
-	{ k: 'title', t: 'text', label: 'Własna nazwa', hint: 'Zostaw puste — nazwa weźmie się z KingMods.' },
-	{ k: 'image', t: 'image', label: 'Własna miniaturka', hint: 'Wgraj zdjęcie albo wklej link. Puste — miniaturka z KingMods.' },
+	{ k: 'title', t: 'text', label: 'Nazwa moda', hint: 'Widzisz nazwę z KingMods — możesz ją zmienić. Puste pole = wraca nazwa z KingMods.' },
+	{ k: 'image', t: 'image', label: 'Miniaturka', hint: 'Teraz: miniaturka z KingMods, chyba że wgrasz własną albo wkleisz inny link. „Usuń zdjęcie” = wraca ta z KingMods.' },
 	{ k: '_cat', t: 'modCategory', auto: true, label: 'Kategoria i filtr', hint: '„Automatycznie” = kategoria z KingMods. Własna zastępuje ją u nas: nazwę na karcie, filtr i grupę w katalogu modów.' },
 	{ k: 'badge', t: 'select', label: 'Oznaczenie na miniaturce', options: PARTNER_BADGES },
-	{ k: 'description', t: 'i18nArea', label: 'Krótki opis (1–2 zdania)', hint: 'Pokazuje się na kartach moda na listach. Puste — początek opisu z KingMods. Pełny opis na stronie moda dalej pochodzi z KingMods.' },
+	{ k: 'description', t: 'i18nArea', label: 'Krótki opis na kartach (1–2 zdania)', hint: 'To, co widać pod nazwą moda na listach. Bez własnego opisu jest tu początek pełnego opisu. Puste pole = wraca automatyczny.' },
 	{ k: 'pinned', t: 'check', off: true, label: 'Wyróżniony na karcie twórcy', hint: 'Wyróżnione mody są na karcie twórcy zawsze. Resztę miejsc (do 6) wypełniają najnowsze.' },
 	{ k: 'visible', t: 'check', label: 'Widoczny na stronie', hint: 'Odznacz, żeby ukryć mod bez usuwania.' },
 ];

@@ -437,3 +437,30 @@ html[data-mode="light"] .banner.detected .item { background: rgba(255, 255, 255,
 html[data-mode="light"] .cf-stage { background: rgba(var(--fg), .06); }
 /* notatka nad formularzem w szufladzie (np. edycja moda współtwórcy) */
 .field-note { margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-sm); background: rgba(var(--acc), .1); box-shadow: inset 0 0 0 1px rgba(var(--acc), .22); color: var(--text); font-size: .86rem; line-height: 1.45; }
+/* pełny edytor moda: karta „teraz na stronie”, lista zdjęć, wysoki opis, „przywróć z KingMods” */
+.mod-info { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 16px; padding: 12px; border-radius: var(--r-sm); background: rgba(var(--fg), .04); box-shadow: inset 0 0 0 1px var(--line); }
+.mod-info .th { flex: none; width: 150px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: rgba(var(--fg), .06); }
+.mod-info .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mi-body { min-width: 0; display: grid; gap: 8px; }
+.mi-title { font-size: 1.02rem; }
+.mi-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.mi-facts span { display: grid; }
+.mi-facts small { color: var(--faint); font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; }
+.mi-facts b { font-weight: 600; font-size: .9rem; }
+.mi-merge { font-size: .84rem; color: var(--muted); }
+.mi-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: .86rem; }
+.mi-links a { color: rgb(var(--acc)); }
+textarea.tall { min-height: 220px; }
+.link-reset { margin-left: 10px; padding: 0; border: 0; background: none; color: rgb(var(--acc)); font-size: .78rem; font-weight: 500; cursor: pointer; }
+.link-reset:hover { text-decoration: underline; }
+.img-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.img-it { position: relative; border-radius: 10px; overflow: hidden; background: rgba(var(--fg), .06); box-shadow: inset 0 0 0 1px var(--line); }
+.img-it img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.img-tags { position: absolute; left: 6px; top: 6px; display: flex; gap: 4px; }
+.img-tags span { padding: 2px 7px; border-radius: 99px; background: rgba(0, 0, 0, .66); color: #fff; font-size: .68rem; font-weight: 600; }
+.img-tags .own { background: rgba(48, 160, 88, .9); }
+.img-acts { display: flex; justify-content: flex-end; gap: 2px; padding: 3px; }
+.img-add { flex-wrap: wrap; }
+.img-add .grow { flex: 1; min-width: 200px; }
+.merge-sum { margin: 10px 0 4px; }
+.modal h3 { margin: 14px 0 6px; font-size: 1rem; }

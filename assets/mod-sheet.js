@@ -457,7 +457,7 @@
 		const title = d.title || card?.querySelector('h3')?.textContent || '';
 		const desc = (PL ? d.description?.pl : d.description?.en) || d.description?.en || d.description?.pl || '';
 		const changes = (PL && d.changelog?.pl?.length ? d.changelog.pl : d.changelog?.en) || [];
-		const imgs = (d.images || []).filter(safe);
+		const imgs = (d.images || []).map(u => safe(u) || (/^images\/[\w./-]+$/.test(u || '') ? ROOT + u : null)).filter(Boolean); // images/… = zdjęcia dodane w panelu
 		car = imgs.length ? carousel(imgs, title) : null;
 		const cat = card?.querySelector('.meta span')?.textContent;
 
@@ -526,7 +526,9 @@
 				if (!r.ok) throw new Error(r.status);
 				cache.set(id, await r.json());
 			}
-			if (openId === id) render(cache.get(id), card);
+			// zmiany z panelu (własny opis, zdjęcia, link pobierania, autorzy) i połączone mody są w indeksie
+			const ix = await loadIndex().catch(() => null), ed = ix?.get(String(id))?.ed;
+			if (openId === id) render(ed ? { ...cache.get(id), ...ed } : cache.get(id), card);
 		} catch (_) {
 			// brak szczegółów (np. świeżo dodany mod) — od razu na KingMods
 			if (card && card.href) { close(false); window.open(card.href, '_blank', 'noopener'); }

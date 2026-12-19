@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261219-r';
+export const ASSET_V = '20261219-s';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -329,10 +329,51 @@ export function applyLive(C, K) {
 		if (min) pt.mods = (pt.mods || []).filter(x => { const id = Number(kmId(x.url)) || 0, d = (L?.mods?.[String(id)]?.date || '').slice(0, 10); return id >= min || !minDate || (d && (pt.sinceUpdated ? d > minDate : d >= minDate)); });
 		if (!L) continue;
 		pt.live = { subscribers: L.subscribers, modsCount: L.modsCount, avatar: L.avatar, youtube: L.youtube };
-		pt.mods = (pt.mods || []).map(x => { const id = kmId(x.url), d = id && L.mods?.[id]; return d ? { ...x, title: x.title || d.title, image: x.image || d.image, downloads: d.downloads, rating: d.rating, version: d.version, date: (d.date || '').slice(0, 10), dateFull: d.date, versions: d.versions, first: d.first, categoryEn: (x.category?.pl && (x.category.en || x.category.pl)) || d.categoryEn, brand: d.brand } : x; }); // własna kategoria z panelu zastępuje tę z KingMods (nazwa, filtr, grupowanie w katalogu)
+		pt.mods = (pt.mods || []).map(x => { const id = kmId(x.url), d = id && L.mods?.[id]; return d ? { ...x, title: x.title || d.title, image: x.image || d.image, downloads: (Number(d.downloads) || 0) + (Number(x.extraDownloads) || 0), ...(Number(x.extraDownloads) > 0 ? { downloadsOwn: Number(d.downloads) || 0 } : {}), rating: d.rating, version: d.version, date: (d.date || '').slice(0, 10), dateFull: d.date, versions: d.versions, first: d.first, categoryEn: (x.category?.pl && (x.category.en || x.category.pl)) || d.categoryEn, brand: d.brand } : x; }); // własna kategoria z panelu zastępuje tę z KingMods (nazwa, filtr, grupowanie w katalogu)
+	}
+	// pobrania spoza KingMods doliczone przy łączeniu (np. mod był najpierw u nas z linkiem ModsFire, potem trafił na KingMods)
+	for (const m of M.mods || []) if (m.live && Number(m.extraDownloads) > 0) { m.downloadsOwn = Number(m.downloads) || 0; m.downloads = m.downloadsOwn + Number(m.extraDownloads); }
+	// połączone mody (ten sam mod opublikowany dwa razy): duplikat znika z list, jego pobrania doliczają się do moda, który zostaje
+	const MG = mergesOf(M);
+	if (MG.size) {
+		const liveAny = id => K.mods?.[id] || Object.values(K.partners || {}).map(p => p.mods?.[id]).find(Boolean) || null;
+		const lists = () => [M, ...(M.partners || [])];
+		const find = id => { for (const o of lists()) { const e = (o.mods || []).find(x => kmId(x.url) === id); if (e) return e; } return null; };
+		for (const [from, g] of MG) {
+			const t = find(g.into); if (!t) continue; // mod docelowy ukryty albo usunięty — duplikat zostaje, jak był
+			const src = find(from), L = liveAny(from);
+			for (const o of lists()) if (o.mods) o.mods = o.mods.filter(x => kmId(x.url) !== from);
+			if (g.sum !== false) { const add = Number(L?.downloads ?? src?.downloads) || 0; t.downloadsOwn ??= Number(t.downloads) || 0; t.downloads = (Number(t.downloads) || 0) + add; }
+			const f = L?.first || src?.first || L?.date || ''; if (f && (!t.first || f < t.first)) t.first = f;
+			(t.merged ||= []).push(from);
+		}
 	}
 	if (K.updated && (!M.updated || K.updated.slice(0, 10) > M.updated)) M.updated = K.updated.slice(0, 10);
 	return out;
+}
+/* połączenia modów z panelu: Map(duplikat → { into, sum }); pomija pętle i łańcuchy (A→B→C staje się A→C) */
+export function mergesOf(M) {
+	const raw = new Map();
+	for (const g of M?.merges || []) { const from = String(g?.from || ''), into = String(g?.into || ''); if (/^\d+$/.test(from) && /^\d+$/.test(into) && from !== into && !raw.has(from)) raw.set(from, { into, sum: g.sum !== false }); }
+	const out = new Map();
+	for (const [from, g] of raw) { let into = g.into, n = 0; while (raw.has(into) && n++ < 10) into = raw.get(into).into; if (into !== from && !raw.has(into)) out.set(from, { into, sum: g.sum }); }
+	return out;
+}
+/* zmiany strony moda z panelu (pełny opis, zdjęcia, link pobierania, autorzy) nałożone na dane z KingMods.
+   Zdjęcia: zapisana kolejność + nowe zdjęcia, które twórca dodał na KingMods już po zapisaniu; usunięte z KingMods znikają. */
+export function pageEdit(C, id, D = {}) {
+	const E = C?.modding?.modEdits?.[id]; if (!E) return null;
+	const out = {}, ok = u => /^https:\/\//.test(u || '') || /^images\/[\w./-]+$/.test(u || '');
+	const dp = String(E.description?.pl || '').trim(), de = String(E.description?.en || '').trim();
+	if (dp || de) out.description = { pl: dp || D.description?.pl || '', en: de || D.description?.en || (dp && !D.description?.en ? dp : '') };
+	if (Array.isArray(E.images?.order)) {
+		const src = (D.images || []).filter(ok), seen = new Set(E.images.seen || []), has = new Set(src);
+		const list = E.images.order.filter(u => ok(u) && (!seen.has(u) || has.has(u) || !src.length));
+		out.images = [...list, ...src.filter(u => !seen.has(u) && !list.includes(u))];
+	}
+	if (/^https:\/\//.test(E.download || '')) out.download = E.download;
+	if (Array.isArray(E.credits) && E.credits.length) out.credits = E.credits.map(x => String(x).slice(0, 80)).slice(0, 20);
+	return Object.keys(out).length ? out : null;
 }
 
 /* ------------------------------------------------------------------ statystyki modów */
@@ -514,11 +555,12 @@ export function allMods(C, details = {}) {
 		const full = m.dateFull || (m.date ? m.date + 'T12:00:00Z' : '');
 		const upd = m.badge === 'upd' || (!m.badge && (m.versions > 1) && recent(full));
 		const isNew = !upd && (m.badge === 'new' || (!m.badge && recent(m.first || full)));
-		const desc = { pl: tr(m.description, 'pl') || d.pl || '', en: tr(m.description, 'en') || d.en || tr(m.description, 'pl') || '' };
+		const ed = id ? pageEdit(C, id, d.d || {}) : null;
+		const desc = { pl: tr(m.description, 'pl') || ed?.description?.pl || d.pl || '', en: tr(m.description, 'en') || ed?.description?.en || d.en || tr(m.description, 'pl') || '' };
 		return { id, url: m.url, title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
 			cat, ck: String(m.categoryEn || cat.en || '').toLowerCase().trim(), ci: catIcon(m.categoryEn || cat.en), type: m.filter || (c ? c[1] : catOf(cat.en)[1]),
 			brand: m.brand?.slug ? { slug: m.brand.slug, name: brandName(m.brand), ...(/^https:\/\/www\.kingmods\.net\/uploads\//.test(m.brand.logo || '') ? { logo: m.brand.logo } : {}) } : null,
-			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew, ...trendOf(id, Number(m.downloads) || 0),
+			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew, ...trendOf(id, Number(m.downloadsOwn ?? m.downloads) || 0), ...(ed ? { ed } : {}), ...(m.merged?.length ? { merged: m.merged } : {}),
 			desc: { pl: plain(desc.pl).slice(0, 240), en: plain(desc.en).slice(0, 240) } };
 	}).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 	// zestawy (np. Bjornholm: mapa + budynki + drzewa…): części nie zaśmiecają list, są w środku moda głównego
@@ -1127,6 +1169,8 @@ export function vehiclesData(C) {
 		groups.sort((a, b) => has3d(b) - has3d(a)); // pojazdy z podglądem 3D na początku listy
 		if (groups.length) out[id] = groups;
 	}
+	// połączone mody: pojazdy i 3D wgrane do duplikatu pokazują się przy modzie, który został (o ile sam ich nie ma)
+	for (const [from, g] of mergesOf(C.modding)) if (out[from] && !out[g.into]) out[g.into] = out[from];
 	return out;
 }
 
@@ -1138,11 +1182,11 @@ function richHtml(t) {
 	return String(t || '').replace(/\r/g, '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('\n\t\t\t\t\t\t');
 }
 function modDetailPage(C, lang, m, all) {
-	const p = PAGES[lang], pl = lang === 'pl', D = (DETAILS[m.id] || {}).d || {};
+	const p = PAGES[lang], pl = lang === 'pl', D = { ...((DETAILS[m.id] || {}).d || {}), ...(m.ed || {}) };
 	const fname = modFile(lang, m.id), other = modFile(pl ? 'en' : 'pl', m.id);
 	PAIR[fname] = other; PAIR[other] = fname;
 	const desc = (pl ? D.description?.pl : D.description?.en) || D.description?.en || D.description?.pl || (pl ? m.desc.pl : m.desc.en) || '';
-	const imgs = (D.images || []).filter(u => /^https:\/\//.test(u));
+	const imgs = (D.images || []).filter(u => /^https:\/\//.test(u) || /^images\/[\w./-]+$/.test(u));
 	if (!imgs.length && m.image) imgs.push(m.image);
 	const changes = ((pl && D.changelog?.pl?.length ? D.changelog.pl : D.changelog?.en) || []).slice(0, 5);
 	const day = iso => { const t = Date.parse(iso); return t ? new Date(t).toLocaleDateString(pl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' }) : ''; };
@@ -1189,7 +1233,7 @@ ${modTop(lang)}
 		</section>
 ${modSheet(lang, m.id)}`;
 	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: m.title, applicationCategory: 'GameApplication', operatingSystem: 'Windows, macOS',
-		description: plainDesc.slice(0, 500) || undefined, image: imgs.slice(0, 5), url: urlOf(fname), author: { '@type': 'Person', name: m.author }, softwareVersion: m.version || undefined,
+		description: plainDesc.slice(0, 500) || undefined, image: imgs.slice(0, 5).map(u => /^https:/.test(u) ? u : SITE + u), url: urlOf(fname), author: { '@type': 'Person', name: m.author }, softwareVersion: m.version || undefined,
 		dateModified: m.date || undefined, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, isPartOf: { '@type': 'VideoGame', name: 'Farming Simulator 25' } }).replace(/</g, '\\u003c');
 	const head = `
 	<link rel="preconnect" href="${K}">
@@ -1509,6 +1553,12 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
+	// połączone mody: stary adres duplikatu prowadzi do moda, który został
+	{ const have = new Set(ALL.map(m => String(m.id)));
+		for (const [from, g] of mergesOf(C.modding)) if (have.has(g.into) && !have.has(from)) for (const lang of ['pl', 'en']) {
+			const to = urlOf(modFile(lang, g.into)), t = ALL.find(m => String(m.id) === g.into)?.title || 'Mod';
+			out[modFile(lang, from)] = `<!DOCTYPE html>\n<html lang="${lang}"><head><meta charset="utf-8">\n<title>${esc(t)}</title>\n<meta http-equiv="refresh" content="0; url=${esc(to)}">\n<link rel="canonical" href="${esc(to)}">\n<meta name="robots" content="noindex">\n</head><body><a href="${esc(to)}">${esc(t)}</a></body></html>\n`;
+		} }
 	// strony projektów „Work in progress”
 	for (const w of wipList(C)) for (const lang of ['pl', 'en']) { const [f, h] = wipPage(C, lang, w); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const lang of ['pl', 'en']) { const [f, h] = wipIndexPage(C, lang); out[f] = fixPaths(f, h); }

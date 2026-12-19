@@ -2,7 +2,7 @@
 import { GitHub, GitHubError, REPO } from './github.js';
 import { processImage, watermark, wmAssets, wmLogoRect, wmNormalize, WM_DEFAULT } from './images.js';
 import { PARTNER_MOD_FIELDS, SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
-import { renderSite, modStats, kmId } from '../engine/render.js';
+import { renderSite, modStats, kmId, mergesOf, pageEdit } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
 
@@ -25,7 +25,7 @@ function h(tag, props = {}, ...kids) {
 }
 const icoBtn = (name, label, on, cls = 'btn ghost icon') => h('button', { class: cls, type: 'button', title: label, 'aria-label': label, onclick: on }, svgEl(name));
 function svgEl(name) {
-	const extra = { chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>', up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>', chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-6"/></svg>' };
+	const extra = { merge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>', chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>', up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>', chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-6"/></svg>' };
 	const wrap = document.createElement('span');
 	wrap.innerHTML = extra[name] || ICONS[name] || '';
 	const s = wrap.firstChild || document.createTextNode('');
@@ -172,7 +172,8 @@ function saveDraft() {
 }
 function sectionSig(sec, site) {
 	const v = getPath(site, sec.path);
-	if (sec.id === 'modsettings') { const { mods, projects, gallery, vehicles, partners, ...rest } = v || {}; return JSON.stringify(rest); }
+	if (sec.id === 'modsettings') { const { mods, projects, gallery, vehicles, partners, merges, modEdits, notDup, ...rest } = v || {}; return JSON.stringify(rest); }
+	if (sec.id === 'mods') { const m = site.modding || {}; return JSON.stringify([v, m.merges || [], m.modEdits || {}, m.notDup || []]); } // łączenie duplikatów i zmiany stron modów
 	return JSON.stringify(v);
 }
 const changedSections = () => SECTIONS.filter(s => sectionSig(s, S.base.site) !== sectionSig(s, S.draft.site));
@@ -230,8 +231,8 @@ function detectedMods() {
 	if (!S.live?.mods) return [];
 	const M = S.draft.site.modding || {};
 	const have = new Set((M.mods || []).map(m => kmId(m.url)).filter(Boolean));
-	const hidden = new Set(M.hiddenKingmods || []);
-	return Object.values(S.live.mods).filter(x => !have.has(x.id) && !hidden.has(x.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+	const hidden = new Set(M.hiddenKingmods || []), mg = mergesOf(M);
+	return Object.values(S.live.mods).filter(x => !have.has(x.id) && !hidden.has(x.id) && !mg.has(String(x.id))).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
 const CAT_MAP = { 'small tractors': ['Małe ciągniki', 'Small tractors', 'tractor'], 'medium tractors': ['Średnie ciągniki', 'Medium tractors', 'tractor'], 'large tractors': ['Duże ciągniki', 'Large tractors', 'tractor'], weights: ['Obciążniki', 'Weights', 'tractor'], scripts: ['Skrypty', 'Scripts', 'script'], i3d: ['Narzędzia i3D', 'i3D tools', 'script'], 'other buildings': ['Budynki', 'Buildings', 'map'], 'other decorations': ['Dekoracje', 'Decorations', 'map'], maps: ['Mapy', 'Maps', 'map'] };
 function liveBanner(c, draw) {
@@ -250,6 +251,7 @@ function liveBanner(c, draw) {
 						h('button', { class: 'btn small primary', onclick: () => adopt(x) }, svgEl('plus'), 'Przejmij'),
 						h('button', { class: 'btn small', onclick: () => { const M = S.draft.site.modding; (M.hiddenKingmods ||= []).push(x.id); saveDraft(); paint(); toast(`„${x.title}” nie będzie pokazywany na stronie (po opublikowaniu).`, '', { label: 'Cofnij', fn: () => { M.hiddenKingmods = M.hiddenKingmods.filter(i => i !== x.id); saveDraft(); paint(); } }); } }, 'Ukryj')))))) : null].filter(Boolean));
 	};
+	liveBanner.repaint = paint; // po łączeniu duplikatów lista „nowych z KingMods” też się zmienia
 	function adopt(x) {
 		const c = CAT_MAP[String(x.categoryEn || '').toLowerCase()] || [x.categoryEn || 'Mod', x.categoryEn || 'Mod', 'tractor'];
 		const fresh = x.date && Date.now() - Date.parse(x.date) < 30 * 864e5;
@@ -409,18 +411,20 @@ function partnerModsBox(q = '') {
 	if (q && !groups.length) return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }), h('div', { class: 'empty' }, `Brak wyników dla „${S.search.trim()}” wśród modów współtwórców.`));
 	if (!groups.length) return '';
 	return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }),
-		h('p', { class: 'desc', text: 'Dane tych modów pobierają się same z KingMods, a nowe mody z profilu twórcy dochodzą automatycznie (oznaczone „nowy z KingMods” — możesz je ukryć). „Edytuj” zmienia pozycję moda u nas: nazwę, miniaturkę, kategorię, oznaczenie, krótki opis i widoczność. Dodasz tu też pojazdy, ikony i podgląd 3D. Dane samego twórcy i listę linków zmienisz w sekcji „Współpraca”.' }),
+		h('p', { class: 'desc', text: 'Dane tych modów pobierają się same z KingMods, a nowe mody z profilu twórcy dochodzą automatycznie (oznaczone „nowy z KingMods” — możesz je ukryć). „Edytuj” otwiera mod z tym, co jest teraz na stronie (nazwa, miniaturka, kategoria, opisy, zdjęcia, link pobierania) — możesz to poprawiać, usuwać i dodawać. Ikona łańcucha łączy duplikaty (ten sam mod opublikowany dwa razy). Dodasz tu też pojazdy, ikony i podgląd 3D. Dane samego twórcy i listę linków zmienisz w sekcji „Współpraca”.' }),
 		groups.map(([author, list, pt]) => h('div', { class: 'veh-mod card' }, h('div', { class: 'veh-mod-head' }, h('b', { text: author }), h('small', { class: 'muted', text: `${list.length} mod${list.length === 1 ? '' : list.length < 5 ? 'y' : 'ów'}` }), pt.hiddenMods?.length ? h('button', { class: 'btn ghost small', title: 'Ukryte mody nowe z KingMods znowu pojawią się na stronie', onclick: () => { pt.hiddenMods = []; saveDraft(); go('mods'); toast('Przywrócono ukryte mody. Kliknij „Opublikuj”.', 'ok'); } }, `Przywróć ukryte (${pt.hiddenMods.length})`) : null,
 			h('button', { class: 'btn ghost small', onclick: () => go('partners') }, svgEl('edit'), 'Edytuj listę')),
 			h('div', { class: 'items' }, list.map(([id, t, auto]) => { const L = Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean);
 				const E = (pt.mods || []).find(m => (/\/mods\/(\d+)/.exec(m.url || '') || [])[1] === id) || {};
 				const own = [E.title ? 'nazwa' : '', E.image ? 'miniaturka' : '', E.category?.pl ? 'kategoria' : '', E.badge ? 'oznaczenie' : '', (E.description?.pl || E.description?.en) ? 'opis' : ''].filter(Boolean);
-				return h('div', { class: 'item' + (E.visible === false ? ' hidden-item' : ''), ondblclick: () => editPartnerMod(pt, id, L) }, h('span'), thumb(E.image || L?.image),
+				const MI = mergeInfo(id), X = { id, title: t, pt, entry: (pt.mods || []).find(m => kmId(m.url) === id), url: L?.url, author };
+				if (S.draft.site.modding.modEdits?.[id]) own.push('strona moda');
+				return h('div', { class: 'item' + (E.visible === false || MI.into ? ' hidden-item' : ''), ondblclick: () => editPartnerMod(pt, id, L) }, h('span'), thumb(E.image || L?.image),
 				h('div', { class: 'tt' }, h('b', { text: t }), h('div', { class: 'meta' }, (E.category?.pl || L?.categoryEn) ? h('span', { text: E.category?.pl || L.categoryEn }) : null, L?.downloads != null ? h('span', { text: `⬇ ${fmtNum(L.downloads)}` }) : null,
-					E.pinned ? h('span', { text: '📌 wyróżniony' }) : null, own.length ? h('span', { text: `✎ własne: ${own.join(', ')}` }) : null, E.visible === false ? h('span', { text: '🙈 ukryty' }) : null)),
+					E.pinned ? h('span', { text: '📌 wyróżniony' }) : null, own.length ? h('span', { text: `✎ zmienione: ${own.join(', ')}` }) : null, E.visible === false ? h('span', { text: '🙈 ukryty' }) : null, mergeMeta(id))),
 				h('div', { class: 'acts' }, auto ? h('span', { class: 'tag-auto', title: 'Bot znalazł ten mod na profilu twórcy i sam dodał go na stronę', text: 'nowy z KingMods' }) : null,
 					auto ? h('button', { class: 'btn small', onclick: () => { (pt.hiddenMods ||= []).push(id); saveDraft(); go('mods'); toast(`„${t}” nie będzie pokazywany na stronie (po opublikowaniu).`, 'ok', { label: 'Cofnij', fn: () => { pt.hiddenMods = pt.hiddenMods.filter(x => x !== id); saveDraft(); go('mods'); } }); } }, 'Ukryj') : null,
-					vehBtn(id), h('button', { class: 'btn small', onclick: () => editPartnerMod(pt, id, L) }, svgEl('edit'), 'Edytuj'))); })))));
+					vehBtn(id), MI.into ? h('button', { class: 'btn small', onclick: () => unmerge(id) }, 'Rozłącz') : mergeBtn(X), h('button', { class: 'btn small', onclick: () => editPartnerMod(pt, id, L) }, svgEl('edit'), 'Edytuj'))); })))));
 }
 
 function vehiclesView(c, sec) {
@@ -725,13 +729,13 @@ function listView(c, sec) {
 		sec.searchable ? h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj…', value: S.search, oninput: e => { S.search = e.target.value; draw(); } }) : h('span', { class: 'grow' }),
 		sec.sorters ? h('select', { 'aria-label': 'Sortowanie', onchange: e => { const s = sec.sorters.find(x => x[0] === e.target.value); if (s) { arr().sort(s[2]); saveDraft(); draw(); toast('Posortowano. Kolejność zmieni się na stronie po opublikowaniu.'); } e.target.value = ''; } }, h('option', { value: '', text: 'Sortuj…' }), sec.sorters.map(s => h('option', { value: s[0], text: s[1] }))) : null);
 	const listEl = h('div');
-	const partnerEl = h('div');
-	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner(c, () => draw()) || '' : '', toolbar, listEl, partnerEl);
+	const partnerEl = h('div'), dupEl = h('div');
+	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner(c, () => draw()) || '' : '', dupEl, toolbar, listEl, partnerEl);
 	let dragFrom = -1;
 	function draw() {
 		const items = arr();
 		const q = S.search.trim().toLowerCase();
-		if (sec.id === 'mods') partnerEl.replaceChildren(partnerModsBox(q) || '');
+		if (sec.id === 'mods') { partnerEl.replaceChildren(partnerModsBox(q) || ''); dupEl.replaceChildren(dupBanner() || ''); liveBanner.repaint?.(); }
 		if (!items.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Jeszcze nic tu nie ma. Kliknij „', sec.addLabel, '”.')); return; }
 		if (sec.grid) {
 			// galeria: ta sama kolejność co na stronie (od najnowszego pliku), więc bez ręcznego przesuwania
@@ -749,7 +753,7 @@ function listView(c, sec) {
 			const row = h('div', { class: 'item' + (it.visible === false ? ' hidden-item' : '') + (isNew ? ' changed-item' : ''), draggable: q ? 'false' : 'true' },
 				h('span', { class: 'grip', title: 'Przeciągnij, żeby zmienić kolejność', text: '⋮⋮' }),
 				sec.itemThumb ? thumb(sec.itemThumb(it)) : h('span'),
-				h('div', { class: 'tt' }, h('b', { text: sec.itemTitle(it) }), h('div', { class: 'meta' }, (sec.itemMeta(it, sec.id === 'mods' ? liveOf(it) : null) || []).map(m => h('span', { text: m })), isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
+				h('div', { class: 'tt' }, h('b', { text: sec.itemTitle(it) }), h('div', { class: 'meta' }, (sec.itemMeta(it, sec.id === 'mods' ? liveOf(it) : null) || []).map(m => h('span', { text: m })), sec.id === 'mods' ? mergeMeta(kmId(it.url)) : null, sec.id === 'mods' && kmId(it.url) && S.draft.site.modding.modEdits?.[kmId(it.url)] ? h('span', { text: '✎ zmieniona strona moda' }) : null, isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
 				h('div', { class: 'acts' },
 					icoBtn('up', 'Przesuń wyżej', () => move(i, -1)), icoBtn('down', 'Przesuń niżej', () => move(i, 1)),
 					icoBtn('copy', 'Duplikuj', () => { const cp = clone(it); if (cp.title && typeof cp.title === 'string') cp.title += ' (kopia)'; items.splice(i + 1, 0, cp); saveDraft(); draw(); editItem(sec, i + 1); }),
@@ -759,6 +763,7 @@ function listView(c, sec) {
 							toast(it.visible ? `„${sec.itemTitle(it)}” znowu widoczny. Kliknij „Opublikuj”.` : `Ukryto „${sec.itemTitle(it)}” i wszystko, co z nim związane (karta, mody na liście, statystyki). Kliknij „Opublikuj”.`, 'ok');
 						} }), h('span', { class: 'track' }), h('span', { class: 'lbl', text: it.visible === false ? 'Ukryty' : 'Widoczny' })) : null,
 					sec.id === 'mods' && kmId(it.url) ? vehBtn(kmId(it.url)) : null,
+					sec.id === 'mods' ? (mergeInfo(kmId(it.url)).into ? h('button', { class: 'btn small', onclick: () => unmerge(kmId(it.url)) }, 'Rozłącz') : mergeBtn({ id: kmId(it.url), title: sec.itemTitle(it), own: true, entry: it, url: it.url })) : null,
 					h('button', { class: 'btn small', onclick: () => editItem(sec, i) }, svgEl('edit'), 'Edytuj'),
 					icoBtn('trash', 'Usuń', () => removeItem(sec, i))));
 			row.addEventListener('dragstart', e => { dragFrom = i; row.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
@@ -812,36 +817,201 @@ async function addUpload(file, opts = {}) {
 function editItem(sec, index) {
 	const items = getPath(S.draft.site, sec.path);
 	const isNew = index < 0;
+	if (sec.id === 'mods' && !isNew && kmId(items[index]?.url)) return editOwnMod(sec, items[index]);
 	const obj = isNew ? sec.newItem() : clone(items[index]);
 	openDrawer({ sec, fields: sec.fields, obj, isNew, heading: isNew ? sec.addLabel : `Edycja: ${sec.itemTitle(obj)}`,
 		commit: () => { if (isNew) items.unshift(obj); else items[index] = obj; return isNew ? `Dodano „${sec.itemTitle(obj)}”. Kliknij „Opublikuj”, gdy skończysz.` : 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
 }
-/* pozycja moda współtwórcy: te same pola co przy własnych modach, ale wszystko opcjonalne (puste = dane z KingMods).
-   Mod „nowy z KingMods” (dodany przez bota) po zapisaniu trafia na stałą listę twórcy — inaczej nie byłoby gdzie trzymać zmian. */
-function editPartnerMod(pt, id, live) {
+/* ================================================================ pełny edytor moda: dane z KingMods widoczne w formularzu, do pliku strony trafiają tylko różnice */
+const detailCache = new Map();
+async function modDetails(id) {
+	if (!id) return null;
+	if (!detailCache.has(id)) { let D = null; try { D = JSON.parse((await S.gh.readText(`content/mods/${id}.json`)).text); } catch (_) { /* świeży mod — bot jeszcze nie pobrał szczegółów */ } detailCache.set(id, D); }
+	return detailCache.get(id);
+}
+const okImg = u => /^https:\/\//.test(u || '') || /^images\/[\w./-]+$/.test(u || '');
+const trimS = v => String(v ?? '').trim();
+const liveAny = id => S.live?.mods?.[id] || Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean) || null;
+// strona moda: to, co widać teraz (dane z KingMods + wcześniejsze zmiany z panelu), i źródło do porównania przy zapisie
+function pageStart(id, D) {
+	const src = { description: { pl: D?.description?.pl || '', en: D?.description?.en || '' }, images: (D?.images || []).filter(okImg), download: D?.download || '', credits: (D?.credits || []).join(', ') };
+	const ed = (id && pageEdit(S.draft.site, id, D || {})) || {};
+	return { src, val: { description: { pl: ed.description?.pl ?? src.description.pl, en: ed.description?.en ?? src.description.en }, images: [...(ed.images || src.images)], download: ed.download || src.download, credits: ed.credits ? ed.credits.join(', ') : src.credits } };
+}
+function pageCommit(id, src, val) {
+	const M = S.draft.site.modding, E = {};
+	const dp = trimS(val.description?.pl), de = trimS(val.description?.en), cp = dp && dp !== trimS(src.description.pl), ce = de && de !== trimS(src.description.en);
+	if (cp || ce) E.description = { pl: cp ? dp : '', en: ce ? de : '' };
+	const imgs = (val.images || []).filter(okImg);
+	if (JSON.stringify(imgs) !== JSON.stringify(src.images)) E.images = { order: imgs, seen: src.images };
+	if (/^https:\/\//.test(trimS(val.download)) && trimS(val.download) !== src.download) E.download = trimS(val.download);
+	const cr = trimS(val.credits).split(',').map(trimS).filter(Boolean);
+	if (cr.length && cr.join(', ') !== src.credits) E.credits = cr;
+	if (Object.keys(E).length) (M.modEdits ||= {})[id] = E;
+	else if (M.modEdits) { delete M.modEdits[id]; if (!Object.keys(M.modEdits).length) delete M.modEdits; }
+}
+const pageFields = (pg, D) => ({ k: '_page', t: 'group', label: 'Strona moda — pełny opis, zdjęcia, pobieranie', fields: [
+	{ k: '_n', t: 'note', text: D ? 'To jest dokładnie to, co widać teraz na stronie moda i w jego podglądzie. Możesz poprawić opis, usunąć albo dodać zdjęcia, zmienić ich kolejność i link pobierania. Nowe zdjęcia, które twórca doda później na KingMods, i tak się pojawią.' : 'Bot nie pobrał jeszcze szczegółów tego moda z KingMods (zwykle trwa to do pół godziny), więc pola są puste. Możesz już dodać własny opis i zdjęcia.' },
+	{ k: 'description', t: 'i18nArea', tall: true, label: 'Pełny opis', hint: '**tekst** = pogrubienie, pusta linia = nowy akapit. Puste pole = wraca opis z KingMods.', reset: () => clone(pg.src.description), resetLabel: '↺ opis z KingMods' },
+	{ k: 'images', t: 'images', label: 'Zdjęcia', hint: 'Pierwsze zdjęcie jest główne (duże na górze strony moda). Bez żadnego zdjęcia pokaże się sama miniaturka.', reset: () => [...pg.src.images], resetLabel: '↺ zdjęcia z KingMods' },
+	{ k: 'download', t: 'url', label: 'Link pobierania', placeholder: 'https://modsfire.com/…', hint: 'Przycisk „Pobierz”. Puste pole = wraca link z KingMods.' },
+	{ k: 'credits', t: 'text', label: 'Autorzy (credits)', hint: 'Po przecinku. Puste pole = wracają autorzy z KingMods.' },
+] });
+const cutDesc = t => String(t || '').replace(/\*\*?/g, '').replace(/\s+/g, ' ').trim().slice(0, 240);
+/* karta „teraz na stronie”: miniaturka, liczby z KingMods, linki, połączone duplikaty */
+function modInfoEl({ id, title, image, author, L, D }) {
+	const mg = mergeInfo(id), fact = (k, v) => v == null || v === '' ? null : h('span', {}, h('small', { text: k }), h('b', { text: String(v) }));
+	return h('div', { class: 'mod-info' }, thumb(image, 'th'),
+		h('div', { class: 'mi-body' }, h('b', { class: 'mi-title', text: title }),
+			h('div', { class: 'mi-facts' }, fact('Autor', author), fact('Kategoria na KingMods', L?.categoryEn), fact('Wersja', L?.version ? 'v' + L.version : null), fact('Pobrania', L?.downloads != null ? fmtNum(L.downloads) : null), fact('Ocena', L?.rating != null ? '★ ' + L.rating : null),
+				fact('Aktualizacja', L?.date ? fmtDate(L.date.slice(0, 10)) : null), fact('Komentarze', D?.commentCount ?? null), fact('Pojazdy u nas', vehCount(id) || null)),
+			mg.dups.length ? h('div', { class: 'mi-merge', text: `🔗 Połączony z duplikatem: ${mg.dups.map(x => `„${liveAny(x.from)?.title || 'mod ' + x.from}”${x.sum ? ` (+${fmtNum(liveAny(x.from)?.downloads || 0)} pobrań)` : ''}`).join(', ')}` }) : null,
+			h('div', { class: 'mi-links' }, id ? h('a', { href: `../mod-${id}.html`, target: '_blank', rel: 'noopener', text: 'Strona moda u nas ↗' }) : null, L?.url ? h('a', { href: L.url, target: '_blank', rel: 'noopener noreferrer', text: 'KingMods ↗' }) : null)));
+}
+/* własny mod z KingMods: pola z listy + faktyczna zawartość strony moda */
+async function editOwnMod(sec, item) {
+	const id = kmId(item.url), D = await modDetails(id), L = S.live?.mods?.[id], pg = pageStart(id, D);
+	const items = getPath(S.draft.site, sec.path), index = items.indexOf(item);
+	if (index < 0) return;
+	const obj = clone(item); obj._page = pg.val;
+	openDrawer({ sec, fields: [{ k: '_info', t: 'node', el: () => modInfoEl({ id, title: obj.title || L?.title, image: obj.image || L?.image, author: 'Siemanek', L, D }) }, ...sec.fields, pageFields(pg, D)], obj, heading: `Edycja: ${sec.itemTitle(obj)}`,
+		commit: () => { const v = obj._page; delete obj._page; pageCommit(id, pg.src, v); const i = items.indexOf(item); if (i >= 0) items[i] = obj; return 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
+}
+/* mod współtwórcy: formularz otwiera się z tym, co jest teraz na stronie (dane z KingMods + wcześniejsze zmiany); zapisują się tylko różnice.
+   Mod „nowy z KingMods” (dodany przez bota) po zapisaniu zmian trafia na stałą listę twórcy — tam trzymane są jego ustawienia. */
+async function editPartnerMod(pt, id, live) {
 	const idOf = u => (/\/mods\/(\d+)/.exec(u || '') || [])[1];
-	const idx = (pt.mods || []).findIndex(m => idOf(m.url) === id);
-	if (idx < 0 && !live?.url) return toast('Brak danych tego moda z KingMods — spróbuj za chwilę.', 'err');
-	const obj = idx >= 0 ? clone(pt.mods[idx]) : { url: live.url, title: '', visible: true };
-	const name = obj.title || live?.title || `Mod ${id}`;
-	const info = { k: '_info', t: 'note', text: `Mod twórcy ${pt.name}. Pobrania, ocena, wersja, data i pełny opis pobierają się same z KingMods — tutaj zmieniasz tylko to, jak pozycja wygląda u nas. Puste pole = dane z KingMods${live?.title ? ` (nazwa: „${live.title}”${live.categoryEn ? `, kategoria: ${live.categoryEn}` : ''})` : ''}.` };
-	openDrawer({ sec: { id: 'partnermod' }, fields: [info, ...PARTNER_MOD_FIELDS], obj, heading: `Edycja: ${name} — ${pt.name}`,
+	if (!(pt.mods || []).some(m => idOf(m.url) === id) && !live?.url) return toast('Brak danych tego moda z KingMods — spróbuj za chwilę.', 'err');
+	const D = await modDetails(id), pg = pageStart(id, D);
+	const E = (pt.mods || []).find(m => idOf(m.url) === id) || { url: live.url, title: '', visible: true };
+	const auto = { title: live?.title || '', image: live?.image || '', description: { pl: cutDesc(pg.val.description.pl), en: cutDesc(pg.val.description.en) } };
+	const hasOwnDesc = !!(E.description?.pl || E.description?.en);
+	const obj = { ...clone(E), title: E.title || auto.title, image: E.image || auto.image, description: hasOwnDesc ? clone(E.description) : clone(auto.description), _page: pg.val };
+	// etykiety „automatycznie” pokazują, co faktycznie wynika z KingMods
+	const fresh = d => !!d && Date.now() - Date.parse(d) < 30 * 864e5;
+	const autoBadge = (live?.versions > 1 && fresh(live?.date)) ? 'Aktualizacja' : fresh(live?.first || live?.date) ? 'Nowość' : 'brak';
+	const autoCat = CAT_MAP[String(live?.categoryEn || '').toLowerCase()]?.[0] || live?.categoryEn || 'brak danych';
+	const fields = PARTNER_MOD_FIELDS.map(f => f.k === '_cat' ? { ...f, autoLabel: `Z KingMods: ${autoCat}` } : f.k === 'badge' ? { ...f, options: f.options.map(([v, l]) => v === '' ? [v, `Automatycznie — teraz: ${autoBadge}`] : [v, l]) }
+		: f.k === 'title' && E.title ? { ...f, reset: () => auto.title, resetLabel: '↺ nazwa z KingMods' } : f.k === 'description' && hasOwnDesc ? { ...f, reset: () => clone(auto.description), resetLabel: '↺ automatyczny' } : f);
+	const vis = fields.findIndex(f => f.k === 'pinned');
+	fields.splice(vis, 0, pageFields(pg, D));
+	const name = obj.title || `Mod ${id}`;
+	openDrawer({ sec: { id: 'partnermod' }, fields: [{ k: '_info', t: 'node', el: () => modInfoEl({ id, title: name, image: obj.image, author: pt.name, L: live, D }) }, ...fields], obj, heading: `Edycja: ${name} — ${pt.name}`,
 		commit: () => {
-			// bez pustych nadpisań w pliku strony
-			for (const k of ['image', 'badge']) if (!obj[k]) delete obj[k];
-			if (obj.description && !String(obj.description.pl || '').trim() && !String(obj.description.en || '').trim()) delete obj.description;
-			if (obj.category && !String(obj.category.pl || '').trim()) { delete obj.category; delete obj.filter; }
+			const v = obj._page; delete obj._page; pageCommit(id, pg.src, v);
+			// do pliku strony trafia tylko to, co różni się od KingMods
+			obj.title = trimS(obj.title) === trimS(auto.title) ? '' : trimS(obj.title);
+			if (!obj.image || obj.image === auto.image) delete obj.image;
+			const dp = trimS(obj.description?.pl), de = trimS(obj.description?.en);
+			if ((!dp && !de) || (dp === auto.description.pl && de === auto.description.en)) delete obj.description; else obj.description = { pl: dp, en: de };
+			if (!obj.badge) delete obj.badge;
+			if (obj.category && !trimS(obj.category.pl)) delete obj.category;
 			if (!obj.category) delete obj.filter;
 			if (obj.pinned !== true) delete obj.pinned;
-			obj.title = String(obj.title || '').trim();
-			if (idx >= 0) pt.mods[idx] = obj; else (pt.mods ||= []).push(obj);
+			const i = (pt.mods || []).findIndex(m => idOf(m.url) === id);
+			if (i >= 0) pt.mods[i] = obj; else (pt.mods ||= []).push(obj);
 			return `Zapisano „${obj.title || name}”. Kliknij „Opublikuj”, gdy skończysz.`;
 		} });
+}
+
+/* ================================================================ łączenie duplikatów (ten sam mod opublikowany dwa razy; mod, który był najpierw u nas, a potem trafił na KingMods) */
+const normTitle = t => String(t || '').toLowerCase().replace(/\bfs\s?25\b/g, ' ').replace(/\bv?\d+(?:\.\d+){2,}\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const titleSim = (a, b) => { const A = new Set(normTitle(a).split(' ').filter(Boolean)), B = new Set(normTitle(b).split(' ').filter(Boolean)); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n); };
+function mergeInfo(id) {
+	const M = S.draft.site.modding || {}, mg = mergesOf(M), into = id && mg.get(String(id))?.into || null;
+	return { into, dups: id ? [...mg].filter(([, g]) => g.into === String(id)).map(([from, g]) => ({ from, sum: g.sum })) : [] };
+}
+// wszystkie pozycje, które można ze sobą łączyć: mody z numerem KingMods (moje z listy, moje wykryte, współtwórców) i moje wpisy ręczne bez KingMods
+function mergeUniverse() {
+	const M = S.draft.site.modding || {}, out = [], seen = new Set();
+	const put = o => { if (o.id) { if (seen.has(o.id)) return; seen.add(o.id); } out.push(o); };
+	for (const m of M.mods || []) { const id = kmId(m.url), L = id && S.live?.mods?.[id]; put({ id, title: m.title || L?.title || '(bez nazwy)', image: m.image || L?.image, author: 'Siemanek', date: L?.date || m.date, downloads: L?.downloads ?? m.downloads, own: true, entry: m, url: m.url }); }
+	for (const x of detectedMods()) put({ id: String(x.id), title: x.title, image: x.image, author: 'Siemanek', date: x.date, downloads: x.downloads, own: true, url: x.url });
+	for (const [author, list, pt] of modChoices().slice(1)) for (const [id, t] of list) { const L = liveAny(id), entry = (pt.mods || []).find(m => kmId(m.url) === id); put({ id, title: t, image: entry?.image || L?.image, author, date: L?.date, downloads: L?.downloads, pt, entry, url: entry?.url || L?.url }); }
+	return out;
+}
+function unmerge(from) {
+	const M = S.draft.site.modding; M.merges = (M.merges || []).filter(g => String(g.from) !== String(from)); if (!M.merges.length) delete M.merges;
+	saveDraft(); listView.redraw?.(); toast('Rozłączono — oba mody znowu są osobno (po opublikowaniu).', 'ok');
+}
+// X zostaje, Y znika. Oba mają numer KingMods → zapis połączenia; wpis ręczny (bez KingMods) po prostu wtapia się w mod z KingMods.
+function doMerge(X, Y, sum) {
+	const M = S.draft.site.modding, snap = JSON.stringify(M), has = d => !!(d?.pl || d?.en);
+	const fold = (man, T) => { // man = wpis ręczny z mojej listy, T = mod z KingMods
+		const dl = Number(man.entry.downloads) || 0;
+		if (T.own && !T.entry) { man.entry.url = T.url; if (sum && dl) man.entry.extraDownloads = dl; return; } // wpis ręczny przejmuje mod wykryty na KingMods (zostaje opis, kategoria, miejsce na liście)
+		let E = T.entry; if (!E) { E = { url: T.url, title: '', visible: true }; (T.pt.mods ||= []).push(E); }
+		if (!has(E.description) && has(man.entry.description)) E.description = clone(man.entry.description);
+		if (sum && dl) E.extraDownloads = (Number(E.extraDownloads) || 0) + dl;
+		M.mods = (M.mods || []).filter(m => m !== man.entry);
+	};
+	if (X.id && Y.id) {
+		M.merges = (M.merges || []).filter(g => String(g.from) !== Y.id && String(g.from) !== X.id);
+		for (const g of M.merges) if (String(g.into) === Y.id) g.into = X.id; // duplikaty duplikatu przechodzą na mod, który zostaje
+		M.merges.push({ into: X.id, from: Y.id, sum: !!sum });
+		if (X.entry && !has(X.entry.description) && has(Y.entry?.description)) X.entry.description = clone(Y.entry.description);
+	} else if (!X.id && Y.id) fold(X, Y);
+	else if (X.id && !Y.id) fold(Y, X);
+	else return toast('Żaden z tych wpisów nie ma linku do KingMods — nie ma czego łączyć. Usuń jeden z nich zwykłym koszem.', 'err');
+	saveDraft(); listView.redraw?.();
+	toast(`Połączono: „${Y.title}” jest teraz częścią „${X.title}”. Kliknij „Opublikuj”.`, 'ok', { label: 'Cofnij', fn: () => { S.draft.site.modding = JSON.parse(snap); saveDraft(); go('mods'); } });
+}
+function mergeDialog(X, preset = '') {
+	const mg = mergesOf(S.draft.site.modding || {});
+	const cand = mergeUniverse().filter(o => (o.id ? o.id !== X.id && !mg.has(o.id) : o.entry !== X.entry) && (X.id || o.id));
+	const sumBox = h('input', { type: 'checkbox', checked: true });
+	const search = h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj duplikatu po nazwie, twórcy albo numerze z KingMods…', value: preset, autofocus: true });
+	const list = h('div', { class: 'pick-list' }), merged = h('div');
+	let m;
+	const fmtD = d => d ? fmtDate(String(d).slice(0, 10)) : '';
+	const drawMerged = () => { const info = mergeInfo(X.id); merged.replaceChildren(...(info.dups.length ? [h('h3', { text: 'Już połączone z tym modem' }), h('div', { class: 'items' }, info.dups.map(d => { const L = liveAny(d.from); return h('div', { class: 'item' }, h('span'), thumb(L?.image), h('div', { class: 'tt' }, h('b', { text: L?.title || `Mod ${d.from}` }), h('div', { class: 'meta' }, h('span', { text: `KingMods nr ${d.from}` }), d.sum ? h('span', { text: `+${fmtNum(L?.downloads || 0)} pobrań doliczone` }) : h('span', { text: 'pobrania nie są doliczane' }))), h('div', { class: 'acts' }, h('button', { class: 'btn small', onclick: () => { unmerge(d.from); m.close(); } }, 'Rozłącz'))); }))] : [])); };
+	const draw = () => {
+		const q = search.value.trim();
+		const rows = cand.map(o => [o, titleSim(o.title, X.title)]).filter(([o]) => matchQ(q, o.title, o.author, o.id)).sort((a, b) => b[1] - a[1] || String(b[0].date || '').localeCompare(String(a[0].date || ''))).slice(0, 60);
+		list.replaceChildren(...(rows.length ? rows.map(([o, sim]) => h('button', { class: 'pick', type: 'button', onclick: async () => {
+			const what = X.id && o.id ? `„${o.title}” (${o.author}) zniknie z list i katalogu, jego stary adres będzie prowadził do „${X.title}”${sumBox.checked ? ', a pobrania obu się zsumują' : ''}. Połączenie można w każdej chwili cofnąć przyciskiem „Rozłącz”.`
+				: `Wpis ręczny i mod z KingMods staną się jedną pozycją: zostanie link i dane z KingMods oraz Twój opis${sumBox.checked ? ', a pobrania wpisane ręcznie doliczą się do tych z KingMods' : ''}. Tego połączenia nie da się potem rozłączyć (jest tylko „Cofnij” zaraz po kliknięciu).`;
+			if (!(await confirmBox(`Połączyć z „${X.title}”?`, what, { ok: 'Połącz' }))) return;
+			doMerge(X, o, sumBox.checked); m.close();
+		} },
+			h('img', { src: srcFor(o.image) || '', alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }),
+			h('span', {}, h('b', { text: o.title }), h('small', { text: [o.author, fmtD(o.date), o.downloads != null ? `⬇ ${fmtNum(o.downloads)}` : '', o.id ? `KingMods nr ${o.id}` : 'wpis ręczny (bez KingMods)', sim >= .6 ? '★ podobna nazwa' : ''].filter(Boolean).join(' · ') })))) : [h('p', { class: 'desc', text: 'Nic nie pasuje.' })]));
+	};
+	search.addEventListener('input', draw);
+	m = openModal([
+		h('h2', { text: `Połącz duplikat z: ${X.title}` }),
+		h('p', { class: 'desc', text: X.id ? 'Ten mod zostaje. Kliknij jego duplikat (np. ten sam mod wrzucony drugi raz albo wpis dodany ręcznie, zanim mod trafił na KingMods) — zniknie z list, a jego adres przekieruje tutaj.' : 'Ten wpis dodałeś ręcznie, bez KingMods. Kliknij ten sam mod na KingMods — oba staną się jedną pozycją z Twoim opisem i danymi z KingMods.' }),
+		merged,
+		h('label', { class: 'switch merge-sum' }, sumBox, 'Zsumuj pobrania obu'),
+		h('div', { class: 'toolbar' }, search),
+		list], { wide: true });
+	drawMerged(); draw();
+}
+const mergeBtn = X => icoBtn('merge', 'Połącz z duplikatem (ten sam mod opublikowany dwa razy)', () => mergeDialog(X));
+// opis połączeń w wierszu listy
+function mergeMeta(id) {
+	const info = mergeInfo(id), out = [];
+	if (info.into) out.push(h('span', { text: `🔗 dołączony do „${liveAny(info.into)?.title || 'mod ' + info.into}” — nie pokazuje się osobno` }));
+	if (info.dups.length) out.push(h('span', { text: `🔗 zawiera ${info.dups.length === 1 ? 'duplikat' : info.dups.length + ' duplikaty'}: ${info.dups.map(d => liveAny(d.from)?.title || d.from).join(', ')}` }));
+	return out;
+}
+/* podpowiedź: pozycje o tej samej nazwie (pomija już połączone i pary oznaczone „to nie duplikat”) */
+function dupBanner() {
+	const M = S.draft.site.modding || {}, mg = mergesOf(M), no = new Set(M.notDup || []), groups = new Map();
+	for (const o of mergeUniverse()) { if (o.id && mg.has(o.id)) continue; const k = normTitle(o.title).replace(/ /g, ''); if (k.length < 5) continue; (groups.get(k) || groups.set(k, []).get(k)).push(o); }
+	const key = g => g.map(o => o.id || 'r:' + normTitle(o.title)).sort().join('|');
+	const list = [...groups.values()].filter(g => g.length > 1 && g.some(o => o.id) && !no.has(key(g)));
+	if (!list.length) return '';
+	return h('div', { class: 'banner warn detected' }, h('div', {}, h('b', { text: list.length === 1 ? 'Wygląda na to, że jeden mod jest na liście dwa razy.' : `Wygląda na to, że ${list.length} mody są na liście po dwa razy.` }), h('br'), 'Te same nazwy u różnych pozycji. „Połącz” zostawia jedną — z sumą pobrań i przekierowaniem starego adresu.'),
+		h('div', { class: 'items' }, list.map(g => { const keep = g.filter(o => o.id).sort((a, b) => (b.entry ? 1 : 0) - (a.entry ? 1 : 0) || (Number(b.downloads) || 0) - (Number(a.downloads) || 0))[0];
+			return h('div', { class: 'item' }, h('span'), thumb(keep.image), h('div', { class: 'tt' }, h('b', { text: keep.title }), h('div', { class: 'meta' }, g.map(o => h('span', { text: `${o.author} · ${o.id ? 'KingMods nr ' + o.id : 'wpis ręczny'} · ⬇ ${fmtNum(o.downloads || 0)}` })))),
+				h('div', { class: 'acts' }, h('button', { class: 'btn small primary', onclick: () => mergeDialog(keep, keep.title) }, svgEl('merge'), 'Połącz…'),
+					h('button', { class: 'btn small', onclick: () => { (M.notDup ||= []).push(key(g)); saveDraft(); listView.redraw?.(); } }, 'To nie duplikat'))); })));
 }
 function openDrawer({ sec, fields, obj, isNew = false, heading, commit }) {
 	const errs = {};
 	const body = h('div', { class: 'body' });
-	const drawForm = () => body.replaceChildren(...renderFields(fields, obj, { errs, onChange: () => {}, sec }));
+	const drawForm = () => body.replaceChildren(...renderFields(fields, obj, { errs, onChange: () => {}, sec, redraw: () => drawForm() }));
 	drawForm();
 	const ov = h('div', { class: 'overlay' });
 	const dr = h('div', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': isNew ? heading : 'Edycja' },
@@ -896,6 +1066,11 @@ function wrapField(f, ctx, ...control) {
 	return w;
 }
 function renderField(f, obj, ctx) {
+	const el = renderFieldRaw(f, obj, ctx);
+	if (f.reset) (el.querySelector('.lbl') || el).append(h('button', { type: 'button', class: 'link-reset', title: 'Wstaw z powrotem dane z KingMods', onclick: () => { obj[f.k] = f.reset(); ctx.onChange(); ctx.redraw?.(); } }, f.resetLabel || '↺ z KingMods'));
+	return el;
+}
+function renderFieldRaw(f, obj, ctx) {
 	const set = v => { obj[f.k] = v; ctx.onChange(); if (ctx.errs?.[f.k] && ctx.live) { /* odśwież komunikat przy następnym rysowaniu */ } };
 	const id = 'f' + Math.random().toString(36).slice(2, 8);
 	switch (f.t) {
@@ -919,7 +1094,7 @@ function renderField(f, obj, ctx) {
 			const v = (obj[f.k] && typeof obj[f.k] === 'object') ? obj[f.k] : (obj[f.k] = { pl: obj[f.k] || '', en: '' });
 			const mk = lang => {
 				const props = { value: v[lang] || '', placeholder: lang === 'pl' ? (f.placeholder || '') : (lang === 'en' ? 'English version (optional)' : ''), oninput: e => { v[lang] = e.target.value; ctx.onChange(); } };
-				const ctl = f.t === 'i18n' ? h('input', { type: 'text', ...props }) : h('textarea', { ...props, class: f.t === 'i18nTitle' ? 'short' : '' });
+				const ctl = f.t === 'i18n' ? h('input', { type: 'text', ...props }) : h('textarea', { ...props, class: f.t === 'i18nTitle' ? 'short' : f.tall ? 'tall' : '' });
 				const copy = lang === 'en' ? h('button', { type: 'button', title: 'Wstaw tekst z wersji polskiej (do przetłumaczenia)', onclick: () => { v.en = v.pl; ctl.value = v.pl; ctx.onChange(); } }, '⇣ skopiuj z PL') : null;
 				return h('div', { class: 'lang-box' }, h('small', {}, lang === 'pl' ? '🇵🇱 Polski' : '🇬🇧 English', copy), ctl);
 			};
@@ -930,6 +1105,10 @@ function renderField(f, obj, ctx) {
 			return wrapField(f, ctx, h('select', { id, onchange: e => set(e.target.value) }, f.options.map(([v, l]) => h('option', { value: v, text: l, selected: (obj[f.k] ?? '') === v }))));
 		case 'note':
 			return h('p', { class: 'desc field-note', text: f.text });
+		case 'node':
+			return f.el();
+		case 'images':
+			return imagesField(f, obj, ctx);
 		case 'check':
 			return h('div', { class: 'field' }, h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: f.off ? obj[f.k] === true : obj[f.k] !== false, onchange: e => set(e.target.checked) }), f.label), f.hint ? h('span', { class: 'hint', text: f.hint }) : null);
 		case 'icon': {
@@ -952,7 +1131,7 @@ function renderField(f, obj, ctx) {
 				if (e.target.value === 'auto') { delete obj.category; delete obj.filter; custom.hidden = true; custom.querySelectorAll('input').forEach(i => (i.value = '')); return; }
 				if (e.target.value === 'x') { custom.hidden = false; obj.filter ||= 'tractor'; return; }
 				const c = MOD_CATEGORIES[+e.target.value]; obj.category = { pl: c.pl, en: c.en }; obj.filter = c.filter; custom.hidden = true;
-			} }, f.auto ? h('option', { value: 'auto', text: 'Automatycznie (z KingMods)', selected: isAuto }) : null, MOD_CATEGORIES.map((c, i) => h('option', { value: i, text: c.pl, selected: i === cur })), h('option', { value: 'x', text: 'Inna (wpiszę sam)…', selected: cur < 0 && !isAuto }));
+			} }, f.auto ? h('option', { value: 'auto', text: f.autoLabel ? `Automatycznie — ${f.autoLabel}` : 'Automatycznie (z KingMods)', selected: isAuto }) : null, MOD_CATEGORIES.map((c, i) => h('option', { value: i, text: c.pl, selected: i === cur })), h('option', { value: 'x', text: 'Inna (wpiszę sam)…', selected: cur < 0 && !isAuto }));
 			return wrapField(f, ctx, sel, custom);
 		}
 		case 'image': return imageField(f, obj, ctx, set);
@@ -992,6 +1171,27 @@ function renderField(f, obj, ctx) {
 		}
 	}
 	return h('div');
+}
+/* lista zdjęć strony moda: usuwanie, kolejność, dodawanie z dysku albo z linku */
+function imagesField(f, obj, ctx) {
+	const arr = Array.isArray(obj[f.k]) ? obj[f.k] : (obj[f.k] = []);
+	const grid = h('div', { class: 'img-list' }), info = h('span', { class: 'hint' });
+	const swap = (i, j) => { if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; ctx.onChange(); draw(); };
+	const draw = () => grid.replaceChildren(...(arr.length ? arr.map((u, i) => h('div', { class: 'img-it' },
+		h('img', { src: srcFor(u), alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }),
+		h('div', { class: 'img-tags' }, i ? null : h('span', { text: 'główne' }), /^https:\/\/www\.kingmods\.net\//.test(u) ? null : h('span', { class: 'own', text: 'dodane u nas' })),
+		h('div', { class: 'img-acts' }, icoBtn('up', 'Przesuń wcześniej', () => swap(i, i - 1), 'btn ghost icon small'), icoBtn('down', 'Przesuń dalej', () => swap(i, i + 1), 'btn ghost icon small'),
+			icoBtn('trash', 'Usuń to zdjęcie ze strony moda', () => { arr.splice(i, 1); ctx.onChange(); draw(); }, 'btn ghost icon small')))) : [h('div', { class: 'empty', text: 'Brak zdjęć.' })]));
+	const url = h('input', { type: 'url', class: 'grow', placeholder: '…albo wklej link do zdjęcia (https://…)' });
+	const addUrl = () => { const u = url.value.trim(); if (!/^https:\/\/\S+\.\S+/.test(u)) { info.textContent = '⚠ Link musi zaczynać się od https://'; return; } if (!arr.includes(u)) arr.push(u); url.value = ''; info.textContent = ''; ctx.onChange(); draw(); };
+	url.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addUrl(); } });
+	const file = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: async e => {
+		const files = [...e.target.files]; e.target.value = '';
+		for (const [n, fl] of files.entries()) { info.textContent = `Przygotowywanie zdjęcia ${n + 1} z ${files.length}…`; try { arr.push(await addUpload(fl, {})); ctx.onChange(); draw(); } catch (er) { toast(er.message, 'err'); } }
+		info.textContent = files.length ? '✓ Dodane zdjęcia zostaną wysłane przy publikacji.' : '';
+	} });
+	draw();
+	return wrapField(f, ctx, grid, h('div', { class: 'row-inline img-add' }, h('button', { type: 'button', class: 'btn', onclick: () => file.click() }, svgEl('upload'), 'Dodaj zdjęcia z komputera'), url, h('button', { type: 'button', class: 'btn', onclick: addUrl }, 'Dodaj z linku')), info, file);
 }
 function imageField(f, obj, ctx, set) {
 	const prev = h('div', { class: 'thumb' });
@@ -1169,7 +1369,8 @@ async function mergeRemote() {
 	return true;
 }
 function copySection(s, from, to) {
-	if (s.id === 'modsettings') { const src = getPath(from, 'modding'); const dst = getPath(to, 'modding'); for (const k of Object.keys(src)) if (!['mods', 'projects', 'gallery', 'vehicles', 'partners'].includes(k)) dst[k] = clone(src[k]); return; }
+	if (s.id === 'modsettings') { const src = getPath(from, 'modding'); const dst = getPath(to, 'modding'); for (const k of Object.keys(src)) if (!['mods', 'projects', 'gallery', 'vehicles', 'partners', 'merges', 'modEdits', 'notDup'].includes(k)) dst[k] = clone(src[k]); return; }
+	if (s.id === 'mods') for (const k of ['merges', 'modEdits', 'notDup']) { const v = from.modding?.[k]; if (v == null) delete to.modding[k]; else to.modding[k] = clone(v); }
 	setPath(to, s.path, clone(getPath(from, s.path)));
 }
 
@@ -1217,8 +1418,20 @@ async function trafficBox() {
 	const draw = async () => {
 		box.replaceChildren(h('p', { class: 'desc', text: 'Wczytuję ruch…' }));
 		let D;
-		try { const r = await fetch(`${url}/summary?days=${range}`, { headers: { authorization: `Bearer ${S.gh.token}` } }); if (!r.ok) throw new Error(r.status); D = await r.json(); }
-		catch (e) { box.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: `Nie udało się pobrać ruchu z licznika (${e.message}). Sprawdź adres w ustawieniach.` }))); return; }
+		// sieć bywa kapryśna (chwilowy brak połączenia, bloker reklam): trzy próby, potem komunikat z przyciskiem
+		let err = null;
+		for (let i = 0; i < 3 && !D; i++) {
+			if (i) await new Promise(r => setTimeout(r, 900 * i));
+			try { const r = await fetch(`${url}/summary?days=${range}`, { headers: { authorization: `Bearer ${S.gh.token}` }, cache: 'no-store' }); if (!r.ok) { err = { http: r.status }; if (r.status < 500) break; continue; } D = await r.json(); }
+			catch (e) { err = { net: e.message }; }
+		}
+		if (!D) {
+			const why = err?.http === 401 ? 'licznik nie rozpoznał Twojego klucza GitHub (kod 401) — wyloguj się i zaloguj ponownie kluczem z prawem zapisu do repozytorium'
+				: err?.http ? `licznik odpowiedział błędem ${err.http} — spróbuj za chwilę`
+				: 'przeglądarka nie połączyła się z licznikiem. Najczęściej to chwilowy brak sieci albo bloker reklam/śledzenia (uBlock, Brave Shields, AdGuard) — adres licznika zawiera słowo „stats”. Wyłącz blokowanie dla dodoscompany.com i spróbuj ponownie';
+			box.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: `Nie udało się pobrać ruchu z licznika: ${why}.` }), h('button', { class: 'btn small', onclick: () => draw() }, 'Spróbuj ponownie')));
+			return;
+		}
 		const sum = (rows, k) => rows.filter(x => !k || x.kind === k).reduce((a, x) => a + x.n, 0);
 		const table = (title, rows, col, fmt = x => x) => h('div', {}, h('h3', { text: title }), h('div', { class: 'dl-table' }, rows.length ? rows.map(r => h('div', { class: 'dl-row t2' }, h('span', { text: fmt(r[col]) || '(bezpośrednio / zakładka)', title: fmt(r[col]) || '' }), h('b', { text: fmtNum(r.n) }))) : h('p', { class: 'desc', text: 'Brak danych.' })));
 		box.replaceChildren(
@@ -1506,7 +1719,9 @@ function helpView(c) {
 		P('Kolejność modów na stronie = kolejność na liście. Przeciągnij za ', C('⋮⋮'), ' albo użyj strzałek. Możesz też posortować od najnowszych.'),
 		P('Suma pobrań i liczba modów liczą się same. Gdy aktualizujesz liczby pobrań, ustaw też datę „Stan na…” w sekcji ', B('Statystyki i teksty'), ' (przycisk „Dziś”).'),
 		h('h2', { text: 'Mody innych twórców' }),
-		P('W sekcji ', B('Mody'), ' pod Twoją listą jest ', B('Mody współtwórców'), '. Przycisk ', B('Edytuj'), ' przy modzie zmienia jego pozycję u nas: nazwę, miniaturkę, kategorię, oznaczenie, krótki opis, wyróżnienie na karcie twórcy i widoczność. Puste pole = dane z KingMods. Pobrania, ocena, wersja i data zawsze pochodzą z KingMods.'),
+		P('W sekcji ', B('Mody'), ' pod Twoją listą jest ', B('Mody współtwórców'), '. Przycisk ', B('Edytuj'), ' otwiera mod z tym, co jest teraz na stronie: nazwa, miniaturka, kategoria, krótki i pełny opis, zdjęcia, link pobierania. Możesz to poprawiać, usuwać zdjęcia i dodawać własne — zapisują się tylko różnice względem KingMods, a wyczyszczone pole wraca do danych z KingMods. Pobrania, ocena, wersja i data zawsze pochodzą z KingMods. Tak samo działa „Edytuj” przy Twoich modach.'),
+		h('h2', { text: 'Ten sam mod dwa razy? Połącz' }),
+		P('Gdy mod został opublikowany dwa razy (np. ponownie wrzucony na KingMods albo najpierw dodany u nas ręcznie, a potem wykryty na KingMods), kliknij ikonę ', B('łańcucha'), ' przy modzie, który ma zostać, i wybierz duplikat. Duplikat znika z list, jego stary adres prowadzi do moda głównego, a pobrania się sumują. ', B('Rozłącz'), ' cofa połączenie.'),
 		h('h2', { text: 'Zdjęcia' }),
 		P('Przeciągnij zdjęcie na pole albo kliknij ', B('Wgraj z komputera'), '. Panel sam je zmniejszy i przygotuje lekkie wersje dla telefonów — nie musisz niczego obrabiać. W galerii możesz wgrać kilka zdjęć naraz.'),
 		h('h2', { text: 'Formatowanie tekstu' }),
