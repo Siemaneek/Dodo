@@ -34,8 +34,8 @@
 	"triggers": { "crons": ["23 * * * *"] },
 
 	// własne domeny (strefa dodoscompany.com na tym samym koncie Cloudflare)
-	// WYŁĄCZONE na czas przełączania serwerów nazw (19.12): domena wskazuje GitHub Pages, dopóki Cloudflare nie wyda certyfikatu. Potem odkomentować.
-	// "routes": [{ "pattern": "dodoscompany.com", "custom_domain": true }, { "pattern": "www.dodoscompany.com", "custom_domain": true }]
+	// własne domeny (strefa dodoscompany.com aktywna w Cloudflare od 19.12.2026)
+	"routes": [{ "pattern": "dodoscompany.com", "custom_domain": true }, { "pattern": "www.dodoscompany.com", "custom_domain": true }]
 
 	// sekrety (npx wrangler secret put NAZWA): DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
 	// GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, STEAM_API_KEY, RESEND_API_KEY
