@@ -123,7 +123,8 @@
 		el('feDistantLight', { azimuth: 235, elevation: 32 }, spec);
 		el('feComposite', { in: 'refr', in2: 'spec', operator: 'arithmetic', k2: 1, k3: o.specMix }, f);
 		// jasność mnożona przez suwak „Jasność” (zmienna --gbf z assets/boot.js)
-		return `url(#${id}) blur(${o.blur}px) saturate(${o.sat}%) brightness(calc(${o.bri} * var(--gbf, 1)))`;
+		// --glt: 0 w trybie ciemnym, 1 w jasnym (wtedy tło pod szkłem nie jest przyciemniane); --gbf: suwak „Jasność”
+		return `url(#${id}) blur(${o.blur}px) saturate(${o.sat}%) brightness(calc((${o.bri} + ${(1 - o.bri).toFixed(2)} * var(--glt, 0)) * var(--gbf, 1)))`;
 	}
 
 	// dwa warianty: pełny (z tęczową aberracją) gdy strona stoi, szybki podczas przewijania
@@ -272,7 +273,7 @@
 			const mg = el('feMerge', {}, f);
 			el('feMergeNode', { in: 'bent' }, mg); el('feMergeNode', { in: 'frm' }, mg);
 		}
-		return `url(#${id}) saturate(${o.sat}) brightness(calc(${o.bri} * var(--gbf, 1)))`;
+		return `url(#${id}) saturate(${o.sat}) brightness(calc((${o.bri} + ${(1 - o.bri).toFixed(2)} * var(--glt, 0)) * var(--gbf, 1)))`;
 	}
 
 	function buildGlass(node, o, w, h, rad) {

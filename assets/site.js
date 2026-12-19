@@ -344,3 +344,13 @@
 		document.body.append(box); show(i); box.querySelector('.x').focus();
 	}
 })();
+
+/* Przełącznik trybu jasny / ciemny w pasku (stan trzyma assets/boot.js — window.dodoMode) */
+(() => {
+	const M = window.dodoMode, sws = document.querySelectorAll('[data-mode-switch]');
+	if (!M || !sws.length) return;
+	const sync = () => sws.forEach(b => b.setAttribute('aria-checked', String(M.get() === 'light')));
+	sws.forEach(b => b.addEventListener('click', () => M.set(M.get() === 'light' ? 'dark' : 'light')));
+	addEventListener('dodo-mode', sync);
+	sync();
+})();

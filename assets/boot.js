@@ -1,6 +1,27 @@
 /* JS is on: enable entrance animations (content stays visible without JS) */
 document.documentElement.classList.add('js');
 
+/* Tryb jasny / ciemny — cała strona. Domyślnie wg ustawienia przeglądarki lub systemu (prefers-color-scheme) i zmienia się razem z nim;
+   po użyciu przełącznika w pasku wybór gościa jest zapisany w jego przeglądarce (localStorage 'dodo-mode': light | dark).
+   Ustawiane tutaj, przed stylami, żeby strona nie mignęła złym trybem. */
+(function () {
+	var root = document.documentElement, KEY = 'dodo-mode', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+	function saved() { try { var v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; } }
+	function current() { return saved() || (mq && mq.matches ? 'light' : 'dark'); }
+	function apply() {
+		var m = current();
+		root.dataset.mode = m;
+		var t = document.querySelector('meta[name="theme-color"]');
+		if (t) t.setAttribute('content', m === 'light' ? '#eef0f6' : '#05060a');
+		try { window.dispatchEvent(new Event('dodo-mode')); } catch (e) { }
+	}
+	function set(v) { try { if (v === 'light' || v === 'dark') localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { } apply(); }
+	window.dodoMode = { get: current, saved: saved, set: set }; // set(null) = znów wg przeglądarki
+	apply();
+	if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+	window.addEventListener('storage', function (e) { if (e.key === KEY) apply(); });
+})();
+
 /* Cienkie krawędzie szkła: dokładnie 1 piksel ekranu także przy skalowaniu 110/125/150% (inaczej „1px” wypada między pikselami i krawędź się strzępi). */
 (function () {
 	var root = document.documentElement;
