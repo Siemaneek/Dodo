@@ -483,3 +483,15 @@ textarea.tall { min-height: 220px; }
 .pc-tools .grow { flex: 2; min-width: 260px; }
 .pc-tools input[type=search] { flex: 1; min-width: 180px; }
 .mod-info .th.pc-avatar { width: 84px; height: 84px; }
+/* logowanie e‑mailem i hasłem + konta panelu */
+.login-h { margin: 22px 0 10px; font-size: 1.05rem; }
+.login-key { margin: 22px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+.login-key summary { cursor: pointer; color: var(--muted); font-size: .92rem; }
+.login-key[open] summary { margin-bottom: 4px; }
+.login-rem { margin-top: 16px; }
+.user-ini { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(var(--acc), .22); color: var(--text); font-weight: 700; font-size: .82rem; }
+.acc-form { margin: 0 0 22px; padding: 16px 18px; }
+.acc-form h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.acc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; }
+.once-box { align-items: flex-start; margin-bottom: 18px; }
+.once-box pre { margin: 10px 0 0; padding: 10px 12px; border-radius: var(--r-sm); background: rgba(var(--shd), .28); font-size: .9rem; white-space: pre-wrap; word-break: break-all; user-select: all; }

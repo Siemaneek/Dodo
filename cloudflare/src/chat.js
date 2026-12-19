@@ -8,6 +8,7 @@
 //
 // Prywatność: nie zapisujemy adresów IP (do limitów tempa służy ich skrót z solą), rozmowy starsze niż 180 dni są kasowane.
 import { now, randomId, sha256, json, err, body, rateOk, clean, sameOrigin } from './util.js';
+import { sessionUser, isSessionToken } from './panel.js';
 
 const MAX_TEXT = 1500, MAX_NAME = 40, KEEP_DAYS = 180;
 const SCHEMA = [
@@ -200,6 +201,8 @@ const authCache = new Map();
 async function staff(req, env) {
 	const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
 	if (!tok) return null;
+	// konto panelu (e‑mail + hasło od właściciela) ma te same prawa do czatu co osoba z kluczem GitHub
+	if (isSessionToken(tok)) { const u = await sessionUser(req, env); return u ? { name: clean(u.name || u.email.split('@')[0], MAX_NAME) } : null; }
 	const k = await sha256(tok), hit = authCache.get(k);
 	if (hit && hit.t > Date.now()) return hit.who;
 	const api = (env.GITHUB_API || 'https://api.github.com').replace(/\/$/, ''), headers = { authorization: `Bearer ${tok}`, 'user-agent': 'dodos-chat', accept: 'application/vnd.github+json' };

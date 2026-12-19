@@ -7,6 +7,7 @@
 	"compatibility_date": "2026-12-01",
 	"workers_dev": true,                 // adres roboczy dodoscompany.kto-niosl-serwer.workers.dev (do testów; strony mają canonical na dodoscompany.com)
 	"observability": { "enabled": true },
+	"keep_vars": true,                   // zmienne dodane ręcznie w panelu Cloudflare (np. token wpisany jako „Text” zamiast „Secret”) nie znikają przy kolejnej publikacji
 
 	// te same pliki co na GitHub Pages (katalog główny repo); wykluczenia: ../.assetsignore
 	"assets": {
@@ -46,6 +47,7 @@
 	// własne domeny (strefa dodoscompany.com aktywna w Cloudflare od 19.12.2026)
 	"routes": [{ "pattern": "dodoscompany.com", "custom_domain": true }, { "pattern": "www.dodoscompany.com", "custom_domain": true }]
 
+	// sekrety dodawane w panelu Cloudflare (typ „Secret”): FLUXER_BOT_TOKEN, DISCORD_BOT_TOKEN (mosty czatu), PANEL_GH_TOKEN (konta e‑mail panelu administracyjnego)
 	// sekrety (npx wrangler secret put NAZWA): DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
 	// GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, STEAM_API_KEY, RESEND_API_KEY
 }

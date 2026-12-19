@@ -111,3 +111,12 @@ Gość pisze bez konta, anonimowo albo pod nazwą; rozmowa jest zapamiętana w j
 - Oba kanały są połączone ze sobą: wiadomość gościa trafia na oba, odpowiedź z jednego („Odpowiedz” albo `#KOD`) idzie na stronę i na drugi kanał, a zwykłą wiadomość zespołu bot przepisuje na drugi kanał. Nasłuch: co minutę z crona, a przy otwartym czacie co kilka sekund. Edycje i usunięcia wiadomości nie są przenoszone.
 - Wyłączenie czatu: zmienna `CHAT` = `off` w `wrangler.jsonc`.
 - Ochrona: limity tempa (nowe rozmowy i wiadomości), pułapka na automaty, blokowanie rozmowy z panelu. Adresy IP nie są zapisywane; rozmowy bez aktywności przez 180 dni są kasowane.
+
+## Konta panelu administracyjnego (e‑mail + hasło)
+
+- Właściciel (klucz GitHub z prawami administratora repozytorium) zakłada konta w panelu → „Konta panelu”. Hasło trafia na serwer raz i zostaje jako skrót PBKDF2‑SHA256 (100 000 rund, osobna sól) w tabeli `panel_users`; sesja po zalogowaniu trwa 7 dni (`panel_sessions`).
+- Konto loguje się na ekranie logowania panelu („Mam e‑mail i hasło”). Panel rozmawia wtedy z GitHubem przez `/api/panel/gh/…`, a serwer używa klucza z sekretu `PANEL_GH_TOKEN` (GitHub → Settings → Developer settings → Fine-grained tokens: tylko repozytorium `Siemaneek/Dodo`, uprawnienie **Contents: Read and write**). Bez sekretu konta się logują, ale nie czytają ani nie publikują treści.
+- Pośrednik przepuszcza tylko zapytania, których potrzebuje panel, i pozwala zapisywać wyłącznie: `content/**.json`, zdjęcia w `images/**`, strony `*.html` w katalogu głównym i `/en`, `sitemap.xml`, `feed.xml`. Każda zmiana musi być dołożona na czubek gałęzi `main` (bez `force`). Kodu serwera, panelu, skryptów i automatyzacji nie da się przez niego zmienić.
+- Strony HTML dostają nagłówek `Content-Security-Policy` z serwera (te same zasady co w `<meta>`), więc nawet podmieniona strona nie uruchomi obcego ani wpisanego skryptu.
+- Limity logowania: 12 prób na 15 minut z jednego adresu i 6 na jeden e‑mail. Konto panelu ma dostęp do czatu i statystyk, nie do zarządzania kontami.
+

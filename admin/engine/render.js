@@ -11,7 +11,7 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 // tekst: **pogrubienie**, nowa linia -> <br>
 export const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 // tytuł: dodatkowo *tekst* -> gradient
-export const title = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<span class="grad">$1</span>').replace(/\n/g, '<br>');
+export const title = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<span class="grad">$1</span>').replace(/[ \t]*\n[ \t]*/g, ' <br>'); // spacja przed <br>: na telefonie złamanie linii jest ukryte (h2 br { display: none }), a słowa nie mogą się skleić
 const plain = s => String(s ?? '').replace(/\*\*?/g, '').replace(/\n/g, ' ');
 const num = (n, lang) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'pl' ? ' ' : ',');
 export const dateFmt = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : esc(iso || ''); };

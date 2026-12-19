@@ -179,37 +179,67 @@ function sectionSig(sec, site) {
 const changedSections = () => SECTIONS.filter(s => sectionSig(s, S.base.site) !== sectionSig(s, S.draft.site));
 
 /* ================================================================ logowanie */
+const PANEL_ERR = { zle_haslo: 'Nieprawidłowy e‑mail albo hasło.', za_duzo_prob: 'Za dużo prób logowania. Odczekaj kwadrans i spróbuj ponownie.', zle_dane: 'Wpisz e‑mail i hasło.', obce_zrodlo: 'Otwórz panel pod adresem dodoscompany.com/admin/.', tylko_wlasciciel: 'Kontami zarządza tylko właściciel strony (logowanie kluczem GitHub z prawami administratora repozytorium).', zly_email: 'To nie wygląda na adres e‑mail.', slabe_haslo: 'Hasło jest za krótkie — minimum 10 znaków.', juz_jest: 'Konto z tym adresem e‑mail już istnieje.', za_duzo_kont: 'Limit kont został osiągnięty (50).', brak_konta: 'Nie ma już takiego konta.', brak_bazy: 'Serwer strony nie ma bazy kont.' };
+async function panelApi(path, body, token) {
+	let r;
+	try { r = await fetch('/api/panel/' + path, { method: body ? 'POST' : 'GET', headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); }
+	catch (_) { throw new Error('Brak połączenia z serwerem strony. Sprawdź internet i spróbuj ponownie.'); }
+	let j = {}; try { j = await r.json(); } catch (_) { /* */ }
+	if (!r.ok) throw new Error(PANEL_ERR[j.error] || (r.status === 404 ? 'Konta e‑mail działają tylko pod adresem dodoscompany.com/admin/ (serwer Cloudflare).' : `Błąd serwera (${r.status}).`));
+	return j;
+}
 function loginView(errMsg = '') {
-	const tokenIn = h('input', { type: 'password', id: 'tok', placeholder: 'ghp_… albo github_pat_…', autocomplete: 'off', spellcheck: 'false', autofocus: true });
 	const remember = h('input', { type: 'checkbox', checked: true });
 	const err = h('p', { class: 'err', text: errMsg });
-	const btn = h('button', { class: 'btn primary', type: 'submit' }, 'Zaloguj się');
+	// 1) konto od właściciela: e‑mail + hasło
+	const mailIn = h('input', { type: 'email', id: 'lmail', placeholder: 'np. anna@dodoscompany.com', autocomplete: 'username', spellcheck: 'false', autofocus: true });
+	const passIn = h('input', { type: 'password', id: 'lpass', autocomplete: 'current-password' });
+	const btn2 = h('button', { class: 'btn primary', type: 'submit' }, 'Zaloguj się');
+	const mailForm = h('form', { onsubmit: async e => {
+		e.preventDefault();
+		if (!mailIn.value.trim() || !passIn.value) { err.textContent = 'Wpisz e‑mail i hasło.'; return; }
+		btn2.disabled = true; btn2.textContent = 'Sprawdzanie…'; err.textContent = '';
+		try { const j = await panelApi('login', { email: mailIn.value.trim(), password: passIn.value }); passIn.value = ''; await start(j.token, remember.checked); }
+		catch (ex) { err.textContent = ex.message; btn2.disabled = false; btn2.textContent = 'Zaloguj się'; }
+	} },
+		h('div', { class: 'field' }, h('label', { for: 'lmail', text: 'E‑mail' }), mailIn),
+		h('div', { class: 'field' }, h('label', { for: 'lpass', text: 'Hasło' }), passIn, h('span', { class: 'hint', text: 'Konto zakłada właściciel strony i to on przekazuje Ci e‑mail oraz hasło.' })),
+		h('div', { class: 'acts' }, btn2));
+	// 2) klucz GitHub (właściciel i osoby z dostępem do repozytorium)
+	const tokenIn = h('input', { type: 'password', id: 'tok', placeholder: 'ghp_… albo github_pat_…', autocomplete: 'off', spellcheck: 'false' });
+	const btn = h('button', { class: 'btn primary', type: 'submit' }, 'Zaloguj się kluczem');
 	const form = h('form', { onsubmit: async e => {
 		e.preventDefault();
 		const t = tokenIn.value.trim();
 		if (!t) { err.textContent = 'Wklej klucz dostępu.'; return; }
 		btn.disabled = true; btn.textContent = 'Sprawdzanie…'; err.textContent = '';
 		try { await start(t, remember.checked); }
-		catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Zaloguj się'; }
+		catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Zaloguj się kluczem'; }
 	} },
 		h('div', { class: 'field' }, h('label', { for: 'tok', text: 'Klucz dostępu GitHub' }), tokenIn, h('span', { class: 'hint', text: 'Klucz zostaje tylko w tej przeglądarce. Nikomu go nie wysyłaj.' })),
-		h('label', { class: 'switch' }, remember, 'Zapamiętaj mnie na tym komputerze'),
-		h('div', { class: 'acts' }, btn), err);
+		h('div', { class: 'acts' }, btn));
 	const tokenUrl = 'https://github.com/settings/tokens/new?scopes=public_repo&description=Panel%20Dodos%20Company';
 	$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' },
 		h('img', { class: 'logo', src: '../images/brand/dodo-logo.png', alt: '' }),
 		h('h1', { text: 'Panel Dodos Company' }),
 		h('p', { class: 'hint', text: 'Tutaj zmienisz treść strony dodoscompany.com — mody, projekty, zdjęcia, teksty i dane kontaktowe.' }),
-		h('ol', { class: 'steps-list' },
-			h('li', {}, h('b', { text: 'Potrzebujesz konta na GitHubie z dostępem do strony. ' }), 'Jeśli go nie masz — poproś właściciela strony o zaproszenie (instrukcja dla właściciela jest w zakładce „Pomoc” po zalogowaniu).'),
-			h('li', {}, h('b', { text: 'Utwórz klucz dostępu: ' }), h('a', { href: tokenUrl, target: '_blank', rel: 'noopener' }, 'kliknij tutaj'), ' — otworzy się GitHub z gotowymi ustawieniami. W polu „Expiration” wybierz np. 90 dni, przewiń na sam dół i kliknij zielony przycisk ', h('b', { text: 'Generate token' }), '.'),
-			h('li', {}, h('b', { text: 'Skopiuj klucz ' }), '(zaczyna się od ', h('code', { text: 'ghp_' }), ') i wklej go poniżej. To wszystko — przy następnej wizycie panel Cię zapamięta.')),
-		form)));
+		h('h2', { class: 'login-h', text: 'Mam e‑mail i hasło' }),
+		mailForm,
+		h('details', { class: 'login-key' }, h('summary', { text: 'Loguję się kluczem GitHub (właściciel strony)' }),
+			h('ol', { class: 'steps-list' },
+				h('li', {}, h('b', { text: 'Potrzebujesz konta na GitHubie z dostępem do strony. ' }), 'Jeśli go nie masz — poproś właściciela strony o konto z e‑mailem i hasłem (formularz wyżej).'),
+				h('li', {}, h('b', { text: 'Utwórz klucz dostępu: ' }), h('a', { href: tokenUrl, target: '_blank', rel: 'noopener' }, 'kliknij tutaj'), ' — otworzy się GitHub z gotowymi ustawieniami. W polu „Expiration” wybierz np. 90 dni, przewiń na sam dół i kliknij zielony przycisk ', h('b', { text: 'Generate token' }), '.'),
+				h('li', {}, h('b', { text: 'Skopiuj klucz ' }), '(zaczyna się od ', h('code', { text: 'ghp_' }), ') i wklej go poniżej. To wszystko — przy następnej wizycie panel Cię zapamięta.')),
+			form),
+		h('label', { class: 'switch login-rem' }, remember, 'Zapamiętaj mnie na tym komputerze'),
+		err)));
 }
 
 async function start(token, remember) {
-	const gh = new GitHub(token);
-	const user = await gh.whoami();
+	// konto od właściciela (e‑mail + hasło) rozmawia z GitHubem przez serwer strony; klucz GitHub — bezpośrednio
+	const viaServer = /^dps_/.test(token);
+	const gh = viaServer ? new GitHub(token, location.origin + '/api/panel/gh') : new GitHub(token);
+	const user = await gh.whoami(); user.panel = viaServer;
 	if (!user.canPush) throw new GitHubError(`Konto „${user.login}” nie ma uprawnień do edycji strony. Poproś właściciela (Siemaneek), żeby dodał Cię w GitHub → Siemaneek/Dodo → Settings → Collaborators.`, 403, 'perm');
 	(remember ? localStorage : sessionStorage).setItem(LS.token, token);
 	S.gh = gh; S.user = user;
@@ -288,9 +318,68 @@ async function loadContent() {
 }
 
 function logout() {
-	const leave = () => { localStorage.removeItem(LS.token); sessionStorage.removeItem(LS.token); location.reload(); };
+	const leave = async () => { if (S.user?.panel) await panelApi('logout', {}, S.gh.token).catch(() => { }); localStorage.removeItem(LS.token); sessionStorage.removeItem(LS.token); location.reload(); };
 	if (changedSections().length) confirmBox('Wylogować się?', 'Twoje nieopublikowane zmiany zostaną na tym komputerze — po ponownym zalogowaniu będzie można je dokończyć.', { ok: 'Wyloguj' }).then(ok => ok && leave());
 	else leave();
+}
+
+/* ================================================================ konta panelu (e‑mail + hasło) — zakłada je tylko właściciel */
+function accountsView(c) {
+	const api = (path, body) => panelApi(path, body, S.gh.token);
+	const note = h('div'), listEl = h('div'), once = h('div');
+	const mail = h('input', { type: 'email', placeholder: 'np. anna@dodoscompany.com', autocomplete: 'off', spellcheck: 'false' });
+	const name = h('input', { type: 'text', placeholder: 'np. Anna (widoczne w historii zmian i na czacie)', maxlength: 40, autocomplete: 'off' });
+	const pass = h('input', { type: 'text', class: 'grow', placeholder: 'minimum 10 znaków', autocomplete: 'off', spellcheck: 'false' });
+	// mocne hasło losowane w przeglądarce (bez podobnych znaków: 0/O, 1/l/I)
+	const gen = () => { const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', out = []; for (const b of crypto.getRandomValues(new Uint8Array(20))) out.push(abc[b % abc.length]); return out.join('').replace(/(.{5})(?=.)/g, '$1-'); };
+	const fmt = t => t ? new Date(t * 1000).toLocaleString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'nigdy';
+	// dane do przekazania pokazujemy raz — serwer trzyma tylko skrót hasła i nie potrafi go odtworzyć
+	const showOnce = (email, password, title) => {
+		const txt = `Panel: https://dodoscompany.com/admin/\nE‑mail: ${email}\nHasło: ${password}`;
+		once.replaceChildren(h('div', { class: 'banner ok once-box' }, h('div', {}, h('b', { text: title }), h('br'), 'Przekaż te dane tej osobie bezpiecznym kanałem. Hasła nie da się potem odczytać — jeśli zginie, ustaw nowe.', h('pre', { text: txt })),
+			h('div', { class: 'acts' }, h('button', { class: 'btn small', onclick: async e => { try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Skopiowano'; } catch (_) { toast('Nie udało się skopiować — zaznacz tekst ręcznie.', 'err'); } } }, 'Kopiuj'), h('button', { class: 'btn small', onclick: () => once.replaceChildren() }, 'Ukryj'))));
+	};
+	const add = h('button', { class: 'btn primary', type: 'submit' }, svgEl('plus'), 'Dodaj konto');
+	const form = h('form', { class: 'veh-mod card acc-form', onsubmit: async e => {
+		e.preventDefault();
+		const em = mail.value.trim(), pw = pass.value;
+		if (!em || !pw) return toast('Wpisz e‑mail i hasło.', 'err');
+		add.disabled = true;
+		try { await api('users/add', { email: em, name: name.value.trim(), password: pw }); showOnce(em.toLowerCase(), pw, 'Konto dodane.'); mail.value = name.value = pass.value = ''; await load(); }
+		catch (ex) { toast(ex.message, 'err'); }
+		add.disabled = false;
+	} },
+		h('h2', { text: 'Nowe konto' }),
+		h('div', { class: 'acc-grid' },
+			h('div', { class: 'field' }, h('label', { class: 'lbl', text: 'E‑mail (login)' }), mail),
+			h('div', { class: 'field' }, h('label', { class: 'lbl', text: 'Nazwa' }), name),
+			h('div', { class: 'field' }, h('label', { class: 'lbl', text: 'Hasło' }), h('div', { class: 'row-inline' }, pass, h('button', { type: 'button', class: 'btn', onclick: () => { pass.value = gen(); } }, 'Wylosuj')), h('span', { class: 'hint', text: 'Hasło idzie raz na serwer i zostaje tam tylko jako skrót — nikt, także Ty, nie odczyta go później.' }))),
+		h('div', { class: 'acts' }, add));
+	async function load() {
+		let D;
+		try { D = await api('users'); }
+		catch (ex) { note.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: ex.message }))); listEl.replaceChildren(); form.hidden = true; return; }
+		form.hidden = false;
+		note.replaceChildren(D.github === 'ok' ? '' : h('div', { class: 'banner warn' }, h('span', { text: D.github === 'brak'
+			? 'Konta można już zakładać, ale nie będą mogły czytać ani publikować treści, dopóki serwer nie dostanie własnego klucza do GitHuba: Cloudflare → Workers & Pages → dodoscompany → Settings → Variables and Secrets → Add → typ „Secret”, nazwa PANEL_GH_TOKEN. Klucz utwórz na GitHubie jako „Fine-grained token” tylko dla repozytorium Siemaneek/Dodo z uprawnieniem Contents: Read and write.'
+			: D.github === 'bez_zapisu' ? 'Klucz serwera (PANEL_GH_TOKEN) nie ma prawa zapisu do repozytorium — konta nie opublikują zmian. Utwórz nowy z uprawnieniem Contents: Read and write.'
+			: 'Klucz serwera (PANEL_GH_TOKEN) nie działa — wygasł albo jest błędny. Utwórz nowy i podmień sekret w Cloudflare.' })));
+		listEl.replaceChildren(h('h2', { text: `Konta (${D.users.length})` }), D.users.length ? h('div', { class: 'items' }, D.users.map(u => h('div', { class: 'item' + (u.active ? '' : ' hidden-item') }, h('span'), h('span', { class: 'user-ini', text: (u.name || u.email).slice(0, 1).toUpperCase() }),
+			h('div', { class: 'tt' }, h('b', { text: u.name ? `${u.name} · ${u.email}` : u.email }), h('div', { class: 'meta' }, h('span', { text: u.active ? 'aktywne' : '🚫 wyłączone' }), h('span', { text: `założone ${fmt(u.created)}${u.by ? ' przez ' + u.by : ''}` }), h('span', { text: `ostatnie logowanie: ${fmt(u.lastLogin)}` }), u.sessions ? h('span', { text: `zalogowane teraz na ${u.sessions} urządz.` }) : null)),
+			h('div', { class: 'acts' },
+				h('button', { class: 'btn small', title: 'Ustaw nowe hasło (stare przestaje działać, konto zostaje wylogowane)', onclick: async () => {
+					const pw = gen();
+					if (!(await confirmBox(`Nowe hasło dla ${u.email}?`, 'Wylosuję nowe hasło i pokażę je raz. Stare przestanie działać, a konto zostanie wylogowane ze wszystkich urządzeń.', { ok: 'Ustaw nowe hasło' }))) return;
+					try { await api('users/password', { id: u.id, password: pw }); showOnce(u.email, pw, 'Nowe hasło ustawione.'); await load(); } catch (ex) { toast(ex.message, 'err'); }
+				} }, 'Nowe hasło'),
+				h('button', { class: 'btn small', onclick: async () => { try { await api('users/active', { id: u.id, active: !u.active }); toast(u.active ? `Konto ${u.email} wyłączone i wylogowane.` : `Konto ${u.email} znowu działa.`, 'ok'); await load(); } catch (ex) { toast(ex.message, 'err'); } } }, u.active ? 'Wyłącz' : 'Włącz'),
+				icoBtn('trash', 'Usuń konto', async () => { if (!(await confirmBox(`Usunąć konto ${u.email}?`, 'Ta osoba straci dostęp do panelu. Tego nie da się cofnąć (można założyć konto od nowa).', { ok: 'Usuń', danger: true }))) return; try { await api('users/delete', { id: u.id }); toast('Konto usunięte.', 'ok'); await load(); } catch (ex) { toast(ex.message, 'err'); } })))))
+			: h('div', { class: 'empty', text: 'Nie ma jeszcze żadnego konta. Dodaj pierwsze formularzem powyżej.' }));
+	}
+	c.replaceChildren(h('h1', { text: 'Konta panelu' }),
+		h('p', { class: 'desc', text: 'Konta dla osób, które mają pracować w panelu bez własnego konta na GitHubie. Wpisujesz e‑mail i hasło, przekazujesz je tej osobie, a ona loguje się nimi na stronie logowania panelu. Takie konto może edytować i publikować treść strony, odpisywać na czacie i oglądać statystyki — nie może zarządzać kontami ani zmieniać niczego poza treścią. Sesja trwa 7 dni.' }),
+		note, once, form, listEl);
+	load();
 }
 
 /* ================================================================ główny widok */
@@ -304,6 +393,7 @@ function appView() {
 		h('button', { class: 'nav-item', 'data-id': 'downloads', onclick: () => go('downloads') }, svgEl('chart'), h('span', { text: 'Statystyki' })),
 		h('button', { class: 'nav-item', 'data-id': 'cloudflare', onclick: () => go('cloudflare') }, svgEl('rocket'), h('span', { text: 'Cloudflare (podgląd)' })),
 		h('button', { class: 'nav-item', 'data-id': 'history', onclick: () => go('history') }, svgEl('clock'), h('span', { text: 'Historia zmian' })),
+		S.user.panel ? null : h('button', { class: 'nav-item', 'data-id': 'accounts', onclick: () => go('accounts') }, svgEl('users'), h('span', { text: 'Konta panelu' })),
 		h('button', { class: 'nav-item', 'data-id': 'help', onclick: () => go('help') }, svgEl('help'), h('span', { text: 'Pomoc' })),
 		h('a', { class: 'nav-item', href: '../', target: '_blank', rel: 'noopener' }, svgEl('globe'), h('span', { text: 'Otwórz stronę' })));
 	const top = h('div', { class: 'top' },
@@ -312,7 +402,7 @@ function appView() {
 		h('button', { class: 'btn', onclick: () => preview() }, svgEl('eye'), 'Podgląd'),
 		h('button', { class: 'btn ghost', id: 'discard', onclick: discardAll, title: 'Cofnij wszystkie nieopublikowane zmiany' }, svgEl('undo'), h('span', { text: 'Odrzuć zmiany' })),
 		h('button', { class: 'btn primary', id: 'publish', onclick: publish }, svgEl('rocket'), 'Opublikuj', h('span', { class: 'badge', id: 'pubcount' })),
-		h('div', { class: 'user' }, h('img', { src: S.user.avatar, alt: '' }), h('span', { text: S.user.name }), icoBtn('out', 'Wyloguj', logout)));
+		h('div', { class: 'user' }, S.user.avatar ? h('img', { src: S.user.avatar, alt: '' }) : h('span', { class: 'user-ini', text: (S.user.name || '?').slice(0, 1).toUpperCase() }), h('span', { text: S.user.name }), icoBtn('out', 'Wyloguj', logout)));
 	$('#root').replaceChildren(h('div', { class: 'app' }, side, h('div', { class: 'main' }, top, h('div', { class: 'content', id: 'content' }))));
 	go(S.section);
 	chatBackground();
@@ -332,7 +422,7 @@ function refreshChrome() {
 		if (s && c) {
 			c.replaceChildren();
 			if (ch.includes(s)) c.append(h('span', { class: 'dot', title: 'Zmienione' }));
-			else if (s.kind === 'list') c.textContent = (getPath(S.draft.site, s.path) || []).length;
+			else if (s.kind === 'list' || s.kind === 'partners') c.textContent = (getPath(S.draft.site, s.path) || []).length;
 		}
 	});
 }
@@ -341,6 +431,7 @@ function go(id) {
 	$('#side')?.classList.remove('on');
 	const c = $('#content');
 	if (id === 'history') historyView(c);
+	else if (id === 'accounts') accountsView(c);
 	else if (id === 'downloads') downloadsView(c);
 	else if (id === 'chat') chatView(c);
 	else if (id === 'cloudflare') cloudflareView(c);
@@ -912,6 +1003,7 @@ function editItem(sec, index) {
 	const items = getPath(S.draft.site, sec.path);
 	const isNew = index < 0;
 	if (sec.id === 'mods' && !isNew && kmId(items[index]?.url)) return editOwnMod(sec, items[index]);
+	if (sec.id === 'partners' && !isNew) return editPartner(sec, items[index]);
 	const obj = isNew ? sec.newItem() : clone(items[index]);
 	openDrawer({ sec, fields: sec.fields, obj, isNew, heading: isNew ? sec.addLabel : `Edycja: ${sec.itemTitle(obj)}`,
 		commit: () => { if (isNew) items.unshift(obj); else items[index] = obj; return isNew ? `Dodano „${sec.itemTitle(obj)}”. Kliknij „Opublikuj”, gdy skończysz.` : 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
@@ -1361,7 +1453,7 @@ function validateAll() {
 	};
 	for (const s of SECTIONS) {
 		const v = getPath(S.draft.site, s.path);
-		if (s.kind === 'list') (v || []).forEach((it, i) => walk(s.fields, it, `${s.label} → ${s.itemTitle(it)}`, () => { go(s.id); editItem(s, i); }));
+		if (s.kind === 'list' || s.kind === 'partners') (v || []).forEach((it, i) => walk(s.fields, it, `${s.label} → ${s.itemTitle(it)}`, () => { go(s.id); editItem(s, i); }));
 		else walk(s.fields, v || {}, s.label, () => go(s.id));
 	}
 	return out;
@@ -1596,7 +1688,7 @@ function trafficChart(D, range) {
 const CHAT = { timer: null, bg: null, open: null, dead: false };
 async function chatApi(path, body) {
 	const r = await fetch('/api/chat/admin/' + path, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${S.gh.token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
-	if (!r.ok) { const e = new Error(r.status === 401 ? 'Brak dostępu — klucz GitHub musi mieć prawo zapisu do repozytorium strony.' : r.status === 404 ? 'Czat nie odpowiada pod tym adresem. Otwórz panel na dodoscompany.com/admin/ (czat działa na serwerze Cloudflare).' : `Błąd serwera czatu (${r.status}).`); e.status = r.status; throw e; }
+	if (!r.ok) { const e = new Error(r.status === 401 ? (S.user?.panel ? 'Sesja wygasła albo konto zostało wyłączone — zaloguj się ponownie.' : 'Brak dostępu — klucz GitHub musi mieć prawo zapisu do repozytorium strony.') : r.status === 404 ? 'Czat nie odpowiada pod tym adresem. Otwórz panel na dodoscompany.com/admin/ (czat działa na serwerze Cloudflare).' : `Błąd serwera czatu (${r.status}).`); e.status = r.status; throw e; }
 	return r.json();
 }
 const chatWhen = t => { const d = new Date(t * 1000), n = new Date(); const hm = d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }) + ', ' + hm; };
@@ -1824,6 +1916,8 @@ function helpView(c) {
 		P('Sekcja ', B('Współpraca'), ' pokazuje każdego twórcę z danymi z jego profilu KingMods (awatar, subskrybenci, liczba modów) i tym, ile jego modów jest u nas. ', B('Edytuj dane'), ' zmienia opis, linki i próg dat; po rozwinięciu ', B('Mody twórcy'), ' dodasz mod z linku, ukryjesz go albo otworzysz do edycji. Dopisek „poza progiem dat” oznacza, że mod jest na liście, ale strona go nie pokazuje.'),
 		h('h2', { text: 'Ten sam mod dwa razy? Połącz' }),
 		P('Gdy mod został opublikowany dwa razy (np. ponownie wrzucony na KingMods albo najpierw dodany u nas ręcznie, a potem wykryty na KingMods), kliknij ikonę ', B('łańcucha'), ' przy modzie, który ma zostać, i wybierz duplikat. Duplikat znika z list, jego stary adres prowadzi do moda głównego, a pobrania się sumują. ', B('Rozłącz'), ' cofa połączenie.'),
+		h('h2', { text: 'Konta dla obsługi (e‑mail i hasło)' }),
+		P('Właściciel strony (logowanie kluczem GitHub) ma w menu zakładkę ', B('Konta panelu'), '. Dodaje tam e‑mail i hasło dla osoby z obsługi i przekazuje jej te dane — ta osoba loguje się nimi na ekranie logowania panelu, bez konta na GitHubie. Takie konto edytuje i publikuje treść strony, odpisuje na czacie i widzi statystyki; nie zarządza kontami. Hasło jest na serwerze tylko jako skrót, więc zgubionego nie da się odczytać — ustawia się nowe. Konto można w każdej chwili wyłączyć albo usunąć.'),
 		h('h2', { text: 'Zdjęcia' }),
 		P('Przeciągnij zdjęcie na pole albo kliknij ', B('Wgraj z komputera'), '. Panel sam je zmniejszy i przygotuje lekkie wersje dla telefonów — nie musisz niczego obrabiać. W galerii możesz wgrać kilka zdjęć naraz.'),
 		h('h2', { text: 'Formatowanie tekstu' }),

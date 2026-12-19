@@ -4,6 +4,7 @@
 //                                      on    — konta dla wszystkich (publikacja)
 import { handleApi, scanForNotifications } from './api.js';
 import { handleChat, chatCron, chatTick } from './chat.js';
+import { handlePanel, statsAuth } from './panel.js';
 import { cookies } from './util.js';
 
 const ACCOUNT_V = '20261218b';
@@ -17,6 +18,10 @@ class Inject {
 	}
 }
 
+// te same zasady co w <meta> stron (admin/engine/render.js → CSP) i panelu (admin/index.html); tu nieco szersze connect-src, bo adres licznika jest w ustawieniach strony
+const CSP_SITE = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
+const CSP_ADMIN = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://*.workers.dev; frame-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'";
+
 export default {
 	async fetch(req, env, ctx) {
 		const url = new URL(req.url);
@@ -29,8 +34,14 @@ export default {
 		if (url.pathname === '/api/m/v' || url.pathname === '/api/m/s') {
 			if (!env.STATS) return new Response(JSON.stringify({ error: 'nie_ma' }), { status: 404, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 			const to = new URL(req.url); to.pathname = url.pathname.endsWith('/v') ? '/hit' : '/summary';
-			try { return await env.STATS.fetch(new Request(to, req)); }
+			try { return await env.STATS.fetch(new Request(to, url.pathname.endsWith('/s') ? await statsAuth(req, env) : req)); }
 			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'licznik_niedostepny' }), { status: 502, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
+		}
+
+		// konta panelu administracyjnego (e‑mail + hasło od właściciela) i ich pośrednik do GitHuba
+		if (url.pathname.startsWith('/api/panel/')) {
+			try { return await handlePanel(req, env, ctx, url); }
+			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
 		}
 
 		// czat ze strony kontaktowej działa niezależnie od kont (ma własne tabele i własne zabezpieczenia)
@@ -68,10 +79,15 @@ export default {
 	},
 
 	// strona HTML: gdy konta są włączone, dokleja ich skrypt i styl
-	page(res, req, env, url) {
+	page(res0, req, env, url) {
 		const mode = env.ACCOUNTS || 'off';
-		const type = res.headers.get('content-type') || '';
-		if (mode === 'off' || !type.includes('text/html')) return res;
+		const type = res0.headers.get('content-type') || '';
+		if (!type.includes('text/html')) return res0;
+		// zasady bezpieczeństwa także w nagłówku (strony mają je w znaczniku <meta>, ale znacznik jest częścią pliku): nawet gdyby ktoś
+		// z kontem panelu opublikował podmienioną stronę HTML, przeglądarka nie uruchomi na niej żadnego obcego ani wpisanego skryptu
+		const res = new Response(res0.body, res0);
+		res.headers.set('content-security-policy', url.pathname.startsWith('/admin/') || url.pathname === '/admin' ? CSP_ADMIN : CSP_SITE);
+		if (mode === 'off') return res;
 		// tryb „tylko admin”: skrypt kont dostaje tylko ktoś z ciasteczkiem sesji albo wchodzący przez /konto (#konto obsługuje skrypt)
 		if (mode === 'admin' && !cookies(req).dodo_s && !url.searchParams.has('konto')) {
 			const r = new Response(res.body, res); r.headers.append('vary', 'cookie'); return r;
