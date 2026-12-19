@@ -35,7 +35,8 @@ document.documentElement.classList.add('js');
 	var root = document.documentElement;
 	if (root.dataset.site !== 'mods') return;
 	var KEY = 'dodo-mods-look', THEMES = ['aurora', 'farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern', 'custom'];
-	var DEF = THEMES.indexOf(root.dataset.look) > 0 && root.dataset.look !== 'custom' ? root.dataset.look : 'aurora'; // motyw startowy ustawiony w panelu strony
+	// motyw startowy ustawiony w panelu strony (html[data-look]); czytany na bieżąco, bo panel administratora poznaje go dopiero po wczytaniu ustawień
+	function def() { return THEMES.indexOf(root.dataset.look) > 0 && root.dataset.look !== 'custom' ? root.dataset.look : 'aurora'; }
 	var VARS = ['--accent', '--acc', '--accent-2', '--acc2', '--au1', '--au2', '--au3'];
 	var GLASS = ['--gt', '--gso', '--gov', '--gbf'];
 	// suwak 0–100, środek (50) = ustawienie fabryczne
@@ -47,7 +48,7 @@ document.documentElement.classList.add('js');
 	function flag(name, on) { if (on) root.dataset[name] = 'off'; else delete root.dataset[name]; }
 	function apply(s) {
 		s = s || {};
-		var st = root.style, theme = THEMES.indexOf(s.theme) >= 0 ? s.theme : DEF;
+		var st = root.style, DEF = def(), theme = THEMES.indexOf(s.theme) >= 0 ? s.theme : DEF;
 		VARS.forEach(function (v) { st.removeProperty(v); });
 		var a = rgb(s.a), b = rgb(s.b);
 		if (theme === 'custom' && !a) theme = DEF;
@@ -77,7 +78,8 @@ document.documentElement.classList.add('js');
 		flag('glow', s.glow === 0); flag('motion', s.motion === 0);
 		if (s.dense === 1) root.dataset.dense = 'on'; else delete root.dataset.dense;
 	}
-	window.dodoLook = { themes: THEMES, def: DEF, read: read, save: save, apply: apply };
+	window.dodoLook = { themes: THEMES, def: def(), read: read, save: save, apply: apply };
+	window.addEventListener('storage', function (e) { if (e.key === KEY) apply(read()); }); // motyw zmieniony w innej karcie (np. na stronie przy otwartym panelu)
 	apply(read());
 	window.addEventListener('dodo-mode', function () { apply(read()); }); // zmiana trybu jasny/ciemny przelicza suwaki szkła
 })();

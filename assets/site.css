@@ -1808,3 +1808,13 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	.contact.with-chat > .chat { position: static; max-height: 640px; }
 	.chat { min-height: 460px; max-height: 640px; }
 }
+
+/* przycisk „Kontakt” w pasku części modderskiej (prowadzi do formularza i czatu z zespołem) */
+.nav-contact { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px 0 12px; border-radius: 999px; background: rgba(var(--fg), .09); color: var(--text); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .25s; }
+.nav-contact:hover, .nav-contact[aria-current="page"] { background: rgba(var(--fg), .18); }
+.nav-contact svg { flex: none; width: 16px; height: 16px; }
+@media (max-width: 620px) {
+	.nav-contact { width: 36px; padding: 0; justify-content: center; }
+	.nav-contact span { display: none; }
+	html[data-site="mods"] .nav .mode-sw { display: none; } /* na telefonie tryb jasny/ciemny jest w okienku „Wygląd” — miejsce w pasku zajmuje Kontakt */
+}

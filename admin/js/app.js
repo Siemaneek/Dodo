@@ -265,6 +265,8 @@ async function loadContent() {
 	$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' }, h('div', { class: 'progress' }, h('div', { class: 'act', text: 'Wczytywanie treści strony…' })))));
 	const [site, images, head] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json'), S.gh.headSha()]);
 	S.base = { site: JSON.parse(site.text), images: JSON.parse(images.text), head };
+	// motyw startowy strony (Ustawienia → motyw części modderskiej) obowiązuje też w panelu, dopóki ktoś nie wybierze własnego w okienku „Wygląd”
+	try { document.documentElement.dataset.look = S.base.site.settings?.modsTheme || ''; window.dodoLook?.apply(window.dodoLook.read()); } catch (_) { /* */ }
 	S.live = await loadLive();
 	S.draft = { site: clone(S.base.site), images: clone(S.base.images) };
 	S.uploads = await idb.all();
