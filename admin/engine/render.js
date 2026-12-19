@@ -329,7 +329,7 @@ export function applyLive(C, K) {
 		if (min) pt.mods = (pt.mods || []).filter(x => { const id = Number(kmId(x.url)) || 0, d = (L?.mods?.[String(id)]?.date || '').slice(0, 10); return id >= min || !minDate || (d && (pt.sinceUpdated ? d > minDate : d >= minDate)); });
 		if (!L) continue;
 		pt.live = { subscribers: L.subscribers, modsCount: L.modsCount, avatar: L.avatar, youtube: L.youtube };
-		pt.mods = (pt.mods || []).map(x => { const id = kmId(x.url), d = id && L.mods?.[id]; return d ? { ...x, title: x.title || d.title, image: x.image || d.image, downloads: d.downloads, rating: d.rating, version: d.version, date: (d.date || '').slice(0, 10), dateFull: d.date, versions: d.versions, first: d.first, categoryEn: d.categoryEn, brand: d.brand } : x; });
+		pt.mods = (pt.mods || []).map(x => { const id = kmId(x.url), d = id && L.mods?.[id]; return d ? { ...x, title: x.title || d.title, image: x.image || d.image, downloads: d.downloads, rating: d.rating, version: d.version, date: (d.date || '').slice(0, 10), dateFull: d.date, versions: d.versions, first: d.first, categoryEn: (x.category?.pl && (x.category.en || x.category.pl)) || d.categoryEn, brand: d.brand } : x; }); // własna kategoria z panelu zastępuje tę z KingMods (nazwa, filtr, grupowanie w katalogu)
 	}
 	if (K.updated && (!M.updated || K.updated.slice(0, 10) > M.updated)) M.updated = K.updated.slice(0, 10);
 	return out;

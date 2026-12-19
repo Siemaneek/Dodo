@@ -1,7 +1,7 @@
 /* Panel administracyjny Dodos Company */
 import { GitHub, GitHubError, REPO } from './github.js';
 import { processImage, watermark, wmAssets, wmLogoRect, wmNormalize, WM_DEFAULT } from './images.js';
-import { SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
+import { PARTNER_MOD_FIELDS, SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
 import { renderSite, modStats, kmId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
@@ -402,21 +402,25 @@ function vehBtn(id) {
 	const n = vehCount(id);
 	return h('button', { class: 'btn small' + (n ? '' : ' primary'), title: 'Wgraj plik .zip moda: pojazdy, ikony sklepu, konfiguracje i obrót 3D', onclick: () => n ? (go('vehicles'), document.querySelector(`[data-mod-id="${id}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })) : vehFor(id) }, svgEl('tractor'), n ? `Pojazdy i 3D (${n})` : 'Dodaj pojazdy i 3D');
 }
-/* mody współtwórców w sekcji „Mody” — tylko do podglądu i wgrania pojazdów; lista linków jest w „Współpraca” */
+/* mody współtwórców w sekcji „Mody” — edycja pozycji (nazwa, miniaturka, kategoria, oznaczenie, opis, widoczność) i wgranie pojazdów; dane twórcy są w „Współpraca” */
 function partnerModsBox(q = '') {
 	const liveP = id => Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean);
 	const groups = modChoices().slice(1).map(([author, list, pt]) => [author, q ? list.filter(([id, t]) => { const L = liveP(id); return matchQ(q, t, author, id, L?.categoryEn, L?.brand, L?.version, L?.url); }) : list, pt]).filter(g => g[1].length);
 	if (q && !groups.length) return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }), h('div', { class: 'empty' }, `Brak wyników dla „${S.search.trim()}” wśród modów współtwórców.`));
 	if (!groups.length) return '';
 	return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }),
-		h('p', { class: 'desc', text: 'Dane tych modów pobierają się same z KingMods, a nowe mody z profilu twórcy dochodzą automatycznie (oznaczone „nowy z KingMods” — możesz je ukryć). Tutaj dodasz do nich pojazdy, ikony i podgląd 3D. Stałą listę linków zmienisz w sekcji „Współpraca”.' }),
+		h('p', { class: 'desc', text: 'Dane tych modów pobierają się same z KingMods, a nowe mody z profilu twórcy dochodzą automatycznie (oznaczone „nowy z KingMods” — możesz je ukryć). „Edytuj” zmienia pozycję moda u nas: nazwę, miniaturkę, kategorię, oznaczenie, krótki opis i widoczność. Dodasz tu też pojazdy, ikony i podgląd 3D. Dane samego twórcy i listę linków zmienisz w sekcji „Współpraca”.' }),
 		groups.map(([author, list, pt]) => h('div', { class: 'veh-mod card' }, h('div', { class: 'veh-mod-head' }, h('b', { text: author }), h('small', { class: 'muted', text: `${list.length} mod${list.length === 1 ? '' : list.length < 5 ? 'y' : 'ów'}` }), pt.hiddenMods?.length ? h('button', { class: 'btn ghost small', title: 'Ukryte mody nowe z KingMods znowu pojawią się na stronie', onclick: () => { pt.hiddenMods = []; saveDraft(); go('mods'); toast('Przywrócono ukryte mody. Kliknij „Opublikuj”.', 'ok'); } }, `Przywróć ukryte (${pt.hiddenMods.length})`) : null,
 			h('button', { class: 'btn ghost small', onclick: () => go('partners') }, svgEl('edit'), 'Edytuj listę')),
-			h('div', { class: 'items' }, list.map(([id, t, auto]) => { const L = Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean); return h('div', { class: 'item' }, h('span'), thumb(L?.image),
-				h('div', { class: 'tt' }, h('b', { text: t }), h('div', { class: 'meta' }, L?.categoryEn ? h('span', { text: L.categoryEn }) : null, L?.downloads != null ? h('span', { text: `⬇ ${fmtNum(L.downloads)}` }) : null)),
+			h('div', { class: 'items' }, list.map(([id, t, auto]) => { const L = Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean);
+				const E = (pt.mods || []).find(m => (/\/mods\/(\d+)/.exec(m.url || '') || [])[1] === id) || {};
+				const own = [E.title ? 'nazwa' : '', E.image ? 'miniaturka' : '', E.category?.pl ? 'kategoria' : '', E.badge ? 'oznaczenie' : '', (E.description?.pl || E.description?.en) ? 'opis' : ''].filter(Boolean);
+				return h('div', { class: 'item' + (E.visible === false ? ' hidden-item' : ''), ondblclick: () => editPartnerMod(pt, id, L) }, h('span'), thumb(E.image || L?.image),
+				h('div', { class: 'tt' }, h('b', { text: t }), h('div', { class: 'meta' }, (E.category?.pl || L?.categoryEn) ? h('span', { text: E.category?.pl || L.categoryEn }) : null, L?.downloads != null ? h('span', { text: `⬇ ${fmtNum(L.downloads)}` }) : null,
+					E.pinned ? h('span', { text: '📌 wyróżniony' }) : null, own.length ? h('span', { text: `✎ własne: ${own.join(', ')}` }) : null, E.visible === false ? h('span', { text: '🙈 ukryty' }) : null)),
 				h('div', { class: 'acts' }, auto ? h('span', { class: 'tag-auto', title: 'Bot znalazł ten mod na profilu twórcy i sam dodał go na stronę', text: 'nowy z KingMods' }) : null,
 					auto ? h('button', { class: 'btn small', onclick: () => { (pt.hiddenMods ||= []).push(id); saveDraft(); go('mods'); toast(`„${t}” nie będzie pokazywany na stronie (po opublikowaniu).`, 'ok', { label: 'Cofnij', fn: () => { pt.hiddenMods = pt.hiddenMods.filter(x => x !== id); saveDraft(); go('mods'); } }); } }, 'Ukryj') : null,
-					vehBtn(id))); })))));
+					vehBtn(id), h('button', { class: 'btn small', onclick: () => editPartnerMod(pt, id, L) }, svgEl('edit'), 'Edytuj'))); })))));
 }
 
 function vehiclesView(c, sec) {
@@ -809,13 +813,39 @@ function editItem(sec, index) {
 	const items = getPath(S.draft.site, sec.path);
 	const isNew = index < 0;
 	const obj = isNew ? sec.newItem() : clone(items[index]);
+	openDrawer({ sec, fields: sec.fields, obj, isNew, heading: isNew ? sec.addLabel : `Edycja: ${sec.itemTitle(obj)}`,
+		commit: () => { if (isNew) items.unshift(obj); else items[index] = obj; return isNew ? `Dodano „${sec.itemTitle(obj)}”. Kliknij „Opublikuj”, gdy skończysz.` : 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
+}
+/* pozycja moda współtwórcy: te same pola co przy własnych modach, ale wszystko opcjonalne (puste = dane z KingMods).
+   Mod „nowy z KingMods” (dodany przez bota) po zapisaniu trafia na stałą listę twórcy — inaczej nie byłoby gdzie trzymać zmian. */
+function editPartnerMod(pt, id, live) {
+	const idOf = u => (/\/mods\/(\d+)/.exec(u || '') || [])[1];
+	const idx = (pt.mods || []).findIndex(m => idOf(m.url) === id);
+	if (idx < 0 && !live?.url) return toast('Brak danych tego moda z KingMods — spróbuj za chwilę.', 'err');
+	const obj = idx >= 0 ? clone(pt.mods[idx]) : { url: live.url, title: '', visible: true };
+	const name = obj.title || live?.title || `Mod ${id}`;
+	const info = { k: '_info', t: 'note', text: `Mod twórcy ${pt.name}. Pobrania, ocena, wersja, data i pełny opis pobierają się same z KingMods — tutaj zmieniasz tylko to, jak pozycja wygląda u nas. Puste pole = dane z KingMods${live?.title ? ` (nazwa: „${live.title}”${live.categoryEn ? `, kategoria: ${live.categoryEn}` : ''})` : ''}.` };
+	openDrawer({ sec: { id: 'partnermod' }, fields: [info, ...PARTNER_MOD_FIELDS], obj, heading: `Edycja: ${name} — ${pt.name}`,
+		commit: () => {
+			// bez pustych nadpisań w pliku strony
+			for (const k of ['image', 'badge']) if (!obj[k]) delete obj[k];
+			if (obj.description && !String(obj.description.pl || '').trim() && !String(obj.description.en || '').trim()) delete obj.description;
+			if (obj.category && !String(obj.category.pl || '').trim()) { delete obj.category; delete obj.filter; }
+			if (!obj.category) delete obj.filter;
+			if (obj.pinned !== true) delete obj.pinned;
+			obj.title = String(obj.title || '').trim();
+			if (idx >= 0) pt.mods[idx] = obj; else (pt.mods ||= []).push(obj);
+			return `Zapisano „${obj.title || name}”. Kliknij „Opublikuj”, gdy skończysz.`;
+		} });
+}
+function openDrawer({ sec, fields, obj, isNew = false, heading, commit }) {
 	const errs = {};
 	const body = h('div', { class: 'body' });
-	const drawForm = () => body.replaceChildren(...renderFields(sec.fields, obj, { errs, onChange: () => {}, sec }));
+	const drawForm = () => body.replaceChildren(...renderFields(fields, obj, { errs, onChange: () => {}, sec }));
 	drawForm();
 	const ov = h('div', { class: 'overlay' });
-	const dr = h('div', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': isNew ? sec.addLabel : 'Edycja' },
-		h('header', {}, h('h2', { text: isNew ? sec.addLabel : `Edycja: ${sec.itemTitle(obj)}` }), h('button', { class: 'btn ghost icon', 'aria-label': 'Zamknij', onclick: () => tryClose() }, '✕')),
+	const dr = h('div', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': isNew ? heading : 'Edycja' },
+		h('header', {}, h('h2', { text: heading }), h('button', { class: 'btn ghost icon', 'aria-label': 'Zamknij', onclick: () => tryClose() }, '✕')),
 		body,
 		h('footer', {}, h('span', { class: 'left', text: 'Zmiany trafią na stronę po kliknięciu „Opublikuj”.' }), h('button', { class: 'btn', onclick: () => tryClose() }, 'Anuluj'), h('button', { class: 'btn primary', onclick: save }, isNew ? 'Dodaj' : 'Zapisz')));
 	document.body.append(ov, dr);
@@ -824,13 +854,13 @@ function editItem(sec, index) {
 	const close = () => { ov.classList.remove('on'); dr.classList.remove('on'); setTimeout(() => { ov.remove(); dr.remove(); }, 450); document.removeEventListener('keydown', onKey); };
 	async function tryClose() { if (JSON.stringify(obj) !== start && !(await confirmBox('Zamknąć bez zapisywania?', 'Wprowadzone tu zmiany zostaną utracone.', { ok: 'Zamknij bez zapisu', danger: true }))) return; close(); }
 	function save() {
-		const list = validate(obj, sec.fields);
+		const list = validate(obj, fields);
 		Object.keys(errs).forEach(k => delete errs[k]);
 		list.forEach(e => (errs[e.k] = e.msg));
 		if (list.length) { drawForm(); body.querySelector('.field.invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Popraw zaznaczone pola.', 'err'); return; }
-		if (isNew) items.unshift(obj); else items[index] = obj;
+		const msg = commit();
 		saveDraft(); close(); listView.redraw?.();
-		toast(isNew ? `Dodano „${sec.itemTitle(obj)}”. Kliknij „Opublikuj”, gdy skończysz.` : 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.', 'ok');
+		toast(msg, 'ok');
 	}
 	const onKey = e => { if (e.key === 'Escape' && !layer) tryClose(); if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } };
 	document.addEventListener('keydown', onKey);
@@ -898,8 +928,10 @@ function renderField(f, obj, ctx) {
 		}
 		case 'select':
 			return wrapField(f, ctx, h('select', { id, onchange: e => set(e.target.value) }, f.options.map(([v, l]) => h('option', { value: v, text: l, selected: (obj[f.k] ?? '') === v }))));
+		case 'note':
+			return h('p', { class: 'desc field-note', text: f.text });
 		case 'check':
-			return h('div', { class: 'field' }, h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: obj[f.k] !== false, onchange: e => set(e.target.checked) }), f.label), f.hint ? h('span', { class: 'hint', text: f.hint }) : null);
+			return h('div', { class: 'field' }, h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: f.off ? obj[f.k] === true : obj[f.k] !== false, onchange: e => set(e.target.checked) }), f.label), f.hint ? h('span', { class: 'hint', text: f.hint }) : null);
 		case 'icon': {
 			const grid = h('div', { class: 'icon-grid', role: 'radiogroup' }, ICON_CHOICES.map(([k, l]) => h('button', { type: 'button', class: obj[f.k] === k ? 'on' : '', title: l, 'aria-label': l, svg: ICONS[k], onclick: e => { set(k); grid.querySelectorAll('button').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } })));
 			return wrapField(f, ctx, grid);
@@ -910,15 +942,17 @@ function renderField(f, obj, ctx) {
 		}
 		case 'modCategory': {
 			const cur = MOD_CATEGORIES.findIndex(c => c.pl === obj.category?.pl);
-			const custom = h('div', { hidden: cur >= 0 },
+			const isAuto = !!f.auto && !obj.category?.pl; // mody współtwórców: bez własnej kategorii = ta z KingMods
+			const custom = h('div', { hidden: cur >= 0 || isAuto },
 				h('div', { class: 'two' },
 					h('div', { class: 'lang-box' }, h('small', { text: '🇵🇱 Własna kategoria' }), h('input', { type: 'text', value: obj.category?.pl || '', oninput: e => { obj.category = { ...(obj.category || {}), pl: e.target.value }; } })),
 					h('div', { class: 'lang-box' }, h('small', { text: '🇬🇧 English' }), h('input', { type: 'text', value: obj.category?.en || '', oninput: e => { obj.category = { ...(obj.category || {}), en: e.target.value }; } }))),
 				h('div', { class: 'lang-box' }, h('small', { text: 'Pod którym filtrem pokazać' }), h('select', { onchange: e => (obj.filter = e.target.value) }, FILTERS.map(([v, l]) => h('option', { value: v, text: l, selected: obj.filter === v })))));
 			const sel = h('select', { onchange: e => {
-				if (e.target.value === 'x') { custom.hidden = false; return; }
+				if (e.target.value === 'auto') { delete obj.category; delete obj.filter; custom.hidden = true; custom.querySelectorAll('input').forEach(i => (i.value = '')); return; }
+				if (e.target.value === 'x') { custom.hidden = false; obj.filter ||= 'tractor'; return; }
 				const c = MOD_CATEGORIES[+e.target.value]; obj.category = { pl: c.pl, en: c.en }; obj.filter = c.filter; custom.hidden = true;
-			} }, MOD_CATEGORIES.map((c, i) => h('option', { value: i, text: c.pl, selected: i === cur })), h('option', { value: 'x', text: 'Inna (wpiszę sam)…', selected: cur < 0 }));
+			} }, f.auto ? h('option', { value: 'auto', text: 'Automatycznie (z KingMods)', selected: isAuto }) : null, MOD_CATEGORIES.map((c, i) => h('option', { value: i, text: c.pl, selected: i === cur })), h('option', { value: 'x', text: 'Inna (wpiszę sam)…', selected: cur < 0 && !isAuto }));
 			return wrapField(f, ctx, sel, custom);
 		}
 		case 'image': return imageField(f, obj, ctx, set);
@@ -1471,6 +1505,8 @@ function helpView(c) {
 		h('ol', {}, h('li', {}, 'Sekcja ', B('Mody'), ' → ', B('Dodaj mod'), '.'), h('li', {}, 'Wklej ', B('link do moda'), ' z KingMods — nazwa uzupełni się sama (sprawdź ją).'), h('li', {}, B('Miniaturka'), ': na KingMods kliknij prawym przyciskiem na obrazek moda → „Kopiuj adres obrazu” i wklej w pole linku. Możesz też wgrać zdjęcie z komputera.'), h('li', {}, 'Wybierz kategorię, wpisz liczbę pobrań i krótki opis po polsku. Angielski opis jest mile widziany, ale nieobowiązkowy.'), h('li', {}, B('Dodaj'), ', potem ', B('Opublikuj'), '.')),
 		P('Kolejność modów na stronie = kolejność na liście. Przeciągnij za ', C('⋮⋮'), ' albo użyj strzałek. Możesz też posortować od najnowszych.'),
 		P('Suma pobrań i liczba modów liczą się same. Gdy aktualizujesz liczby pobrań, ustaw też datę „Stan na…” w sekcji ', B('Statystyki i teksty'), ' (przycisk „Dziś”).'),
+		h('h2', { text: 'Mody innych twórców' }),
+		P('W sekcji ', B('Mody'), ' pod Twoją listą jest ', B('Mody współtwórców'), '. Przycisk ', B('Edytuj'), ' przy modzie zmienia jego pozycję u nas: nazwę, miniaturkę, kategorię, oznaczenie, krótki opis, wyróżnienie na karcie twórcy i widoczność. Puste pole = dane z KingMods. Pobrania, ocena, wersja i data zawsze pochodzą z KingMods.'),
 		h('h2', { text: 'Zdjęcia' }),
 		P('Przeciągnij zdjęcie na pole albo kliknij ', B('Wgraj z komputera'), '. Panel sam je zmniejszy i przygotuje lekkie wersje dla telefonów — nie musisz niczego obrabiać. W galerii możesz wgrać kilka zdjęć naraz.'),
 		h('h2', { text: 'Formatowanie tekstu' }),

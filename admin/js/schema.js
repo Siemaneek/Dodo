@@ -8,6 +8,8 @@ export const ICON_CHOICES = [
 ];
 export const COLOR_CHOICES = [['blue', 'Niebieski'], ['violet', 'Fioletowy'], ['pink', 'Różowy'], ['orange', 'Pomarańczowy'], ['green', 'Zielony'], ['teal', 'Turkusowy']];
 export const BADGES = [['', 'Brak'], ['new', '🟢 Nowość'], ['upd', '🔵 Aktualizacja']];
+// mody współtwórców: puste = bot sam ocenia po datach z KingMods (nowy mod / nowa wersja w ostatnich 30 dniach)
+export const PARTNER_BADGES = [['', 'Automatycznie (wg dat z KingMods)'], ['new', '🟢 Nowość'], ['upd', '🔵 Aktualizacja'], ['none', 'Bez oznaczenia']];
 export const STATUSES = [['new', '🟢 Nowe / wydane'], ['upd', '🔵 Aktualizacja'], ['soon', '🟠 W trakcie prac / wkrótce']];
 export const MOD_CATEGORIES = [
 	{ pl: 'Małe ciągniki', en: 'Small tractors', filter: 'tractor' },
@@ -28,6 +30,17 @@ export const FILTERS = [['tractor', 'Ciągniki i maszyny'], ['script', 'Skrypty 
 
 const today = () => new Date().toISOString().slice(0, 10);
 const T = (pl = '', en = '') => ({ pl, en });
+
+/* pozycja moda współtwórcy (sekcja „Mody” → „Mody współtwórców” → „Edytuj”): wszystko opcjonalne — puste pole = dane z KingMods */
+export const PARTNER_MOD_FIELDS = [
+	{ k: 'title', t: 'text', label: 'Własna nazwa', hint: 'Zostaw puste — nazwa weźmie się z KingMods.' },
+	{ k: 'image', t: 'image', label: 'Własna miniaturka', hint: 'Wgraj zdjęcie albo wklej link. Puste — miniaturka z KingMods.' },
+	{ k: '_cat', t: 'modCategory', auto: true, label: 'Kategoria i filtr', hint: '„Automatycznie” = kategoria z KingMods. Własna zastępuje ją u nas: nazwę na karcie, filtr i grupę w katalogu modów.' },
+	{ k: 'badge', t: 'select', label: 'Oznaczenie na miniaturce', options: PARTNER_BADGES },
+	{ k: 'description', t: 'i18nArea', label: 'Krótki opis (1–2 zdania)', hint: 'Pokazuje się na kartach moda na listach. Puste — początek opisu z KingMods. Pełny opis na stronie moda dalej pochodzi z KingMods.' },
+	{ k: 'pinned', t: 'check', off: true, label: 'Wyróżniony na karcie twórcy', hint: 'Wyróżnione mody są na karcie twórcy zawsze. Resztę miejsc (do 6) wypełniają najnowsze.' },
+	{ k: 'visible', t: 'check', label: 'Widoczny na stronie', hint: 'Odznacz, żeby ukryć mod bez usuwania.' },
+];
 
 /* ---------------------------------------------------------------- sekcje */
 export const SECTIONS = [
@@ -126,10 +139,10 @@ export const SECTIONS = [
 			] },
 			{ k: 'since', t: 'url', label: 'Pokazuj tylko mody od… (link do moda na KingMods)', placeholder: 'https://www.kingmods.net/en/fs25/mods/75472/amazone-d1', hint: 'Prośba twórcy: pokażą się tylko mody nowsze od tego albo takie, które dostały nową wersję po jego ostatniej wersji (np. Farmtrac V2.0.0.0). Starsze, nieaktualizowane mody się nie pokażą, nawet jeśli są na liście poniżej. Zostaw puste, żeby pokazywać wszystkie.' },
 			{ k: 'sinceUpdated', t: 'date', label: 'Starsze mody pokazuj dopiero po aktualizacji po dniu…', hint: 'Starszy mod (sprzed moda z pola wyżej) pojawi się sam, gdy twórca wyda jego nową wersję po tym dniu. Puste = liczy się ostatnia wersja moda z pola wyżej.' },
-			{ k: 'mods', t: 'list', label: 'Mody twórcy na stronie', addLabel: 'Dodaj mod', itemTitle: m => m.title || (m.url || '').replace(/^.*\/mods\/\d+\//, '') || '(nowy)', newItem: () => ({ url: '', title: '', visible: true }), fields: [
+			{ k: 'mods', t: 'list', label: 'Mody twórcy na stronie', hint: 'Miniaturkę, kategorię, oznaczenie i opis pojedynczego moda zmienisz w sekcji „Mody” → „Mody współtwórców” → „Edytuj”.', addLabel: 'Dodaj mod', itemTitle: m => m.title || (m.url || '').replace(/^.*\/mods\/\d+\//, '') || '(nowy)', newItem: () => ({ url: '', title: '', visible: true }), fields: [
 				{ k: 'url', t: 'url', label: 'Link do moda na KingMods', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…', hint: 'Zdjęcie, pobrania, ocena i podgląd moda uzupełnią się same po publikacji (zwykle w ciągu kilku minut).' },
 				{ k: 'title', t: 'text', label: 'Własna nazwa (opcjonalnie)', hint: 'Zostaw puste — weźmie się z KingMods.' },
-				{ k: 'pinned', t: 'check', label: 'Wyróżniony na karcie twórcy', hint: 'Wyróżnione mody są na karcie zawsze, w kolejności z tej listy. Resztę miejsc (do 6) wypełniają najnowsze.' },
+				{ k: 'pinned', t: 'check', off: true, label: 'Wyróżniony na karcie twórcy', hint: 'Wyróżnione mody są na karcie zawsze, w kolejności z tej listy. Resztę miejsc (do 6) wypełniają najnowsze.' },
 				{ k: 'visible', t: 'check', label: 'Widoczny na stronie' },
 			] },
 			{ k: 'avatar', t: 'url', label: 'Własny awatar (opcjonalnie)', hint: 'Link do obrazka. Zostaw puste — weźmie się z KingMods.' },

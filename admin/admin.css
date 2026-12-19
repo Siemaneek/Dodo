@@ -435,3 +435,5 @@ html[data-mode="light"] :is(.frame-wrap, .cf-frame, .wm-canvas) { --fg: 255, 255
 html[data-mode="light"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) { background-color: rgba(255, 255, 255, .78); }
 html[data-mode="light"] .banner.detected .item { background: rgba(255, 255, 255, .6); }
 html[data-mode="light"] .cf-stage { background: rgba(var(--fg), .06); }
+/* notatka nad formularzem w szufladzie (np. edycja moda współtwórcy) */
+.field-note { margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-sm); background: rgba(var(--acc), .1); box-shadow: inset 0 0 0 1px rgba(var(--acc), .22); color: var(--text); font-size: .86rem; line-height: 1.45; }
