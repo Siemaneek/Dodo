@@ -1,7 +1,7 @@
 /* Dodos Company — interactions */
 (() => {
 	'use strict';
-	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off'; // także „Animacje: wyłączone” w ustawieniach części modderskiej
 	const fine = matchMedia('(pointer: fine)').matches;
 	const $ = (s, r = document) => r.querySelector(s);
 	const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -300,7 +300,7 @@
 (() => {
 	const all = [...document.querySelectorAll('[data-wip-carousel]')];
 	if (!all.length) return;
-	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off'; // także „Animacje: wyłączone” w ustawieniach części modderskiej
 	for (const c of all) {
 		const track = c.querySelector('.wip-track'), slides = [...track.children], thumbs = [...c.querySelectorAll('.wip-thumbs button')], count = c.querySelector('.wip-count b');
 		let cur = 0;

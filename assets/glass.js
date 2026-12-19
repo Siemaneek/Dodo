@@ -10,7 +10,7 @@
 	const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
 	const chromium = brands.some(b => /Chromium|Google Chrome|Microsoft Edge|Opera/.test(b.brand));
 	const force = /[?&]glass=1/.test(location.search);
-	if (!force && (!chromium || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+	if (!force && (!chromium || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off')) return;
 	if (!force && (!matchMedia('(pointer: fine)').matches || (navigator.hardwareConcurrency || 8) < 4)) return;
 
 	const NS = 'http://www.w3.org/2000/svg';

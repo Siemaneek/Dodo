@@ -39,9 +39,10 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261219-d';
+export const ASSET_V = '20261219-e';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
+let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -79,7 +80,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	// strona główna: nazwa serwisu dla Google (pokazywana nad wynikiem obok ikony)
 	const ldSite = fname === 'index.html' ? `\n\t<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Dodos Company', alternateName: ['Dodos', 'dodoscompany.com'], url: SITE })}</script>` : '';
 	return `<!DOCTYPE html>
-<html lang="${lang}" class="no-js">
+<html lang="${lang}" class="no-js"${modsSite ? ` data-site="mods"${MODS_THEME ? ` data-look="${MODS_THEME}" data-theme="${MODS_THEME}"` : ''}` : ''}>
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -113,7 +114,8 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<script src="assets/boot.js?v=${ASSET_V}"></script>
 	<link rel="stylesheet" href="assets/site.css?v=${ASSET_V}">
 	<script src="assets/site.js?v=${ASSET_V}" defer></script>
-	<script src="assets/glass.js?v=${ASSET_V}" defer></script>
+	<script src="assets/glass.js?v=${ASSET_V}" defer></script>${modsSite ? `
+	<script src="assets/mods-look.js?v=${ASSET_V}" defer></script>` : ''}
 </head>
 <body>
 	<a class="skip-link" href="#tresc">${lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
@@ -127,6 +129,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 			: `<a class="brand" href="${p.home}"><img src="images/brand/dodo-logo.png" alt="" width="30" height="30">Dodos Company</a>`}
 		${modsSite ? '' : `<nav class="nav-links" aria-label="Menu"><span class="nav-pill" aria-hidden="true"></span>${links}</nav>`}
 		<div class="nav-actions">
+			${modsSite ? `<button class="look-btn" type="button" aria-label="${lang === 'pl' ? 'Wygląd strony' : 'Appearance'}" aria-haspopup="dialog" aria-expanded="false" aria-controls="look-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 10.8C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button>` : ''}
 			<a class="lang" href="${other}" hreflang="${lang === 'pl' ? 'en' : 'pl'}">${lang === 'pl' ? 'EN' : 'PL'}</a>
 			${modsSite ? '' : `<button class="menu-btn" aria-label="${u.menu}" aria-expanded="false"><span></span><span></span><span></span></button>`}
 		</div>
@@ -1417,6 +1420,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	{ const m = new Map(); for (const x of allMods(C, DETAILS)) if (x.brand?.slug) { const e = m.get(x.brand.slug) || { ...x.brand, n: 0 }; e.n++; m.set(x.brand.slug, e); }
 		BRANDS = [...m.values()].sort((a, b) => a.name.localeCompare(b.name, 'pl')); }
 	CATBAR = { pl: buildCatBar(C, 'pl'), en: buildCatBar(C, 'en') };
+	MODS_THEME = ['farma', 'zachod', 'ocean', 'karmazyn', 'czern'].includes(C.settings?.modsTheme) ? C.settings.modsTheme : '';
 	STATS_URL = /^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(C.settings?.statsUrl || '') ? C.settings.statsUrl.replace(/\/$/, '') : '';
 	for (const lang of ['pl', 'en']) {
 		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);

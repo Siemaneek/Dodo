@@ -1,2 +1,37 @@
 /* JS is on: enable entrance animations (content stays visible without JS) */
 document.documentElement.classList.add('js');
+
+/* Wygląd części modderskiej (motyw, własne kolory, poświata, animacje) — wybór gościa zapisany w jego przeglądarce.
+   Wczytywany tutaj, przed stylami, żeby strona nie mignęła domyślnymi kolorami. Strona firmowa tego nie używa. */
+(function () {
+	var root = document.documentElement;
+	if (root.dataset.site !== 'mods') return;
+	var KEY = 'dodo-mods-look', THEMES = ['aurora', 'farma', 'zachod', 'ocean', 'karmazyn', 'czern', 'custom'];
+	var DEF = THEMES.indexOf(root.dataset.look) > 0 && root.dataset.look !== 'custom' ? root.dataset.look : 'aurora'; // motyw startowy ustawiony w panelu strony
+	var VARS = ['--accent', '--acc', '--accent-2', '--acc2', '--au1', '--au2', '--au3'];
+	function rgb(hex) { var m = /^#([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return null; var n = parseInt(m[1], 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+	function dim(c, k) { return c.map(function (v) { return Math.round(v * k); }).join(', '); }
+	function read() { try { var s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } }
+	function save(s) { try { Object.keys(s).length ? localStorage.setItem(KEY, JSON.stringify(s)) : localStorage.removeItem(KEY); } catch (e) { } }
+	function flag(name, on) { if (on) root.dataset[name] = 'off'; else delete root.dataset[name]; }
+	function apply(s) {
+		s = s || {};
+		var st = root.style, theme = THEMES.indexOf(s.theme) >= 0 ? s.theme : DEF;
+		VARS.forEach(function (v) { st.removeProperty(v); });
+		var a = rgb(s.a), b = rgb(s.b);
+		if (theme === 'custom' && !a) theme = DEF;
+		if (theme !== 'aurora') root.dataset.theme = theme; else delete root.dataset.theme;
+		if (theme === 'custom') {
+			b = b || a;
+			st.setProperty('--accent', s.a); st.setProperty('--acc', a.join(', '));
+			st.setProperty('--accent-2', rgb(s.b) ? s.b : s.a); st.setProperty('--acc2', b.join(', '));
+			// poświata tła: te same barwy, przyciemnione, żeby tekst zostawał czytelny
+			st.setProperty('--au1', dim(a, .72)); st.setProperty('--au2', dim(b, .72));
+			st.setProperty('--au3', dim(a.map(function (v, i) { return (v + b[i]) / 2; }), .6));
+		}
+		flag('glow', s.glow === 0); flag('motion', s.motion === 0);
+		if (s.dense === 1) root.dataset.dense = 'on'; else delete root.dataset.dense;
+	}
+	window.dodoLook = { themes: THEMES, def: DEF, read: read, save: save, apply: apply };
+	apply(read());
+})();
