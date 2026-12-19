@@ -11,10 +11,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-SXTgi.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-tAJdo.jpg"
  ],
- "rating": 3.9,
+ "rating": 3.7,
  "version": null,
  "date": "2026-12-18T08:18:50Z",
- "downloads": 2336,
+ "downloads": 2368,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -28,8 +28,18 @@
   "en": [],
   "pl": []
  },
- "commentCount": 3,
+ "commentCount": 4,
  "comments": [
+  {
+   "id": "285810",
+   "author": "Paul1usS",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-19T10:54:16Z",
+   "text": "The map is good and has a nice nostalgic feel, but there are some mistakes that need to be corrected. It would also be good to add precision farming features.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "285599",
    "author": "Mateusz41",
@@ -41,5 +51,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-19T10:44:22.203Z"
+ "updated": "2026-12-19T11:11:16.986Z"
 }
