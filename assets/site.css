@@ -1748,3 +1748,5 @@ html[data-mode="light"].lg-glass .look-panel.lg-on, html[data-mode="light"].lg-g
 /* przycisk zamknięcia okna moda leży raz na zdjęciu, raz na jasnej tafli — w trybie jasnym dostaje ciemne tło, żeby biały krzyżyk zawsze było widać */
 html[data-mode="light"] .sheet-close, html[data-mode="light"].lg-glass .sheet-close.lg-on { background: rgba(16, 18, 26, .55); }
 html[data-mode="light"] .sheet-close:hover, html[data-mode="light"].lg-glass .sheet-close.lg-on:hover { background: rgba(16, 18, 26, .7); }
+/* grafiki, które mają osobną wersję dla trybu jasnego i ciemnego */
+html[data-mode="light"] .only-dark, html:not([data-mode="light"]) .only-light { display: none !important; }

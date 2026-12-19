@@ -1221,6 +1221,24 @@
     ]
    ],
    "wm": 1
+  },
+  "images/collab/siemanek-x-dodos-light.jpg": {
+   "w": 1920,
+   "h": 1080,
+   "variants": [
+    [
+     480,
+     "images/collab/siemanek-x-dodos-light-480.webp"
+    ],
+    [
+     960,
+     "images/collab/siemanek-x-dodos-light-960.webp"
+    ],
+    [
+     1600,
+     "images/collab/siemanek-x-dodos-light-1600.webp"
+    ]
+   ]
   }
  }
 }

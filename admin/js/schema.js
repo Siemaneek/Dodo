@@ -171,7 +171,7 @@ export const SECTIONS = [
 			{ k: 'studioTitle', t: 'i18nTitle', label: 'Studio — nagłówek' },
 			{ k: 'moddingCard', t: 'group', label: 'Duży kafelek „Modding FS25”', fields: [
 				{ k: 'tag', t: 'i18n', label: 'Oznaczenie (np. data aktualizacji)' }, { k: 'title', t: 'i18n', label: 'Tytuł' },
-				{ k: 'text', t: 'i18nArea', label: 'Opis', hint: '{mody} i {pobrania} wstawią się same.' }, { k: 'image', t: 'image', label: 'Zdjęcie' }] },
+				{ k: 'text', t: 'i18nArea', label: 'Opis', hint: '{mody} i {pobrania} wstawią się same.' }, { k: 'image', t: 'image', label: 'Zdjęcie' }, { k: 'imageLight', t: 'image', label: 'Zdjęcie w trybie jasnym', hint: 'Jaśniejsza wersja tej samej grafiki. Puste = w obu trybach pokaże się zdjęcie powyżej.' }] },
 			{ k: 'studio', t: 'list', label: 'Kafelki studia (3D, grafika, foto…)', addLabel: 'Dodaj kafelek', itemTitle: s => s.title?.pl, newItem: () => ({ image: '', icon: 'spark', color: 'blue', title: T(), text: T(), tag: '', link: '' }), fields: [
 				{ k: 'title', t: 'i18n', label: 'Tytuł', required: 'pl' }, { k: 'text', t: 'i18nArea', label: 'Opis' },
 				{ k: 'image', t: 'image', label: 'Zdjęcie', hint: 'Bez zdjęcia pokaże się ikona.' }, { k: 'icon', t: 'icon', label: 'Ikona (gdy brak zdjęcia)' }, { k: 'color', t: 'color', label: 'Kolor ikony' },

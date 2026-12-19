@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261219-o';
+export const ASSET_V = '20261219-p';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -335,7 +335,10 @@ ${services}				</div>
 					<h2>${title(T(H.studioTitle))}</h2>
 				</div>
 				<a class="glass card feature media-card reveal" href="${p.mod}">
-					<div class="media">${imgTag(MC.image, 'Siemanek × Dodos Company', { IMG })}</div>
+					<div class="media">${MC.imageLight
+						// osobna, jasna wersja grafiki dla trybu jasnego; przeglądarka pobiera tylko tę, która jest widoczna (loading="lazy")
+						? imgTag(MC.image, 'Siemanek × Dodos Company', { IMG, cls: 'only-dark', lazy: true }) + imgTag(MC.imageLight, 'Siemanek × Dodos Company', { IMG, cls: 'only-light', lazy: true })
+						: imgTag(MC.image, 'Siemanek × Dodos Company', { IMG })}</div>
 					<div class="body">
 						<span class="tag new">${esc(T(MC.tag))}</span>
 						<h3>${fmt(T(MC.title))}</h3>
