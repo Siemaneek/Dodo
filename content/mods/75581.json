@@ -2,27 +2,33 @@
  "id": "75581",
  "title": "Kuhn Accord DL",
  "url": "https://www.kingmods.net/en/fs25/mods/75581/kuhn-accord-dl",
- "download": "https://sharemods.com/sar9pvp04xi6/FS25_KuhnAccordDL.zip.html",
+ "download": "https://modsfire.com/4Bgkzyzk4Z8jqdv",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-KGu5a.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-SR5UA.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-QzzQt.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-4BzdY.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-11Sqf.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-oSTfG.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-sqHkz.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-a2gc4.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-mYCY7.jpg"
  ],
- "rating": 1.8,
- "version": "1.0.0.0",
- "date": "2026-03-10T08:32:43Z",
- "downloads": 6324,
+ "rating": 2.1,
+ "version": "2.0.0.0",
+ "date": "2026-12-19T13:58:03Z",
+ "downloads": 6787,
  "categoryEn": "Seeders",
  "credits": [
   "Agro Kamilos"
  ],
  "description": {
-  "en": "-cost 24,000\n\n-working width 3M\n\n-capacity 750L\n\nconfiguration\n\n-tags\n\n-shaft",
-  "pl": "-koszt 24000\n\n-szerokość robocza 3M\n\n-pojemność 750L\n\nkonfigurację\n\n-znaczniki\n\n-wał"
+  "en": "-cost 24000\n\n-working width 3M\n\n-capacity 750L\n\nconfiguration\n\n-markers\n\n-roller\n\n-decals\n\n-side panels and track loosening devices\n\n\n\ncolour configurations\n\n-cultivator unit\n\n-seeder\n\n-roller\n\n-PTO guard\n\n\n\n!!!CLEAN LOG!!!",
+  "pl": "-koszt 24000\n\n-szerokość robocza 3M\n\n-pojemność 750L\n\nkonfigurację\n\n-znaczniki\n\n-wał\n\n-naklejki\n\n-panele bocznie i spulchniacze śladów\n\n\n\nkonfiguracje koloru\n\n-agregat\n\n-siewnik\n\n-wał\n\n-osłona WOM\n\n\n\n!!!CZYSTY LOG!!!"
  },
  "changelog": {
   "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-19T13:58:03Z",
+    "text": "Fixed all errors in the log\n\nAdded new configurations\n\n-stickers\n\n-side panels and track looseners\n\nAdded color configurations\n\nUpdated to materials from FS25\n\nImproved filling"
+   },
    {
     "version": "1.0.0.0",
     "date": "2026-03-10T08:32:43Z",
@@ -30,6 +36,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2026-12-19T13:58:03Z",
+    "text": "Naprawiono wszyskię błędy w logu\n\nDodano nowe konfiguracje\n\n-naklejki\n\n-panele bocznie i spulchniacze śladów\n\ndodano konfiguracje koloru\n\nzaakutalizowano do materiałów z fs25\n\npoprawiono napełnianie"
+   },
    {
     "version": "1.0.0.0",
     "date": "2026-03-10T08:32:43Z",
@@ -46,7 +57,7 @@
    "date": "2026-04-15T09:36:44Z",
    "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
    "likes": 1,
-   "version": null,
+   "version": "1.0.0.0",
    "replies": 0
   },
   {
@@ -56,9 +67,9 @@
    "date": "2026-03-10T16:04:41Z",
    "text": "Zrobisz wersję 4 metrową?",
    "likes": 0,
-   "version": null,
+   "version": "1.0.0.0",
    "replies": 1
   }
  ],
- "updated": "2026-12-17T22:55:43.104Z"
+ "updated": "2026-12-19T19:58:31.422Z"
 }
