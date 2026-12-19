@@ -21,7 +21,7 @@ const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${c
 const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
 
 /* ------------------------------------------------------------------ adresy */
-const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html' };
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'kontakt.html': 'en/contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
 const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : /(^|\/)mod-\d+\.html$/.test(f) ? f.slice(0, -5) : f); // strony modów bez .html: dodoscompany.com/mod-85411
 function rel(from, to) {
@@ -31,15 +31,15 @@ function rel(from, to) {
 	return (up + to2) || './';
 }
 const PAGES = {
-	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', tools: 'narzedzia-fs25.html', wip: 'w-budowie.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
-	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', tools: 'fs25-tools.html', wip: 'work-in-progress.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', contact: 'kontakt.html', tools: 'narzedzia-fs25.html', wip: 'w-budowie.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', contact: 'contact.html', tools: 'fs25-tools.html', wip: 'work-in-progress.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
 };
 const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261219-p';
+export const ASSET_V = '20261219-q';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -68,7 +68,7 @@ function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-wid
 function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mods/bjornholm-1.jpg', extraHead = '') {
 	const p = PAGES[lang], u = UI[lang], S = C.settings;
 	const pre = fname.includes('/') ? 'en/' : '';
-	const hrefs = [p.home, p.plan, p.mod, '#kontakt'];
+	const hrefs = [p.home, p.plan, p.mod, p.contact]; // „Kontakt” otwiera osobną stronę: formularz + czat z zespołem
 	// serwis modderski (katalog, strony modów, współprace): jak osobna strona w stylu KingMods — w nagłówku tylko
 	// „Dodos Company” (powrót na stronę firmy), bez menu reszty strony; stroną główną części modderskiej jest „Dodos Modding”
 	const modsSite = active === 'mods';
@@ -138,7 +138,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 
 	<main id="tresc"${modsSite ? ' class="mods-site"' : ''}>
 ${body}
-${modsSite ? '' : contact(C, lang)}
+${modsSite || active === 3 ? '' : contact(C, lang)}
 	</main>
 
 	<footer class="site">
@@ -166,6 +166,79 @@ ${modsSite ? '' : contact(C, lang)}
 `;
 }
 
+// formularz mailowy strony firmowej (na dole każdej podstrony i na stronie „Kontakt”)
+function contactForm(C, lang) {
+	const u = UI[lang], S = C.settings;
+	return `				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(u.fOk)}" data-err="${esc(u.fErr + S.email + '.')}">
+					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="name"><label for="f-name">${u.fName}</label></div>
+					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
+					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">${u.fSubj}</label></div>
+					<input type="hidden" name="_subject" value="">
+					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${u.fMsg}</label></div>
+					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
+					<p class="form-status" role="status" aria-live="polite"></p>
+					<p class="form-note">🔒 ${u.fNote}</p>
+				</form>`;
+}
+
+/* okienko czatu z zespołem (strona „Kontakt” firmy i kontakt Dodos Modding — ta sama skrzynka).
+   Działa w assets/chat.js; zaplecze: cloudflare/src/chat.js. Gość pisze bez konta: podaje nazwę albo zostaje anonimowy. */
+function chatCard(lang, origin) {
+	const pl = lang === 'pl';
+	return `<div class="glass chat reveal" id="czat" data-chat data-origin="${origin}" data-lang="${lang}">
+					<div class="chat-head">
+						<span class="chat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+						<div><b>${pl ? 'Czat z zespołem' : 'Chat with the team'}</b><small>${pl ? 'Support · moderacja · administracja' : 'Support · moderation · administration'}</small></div>
+						<button type="button" class="link-btn chat-new" hidden>${pl ? 'Nowa rozmowa' : 'New conversation'}</button>
+					</div>
+					<div class="chat-log" role="log" aria-live="polite" aria-label="${pl ? 'Rozmowa' : 'Conversation'}" tabindex="0"></div>
+					<form class="chat-form" novalidate>
+						<div class="chat-who">
+							<button type="button" class="chat-anon" role="switch" aria-checked="true"><span class="sw" aria-hidden="true"></span>${pl ? 'Piszę anonimowo' : 'Stay anonymous'}</button>
+							<input class="chat-name" name="name" type="text" maxlength="40" placeholder="${pl ? 'Twoja nazwa lub nick' : 'Your name or nickname'}" aria-label="${pl ? 'Twoja nazwa lub nick' : 'Your name or nickname'}" autocomplete="nickname" hidden>
+						</div>
+						<div class="chat-row">
+							<textarea name="text" rows="1" maxlength="1500" placeholder="${pl ? 'Napisz wiadomość…' : 'Write a message…'}" aria-label="${pl ? 'Wiadomość' : 'Message'}" required></textarea>
+							<button class="btn primary chat-go" type="submit" aria-label="${pl ? 'Wyślij' : 'Send'}">${I.arrow}</button>
+						</div>
+						<div class="hp" aria-hidden="true"><input type="text" name="hp" tabindex="-1" autocomplete="off"></div>
+						<p class="chat-status" role="status" aria-live="polite"></p>
+						<p class="form-note">${pl ? 'Wiadomość trafia prosto do naszego zespołu, bez pośredników. Rozmowa zostaje w tej przeglądarce — możesz zamknąć stronę i wrócić po odpowiedź. Nie podawaj haseł ani danych kart.' : 'Your message goes straight to our team, no middlemen. The conversation stays in this browser — you can close the page and come back for the reply. Never share passwords or card details.'}</p>
+					</form>
+					<noscript><p class="form-note">${pl ? 'Czat wymaga włączonego JavaScript — skorzystaj z formularza.' : 'The chat needs JavaScript — please use the form.'}</p></noscript>
+				</div>`;
+}
+const CHAT_JS = () => `
+	<script src="assets/chat.js?v=${ASSET_V}" defer></script>`;
+
+/* ------------------------------------------------------------------ strona „Kontakt” (firma): czat + formularz + dane kontaktowe */
+function contactPage(C, lang) {
+	const u = UI[lang], S = C.settings, p = PAGES[lang], pl = lang === 'pl';
+	const fname = (pl ? '' : 'en/') + p.contact;
+	const body = `		<section class="page-hero contact-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>${p.nav[3]}</span>
+				<h1 data-split>${pl ? 'Napisz do nas — <span class="grad">na czacie albo mailem</span>' : 'Talk to us — <span class="grad">by chat or by email</span>'}</h1>
+				<p class="lead reveal">${pl ? 'Na czacie odpisuje bezpośrednio nasz zespół. Jeśli wolisz dłuższą wiadomość albo odpowiedź na skrzynkę, użyj formularza.' : 'On the chat you talk directly to our team. If you prefer a longer message or a reply to your inbox, use the form.'}</p>
+			</div>
+		</section>
+		<section id="kontakt" class="contact-page">
+			<div class="wrap">
+				<div class="contact-grid">
+				${chatCard(lang, 'firma')}
+${contactForm(C, lang)}
+				</div>
+				<div class="glass contact-strip reveal">
+					<div class="info-row">${ic('pin', 'blue')}<div><small>${u.addr}</small>${esc(S.address)}</div></div>
+					<div class="info-row">${ic('phone', 'green')}<div><small>${u.phone}</small><a href="tel:${esc(S.phone.replace(/[^+\d]/g, ''))}">${esc(S.phone)}</a></div></div>
+					<div class="info-row">${ic('mail', 'violet')}<div><small>${u.email}</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>
+				</div>
+			</div>
+		</section>`;
+	return [fname, shell(C, lang, fname, 3, pl ? 'Kontakt — Dodos Company' : 'Contact — Dodos Company', pl ? 'Napisz do Dodos Company: czat z zespołem bez pośredników albo formularz mailowy. Adres, telefon i e-mail.' : 'Contact Dodos Company: chat with the team directly or send an email form. Address, phone and email.', body, undefined, CHAT_JS())];
+}
+
 function contact(C, lang) {
 	const u = UI[lang], S = C.settings, p = PAGES[lang];
 	return `		<section id="kontakt">
@@ -178,17 +251,7 @@ function contact(C, lang) {
 					<div class="info-row">${ic('phone', 'green')}<div><small>${u.phone}</small><a href="tel:${esc(S.phone.replace(/[^+\d]/g, ''))}">${esc(S.phone)}</a></div></div>
 					<div class="info-row">${ic('mail', 'violet')}<div><small>${u.email}</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>
 				</div>
-				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(u.fOk)}" data-err="${esc(u.fErr + S.email + '.')}">
-					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="name"><label for="f-name">${u.fName}</label></div>
-					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
-					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">${u.fSubj}</label></div>
-					<input type="hidden" name="_subject" value="">
-					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${u.fMsg}</label></div>
-					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
-					<p class="form-status" role="status" aria-live="polite"></p>
-					<p class="form-note">🔒 ${u.fNote}</p>
-				</form>
+${contactForm(C, lang)}
 			</div>
 		</section>`;
 }
@@ -1148,7 +1211,7 @@ function modsContactPage(C, lang) {
 ${modTop(lang)}
 		</div></section>
 		<section id="kontakt">
-			<div class="wrap contact">
+			<div class="wrap contact with-chat">
 				<div class="glass contact-info reveal">
 					<span class="eyebrow glass"><i></i>Dodos Modding</span>
 					<h1>${pl ? 'Napisz do <span class="grad">nas</span>' : 'Get in <span class="grad">touch</span>'}</h1>
@@ -1159,6 +1222,7 @@ ${modTop(lang)}
 						<a class="btn" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">YouTube</a>
 					</div>
 				</div>
+				${chatCard(lang, 'modding')}
 				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(pl ? 'Dzięki! Wiadomość dotarła — odpiszemy najszybciej, jak się da.' : 'Thanks! Your message arrived — we will reply as soon as we can.')}" data-err="${esc(pl ? 'Nie udało się wysłać. Spróbuj ponownie za chwilę.' : 'Could not send. Please try again in a moment.')}">
 					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="nickname"><label for="f-name">${pl ? 'Nick lub imię' : 'Nickname or name'}</label></div>
 					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
@@ -1173,7 +1237,7 @@ ${modTop(lang)}
 			</div>
 		</section>`;
 	const head = `
-	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
+	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>` + CHAT_JS();
 	return [fname, shell(C, lang, fname, 'mods', pl ? 'Kontakt — Dodos Modding' : 'Contact — Dodos Modding', pl ? 'Napisz do Dodos Modding: współpraca przy modach FS25, błędy, zgłoszenia kradzieży modów.' : 'Contact Dodos Modding: FS25 mod collaboration, bugs, stolen mod reports.', body, 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 
@@ -1427,7 +1491,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	MODS_THEME = ['farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern'].includes(C.settings?.modsTheme) ? C.settings.modsTheme : '';
 	STATS_URL = /^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(C.settings?.statsUrl || '') ? C.settings.statsUrl.replace(/\/$/, '') : '';
 	for (const lang of ['pl', 'en']) {
-		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), contactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
@@ -1447,7 +1511,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	// strony projektów „Work in progress”
 	for (const w of wipList(C)) for (const lang of ['pl', 'en']) { const [f, h] = wipPage(C, lang, w); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const lang of ['pl', 'en']) { const [f, h] = wipIndexPage(C, lang); out[f] = fixPaths(f, h); }
-	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html'];
+	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'kontakt.html', 'en/contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html'];
 
 	// kanał Atom z nowymi i zaktualizowanymi modami (czytniki RSS, Discord/Fluxer, Feedly)
 	const xe = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -154,3 +154,31 @@ CREATE TABLE IF NOT EXISTS messages (
 	created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS messages_thread ON messages(thread_id, created_at);
+
+-- czat ze strony kontaktowej (bez kont): tabele zakłada sam Worker przy pierwszym użyciu (src/chat.js); tu dla porządku
+CREATE TABLE IF NOT EXISTS chat_threads (
+	id TEXT PRIMARY KEY,
+	code TEXT NOT NULL UNIQUE,            -- krótki kod rozmowy (#AB2CD) — po nim zespół odpisuje z Fluxera
+	token_hash TEXT NOT NULL,             -- skrót tajnego klucza z przeglądarki gościa
+	name TEXT NOT NULL DEFAULT '',        -- puste = anonim
+	lang TEXT NOT NULL DEFAULT 'pl',
+	origin TEXT NOT NULL DEFAULT 'firma', -- firma | modding
+	status TEXT NOT NULL DEFAULT 'open',  -- open | closed | blocked
+	last_from TEXT NOT NULL DEFAULT 'v',  -- v (gość) | s (zespół)
+	created_at INTEGER NOT NULL,
+	updated_at INTEGER NOT NULL,
+	staff_read_at INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS chat_threads_upd ON chat_threads(updated_at);
+CREATE TABLE IF NOT EXISTS chat_msgs (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	thread_id TEXT NOT NULL,
+	sender TEXT NOT NULL,                 -- v | s
+	author TEXT NOT NULL DEFAULT '',      -- kto z zespołu odpisał
+	via TEXT NOT NULL DEFAULT 'site',     -- site | panel | fluxer
+	body TEXT NOT NULL,
+	fx_id TEXT,                           -- id wiadomości na Fluxerze (do odpowiedzi przez Reply)
+	created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS chat_msgs_thread ON chat_msgs(thread_id, id);
+CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_fx ON chat_msgs(fx_id) WHERE fx_id IS NOT NULL;

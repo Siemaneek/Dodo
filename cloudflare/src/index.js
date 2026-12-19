@@ -3,6 +3,7 @@
 //                                      admin — konta działają tylko dla adminów z listy ADMINS (testy)
 //                                      on    — konta dla wszystkich (publikacja)
 import { handleApi, scanForNotifications } from './api.js';
+import { handleChat, chatCron } from './chat.js';
 import { cookies } from './util.js';
 
 const ACCOUNT_V = '20261218b';
@@ -22,6 +23,12 @@ export default {
 
 		// www → adres bez www (jeden adres strony, bez duplikatów w Google)
 		if (url.hostname === 'www.dodoscompany.com') { url.hostname = 'dodoscompany.com'; return Response.redirect(url.toString(), 301); }
+
+		// czat ze strony kontaktowej działa niezależnie od kont (ma własne tabele i własne zabezpieczenia)
+		if (url.pathname.startsWith('/api/chat/')) {
+			try { return await handleChat(req, env, ctx, url); }
+			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
+		}
 
 		// konta „w szafie”: API wyłączone, dopóki ACCOUNTS = off
 		if ((env.ACCOUNTS || 'off') === 'off' && (url.pathname === '/api' || url.pathname.startsWith('/api/') || url.pathname === '/konto' || url.pathname === '/account')) { const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin))); return new Response(nf.body, { status: 404, headers: nf.headers }); }
@@ -68,6 +75,7 @@ export default {
 
 	// cron (wrangler.jsonc → triggers): powiadomienia o nowych modach i aktualizacjach
 	async scheduled(event, env, ctx) {
+		ctx.waitUntil(chatCron(env).catch(e => console.error(e))); // czat: odpowiedzi z Fluxera + sprzątanie starych rozmów
 		if ((env.ACCOUNTS || 'off') === 'off') return; // konta wyłączone — nie ma kogo powiadamiać
 		ctx.waitUntil(scanForNotifications(env, env.SITE_URL || 'https://dodoscompany.com'));
 	}

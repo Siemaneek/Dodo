@@ -25,7 +25,7 @@ function h(tag, props = {}, ...kids) {
 }
 const icoBtn = (name, label, on, cls = 'btn ghost icon') => h('button', { class: cls, type: 'button', title: label, 'aria-label': label, onclick: on }, svgEl(name));
 function svgEl(name) {
-	const extra = { up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>', chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-6"/></svg>' };
+	const extra = { chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>', up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>', chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-6"/></svg>' };
 	const wrap = document.createElement('span');
 	wrap.innerHTML = extra[name] || ICONS[name] || '';
 	const s = wrap.firstChild || document.createTextNode('');
@@ -296,6 +296,7 @@ function appView() {
 		h('div', { class: 'brand' }, h('img', { src: '../images/brand/dodo-logo.png', alt: '' }), h('div', {}, 'Dodos Company', h('small', { text: 'Panel administracyjny' }))),
 		groups.map(g => [h('h4', { text: g }), SECTIONS.filter(s => s.group === g).map(s => h('button', { class: 'nav-item', 'data-id': s.id, onclick: () => go(s.id) }, svgEl(s.icon), h('span', { text: s.label }), h('span', { class: 'count' })))]),
 		h('h4', { text: 'Inne' }),
+		h('button', { class: 'nav-item', 'data-id': 'chat', onclick: () => go('chat') }, svgEl('chat'), h('span', { text: 'Czat ze strony' }), h('span', { class: 'count', id: 'chat-unread' })),
 		h('button', { class: 'nav-item', 'data-id': 'downloads', onclick: () => go('downloads') }, svgEl('chart'), h('span', { text: 'Statystyki' })),
 		h('button', { class: 'nav-item', 'data-id': 'cloudflare', onclick: () => go('cloudflare') }, svgEl('rocket'), h('span', { text: 'Cloudflare (podgląd)' })),
 		h('button', { class: 'nav-item', 'data-id': 'history', onclick: () => go('history') }, svgEl('clock'), h('span', { text: 'Historia zmian' })),
@@ -310,6 +311,7 @@ function appView() {
 		h('div', { class: 'user' }, h('img', { src: S.user.avatar, alt: '' }), h('span', { text: S.user.name }), icoBtn('out', 'Wyloguj', logout)));
 	$('#root').replaceChildren(h('div', { class: 'app' }, side, h('div', { class: 'main' }, top, h('div', { class: 'content', id: 'content' }))));
 	go(S.section);
+	chatBackground();
 }
 function refreshChrome() {
 	const ch = changedSections();
@@ -336,6 +338,7 @@ function go(id) {
 	const c = $('#content');
 	if (id === 'history') historyView(c);
 	else if (id === 'downloads') downloadsView(c);
+	else if (id === 'chat') chatView(c);
 	else if (id === 'cloudflare') cloudflareView(c);
 	else if (id === 'help') helpView(c);
 	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'list' ? listView(c, s) : s.kind === 'vehicles' ? vehiclesView(c, s) : objectView(c, s); }
@@ -1238,6 +1241,103 @@ function trafficChart(D, range) {
 	};
 	render();
 	return wrap;
+}
+
+/* ================================================================ czat ze strony (zaplecze: cloudflare/src/chat.js) */
+// Rozmowy z okienka czatu na stronie „Kontakt” (firma i Dodos Modding). Dostęp: każdy, kto może publikować w repozytorium strony.
+// To samo widać na prywatnym kanale #site-chat na Fluxerze — odpowiedź z jednego miejsca pojawia się w drugim i u gościa.
+const CHAT = { timer: null, bg: null, open: null, dead: false };
+async function chatApi(path, body) {
+	const r = await fetch('/api/chat/admin/' + path, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${S.gh.token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+	if (!r.ok) { const e = new Error(r.status === 401 ? 'Brak dostępu — klucz GitHub musi mieć prawo zapisu do repozytorium strony.' : r.status === 404 ? 'Czat nie odpowiada pod tym adresem. Otwórz panel na dodoscompany.com/admin/ (czat działa na serwerze Cloudflare).' : `Błąd serwera czatu (${r.status}).`); e.status = r.status; throw e; }
+	return r.json();
+}
+const chatWhen = t => { const d = new Date(t * 1000), n = new Date(); const hm = d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }) + ', ' + hm; };
+function chatBadge(list) {
+	const n = (list || []).filter(t => t.unread).length, el = $('#chat-unread');
+	if (el) el.replaceChildren(n ? h('span', { class: 'dot', title: 'Nieprzeczytane' }) : '', n ? String(n) : '');
+}
+// w tle (co minutę): licznik nieprzeczytanych przy „Czat ze strony” w menu
+function chatBackground() {
+	clearInterval(CHAT.bg);
+	const tick = async () => { if (CHAT.dead || document.hidden || S.section === 'chat') return; try { chatBadge((await chatApi('list')).threads); } catch (e) { if (e.status === 404 || e.status === 401) CHAT.dead = true; } };
+	tick(); CHAT.bg = setInterval(tick, 60000);
+}
+async function chatView(c) {
+	clearTimeout(CHAT.timer);
+	const listEl = h('div', { class: 'ca-list' }), pane = h('div', { class: 'ca-thread' }, h('p', { class: 'desc ca-empty', text: 'Wybierz rozmowę z listy.' })), note = h('div');
+	c.replaceChildren(h('h1', { text: 'Czat ze strony' }),
+		h('p', { class: 'desc', text: 'Wiadomości z okienka czatu na stronie „Kontakt” (firma i Dodos Modding). Odpisz tutaj albo na kanale #site-chat na Fluxerze — gość zobaczy odpowiedź w swoim okienku.' }),
+		note, h('div', { class: 'chat-admin' }, listEl, pane));
+	let threads = [], shown = 0;
+	const label = t => t.name || 'Anonim';
+	const drawList = () => {
+		listEl.replaceChildren(...(threads.length ? threads.map(t => h('button', { type: 'button', class: 'ca-item' + (CHAT.open === t.id ? ' on' : '') + (t.unread ? ' unread' : ''), onclick: () => openThread(t.id) },
+			h('span', { class: 'ca-top' }, h('b', { text: label(t) }), h('span', { class: 'ca-code', text: '#' + t.code }), h('time', { text: chatWhen(t.updated) })),
+			h('span', { class: 'ca-last', text: t.last || '' }),
+			h('span', { class: 'ca-meta' }, h('span', { class: 'ca-tag', text: t.origin === 'modding' ? 'Modding' : 'Firma' }), h('span', { class: 'ca-tag', text: t.lang.toUpperCase() }), t.status !== 'open' ? h('span', { class: 'ca-tag ' + t.status, text: t.status === 'closed' ? 'zamknięta' : 'zablokowana' }) : null, h('span', { class: 'ca-n', text: t.n + ' wiad.' })))) : [h('p', { class: 'desc ca-empty', text: 'Nie ma jeszcze żadnych rozmów. Pojawią się tu, gdy ktoś napisze na czacie na stronie Kontakt.' })]));
+		chatBadge(threads);
+	};
+	const bubble = m => h('div', { class: 'ca-msg ' + (m.s === 'v' ? 'guest' : 'team') }, h('small', { text: (m.s === 'v' ? 'Gość' : (m.a || 'Zespół') + (m.via === 'fluxer' ? ' · z Fluxera' : '')) + ' · ' + chatWhen(m.t) }), h('p', { text: m.b }));
+	async function openThread(id, quiet) {
+		let T;
+		try { T = await chatApi('thread?id=' + encodeURIComponent(id)); } catch (e) { if (!quiet) toast(e.message, 'err'); return; }
+		const fresh = CHAT.open !== id || !pane.querySelector('.ca-log');
+		CHAT.open = id;
+		const th = threads.find(t => t.id === id); if (th) th.unread = false;
+		if (!fresh) { // tylko dopisz nowe wiadomości — nie ruszaj pisanej właśnie odpowiedzi
+			const log = pane.querySelector('.ca-log'), stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+			T.msgs.filter(m => m.id > shown).forEach(m => { log.append(bubble(m)); shown = m.id; });
+			if (stick) log.scrollTop = log.scrollHeight;
+			drawList(); return;
+		}
+		shown = T.msgs.length ? T.msgs[T.msgs.length - 1].id : 0;
+		const log = h('div', { class: 'ca-log' }, T.msgs.map(bubble));
+		const ta = h('textarea', { rows: '3', maxlength: '1500', placeholder: 'Napisz odpowiedź… (Ctrl+Enter wysyła)' });
+		const send = async () => {
+			const text = ta.value.trim(); if (!text) return;
+			sendBtn.disabled = true;
+			try { const r = await chatApi('reply', { id, text }); log.append(bubble(r.msg)); shown = r.msg.id; ta.value = ''; log.scrollTop = log.scrollHeight; refresh(true); }
+			catch (e) { toast(e.message, 'err'); }
+			sendBtn.disabled = false; ta.focus();
+		};
+		const sendBtn = h('button', { class: 'btn primary', type: 'button', onclick: send }, 'Wyślij odpowiedź');
+		ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
+		const setStatus = async st => { try { await chatApi('status', { id, status: st }); toast(st === 'open' ? 'Rozmowa otwarta.' : st === 'closed' ? 'Rozmowa zamknięta — gość zobaczy o tym informację.' : 'Gość zablokowany w tej rozmowie.'); await refresh(true); pane.replaceChildren(); openThread(id); } catch (e) { toast(e.message, 'err'); } };
+		const del = async () => {
+			if (!(await confirmBox('Usunąć tę rozmowę?', 'Rozmowa zniknie z panelu i z okienka gościa. Wiadomości już wysłane na kanał Fluxera tam zostaną. Tego nie da się cofnąć.', { ok: 'Usuń rozmowę', danger: true }))) return;
+			try { await chatApi('delete', { id }); CHAT.open = null; pane.replaceChildren(h('p', { class: 'desc ca-empty', text: 'Rozmowa usunięta.' })); refresh(true); } catch (e) { toast(e.message, 'err'); }
+		};
+		pane.replaceChildren(
+			h('div', { class: 'ca-head' }, h('div', {}, h('b', { text: (T.name || 'Anonim') + ' ' }), h('span', { class: 'ca-code', text: '#' + T.code }), h('small', { text: `${T.origin === 'modding' ? 'Dodos Modding' : 'Dodos Company'} · ${T.lang.toUpperCase()} · od ${chatWhen(T.created)}${T.status === 'closed' ? ' · zamknięta' : T.status === 'blocked' ? ' · zablokowana' : ''}` })),
+				h('div', { class: 'ca-actions' },
+					T.status === 'open' ? h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('closed') }, 'Zamknij') : h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('open') }, 'Otwórz ponownie'),
+					T.status !== 'blocked' ? h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('blocked'), title: 'Gość nie będzie mógł pisać w tej rozmowie' }, 'Zablokuj') : null,
+					h('button', { class: 'btn ghost danger', type: 'button', onclick: del }, 'Usuń'))),
+			log, h('div', { class: 'ca-reply' }, ta, sendBtn));
+		log.scrollTop = log.scrollHeight;
+		drawList();
+	}
+	async function refresh(quiet) {
+		let D;
+		try { D = await chatApi('list'); }
+		catch (e) { if (!quiet) note.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: e.message }))); return false; }
+		threads = D.threads;
+		note.replaceChildren(D.fluxer
+			? h('div', { class: 'banner ok' }, h('span', { text: 'Most do Fluxera działa: wiadomości trafiają też na prywatny kanał #site-chat. Żeby odpisać stamtąd, użyj „Odpowiedz” na wiadomości bota.' }))
+			: h('div', { class: 'banner info' }, h('span', { text: 'Most do Fluxera jest jeszcze wyłączony — brakuje tokenu bota w Cloudflare (Workers → dodoscompany → Settings → Variables and Secrets → sekret FLUXER_BOT_TOKEN). Do tego czasu czat działa w tym panelu.' })));
+		drawList();
+		return true;
+	}
+	if (!(await refresh())) return;
+	if (CHAT.open && threads.some(t => t.id === CHAT.open)) openThread(CHAT.open);
+	// na żywo: co 6 s lista i otwarta rozmowa, dopóki ta zakładka jest na wierzchu
+	const loop = async () => {
+		if (S.section !== 'chat' || !document.body.contains(listEl)) return;
+		if (!document.hidden) { await refresh(true); if (CHAT.open) await openThread(CHAT.open, true); }
+		CHAT.timer = setTimeout(loop, 6000);
+	};
+	CHAT.timer = setTimeout(loop, 6000);
 }
 
 async function downloadsView(c) {

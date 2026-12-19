@@ -29,14 +29,15 @@
 	<meta property="og:locale" content="en_US">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="https://dodoscompany.com/images/collab/siemanek-x-dodos.jpg">
-	<script src="../assets/mods-browser.js?v=20261219-p" defer></script>
+	<script src="../assets/mods-browser.js?v=20261219-q" defer></script>
+	<script src="../assets/chat.js?v=20261219-q" defer></script>
 	<link rel="preconnect" href="https://www.kingmods.net">
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dodos Modding","url":"https://dodoscompany.com/","logo":"https://dodoscompany.com/images/brand/icon-512.png","sameAs":["https://www.instagram.com/oliwier.dodoscompany/","https://www.kingmods.net/en/profile/siemanek","https://modsfire.com/authors/siemanek","https://github.com/Siemaneek"]}</script>
-	<script src="../assets/boot.js?v=20261219-p"></script>
-	<link rel="stylesheet" href="../assets/site.css?v=20261219-p">
-	<script src="../assets/site.js?v=20261219-p" defer></script>
-	<script src="../assets/glass.js?v=20261219-p" defer></script>
-	<script src="../assets/mods-look.js?v=20261219-p" defer></script>
+	<script src="../assets/boot.js?v=20261219-q"></script>
+	<link rel="stylesheet" href="../assets/site.css?v=20261219-q">
+	<script src="../assets/site.js?v=20261219-q" defer></script>
+	<script src="../assets/glass.js?v=20261219-q" defer></script>
+	<script src="../assets/mods-look.js?v=20261219-q" defer></script>
 </head>
 <body>
 	<a class="skip-link" href="#tresc">Skip to content</a>
@@ -86,7 +87,7 @@
 				</nav>
 		</div></section>
 		<section id="kontakt">
-			<div class="wrap contact">
+			<div class="wrap contact with-chat">
 				<div class="glass contact-info reveal">
 					<span class="eyebrow glass"><i></i>Dodos Modding</span>
 					<h1>Get in <span class="grad">touch</span></h1>
@@ -96,6 +97,28 @@
 						<a class="btn" href="https://www.kingmods.net/en/profile/siemanek" target="_blank" rel="noopener noreferrer">KingMods</a>
 						<a class="btn" href="https://www.youtube.com/@Siemaneek" target="_blank" rel="noopener noreferrer">YouTube</a>
 					</div>
+				</div>
+				<div class="glass chat reveal" id="czat" data-chat data-origin="modding" data-lang="en">
+					<div class="chat-head">
+						<span class="chat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+						<div><b>Chat with the team</b><small>Support · moderation · administration</small></div>
+						<button type="button" class="link-btn chat-new" hidden>New conversation</button>
+					</div>
+					<div class="chat-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+					<form class="chat-form" novalidate>
+						<div class="chat-who">
+							<button type="button" class="chat-anon" role="switch" aria-checked="true"><span class="sw" aria-hidden="true"></span>Stay anonymous</button>
+							<input class="chat-name" name="name" type="text" maxlength="40" placeholder="Your name or nickname" aria-label="Your name or nickname" autocomplete="nickname" hidden>
+						</div>
+						<div class="chat-row">
+							<textarea name="text" rows="1" maxlength="1500" placeholder="Write a message…" aria-label="Message" required></textarea>
+							<button class="btn primary chat-go" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+						</div>
+						<div class="hp" aria-hidden="true"><input type="text" name="hp" tabindex="-1" autocomplete="off"></div>
+						<p class="chat-status" role="status" aria-live="polite"></p>
+						<p class="form-note">Your message goes straight to our team, no middlemen. The conversation stays in this browser — you can close the page and come back for the reply. Never share passwords or card details.</p>
+					</form>
+					<noscript><p class="form-note">The chat needs JavaScript — please use the form.</p></noscript>
 				</div>
 				<form class="glass reveal" action="https://formspree.io/f/xqpaqoqg" method="POST" data-ajax data-sending="Sending…" data-ok="Thanks! Your message arrived — we will reply as soon as we can." data-err="Could not send. Please try again in a moment.">
 					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="nickname"><label for="f-name">Nickname or name</label></div>

@@ -98,3 +98,14 @@ Podział: **Ty** (urządzenia, na których logowałeś się do panelu jako wła�
 4. GitHub → Actions → „Licznik ruchu (Cloudflare)” → Run workflow. W logu publikacji jest adres, np. `https://dodos-stats.twojanazwa.workers.dev`.
 5. Panel → Ustawienia → Kontakt i linki → „Licznik ruchu” → wkleić ten adres → Opublikuj. Wyniki: panel → Statystyki.
 6. Swój telefon oznaczasz jako „Ty”, logując się na nim raz do panelu.
+
+## Czat ze strony kontaktowej
+
+Okienko czatu jest na `kontakt.html` / `en/contact.html` (firma) oraz `kontakt-modding.html` / `en/modding-contact.html` — to jedna, wspólna skrzynka.
+Gość pisze bez konta, anonimowo albo pod nazwą; rozmowa jest zapamiętana w jego przeglądarce.
+
+- Zaplecze: `src/chat.js` (adresy `/api/chat/…`), tabele `chat_threads` i `chat_msgs` w bazie D1 — Worker zakłada je sam przy pierwszej wiadomości.
+- Zespół odpisuje w panelu strony (zakładka „Czat ze strony”; dostęp ma każdy, kto może publikować w repozytorium) **albo** na prywatnym kanale `#site-chat` na Fluxerze („Odpowiedz” na wiadomość bota lub wiadomość zaczynająca się od `#KOD`). ✅ pod odpowiedzią na Fluxerze = dotarła na stronę.
+- Most do Fluxera włącza sekret `FLUXER_BOT_TOKEN` (Cloudflare → Workers & Pages → dodoscompany → Settings → Variables and Secrets → Add → typ „Secret”). Bez niego czat działa tylko w panelu. Kanał zakłada bot z `fluxer-bot/server.json` (kategoria „🔒 Staff”).
+- Wyłączenie czatu: zmienna `CHAT` = `off` w `wrangler.jsonc`.
+- Ochrona: limity tempa (nowe rozmowy i wiadomości), pułapka na automaty, blokowanie rozmowy z panelu. Adresy IP nie są zapisywane; rozmowy bez aktywności przez 180 dni są kasowane.

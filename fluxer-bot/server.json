@@ -23,6 +23,9 @@
   { "name": "🎙 Voice", "aliases": ["Voice channels"], "channels": [
    { "name": "Team meeting", "aliases": ["Spotkanie zespołu", "General"], "type": "voice" }
   ] },
+  { "name": "🔒 Staff", "aliases": ["🔒 Zarząd"], "private": true, "channels": [
+   { "name": "site-chat", "aliases": ["czat-ze-strony"], "topic": "Chat from dodoscompany.com — visitors' messages appear here. Use Reply on a message to answer the visitor (or start your message with the #CODE). A ✅ means it reached the site." }
+  ] },
   { "name": "🤝 Collabs (private)", "aliases": ["🤝 Współprace (prywatne)"], "private": true, "partnersFromWebsite": true, "channels": [] }
  ],
  "youtube": { "channelId": "UCpLVBFmnwxKgt81bsEdr53A", "handle": "@Siemaneek", "channel": "renders-and-3d" },

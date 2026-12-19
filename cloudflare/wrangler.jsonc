@@ -22,6 +22,10 @@
 		"ACCOUNTS": "off",                  // off (konta w szafie — zwykła strona) | admin (tylko admini, testy) | on (publikacja kont)
 		"ADMINS": "github:Siemaneek",                     // np. "discord:123456789012345678,github:Siemaneek" — uzupełnić przed pierwszym logowaniem
 		"SITE_URL": "https://dodoscompany.com",
+		"CHAT": "on",                       // czat na stronie kontaktowej: on | off
+		"ADMIN_REPO": "Siemaneek/Dodo",     // kto może publikować w tym repozytorium, ten czyta i odpisuje na czat w panelu
+		"FLUXER_GUILD": "1583210470108569601", // serwer „Dodos Company Modding Team”
+		"FLUXER_CHAT_CHANNEL": "site-chat", // prywatny kanał zarządu (zakłada go bot z fluxer-bot/server.json); token bota = sekret FLUXER_BOT_TOKEN w panelu Cloudflare
 		"MAIL_FROM": ""                     // np. "Dodos Modding <konto@dodoscompany.com>" (domena potwierdzona w Resend)
 	},
 
