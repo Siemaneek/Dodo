@@ -2,7 +2,7 @@
 import { GitHub, GitHubError, REPO } from './github.js';
 import { processImage, watermark, wmAssets, wmLogoRect, wmNormalize, WM_DEFAULT } from './images.js';
 import { PARTNER_MOD_FIELDS, SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
-import { renderSite, modStats, kmId, mergesOf, pageEdit } from '../engine/render.js';
+import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, profSlug } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
 
@@ -345,7 +345,7 @@ function go(id) {
 	else if (id === 'chat') chatView(c);
 	else if (id === 'cloudflare') cloudflareView(c);
 	else if (id === 'help') helpView(c);
-	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'list' ? listView(c, s) : s.kind === 'vehicles' ? vehiclesView(c, s) : objectView(c, s); }
+	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'partners' ? partnersView(c, s) : s.kind === 'list' ? listView(c, s) : s.kind === 'vehicles' ? vehiclesView(c, s) : objectView(c, s); }
 	refreshChrome();
 	window.scrollTo({ top: 0 });
 }
@@ -404,27 +404,121 @@ function vehBtn(id) {
 	const n = vehCount(id);
 	return h('button', { class: 'btn small' + (n ? '' : ' primary'), title: 'Wgraj plik .zip moda: pojazdy, ikony sklepu, konfiguracje i obrót 3D', onclick: () => n ? (go('vehicles'), document.querySelector(`[data-mod-id="${id}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })) : vehFor(id) }, svgEl('tractor'), n ? `Pojazdy i 3D (${n})` : 'Dodaj pojazdy i 3D');
 }
-/* mody współtwórców w sekcji „Mody” — edycja pozycji (nazwa, miniaturka, kategoria, oznaczenie, opis, widoczność) i wgranie pojazdów; dane twórcy są w „Współpraca” */
+/* co faktycznie trafia na stronę u każdego współtwórcy — te same reguły co przy budowaniu (próg dat, ukryte, połączone duplikaty) */
+function partnerSiteState() {
+	const out = new Map();
+	let A = null; try { A = applyLive(S.draft.site, S.live); } catch (_) { /* bez danych z KingMods liczymy z samej listy */ }
+	(S.draft.site.modding.partners || []).forEach((pt, i) => {
+		const ms = ((A?.modding?.partners?.[i] || pt).mods || []).filter(m => m.visible !== false && m.url && (m.image || !S.live));
+		out.set(pt, { ids: new Set(ms.map(m => kmId(m.url))), n: ms.length, downloads: ms.reduce((a, m) => a + (Number(m.downloads) || 0), 0) });
+	});
+	return out;
+}
+const modsWord = n => `${n} mod${n === 1 ? '' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'y' : 'ów'}`;
+/* wiersz moda współtwórcy — ten sam w „Mody” i we „Współpraca”: podgląd tego, co jest na stronie, edycja, ukrywanie, łączenie, pojazdy */
+function partnerModRow(pt, author, [id, t, auto], st) {
+	const L = liveAny(id), E = (pt.mods || []).find(m => kmId(m.url) === id) || {};
+	const own = [E.title ? 'nazwa' : '', E.image ? 'miniaturka' : '', E.category?.pl ? 'kategoria' : '', E.badge ? 'oznaczenie' : '', (E.description?.pl || E.description?.en) ? 'opis' : '', S.draft.site.modding.modEdits?.[id] ? 'strona moda' : ''].filter(Boolean);
+	const MI = mergeInfo(id), X = { id, title: t, pt, entry: (pt.mods || []).find(m => kmId(m.url) === id), url: L?.url, author };
+	const off = E.visible === false || !!MI.into;
+	// mod jest na liście, ale strona go nie pokaże: brak danych z KingMods albo nie przechodzi progu dat twórcy
+	const why = off || !st || st.ids.has(id) ? '' : !L ? '⏳ czeka na dane z KingMods — pokaże się po najbliższej aktualizacji' : pt.since ? '⏸ poza progiem dat twórcy — nie pokazuje się' : !L.image ? '⏸ bez miniaturki — nie pokazuje się' : '';
+	const redraw = () => listView.redraw?.();
+	return h('div', { class: 'item' + (off || why ? ' hidden-item' : ''), ondblclick: () => editPartnerMod(pt, id, L) }, h('span'), thumb(E.image || L?.image),
+		h('div', { class: 'tt' }, h('b', { text: t }), h('div', { class: 'meta' }, (E.category?.pl || L?.categoryEn) ? h('span', { text: E.category?.pl || L.categoryEn }) : null, L?.downloads != null ? h('span', { text: `⬇ ${fmtNum(L.downloads)}` }) : null, L?.rating != null ? h('span', { text: `★ ${L.rating}` }) : null, L?.version ? h('span', { text: `v${L.version}` }) : null, L?.date ? h('span', { text: fmtDate(L.date.slice(0, 10)) }) : null,
+			E.pinned ? h('span', { text: '📌 wyróżniony' }) : null, own.length ? h('span', { text: `✎ zmienione: ${own.join(', ')}` }) : null, E.visible === false ? h('span', { text: '🙈 ukryty' }) : null, why ? h('span', { text: why }) : null, mergeMeta(id))),
+		h('div', { class: 'acts' }, auto ? h('span', { class: 'tag-auto', title: 'Bot znalazł ten mod na profilu twórcy i sam dodał go na stronę', text: 'nowy z KingMods' }) : null,
+			auto ? h('button', { class: 'btn small', onclick: () => { (pt.hiddenMods ||= []).push(id); saveDraft(); redraw(); toast(`„${t}” nie będzie pokazywany na stronie (po opublikowaniu).`, 'ok', { label: 'Cofnij', fn: () => { pt.hiddenMods = pt.hiddenMods.filter(x => x !== id); saveDraft(); redraw(); } }); } }, 'Ukryj')
+				: X.entry ? h('button', { class: 'btn small', title: X.entry.visible === false ? 'Pokaż ten mod na stronie' : 'Ukryj ten mod na stronie (zostaje na liście twórcy)', onclick: () => { X.entry.visible = X.entry.visible === false; saveDraft(); redraw(); toast(X.entry.visible ? `„${t}” znowu widoczny. Kliknij „Opublikuj”.` : `Ukryto „${t}”. Kliknij „Opublikuj”.`, 'ok'); } }, X.entry.visible === false ? 'Pokaż' : 'Ukryj') : null,
+			vehBtn(id), MI.into ? h('button', { class: 'btn small', onclick: () => unmerge(id) }, 'Rozłącz') : mergeBtn(X), h('button', { class: 'btn small', onclick: () => editPartnerMod(pt, id, L) }, svgEl('edit'), 'Edytuj')));
+}
+const restoreHiddenBtn = pt => pt.hiddenMods?.length ? h('button', { class: 'btn ghost small', title: 'Ukryte mody nowe z KingMods znowu pojawią się na stronie', onclick: () => { pt.hiddenMods = []; saveDraft(); listView.redraw?.(); toast('Przywrócono ukryte mody. Kliknij „Opublikuj”.', 'ok'); } }, `Przywróć ukryte (${pt.hiddenMods.length})`) : null;
+/* mody współtwórców w sekcji „Mody” — te same wiersze co we „Współpraca”; dane twórcy są w „Współpraca” */
 function partnerModsBox(q = '') {
-	const liveP = id => Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean);
-	const groups = modChoices().slice(1).map(([author, list, pt]) => [author, q ? list.filter(([id, t]) => { const L = liveP(id); return matchQ(q, t, author, id, L?.categoryEn, L?.brand, L?.version, L?.url); }) : list, pt]).filter(g => g[1].length);
+	const groups = modChoices().slice(1).map(([author, list, pt]) => [author, q ? list.filter(([id, t]) => { const L = liveAny(id); return matchQ(q, t, author, id, L?.categoryEn, L?.brand, L?.version, L?.url); }) : list, pt]).filter(g => g[1].length);
 	if (q && !groups.length) return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }), h('div', { class: 'empty' }, `Brak wyników dla „${S.search.trim()}” wśród modów współtwórców.`));
 	if (!groups.length) return '';
+	const state = partnerSiteState();
 	return h('div', { class: 'partner-mods' }, h('h2', { text: 'Mody współtwórców' }),
-		h('p', { class: 'desc', text: 'Dane tych modów pobierają się same z KingMods, a nowe mody z profilu twórcy dochodzą automatycznie (oznaczone „nowy z KingMods” — możesz je ukryć). „Edytuj” otwiera mod z tym, co jest teraz na stronie (nazwa, miniaturka, kategoria, opisy, zdjęcia, link pobierania) — możesz to poprawiać, usuwać i dodawać. Ikona łańcucha łączy duplikaty (ten sam mod opublikowany dwa razy). Dodasz tu też pojazdy, ikony i podgląd 3D. Dane samego twórcy i listę linków zmienisz w sekcji „Współpraca”.' }),
-		groups.map(([author, list, pt]) => h('div', { class: 'veh-mod card' }, h('div', { class: 'veh-mod-head' }, h('b', { text: author }), h('small', { class: 'muted', text: `${list.length} mod${list.length === 1 ? '' : list.length < 5 ? 'y' : 'ów'}` }), pt.hiddenMods?.length ? h('button', { class: 'btn ghost small', title: 'Ukryte mody nowe z KingMods znowu pojawią się na stronie', onclick: () => { pt.hiddenMods = []; saveDraft(); go('mods'); toast('Przywrócono ukryte mody. Kliknij „Opublikuj”.', 'ok'); } }, `Przywróć ukryte (${pt.hiddenMods.length})`) : null,
-			h('button', { class: 'btn ghost small', onclick: () => go('partners') }, svgEl('edit'), 'Edytuj listę')),
-			h('div', { class: 'items' }, list.map(([id, t, auto]) => { const L = Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean);
-				const E = (pt.mods || []).find(m => (/\/mods\/(\d+)/.exec(m.url || '') || [])[1] === id) || {};
-				const own = [E.title ? 'nazwa' : '', E.image ? 'miniaturka' : '', E.category?.pl ? 'kategoria' : '', E.badge ? 'oznaczenie' : '', (E.description?.pl || E.description?.en) ? 'opis' : ''].filter(Boolean);
-				const MI = mergeInfo(id), X = { id, title: t, pt, entry: (pt.mods || []).find(m => kmId(m.url) === id), url: L?.url, author };
-				if (S.draft.site.modding.modEdits?.[id]) own.push('strona moda');
-				return h('div', { class: 'item' + (E.visible === false || MI.into ? ' hidden-item' : ''), ondblclick: () => editPartnerMod(pt, id, L) }, h('span'), thumb(E.image || L?.image),
-				h('div', { class: 'tt' }, h('b', { text: t }), h('div', { class: 'meta' }, (E.category?.pl || L?.categoryEn) ? h('span', { text: E.category?.pl || L.categoryEn }) : null, L?.downloads != null ? h('span', { text: `⬇ ${fmtNum(L.downloads)}` }) : null,
-					E.pinned ? h('span', { text: '📌 wyróżniony' }) : null, own.length ? h('span', { text: `✎ zmienione: ${own.join(', ')}` }) : null, E.visible === false ? h('span', { text: '🙈 ukryty' }) : null, mergeMeta(id))),
-				h('div', { class: 'acts' }, auto ? h('span', { class: 'tag-auto', title: 'Bot znalazł ten mod na profilu twórcy i sam dodał go na stronę', text: 'nowy z KingMods' }) : null,
-					auto ? h('button', { class: 'btn small', onclick: () => { (pt.hiddenMods ||= []).push(id); saveDraft(); go('mods'); toast(`„${t}” nie będzie pokazywany na stronie (po opublikowaniu).`, 'ok', { label: 'Cofnij', fn: () => { pt.hiddenMods = pt.hiddenMods.filter(x => x !== id); saveDraft(); go('mods'); } }); } }, 'Ukryj') : null,
-					vehBtn(id), MI.into ? h('button', { class: 'btn small', onclick: () => unmerge(id) }, 'Rozłącz') : mergeBtn(X), h('button', { class: 'btn small', onclick: () => editPartnerMod(pt, id, L) }, svgEl('edit'), 'Edytuj'))); })))));
+		h('p', { class: 'desc', text: 'Dane tych modów pobierają się same z KingMods, a nowe mody z profilu twórcy dochodzą automatycznie (oznaczone „nowy z KingMods” — możesz je ukryć). „Edytuj” otwiera mod z tym, co jest teraz na stronie (nazwa, miniaturka, kategoria, opisy, zdjęcia, link pobierania) — możesz to poprawiać, usuwać i dodawać. Ikona łańcucha łączy duplikaty (ten sam mod opublikowany dwa razy). Dodasz tu też pojazdy, ikony i podgląd 3D. Dane samego twórcy zmienisz w sekcji „Współpraca”.' }),
+		groups.map(([author, list, pt]) => h('div', { class: 'veh-mod card' }, h('div', { class: 'veh-mod-head' }, h('b', { text: author }), h('small', { class: 'muted', text: `${modsWord(list.length)}${state.get(pt) ? ` · na stronie: ${state.get(pt).n}` : ''}` }), restoreHiddenBtn(pt),
+			h('button', { class: 'btn ghost small', onclick: () => go('partners') }, svgEl('edit'), 'Dane twórcy')),
+			h('div', { class: 'items' }, list.map(row => partnerModRow(pt, author, row, state.get(pt)))))));
+}
+
+/* ================================================================ Współpraca: karta każdego twórcy z tym, co jest teraz na stronie, i jego mody pod ręką */
+function partnerInfoEl(pt, st) {
+	const L = S.live?.partners?.[profSlug(pt.profile)] || {}, fact = (k, v) => v == null || v === '' ? null : h('span', {}, h('small', { text: k }), h('b', { text: String(v) }));
+	const since = kmId(pt.since), sinceT = since && (liveAny(since)?.title || `mod nr ${since}`);
+	const autoN = Object.values(L.mods || {}).filter(x => x.auto && !(pt.hiddenMods || []).map(String).includes(String(x.id)) && !(pt.mods || []).some(m => kmId(m.url) === String(x.id))).length;
+	return h('div', { class: 'mi-body' },
+		h('div', { class: 'mi-facts' }, fact('Subskrybenci', L.subscribers != null ? fmtNum(L.subscribers) : null), fact('Modów na KingMods', L.modsCount ?? null), fact('Modów u nas', st ? st.n : (pt.mods || []).length), fact('Pobrania modów u nas', st ? fmtNum(st.downloads) : null),
+			fact('Nowe z KingMods', autoN || null), fact('Wyróżnione', (pt.mods || []).filter(m => m.pinned).length || null), fact('YouTube', (pt.youtube || L.youtube) ? (pt.youtube && pt.youtube !== L.youtube ? 'własny link' : 'z KingMods') : 'brak'), fact('Wsparcie', pt.support ? 'jest' : 'brak'), fact('Reflinki', (pt.links || []).length || null)),
+		since ? h('div', { class: 'mi-merge', text: `Próg dat: pokazujemy mody od „${sinceT}”${pt.sinceUpdated ? ` oraz starsze, które dostały nową wersję po ${fmtDate(pt.sinceUpdated)}` : ' oraz starsze, które od tego czasu dostały nową wersję'}.` }) : null,
+		h('div', { class: 'mi-links' }, /^https:\/\//.test(pt.profile || '') ? h('a', { href: pt.profile, target: '_blank', rel: 'noopener noreferrer', text: 'Profil KingMods ↗' }) : null, h('a', { href: '../wspolpraca-fs25.html', target: '_blank', rel: 'noopener', text: 'Karta twórcy u nas ↗' }),
+			profSlug(pt.profile) ? h('a', { href: `../mody-fs25.html?tworca=${encodeURIComponent(profSlug(pt.profile))}`, target: '_blank', rel: 'noopener', text: 'Jego mody w katalogu ↗' }) : null));
+}
+function partnersView(c, sec) {
+	const arr = () => (S.draft.site.modding.partners ||= []);
+	const open = (partnersView.open ||= new Set()), find = (partnersView.find ||= new Map());
+	const baseSet = new Set((getPath(S.base.site, sec.path) || []).map(x => JSON.stringify(x)));
+	const listEl = h('div', { class: 'partner-cards' });
+	c.replaceChildren(h('h1', { text: sec.label }), h('p', { class: 'desc', text: sec.desc }),
+		h('div', { class: 'toolbar' }, h('button', { class: 'btn primary', onclick: () => editItem(sec, -1) }, svgEl('plus'), sec.addLabel), h('span', { class: 'grow' })), listEl);
+	const move = (i, d) => { const a = arr(), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; saveDraft(); draw(); };
+	function draw() {
+		const items = arr(), state = partnerSiteState(), choices = new Map(modChoices().slice(1).map(g => [g[2], g[1]]));
+		if (!items.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Jeszcze nic tu nie ma. Kliknij „', sec.addLabel, '”.')); return; }
+		listEl.replaceChildren(...items.map((pt, i) => {
+			const L = S.live?.partners?.[profSlug(pt.profile)] || {}, st = state.get(pt), all = choices.get(pt) || [], key = pt.profile || pt.name;
+			const q = find.get(key) || '', rows = q ? all.filter(([id, t]) => { const x = liveAny(id); return matchQ(q, t, id, x?.categoryEn, x?.brand, x?.version); }) : all;
+			const offN = all.filter(([id]) => !st?.ids.has(id)).length;
+			const link = h('input', { type: 'url', class: 'grow', placeholder: 'Dodaj mod: wklej link z KingMods (https://www.kingmods.net/en/fs25/mods/…)' });
+			const addMod = () => {
+				const u = link.value.trim(), id = kmId(u);
+				if (!id) return toast('To nie wygląda na link do moda z KingMods (powinien zawierać …/mods/numer/…).', 'err');
+				if ((pt.mods || []).some(m => kmId(m.url) === id)) return toast('Ten mod już jest na liście twórcy.', 'err');
+				if ((pt.hiddenMods || []).map(String).includes(id)) pt.hiddenMods = pt.hiddenMods.filter(x => String(x) !== id);
+				(pt.mods ||= []).push({ url: u.replace(/[?#].*$/, ''), title: '', visible: true }); open.add(key); saveDraft(); draw();
+				toast('Dodano. Zdjęcie, pobrania i opis pobiorą się z KingMods w ciągu kilku minut po publikacji.', 'ok');
+			};
+			link.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addMod(); } });
+			const search = h('input', { type: 'search', placeholder: 'Szukaj wśród modów twórcy…', value: q, oninput: e => { find.set(key, e.target.value); const pos = e.target.selectionStart; draw(); const n = listEl.querySelectorAll('.partner-card')[i]?.querySelector('input[type=search]'); n?.focus(); n?.setSelectionRange(pos, pos); } });
+			const isNew = !baseSet.has(JSON.stringify(pt));
+			return h('div', { class: 'veh-mod card partner-card' + (pt.visible === false ? ' off' : '') },
+				h('div', { class: 'pc-head' }, thumb(pt.avatar || L.avatar, 'th pc-avatar'),
+					h('div', { class: 'pc-title' }, h('b', { text: pt.name || '(bez nazwy)' }), h('div', { class: 'meta' }, pt.visible === false ? h('span', { text: '🙈 ukryty — nic o tym twórcy nie ma na stronie' }) : null, (pt.avatar ? h('span', { text: 'własny awatar' }) : L.avatar ? h('span', { text: 'awatar z KingMods' }) : h('span', { text: 'bez awatara' })), isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
+					h('div', { class: 'acts' }, icoBtn('up', 'Przesuń wyżej', () => move(i, -1)), icoBtn('down', 'Przesuń niżej', () => move(i, 1)),
+						h('label', { class: 'switch', title: pt.visible === false ? 'Ukryty na stronie — kliknij, żeby pokazać' : 'Widoczny na stronie — kliknij, żeby ukryć' },
+							h('input', { type: 'checkbox', checked: pt.visible !== false, 'aria-label': `Widoczny na stronie: ${pt.name}`, onchange: e => { pt.visible = e.target.checked; saveDraft(); draw(); toast(pt.visible ? `„${pt.name}” znowu widoczny. Kliknij „Opublikuj”.` : `Ukryto „${pt.name}” i wszystko, co z nim związane (karta, mody na liście, statystyki). Kliknij „Opublikuj”.`, 'ok'); } }), h('span', { class: 'track' }), h('span', { class: 'lbl', text: pt.visible === false ? 'Ukryty' : 'Widoczny' })),
+						h('button', { class: 'btn small', onclick: () => editPartner(sec, pt) }, svgEl('edit'), 'Edytuj dane'), icoBtn('trash', 'Usuń twórcę', () => removeItem(sec, arr().indexOf(pt))))),
+				partnerInfoEl(pt, st),
+				(pt.intro?.pl || pt.intro?.en) ? h('p', { class: 'pc-intro', text: pt.intro.pl || pt.intro.en }) : h('p', { class: 'pc-intro muted', text: 'Brak opisu twórcy — dodaj go w „Edytuj dane”.' }),
+				h('details', { class: 'pc-mods', open: open.has(key) || !!q, ontoggle: e => { e.target.open ? open.add(key) : open.delete(key); } },
+					h('summary', {}, h('b', { text: `Mody twórcy (${all.length})` }), h('small', { class: 'muted', text: ` na stronie: ${st ? st.n : '—'}${offN ? ` · nie pokazuje się: ${offN}` : ''}` })),
+					h('div', { class: 'toolbar pc-tools' }, link, h('button', { class: 'btn', onclick: addMod }, svgEl('plus'), 'Dodaj mod'), search, restoreHiddenBtn(pt)),
+					rows.length ? h('div', { class: 'items' }, rows.map(row => partnerModRow(pt, pt.name, row, st))) : h('div', { class: 'empty', text: q ? `Brak wyników dla „${q}”.` : 'Ten twórca nie ma jeszcze modów na liście. Wklej link do moda z KingMods albo poczekaj, aż bot dociągnie je z jego profilu.' })));
+		}));
+	}
+	listView.redraw = draw;
+	draw();
+}
+/* dane twórcy: formularz pokazuje to, co jest teraz na stronie (awatar i YouTube z KingMods, jeśli nie ma własnych); zapisują się tylko różnice */
+function editPartner(sec, pt) {
+	const items = S.draft.site.modding.partners, L = S.live?.partners?.[profSlug(pt.profile)] || {};
+	const auto = { avatar: L.avatar || '', youtube: L.youtube || '' };
+	const obj = clone(pt); obj.avatar = pt.avatar || auto.avatar; obj.youtube = pt.youtube || auto.youtube;
+	const st = partnerSiteState().get(pt);
+	const fields = sec.fields.map(f => f.k === 'avatar' && pt.avatar && auto.avatar ? { ...f, reset: () => auto.avatar, resetLabel: '↺ awatar z KingMods' } : f.k === 'youtube' && pt.youtube && auto.youtube && pt.youtube !== auto.youtube ? { ...f, reset: () => auto.youtube, resetLabel: '↺ kanał z KingMods' } : f);
+	openDrawer({ sec, fields: [{ k: '_info', t: 'node', el: () => h('div', { class: 'mod-info' }, thumb(obj.avatar, 'th pc-avatar'), partnerInfoEl(pt, st)) }, ...fields], obj, heading: `Edycja: ${pt.name || 'twórca'}`,
+		commit: () => {
+			// awatar i YouTube takie same jak na KingMods nie są zapisywane (dalej będą się same aktualizować) — chyba że już wcześniej były wpisane ręcznie
+			if (!obj.avatar || (obj.avatar === auto.avatar && !pt.avatar)) obj.avatar = '';
+			if (trimS(obj.youtube) === auto.youtube && !pt.youtube) obj.youtube = ''; else obj.youtube = trimS(obj.youtube);
+			for (const k of ['avatar', 'youtube']) if (obj[k] === '' && pt[k] === undefined) delete obj[k];
+			const i = items.indexOf(pt); if (i >= 0) items[i] = obj;
+			return 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.';
+		} });
 }
 
 function vehiclesView(c, sec) {
@@ -954,7 +1048,7 @@ function doMerge(X, Y, sum) {
 	else if (X.id && !Y.id) fold(Y, X);
 	else return toast('Żaden z tych wpisów nie ma linku do KingMods — nie ma czego łączyć. Usuń jeden z nich zwykłym koszem.', 'err');
 	saveDraft(); listView.redraw?.();
-	toast(`Połączono: „${Y.title}” jest teraz częścią „${X.title}”. Kliknij „Opublikuj”.`, 'ok', { label: 'Cofnij', fn: () => { S.draft.site.modding = JSON.parse(snap); saveDraft(); go('mods'); } });
+	toast(`Połączono: „${Y.title}” jest teraz częścią „${X.title}”. Kliknij „Opublikuj”.`, 'ok', { label: 'Cofnij', fn: () => { S.draft.site.modding = JSON.parse(snap); saveDraft(); go(S.section); } });
 }
 function mergeDialog(X, preset = '') {
 	const mg = mergesOf(S.draft.site.modding || {});
@@ -1720,6 +1814,7 @@ function helpView(c) {
 		P('Suma pobrań i liczba modów liczą się same. Gdy aktualizujesz liczby pobrań, ustaw też datę „Stan na…” w sekcji ', B('Statystyki i teksty'), ' (przycisk „Dziś”).'),
 		h('h2', { text: 'Mody innych twórców' }),
 		P('W sekcji ', B('Mody'), ' pod Twoją listą jest ', B('Mody współtwórców'), '. Przycisk ', B('Edytuj'), ' otwiera mod z tym, co jest teraz na stronie: nazwa, miniaturka, kategoria, krótki i pełny opis, zdjęcia, link pobierania. Możesz to poprawiać, usuwać zdjęcia i dodawać własne — zapisują się tylko różnice względem KingMods, a wyczyszczone pole wraca do danych z KingMods. Pobrania, ocena, wersja i data zawsze pochodzą z KingMods. Tak samo działa „Edytuj” przy Twoich modach.'),
+		P('Sekcja ', B('Współpraca'), ' pokazuje każdego twórcę z danymi z jego profilu KingMods (awatar, subskrybenci, liczba modów) i tym, ile jego modów jest u nas. ', B('Edytuj dane'), ' zmienia opis, linki i próg dat; po rozwinięciu ', B('Mody twórcy'), ' dodasz mod z linku, ukryjesz go albo otworzysz do edycji. Dopisek „poza progiem dat” oznacza, że mod jest na liście, ale strona go nie pokazuje.'),
 		h('h2', { text: 'Ten sam mod dwa razy? Połącz' }),
 		P('Gdy mod został opublikowany dwa razy (np. ponownie wrzucony na KingMods albo najpierw dodany u nas ręcznie, a potem wykryty na KingMods), kliknij ikonę ', B('łańcucha'), ' przy modzie, który ma zostać, i wybierz duplikat. Duplikat znika z list, jego stary adres prowadzi do moda głównego, a pobrania się sumują. ', B('Rozłącz'), ' cofa połączenie.'),
 		h('h2', { text: 'Zdjęcia' }),
