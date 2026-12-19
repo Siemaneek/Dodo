@@ -7,6 +7,17 @@
    - wygładzanie: mapa soczewki liczona z nadpróbkowaniem, a relief do odbić lekko rozmyty — krawędź odbicia
      na łukach nie „schodkuje” (ważne przy skalowaniu ekranu 100–125%),
    - siła załamania z suwaka w okienku „Wygląd” (html[data-refract], 0–100; 0 = sama mgiełka z CSS).
+
+   DWA MATERIAŁY (html[data-mat]):
+   - „akryl” — wcześniejszy wygląd strony: mocna mgiełka, załamanie tylko tuż przy krawędzi (kod „AKRYL” niżej, bez zmian);
+   - „szkło” (domyślny) — model optyczny HyperGlass z Rusty Files (MIT, © Özer Güzel; model za tomacco/amazing-glass, MIT).
+     Napisany tu od nowa z opisanych tam wzorów i liczb, bez kopiowania kodu:
+       · szeroka obwódka (do 44 px) o profilu squircle; kąt padania z nachylenia profilu → prawo Snella (n = 1,5) → przesunięcie
+         promienia na grubości szkła. Przy samej krawędzi obraz jest czytany nawet ~75 px głębiej — stąd „zaokrąglanie” się
+         obiektów pod oknem;
+       · kierunek ugięcia z łagodniejszego łuku niż obrys (bez szwu w narożnikach), głębokość z prawdziwego obrysu;
+       · mgiełka (rozmycie) PRZED załamaniem, przy samej krawędzi prawie jej nie ma — ugięty obraz na brzegu jest ostry;
+       · światło krawędzi: cienka linia + miękka poświata od strony światła (lewy górny róg), delikatna ciemna linia naprzeciw.
    Działa w przeglądarkach Chromium (backdrop-filter + filtr SVG); w pozostałych zostaje szkło z CSS. */
 (() => {
 	'use strict';
@@ -29,9 +40,15 @@
 	// suwak „Załamanie”: 50 = fabrycznie (×1), 100 = ×2, 0 = wyłączone
 	const refr = () => { const v = parseFloat(document.documentElement.dataset.refract); return (v >= 0 && v <= 100 ? v : 50) / 50; };
 	let REFR = refr();
+	const root = document.documentElement;
+	const matNow = () => root.dataset.mat === 'akryl' ? 'akryl' : 'szklo';
+	// suwak „Przezroczystość” → ile mgiełki zostaje w szkle: 50 = fabrycznie (×1), 100 = czyste szkło (×0), 0 = ×2,5
+	const frostNow = () => { let v = parseFloat(root.dataset.clear); if (!(v >= 0 && v <= 100)) v = 50; return v <= 50 ? 1 + (50 - v) / 50 * 1.5 : 1 - (v - 50) / 50; };
+	let MAT = matNow(), FROST = frostNow();
 	const cache = new Map();
 	let uid = 0;
 
+	// ====================================================================== AKRYL (wcześniejszy wygląd)
 	// Profil wypukłej krawędzi (squircle): wysokość h(t), t = odległość od krawędzi / szerokość krawędzi.
 	const height = t => Math.pow(1 - Math.pow(1 - t, 4), 0.25);
 
@@ -112,8 +129,10 @@
 	const built = new Set();
 	function build(node, o) {
 		const w = node.offsetWidth, h = node.offsetHeight;
-		if (w < 16 || h < 16 || w * h * DPR * DPR > 3.5e6) return;
+		if (!o) { if (built.has(node)) strip(node); return; } // ten materiał nie obejmuje tej tafli
+		if (w < 16 || h < 16 || (!o.glass && w * h * DPR * DPR > 3.5e6)) return;
 		const rad = parseFloat(getComputedStyle(node).borderTopLeftRadius) || 14;
+		if (o.glass) return buildGlass(node, o, w, h, rad);
 		const bezel = Math.min(o.bezel, Math.min(w, h) / 2);
 		const base = node.dataset.lg || (node.dataset.lg = 'lg' + (++uid));
 		// każda przebudowa dostaje nowe id filtra — przeglądarka na pewno przerysuje tło (stare filtry sprzątamy)
@@ -141,9 +160,142 @@
 	// szkło, które leży NA treści (tam załamanie widać): pasek, etykiety na zdjęciach, okrągłe przyciski galerii, okienko „Wygląd”
 	PRESETS.btn = { bezel: 12, strength: 24, ca: 0.05, relief: 2.4, spec: 0.85, shine: 24, specMix: 0.3, blur: 2.2, sat: 175, bri: 0.86 };
 	PRESETS.panel = { bezel: 22, strength: 40, ca: 0.05, relief: 3, spec: 0.9, shine: 26, specMix: 0.28, blur: 14, sat: 180, bri: 0.62 };
-	const SEL = '.nav, .chip.lens, .lb-nav, .lb-close, .sheet-close, .sheet-nav, .wip-nav, .look-panel';
+
+	// ====================================================================== SZKŁO (model HyperGlass)
+	const IOR = 1.5;
+	// profil obwódki: squircle — pionowy przy krawędzi (t = 0), płaski na górze (t = 1)
+	const prof = t => Math.pow(Math.max(t * (4 - t * (6 - t * (4 - t))), 0), 0.25);
+	// przesunięcie promienia w obwódce szerokości B i grubości T, dla t = 0…1 (tablica 512 kroków)
+	function rimTable(B, T) {
+		const N = 512, a = new Float32Array(N + 1);
+		for (let i = 0; i < N; i++) {
+			const t0 = Math.max(i / N, 0.001), t1 = Math.min(t0 + 0.001, 1);
+			const inc = Math.atan((prof(t1) - prof(t0)) / 0.001 * T / B);
+			a[i] = T * Math.tan(inc - Math.asin(Math.sin(inc) / IOR));
+		}
+		return a;
+	}
+	// zaokrąglony prostokąt: odległość (ujemna w środku) i normalna na zewnątrz
+	function box(px, py, hx, hy, r, out) {
+		const qx = Math.abs(px) - (hx - r), qy = Math.abs(py) - (hy - r), sx = px >= 0 ? 1 : -1, sy = py >= 0 ? 1 : -1;
+		if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy); out[0] = qx / l * sx; out[1] = qy / l * sy; return l - r; }
+		if (qx > qy) { out[0] = sx; out[1] = 0; } else { out[0] = 0; out[1] = sy; }
+		return Math.max(qx, qy) - r;
+	}
+	const gcache = new Map();
+	// Dwie mapy jednej tafli: „map” (R, G = dokąd sięga promień; B = ile mgiełki w tym miejscu) i „light” (światło krawędzi).
+	function glassMaps(w, h, rad, o, depth) {
+		const kd = window.devicePixelRatio || 1;
+		const q = Math.min(DPR * SS, Math.sqrt(7.5e5 / (w * h))); // duże okna: mapa do ~0,75 mln punktów, przeglądarka ją dociąga
+		const key = [w, h, rad, o.rimMax, o.rimFrac, depth.toFixed(3), o.zoom, o.rimFrost, o.gain, o.shade, q.toFixed(3), kd].join('|');
+		if (gcache.has(key)) return gcache.get(key);
+		const W = Math.max(1, Math.round(w * q)), H = Math.max(1, Math.round(h * q));
+		const hx = w / 2, hy = h / 2, hmin = Math.min(hx, hy), r = Math.min(rad, hmin);
+		const short = 2 * hmin;
+		// mała tafla (pasek, wyspa): obwódka najwyżej 1/3 krótszego boku, żeby został czysty środek
+		const B = Math.max(4, Math.min(o.rimMax, short * (short < 160 ? Math.min(o.rimFrac, 1 / 3 + (o.small || 0)) : o.rimFrac)));
+		const T = B * depth, lut = rimTable(B, T), rO = Math.min(Math.max(r, B), hmin), zk = 1 - 1 / o.zoom;
+		const vx = new Float32Array(W * H), vy = new Float32Array(W * H), fw = new Uint8ClampedArray(W * H);
+		const cl = document.createElement('canvas'); cl.width = W; cl.height = H;
+		const lctx = cl.getContext('2d'), limg = lctx.createImageData(W, H), ld = limg.data;
+		const nrm = [0, 0], nT = [0, 0], Lx = -Math.SQRT1_2, Ly = -Math.SQRT1_2; // światło z lewego górnego rogu
+		const rw = Math.max(0.3 * kd, 1), glow = 0.55 * B * kd, far = 5 * glow;
+		let vmax = 0.5;
+		for (let y = 0; y < H; y++) {
+			const py = (y + 0.5) / q - hy;
+			for (let x = 0; x < W; x++) {
+				const px = (x + 0.5) / q - hx, i = y * W + x;
+				const D = -box(px, py, hx, hy, r, nT);
+				box(px, py, hx, hy, rO, nrm);
+				const t = D <= 0 ? 0 : D >= B ? 1 : D / B;
+				let sx = -px * zk, sy = -py * zk;
+				if (t < 1) { const f = t * 512, k0 = f | 0, rim = lut[k0] + (lut[k0 + 1] - lut[k0]) * (f - k0); sx -= nrm[0] * rim; sy -= nrm[1] * rim; }
+				vx[i] = sx; vy[i] = sy;
+				const ax = Math.abs(sx), ay = Math.abs(sy); if (ax > vmax) vmax = ax; if (ay > vmax) vmax = ay;
+				fw[i] = 255 * (o.rimFrost + (1 - o.rimFrost) * t * t * (3 - 2 * t));
+				// światło krawędzi (w pikselach ekranu)
+				const Dd = D * kd;
+				if (Dd > -1 && Dd < far) {
+					const facing = nrm[0] * Lx + nrm[1] * Ly, lit = facing > 0 ? Math.pow(facing, 1.6) : 0, back = facing < 0 ? Math.pow(-facing, 2.2) * 0.55 : 0;
+					const aa = Math.min(1, Dd + 1), e = Dd / rw;
+					const al = Math.min(1, (Math.exp(-e * e) * (0.22 + 0.78 * (lit + back)) + Math.exp(-Dd / glow) * 0.22 * (lit + 0.6 * back)) * aa * o.gain);
+					const dz = (Dd - 1.6 * rw) / (0.9 * rw), sh = Math.exp(-dz * dz) * o.shade * aa * (1 - lit);
+					const A = 1 - (1 - al) * (1 - sh), c = A > 0 ? al * (1 - sh) / A : 0, j = i * 4;
+					ld[j] = ld[j + 1] = ld[j + 2] = 255 * c; ld[j + 3] = 255 * A;
+				}
+			}
+		}
+		lctx.putImageData(limg, 0, 0);
+		const S = 2 * vmax; // feDisplacementMap: przesunięcie = scale × (kanał − 0,5)
+		const cm = document.createElement('canvas'); cm.width = W; cm.height = H;
+		const mctx = cm.getContext('2d'), mimg = mctx.createImageData(W, H), md = mimg.data;
+		for (let i = 0, j = 0; i < W * H; i++, j += 4) { md[j] = 127.5 + vx[i] / S * 255; md[j + 1] = 127.5 + vy[i] / S * 255; md[j + 2] = fw[i]; md[j + 3] = 255; }
+		mctx.putImageData(mimg, 0, 0);
+		const res = { map: cm.toDataURL(), light: cl.toDataURL(), S };
+		if (gcache.size > 40) gcache.clear();
+		gcache.set(key, res);
+		return res;
+	}
+
+	// Łańcuch filtra: mgiełka → załamanie (wersja z mgiełką i ostra, zmieszane mapą: przy krawędzi ostra) → nasycenie → światło krawędzi.
+	function glassFilter(id, w, h, m, o, sigma) {
+		const k = window.devicePixelRatio || 1, W = w * k, H = h * k, sc = (m.S * k).toFixed(2);
+		const f = el('filter', { id, x: 0, y: 0, width: W, height: H, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, svg);
+		const im = { x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'none' };
+		el('feImage', Object.assign({ href: m.map, result: 'map' }, im), f);
+		el('feImage', Object.assign({ href: m.light, result: 'light' }, im), f);
+		const disp = (src, res) => el('feDisplacementMap', { in: src, in2: 'map', scale: sc, xChannelSelector: 'R', yChannelSelector: 'G', result: res }, f);
+		if (sigma * k >= 0.35) {
+			el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: (sigma * k).toFixed(2), edgeMode: 'duplicate', result: 'fr' }, f);
+			// „ostra” wersja też dostaje odrobinę rozmycia: w obwódce obraz jest mocno ściśnięty i bez tego by się iskrzył
+			el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: (Math.max(0.8, sigma * o.rimFrost) * k).toFixed(2), edgeMode: 'duplicate', result: 'sh' }, f);
+			disp('fr', 'frd'); disp('sh', 'shd');
+			el('feColorMatrix', { in: 'map', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0', result: 'mix' }, f);
+			el('feComposite', { in: 'frd', in2: 'mix', operator: 'in', result: 'a' }, f);
+			el('feComposite', { in: 'shd', in2: 'mix', operator: 'out', result: 'b' }, f);
+			el('feComposite', { in: 'a', in2: 'b', operator: 'arithmetic', k2: 1, k3: 1, result: 'refr' }, f);
+		} else {
+			el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: (0.6 * k).toFixed(2), edgeMode: 'duplicate', result: 'sh' }, f);
+			disp('sh', 'refr');
+		}
+		el('feColorMatrix', { in: 'refr', type: 'saturate', values: o.sat, result: 'graded' }, f);
+		const mg = el('feMerge', {}, f);
+		el('feMergeNode', { in: 'graded' }, mg); el('feMergeNode', { in: 'light' }, mg);
+		return `url(#${id}) brightness(calc(${o.bri} * var(--gbf, 1)))`;
+	}
+
+	function buildGlass(node, o, w, h, rad) {
+		// suwak „Załamanie”: 50 = fabryczna grubość, 100 = półtorej, 0 = brak (wtedy szkło w ogóle nie jest budowane)
+		const depth = o.depth * (REFR <= 1 ? REFR : 1 + (REFR - 1) / 2);
+		const m = glassMaps(w, h, rad, o, depth);
+		const base = node.dataset.lg || (node.dataset.lg = 'lg' + (++uid));
+		(node._lgIds || []).forEach(x => { const f = document.getElementById(x); f && f.remove(); });
+		const id = base + '-' + (node._lgV = (node._lgV || 0) + 1);
+		node._lgIds = [id];
+		node._lgFull = node._lgFast = glassFilter(id, w, h, m, o, o.frost * FROST);
+		node.style.backdropFilter = node._lgFull;
+		node.classList.add('lg-on');
+		built.add(node);
+	}
+	// wygląd jak w Rusty Files: okno (obwódka do 44 px, grubość 1,6), mała „soczewka” (obwódka do 10 px, lekkie powiększenie, prawie bez mgiełki)
+	const G = { glass: true, rimMax: 44, rimFrac: 0.421, depth: 1.6, zoom: 1, rimFrost: 0.12, sat: 1.8, gain: 0.25, shade: 0.03 };
+	const GLASS = {
+		win: Object.assign({}, G, { frost: 8, bri: 0.6 }),                 // okno moda
+		panel: Object.assign({}, G, { frost: 7, bri: 0.68 }),              // okienko „Wygląd”
+		bar: Object.assign({}, G, { frost: 5, bri: 0.86 }),                // pasek nawigacji
+		lens: { glass: true, rimMax: 10, rimFrac: 0.45, small: 0.12, depth: 0.9, zoom: 1.04, rimFrost: 0.3, frost: 2.5, sat: 1.6, bri: 0.9, gain: 0.6, shade: 0.06 },
+	};
+
+	const SEL = '.nav, .chip.lens, .lb-nav, .lb-close, .sheet-close, .sheet-nav, .wip-nav, .look-panel, .sheet-panel';
 	const targets = () => [...document.querySelectorAll(SEL)];
-	const presetOf = n => n.classList.contains('nav') ? PRESETS.nav : n.classList.contains('look-panel') ? PRESETS.panel : n.classList.contains('chip') ? PRESETS.chip : PRESETS.btn;
+	const presetOf = n => {
+		const c = n.classList;
+		if (MAT === 'akryl') return c.contains('sheet-panel') ? null : c.contains('nav') ? PRESETS.nav : c.contains('look-panel') ? PRESETS.panel : c.contains('chip') ? PRESETS.chip : PRESETS.btn;
+		return c.contains('sheet-panel') ? GLASS.win : c.contains('nav') ? GLASS.bar : c.contains('look-panel') ? GLASS.panel : GLASS.lens;
+	};
+	// klasa na <html>: style CSS materiału „szkło” działają tylko wtedy, gdy soczewki naprawdę pracują
+	const flag = () => root.classList.toggle('lg-glass', MAT === 'szklo' && REFR > 0);
+	flag();
 
 	const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
 	const done = new WeakMap();
@@ -154,7 +306,14 @@
 		idle(() => { if (REFR > 0) build(n, presetOf(n)); done.set(n, key); });
 	}), { rootMargin: '400px 0px' });
 	const seen = new WeakSet();
-	const scan = () => targets().forEach(n => { if (!seen.has(n)) { seen.add(n); io.observe(n); } });
+	// okno moda zmienia wysokość po wczytaniu treści — soczewka musi pasować do nowego rozmiaru
+	const ro = new ResizeObserver(es => es.forEach(e => {
+		const n = e.target;
+		if (!done.has(n) || REFR <= 0) return; // jeszcze nieobsłużona (zrobi to obserwator widoczności) albo soczewki wyłączone
+		clearTimeout(n._lgRT);
+		n._lgRT = setTimeout(() => { const key = n.offsetWidth + 'x' + n.offsetHeight; if (done.get(n) !== key && n.offsetWidth) { build(n, presetOf(n)); done.set(n, key); } }, 140);
+	}));
+	const scan = () => targets().forEach(n => { if (!seen.has(n)) { seen.add(n); io.observe(n); ro.observe(n); } });
 	idle(scan);
 	// elementy tworzone później (podgląd moda, okienko ustawień) dołączają po pierwszym kliknięciu, które je otwiera
 	addEventListener('click', () => setTimeout(scan, 120), { passive: true });
@@ -167,9 +326,10 @@
 	function strip(n) { (n._lgIds || []).forEach(x => { const f = document.getElementById(x); f && f.remove(); }); n._lgIds = []; n.style.backdropFilter = ''; n.classList.remove('lg-on'); built.delete(n); }
 	let rT;
 	addEventListener('dodo-look', () => {
-		const v = refr();
-		if (v === REFR) return;
-		REFR = v;
+		const v = refr(), m = matNow(), fr = frostNow();
+		if (v === REFR && m === MAT && (fr === FROST || m === 'akryl')) { FROST = fr; return; }
+		REFR = v; MAT = m; FROST = fr;
+		flag();
 		clearTimeout(rT);
 		rT = setTimeout(() => {
 			if (REFR <= 0) { [...built].forEach(strip); return; }

@@ -6,8 +6,8 @@
 	if (!L || !btn) return;
 	const pl = document.documentElement.lang !== 'en';
 	const T = pl
-		? { title: 'Wygląd', theme: 'Motyw', names: { aurora: 'Aurora', farma: 'Farma', zachod: 'Zachód słońca', ocean: 'Ocean', karmazyn: 'Karmazyn', korupcja: 'Korupcja', czern: 'Czerń', custom: 'Własny' }, a: 'Kolor główny', b: 'Kolor dodatkowy', glow: 'Poświata tła', glowS: 'Kolorowe tło za treścią', motion: 'Animacje', motionS: 'Płynne przejścia i efekty', dense: 'Gęstsza lista modów', denseS: 'Więcej modów na ekranie', glass: 'Szkło', gt: 'Przezroczystość', gb: 'Jasność', gr: 'Załamanie', off: 'wył.', grHint: 'Załamanie obrazu działa w Chrome, Edge i Helium na komputerze z włączonymi animacjami.', reset: 'Przywróć domyślne', note: 'Zapisane tylko w tej przeglądarce.', close: 'Zamknij' }
-		: { title: 'Appearance', theme: 'Theme', names: { aurora: 'Aurora', farma: 'Farm', zachod: 'Sunset', ocean: 'Ocean', karmazyn: 'Crimson', korupcja: 'Corruption', czern: 'Black', custom: 'Custom' }, a: 'Main colour', b: 'Second colour', glow: 'Background glow', glowS: 'Coloured backdrop behind content', motion: 'Animations', motionS: 'Smooth transitions and effects', dense: 'Denser mod list', denseS: 'More mods on screen', glass: 'Glass', gt: 'Transparency', gb: 'Brightness', gr: 'Refraction', off: 'off', grHint: 'Refraction works in Chrome, Edge and Helium on a computer with animations turned on.', reset: 'Reset to default', note: 'Saved in this browser only.', close: 'Close' };
+		? { title: 'Wygląd', theme: 'Motyw', names: { aurora: 'Aurora', farma: 'Farma', zachod: 'Zachód słońca', ocean: 'Ocean', karmazyn: 'Karmazyn', korupcja: 'Korupcja', czern: 'Czerń', custom: 'Własny' }, a: 'Kolor główny', b: 'Kolor dodatkowy', glow: 'Poświata tła', glowS: 'Kolorowe tło za treścią', motion: 'Animacje', motionS: 'Płynne przejścia i efekty', dense: 'Gęstsza lista modów', denseS: 'Więcej modów na ekranie', glass: 'Szkło', mats: { szklo: 'Szkło', akryl: 'Akryl' }, matS: { szklo: 'Przejrzyste, ugina obraz pod spodem', akryl: 'Matowe, mocno rozmyte' }, gt: 'Przezroczystość', gb: 'Jasność', gr: 'Załamanie', off: 'wył.', grHint: 'Szkło z załamaniem obrazu działa w Chrome, Edge i Helium na komputerze z włączonymi animacjami. Tutaj widać wersję matową.', reset: 'Przywróć domyślne', note: 'Zapisane tylko w tej przeglądarce.', close: 'Zamknij' }
+		: { title: 'Appearance', theme: 'Theme', names: { aurora: 'Aurora', farma: 'Farm', zachod: 'Sunset', ocean: 'Ocean', karmazyn: 'Crimson', korupcja: 'Corruption', czern: 'Black', custom: 'Custom' }, a: 'Main colour', b: 'Second colour', glow: 'Background glow', glowS: 'Coloured backdrop behind content', motion: 'Animations', motionS: 'Smooth transitions and effects', dense: 'Denser mod list', denseS: 'More mods on screen', glass: 'Glass', mats: { szklo: 'Glass', akryl: 'Acrylic' }, matS: { szklo: 'Clear, bends what is underneath', akryl: 'Matte, heavily blurred' }, gt: 'Transparency', gb: 'Brightness', gr: 'Refraction', off: 'off', grHint: 'Glass with refraction works in Chrome, Edge and Helium on a computer with animations turned on. Here you see the matte version.', reset: 'Reset to default', note: 'Saved in this browser only.', close: 'Close' };
 	const h = (tag, attrs = {}, ...kids) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') el.textContent = v; else if (v !== null && v !== false) el.setAttribute(k, v === true ? '' : v); } el.append(...kids.filter(Boolean)); return el; };
 	let S = L.read(), panel, back;
 
@@ -31,6 +31,9 @@
 			i.value = v; paint(i, v);
 		});
 		panel.querySelector('.look-hint').hidden = lens;
+		const mat = S.mat === 'akryl' ? 'akryl' : 'szklo';
+		panel.querySelector('.look-mats').hidden = !lens;
+		panel.querySelectorAll('.look-mat').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mat)));
 	}
 
 	// podpis i wypełnienie suwaka (CSSOM — zgodne z CSP strony)
@@ -54,6 +57,8 @@
 			i.addEventListener('change', () => { upd(); commit(); });
 			return h('label', { class: 'look-range' }, h('span', { text: label }), h('output', {}), i);
 		};
+		const mats = h('div', { class: 'look-mats' }, ...['szklo', 'akryl'].map(m => h('button', { type: 'button', class: 'look-mat', 'data-m': m, 'aria-pressed': 'false' }, h('b', { text: T.mats[m] }), h('small', { text: T.matS[m] }))));
+		mats.addEventListener('click', e => { const b = e.target.closest('.look-mat'); if (b) set('mat', b.dataset.m, 'szklo'); });
 		const x = h('button', { type: 'button', class: 'look-x', 'aria-label': T.close, text: '×' });
 		x.addEventListener('click', () => close(true));
 		const reset = h('button', { type: 'button', class: 'look-reset', text: T.reset });
@@ -63,6 +68,7 @@
 			h('p', { class: 'look-label', text: T.theme }), themes,
 			h('div', { class: 'look-custom', hidden: true }, color('a', T.a), color('b', T.b)),
 			h('p', { class: 'look-label', text: T.glass }),
+			mats,
 			h('div', { class: 'look-glass' }, range('gt', T.gt), range('gb', T.gb), range('gr', T.gr), h('p', { class: 'look-hint', hidden: true, text: T.grHint })),
 			h('div', { class: 'look-toggles' }, toggle('glow', T.glow, T.glowS, 1, 0, 1), toggle('motion', T.motion, T.motionS, 1, 0, 1), toggle('dense', T.dense, T.denseS, 1, 0, 0)),
 			h('div', { class: 'look-foot' }, h('span', { text: T.note }), reset));

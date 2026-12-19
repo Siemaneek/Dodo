@@ -1536,6 +1536,13 @@ html:not(.js) .look-btn { display: none; }
 .look-range input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
 .look-range input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 999px; }
 .look-range input:disabled { opacity: .4; cursor: not-allowed; }
+.look-mats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.look-mats[hidden] { display: none; }
+.look-mat { display: grid; gap: 2px; padding: 9px 12px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .06); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background .2s; }
+.look-mat b { font-size: 14px; font-weight: 600; }
+.look-mat small { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.look-mat:hover { background: rgba(255, 255, 255, .1); }
+.look-mat[aria-pressed="true"] { background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 2px var(--accent); }
 .look-hint { margin: 0 2px 4px; font-size: 12.5px; color: var(--muted); }
 .look-hint[hidden] { display: none; }
 .look-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 12.5px; color: var(--muted); }
@@ -1645,3 +1652,23 @@ html:not(.js) .look-btn { display: none; }
    rogi kart i okna moda były postrzępione, a zdjęcie w oknie moda nie pokrywało się z ramką. Zwykły łuk jest wygładzany zawsze. */
 .km-card { border-radius: 24px; }
 .lb-close:hover, .lb-nav:hover, .sheet-close:hover { background: var(--g-over), linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .16)), var(--g-solid), rgba(16, 18, 26, calc(.42 * var(--gt, 1))); }
+
+/* =====================================================================
+   Materiał „szkło” — jak HyperGlass w Rusty Files (assets/glass.js liczy optykę; tu tylko to, co leży NA szkle).
+   Działa, gdy soczewki pracują (html.lg-glass): przejrzysta tafla z lekką mgiełką, szeroka ugięta obwódka,
+   cienkie światło krawędzi z filtra. Wcześniejszy wygląd zostaje jako materiał „akryl” (html[data-mat="akryl"]).
+   ===================================================================== */
+/* okno moda: tło strony nie jest już rozmywane „z góry” — rozmywa i ugina je samo szkło okna */
+html.lg-glass .sheet-scrim { background: rgba(3, 4, 8, .42); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.lg-glass .sheet-panel { -webkit-backdrop-filter: blur(14px) saturate(160%) brightness(.6); backdrop-filter: blur(14px) saturate(160%) brightness(.6); } /* zanim soczewka się policzy */
+html.lg-glass .sheet-panel.lg-on { background: var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.22 * var(--gt, 1))); box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 50px 140px -30px rgba(0, 0, 0, .85); }
+html.lg-glass .sheet-panel.lg-on::after { background: rgba(255, 255, 255, .16); } /* równa, cienka linia dookoła — obejmuje też zdjęcie u góry */
+html.lg-glass .look-panel.lg-on { background: var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.2 * var(--gt, 1))); box-shadow: inset 0 0 0 var(--hair, 1px) rgba(255, 255, 255, .15), 0 1px 2px rgba(0, 0, 0, .3), 0 30px 70px -22px rgba(0, 0, 0, .85); }
+html.lg-glass .nav.lg-on { background: var(--g-over), var(--g-solid), rgba(20, 20, 24, calc(.12 * var(--gt, 1))); box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(0, 0, 0, .55); }
+html.lg-glass .nav.lg-on::after, html.lg-glass .chip.lens.lg-on::after { background: rgba(255, 255, 255, .15); } /* równa, cienka linia; kierunkowe światło krawędzi rysuje filtr */
+html.lg-glass .chip.lens.lg-on { background: var(--g-over), var(--g-solid), rgba(255, 255, 255, .05); box-shadow: 0 4px 16px -4px rgba(0, 0, 0, .45); }
+html.lg-glass :is(.lb-nav, .lb-close, .sheet-close, .sheet-nav, .wip-nav).lg-on { background: var(--g-over), var(--g-solid), rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .6); }
+html.lg-glass :is(.lb-nav, .lb-close, .sheet-close).lg-on:hover { background: var(--g-over), var(--g-solid), rgba(255, 255, 255, .14); }
+/* tekst na przejrzystym szkle: cień, żeby dał się czytać także nad jasnym zdjęciem */
+html.lg-glass .look-panel.lg-on, html.lg-glass .sheet-panel.lg-on .sheet-head, html.lg-glass .sheet-panel.lg-on .sheet-sec { text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
+html.lg-glass .sheet-panel.lg-on .btn.primary { text-shadow: none; }

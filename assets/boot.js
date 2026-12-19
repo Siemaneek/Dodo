@@ -48,6 +48,8 @@ document.documentElement.classList.add('js');
 		if (l < 50) st.setProperty('--gov', 'rgba(0, 0, 0, ' + ((50 - l) / 50 * .5).toFixed(3) + ')');
 		if (l !== 50) st.setProperty('--gbf', (1 + (l - 50) / 50 * .5).toFixed(3));
 		if (lvl(s.gr) !== 50) root.dataset.refract = String(lvl(s.gr)); else delete root.dataset.refract;
+		if (t !== 50) root.dataset.clear = String(t); else delete root.dataset.clear; // w materiale „szkło” steruje też mgiełką (assets/glass.js)
+		if (s.mat === 'akryl') root.dataset.mat = 'akryl'; else delete root.dataset.mat; // materiał: szkło (domyślny) albo akryl
 		try { window.dispatchEvent(new Event('dodo-look')); } catch (e) { }
 		flag('glow', s.glow === 0); flag('motion', s.motion === 0);
 		if (s.dense === 1) root.dataset.dense = 'on'; else delete root.dataset.dense;
