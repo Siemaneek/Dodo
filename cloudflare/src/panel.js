@@ -67,7 +67,8 @@ export async function sessionUser(req, env) {
 	sessCache.set(k, { u, t: Date.now() + 20e3 }); // krótko: wyłączenie konta ma działać prawie od razu
 	return u;
 }
-// właściciel: klucz GitHub z prawami administratora (albo opiekuna) repozytorium strony — tylko on zarządza kontami
+// osoba zalogowana kluczem GitHub z prawem publikacji w repozytorium strony — tylko taka wydaje i odbiera przepustki;
+// konta panelu (e‑mail + hasło jednorazowe) nie mają tu wstępu, nawet jeśli są zalogowane
 const ownCache = new Map();
 async function owner(req, env) {
 	const tok = bearer(req);
@@ -77,7 +78,7 @@ async function owner(req, env) {
 	const headers = { authorization: `Bearer ${tok}`, 'user-agent': 'dodos-panel', accept: 'application/vnd.github+json' };
 	const [r, u] = await Promise.all([fetch(`${GH(env)}/repos/${REPO(env)}`, { headers }).catch(() => null), fetch(`${GH(env)}/user`, { headers }).catch(() => null)]);
 	const repo = r && r.ok ? await r.json().catch(() => null) : null, user = u && u.ok ? await u.json().catch(() => null) : null;
-	const who = repo?.permissions && (repo.permissions.admin || repo.permissions.maintain) ? { login: clean(user?.login || 'właściciel', 60) } : null;
+	const who = repo?.permissions && (repo.permissions.push || repo.permissions.admin || repo.permissions.maintain) ? { login: clean(user?.login || 'GitHub', 60) } : null;
 	if (ownCache.size > 200) ownCache.clear();
 	ownCache.set(k, { who, t: Date.now() + 5 * 60e3 });
 	return who;
