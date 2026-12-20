@@ -14,7 +14,7 @@
  "rating": 2,
  "version": null,
  "date": "2026-12-18T08:18:41Z",
- "downloads": 2710,
+ "downloads": 2718,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -28,8 +28,18 @@
   "en": [],
   "pl": []
  },
- "commentCount": 5,
+ "commentCount": 7,
  "comments": [
+  {
+   "id": "286262",
+   "author": "Maskio",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-20T22:16:19Z",
+   "text": "this map is very good but has some colision problem\n\nthe building in transport company is walkthrough so the coin is very hard to get\n\nthe sellpoint on the map for transport company is located kinda wonky\n\nthere are 2 sellpoints on transport company\n\nthe point for taking seeds and fertilizer dont work\n\nthe point for hay is also not present\n\nthere are also practically bare fields on start of the map",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
   {
    "id": "285582",
    "author": "razyel69",
@@ -41,5 +51,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-20T22:14:39.091Z"
+ "updated": "2026-12-20T22:41:33.167Z"
 }
