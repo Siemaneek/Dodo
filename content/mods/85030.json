@@ -14,7 +14,7 @@
  "rating": 4.2,
  "version": "1.0.0.9",
  "date": "2026-12-15T07:23:58Z",
- "downloads": 12349,
+ "downloads": 12458,
  "categoryEn": "Forage Harvesters",
  "credits": [
   "Dor Jannik",
@@ -130,7 +130,7 @@
    }
   ]
  },
- "commentCount": 34,
+ "commentCount": 35,
  "comments": [
   {
    "id": "285832",
@@ -140,7 +140,7 @@
    "text": "Beim Häckseln wirft kein Material aus",
    "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "285260",
@@ -233,5 +233,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-19T12:34:50.274Z"
+ "updated": "2026-12-20T06:27:44.896Z"
 }
