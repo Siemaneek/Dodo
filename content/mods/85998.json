@@ -11,7 +11,7 @@
  "rating": 4.8,
  "version": "1.0.0.1",
  "date": "2026-12-19T08:28:40Z",
- "downloads": 8003,
+ "downloads": 8403,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -46,8 +46,18 @@
    }
   ]
  },
- "commentCount": 35,
+ "commentCount": 36,
  "comments": [
+  {
+   "id": "286219",
+   "author": "Agrimax10",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-20T18:21:57Z",
+   "text": "super mods , lensilage ce remplie bien mais  traverse la benne",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "286107",
    "author": "Josecarloskruger",
@@ -137,17 +147,7 @@
    "likes": 1,
    "version": null,
    "replies": 2
-  },
-  {
-   "id": "285081",
-   "author": "Omen",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
-   "date": "2026-12-16T12:55:38Z",
-   "text": "Could work with forage harvesters from mods?",
-   "likes": 1,
-   "version": null,
-   "replies": 5
   }
  ],
- "updated": "2026-12-20T12:52:37.685Z"
+ "updated": "2026-12-20T18:33:00.792Z"
 }
