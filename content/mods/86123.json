@@ -11,10 +11,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-P79Xz.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-rSw9S.jpg"
  ],
- "rating": 5,
+ "rating": 3.3,
  "version": "1.0.0.0",
  "date": "2026-12-19T14:40:48Z",
- "downloads": 99,
+ "downloads": 1941,
  "categoryEn": "European Maps",
  "credits": [
   "GIANTS Software",
@@ -40,8 +40,18 @@
    }
   ]
  },
- "commentCount": 1,
+ "commentCount": 2,
  "comments": [
+  {
+   "id": "286206",
+   "author": "Kris78",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-20T17:15:21Z",
+   "text": "Mapa po wczytaniu jest Orginalną Mapka Horscha .",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "285874",
    "author": "Astina",
@@ -53,5 +63,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-19T14:54:00.546Z"
+ "updated": "2026-12-20T17:37:37.856Z"
 }
