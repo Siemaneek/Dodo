@@ -51,7 +51,7 @@
    "title": "Perf Profiler",
    "url": "https://www.kingmods.net/en/fs25/mods/83383/perf-profiler",
    "image": "https://www.kingmods.net/uploads/fs25/mods/perf-profiler-fs25-VQA5H.jpg",
-   "downloads": 2279,
+   "downloads": 2280,
    "rating": 4.3,
    "version": "1.2.3.0",
    "date": "2026-12-17T07:26:53Z",
@@ -275,7 +275,7 @@
    "title": "FS15 Buildings",
    "url": "https://www.kingmods.net/en/fs25/mods/86029/fs15-buildings",
    "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg",
-   "downloads": 2067,
+   "downloads": 2069,
    "rating": 3,
    "version": "1.0.0.3",
    "date": "2026-12-17T07:36:31Z",
@@ -291,7 +291,7 @@
    "title": "FS15 Trees",
    "url": "https://www.kingmods.net/en/fs25/mods/86030/fs15-trees",
    "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-trees-fs25-aoO95.jpg",
-   "downloads": 2103,
+   "downloads": 2104,
    "rating": 4.6,
    "version": "1.0.0.7",
    "date": "2026-12-17T07:36:44Z",
@@ -307,7 +307,7 @@
    "title": "Bjornholm Farmhouse",
    "url": "https://www.kingmods.net/en/fs25/mods/86083/bjornholm-farmhouse",
    "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-veOuf.jpg",
-   "downloads": 1549,
+   "downloads": 1551,
    "rating": 3.8,
    "version": "1.0.1.4",
    "date": "2026-12-18T08:16:30Z",
@@ -323,7 +323,7 @@
    "title": "FS15 Classics Pack",
    "url": "https://www.kingmods.net/en/fs25/mods/86084/fs15-classics-pack",
    "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-zTyr6.jpg",
-   "downloads": 3092,
+   "downloads": 3099,
    "rating": 4,
    "version": "1.0.0.2",
    "date": "2026-12-18T08:18:30Z",
@@ -343,7 +343,7 @@
    "title": "Bjornholm FS15 Remake",
    "url": "https://www.kingmods.net/en/fs25/mods/86085/bjornholm-fs15-remake",
    "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-P3t6x.jpg",
-   "downloads": 2381,
+   "downloads": 2383,
    "rating": 2.1,
    "version": null,
    "date": "2026-12-18T08:18:41Z",
@@ -359,7 +359,7 @@
    "title": "Bjornholm FS15 Remake RCS",
    "url": "https://www.kingmods.net/en/fs25/mods/86086/bjornholm-fs15-remake-rcs",
    "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-XQ5Vj.jpg",
-   "downloads": 3161,
+   "downloads": 3170,
    "rating": 3.8,
    "version": null,
    "date": "2026-12-18T08:18:50Z",
@@ -381,7 +381,7 @@
    "mods": {
     "75418": {
      "auto": true,
-     "checked": "2026-12-20T01:26:55.368Z",
+     "checked": "2026-12-20T01:53:51.070Z",
      "id": "75418",
      "title": "Farmtrac 675 DT",
      "url": "https://www.kingmods.net/en/fs25/mods/75418/farmtrac-675-dt",
@@ -400,12 +400,12 @@
     },
     "75463": {
      "auto": true,
-     "checked": "2026-12-20T01:26:56.610Z",
+     "checked": "2026-12-20T01:53:52.289Z",
      "id": "75463",
      "title": "Warfama T670",
      "url": "https://www.kingmods.net/en/fs25/mods/75463/warfama-t670",
      "image": "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-xk4cv.jpg",
-     "downloads": 5507,
+     "downloads": 5508,
      "rating": 2,
      "version": "2.0.0.0",
      "date": "2026-12-19T08:27:57Z",
@@ -756,12 +756,12 @@
      "first": "2026-03-10T08:30:06Z"
     },
     "75581": {
-     "checked": "2026-12-20T01:26:54.088Z",
+     "checked": "2026-12-20T01:53:49.842Z",
      "id": "75581",
      "title": "Kuhn Accord DL",
      "url": "https://www.kingmods.net/en/fs25/mods/75581/kuhn-accord-dl",
      "image": "https://www.kingmods.net/uploads/fs25/mods/kuhn-accord-dl-fs25-11Sqf.jpg",
-     "downloads": 6944,
+     "downloads": 6945,
      "rating": 2.1,
      "version": "2.0.0.0",
      "date": "2026-12-19T13:58:03Z",
@@ -832,7 +832,7 @@
      "first": "2026-03-10T08:58:18Z"
     },
     "75603": {
-     "checked": "2026-12-20T01:26:52.858Z",
+     "checked": "2026-12-20T01:53:48.622Z",
      "id": "75603",
      "title": "Horse-drawn seeder",
      "url": "https://www.kingmods.net/en/fs25/mods/75603/horse-drawn-seeder",
@@ -1268,7 +1268,7 @@
      "first": "2026-05-01T07:37:43Z"
     },
     "77425": {
-     "checked": "2026-12-20T01:26:51.629Z",
+     "checked": "2026-12-20T01:53:47.404Z",
      "id": "77425",
      "title": "Sipma N219/1",
      "url": "https://www.kingmods.net/en/fs25/mods/77425/sipma-n2191",
@@ -2256,12 +2256,12 @@
      "first": "2026-07-13T05:48:35Z"
     },
     "79654": {
-     "checked": "2026-12-20T01:26:50.395Z",
+     "checked": "2026-12-20T01:53:46.181Z",
      "id": "79654",
      "title": "Case IH Magnum 7200 Pro Series Black",
      "url": "https://www.kingmods.net/en/fs25/mods/79654/case-ih-magnum-7200-pro-series-black",
      "image": "https://www.kingmods.net/uploads/fs25/mods/case-ih-magnum-7200-pro-series-black-fs25-4dtLg.jpg",
-     "downloads": 10927,
+     "downloads": 10929,
      "rating": 2.4,
      "version": "1.0.0.2",
      "date": "2026-12-15T07:25:30Z",
@@ -2994,7 +2994,7 @@
      "first": "2026-10-31T16:08:13Z"
     },
     "83932": {
-     "checked": "2026-12-20T01:26:49.300Z",
+     "checked": "2026-12-20T01:53:44.957Z",
      "id": "83932",
      "title": "Ursus 1232 / 1234 / 1235 / 1634 Pack",
      "url": "https://www.kingmods.net/en/fs25/mods/83932/ursus-1232-1234-1235-1634-pack",
@@ -3034,7 +3034,7 @@
      "first": "2026-11-11T09:35:38Z"
     },
     "85411": {
-     "checked": "2026-12-20T01:26:48.067Z",
+     "checked": "2026-12-20T01:53:43.734Z",
      "id": "85411",
      "title": "Ursus 932 934 1132 1134 1034 1035 Pack",
      "url": "https://www.kingmods.net/en/fs25/mods/85411/ursus-932-934-1132-1134-1034-1035-pack",
@@ -3057,7 +3057,7 @@
     },
     "86105": {
      "auto": true,
-     "checked": "2026-12-20T01:26:57.852Z",
+     "checked": "2026-12-20T01:53:53.512Z",
      "id": "86105",
      "title": "Lemtech Gruber RS",
      "url": "https://www.kingmods.net/en/fs25/mods/86105/lemtech-gruber-rs",
@@ -3076,12 +3076,12 @@
     },
     "86107": {
      "auto": true,
-     "checked": "2026-12-20T01:26:59.101Z",
+     "checked": "2026-12-20T01:53:54.747Z",
      "id": "86107",
      "title": "Unia Tytan (rust)",
      "url": "https://www.kingmods.net/en/fs25/mods/86107/unia-tytan-rust",
      "image": "https://www.kingmods.net/uploads/fs25/mods/unia-tytan-rust-fs25-eVMGU.jpg",
-     "downloads": 383,
+     "downloads": 384,
      "rating": 3.9,
      "version": "1.0.0.0",
      "date": "2026-12-19T14:13:57Z",
@@ -3099,12 +3099,12 @@
     },
     "86123": {
      "auto": true,
-     "checked": "2026-12-20T01:27:00.332Z",
+     "checked": "2026-12-20T01:53:55.994Z",
      "id": "86123",
      "title": "HORSCH AgroVation Map Edit",
      "url": "https://www.kingmods.net/en/fs25/mods/86123/horsch-agrovation-map-edit",
      "image": "https://www.kingmods.net/uploads/fs25/mods/horsch-agrovation-map-edit-fs25-jgiu6.jpg",
-     "downloads": 958,
+     "downloads": 970,
      "rating": 3.7,
      "version": "1.0.0.0",
      "date": "2026-12-19T14:40:48Z",
@@ -3174,7 +3174,7 @@
      "first": "2026-08-24T12:53:46Z"
     },
     "82522": {
-     "checked": "2026-12-20T01:27:08.978Z",
+     "checked": "2026-12-20T01:54:04.525Z",
      "id": "82522",
      "title": "Krone Easy Flow 300S with warning panel",
      "url": "https://www.kingmods.net/en/fs25/mods/82522/krone-easy-flow-300s-with-warning-panel",
@@ -3218,12 +3218,12 @@
      "first": "2026-11-04T10:06:36Z"
     },
     "85030": {
-     "checked": "2026-12-20T01:27:07.742Z",
+     "checked": "2026-12-20T01:54:03.301Z",
      "id": "85030",
      "title": "Krone BigX 480-630 New Gen",
      "url": "https://www.kingmods.net/en/fs25/mods/85030/krone-bigx-480-630-new-gen",
      "image": "https://www.kingmods.net/uploads/fs25/mods/krone-bigx-480-630-new-gen-fs25-b5zr2.jpg",
-     "downloads": 12440,
+     "downloads": 12442,
      "rating": 4.2,
      "version": "1.0.0.9",
      "date": "2026-12-15T07:23:58Z",
@@ -3240,7 +3240,7 @@
      "first": "2026-11-28T14:07:38Z"
     },
     "85085": {
-     "checked": "2026-12-20T01:27:10.209Z",
+     "checked": "2026-12-20T01:54:05.758Z",
      "id": "85085",
      "title": "Krone GPS (Prefab)",
      "url": "https://www.kingmods.net/en/fs25/mods/85085/krone-gps-prefab",
@@ -3262,12 +3262,12 @@
      "first": "2026-11-30T10:39:23Z"
     },
     "85998": {
-     "checked": "2026-12-20T01:27:06.516Z",
+     "checked": "2026-12-20T01:54:02.072Z",
      "id": "85998",
      "title": "Realistic discharge animation for forage harvesters",
      "url": "https://www.kingmods.net/en/fs25/mods/85998/realistic-discharge-animation-for-forage-harvesters",
      "image": "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-P0V9m.jpg",
-     "downloads": 7410,
+     "downloads": 7427,
      "rating": 4.9,
      "version": "1.0.0.1",
      "date": "2026-12-19T08:28:40Z",
@@ -3405,7 +3405,7 @@
      "first": "2026-11-15T16:09:29Z"
     },
     "84514": {
-     "checked": "2026-12-20T01:27:21.274Z",
+     "checked": "2026-12-20T01:54:16.838Z",
      "id": "84514",
      "title": "Madafaker V2 modular weight",
      "url": "https://www.kingmods.net/en/fs25/mods/84514/madafaker-v2-modular-weight",
@@ -3423,7 +3423,7 @@
      "first": "2026-11-15T19:03:37Z"
     },
     "84517": {
-     "checked": "2026-12-20T01:27:20.042Z",
+     "checked": "2026-12-20T01:54:15.611Z",
      "id": "84517",
      "title": "Madafaker V2 1150 kg front weight",
      "url": "https://www.kingmods.net/en/fs25/mods/84517/madafaker-v2-1150-kg-front-weight",
@@ -3441,7 +3441,7 @@
      "first": "2026-11-15T19:04:14Z"
     },
     "84518": {
-     "checked": "2026-12-20T01:27:18.809Z",
+     "checked": "2026-12-20T01:54:14.385Z",
      "id": "84518",
      "title": "Madafaker V2 EZ 1700 kg underbody ballast",
      "url": "https://www.kingmods.net/en/fs25/mods/84518/madafaker-v2-ez-1700-kg-underbody-ballast",
@@ -3459,7 +3459,7 @@
      "first": "2026-11-15T19:05:06Z"
     },
     "84756": {
-     "checked": "2026-12-20T01:27:17.574Z",
+     "checked": "2026-12-20T01:54:13.155Z",
      "id": "84756",
      "title": "Madafaker V2 Ursus 1614 150/250HP",
      "url": "https://www.kingmods.net/en/fs25/mods/84756/madafaker-v2-ursus-1614-150250hp",
@@ -3481,12 +3481,12 @@
      "first": "2026-11-21T09:30:29Z"
     },
     "85065": {
-     "checked": "2026-12-20T01:27:22.510Z",
+     "checked": "2026-12-20T01:54:18.060Z",
      "id": "85065",
      "title": "New Holland CH770 Edit",
      "url": "https://www.kingmods.net/en/fs25/mods/85065/new-holland-ch770-edit",
      "image": "https://www.kingmods.net/uploads/fs25/mods/new-holland-ch770-edit-fs25-VkhwW.jpg",
-     "downloads": 4117,
+     "downloads": 4118,
      "rating": 3.9,
      "version": "2.0.0.1",
      "date": "2026-12-05T08:46:41Z",
@@ -3503,12 +3503,12 @@
      "first": "2026-11-30T09:18:54Z"
     },
     "85392": {
-     "checked": "2026-12-20T01:27:13.897Z",
+     "checked": "2026-12-20T01:54:09.429Z",
      "id": "85392",
      "title": "Bobrowo",
      "url": "https://www.kingmods.net/en/fs25/mods/85392/bobrowo",
      "image": "https://www.kingmods.net/uploads/fs25/mods/bobrowo-fs25-50c06.jpg",
-     "downloads": 12510,
+     "downloads": 12511,
      "rating": 3.8,
      "version": null,
      "date": "2026-12-06T14:42:35Z",
@@ -3521,12 +3521,12 @@
      "first": null
     },
     "85395": {
-     "checked": "2026-12-20T01:27:15.128Z",
+     "checked": "2026-12-20T01:54:10.651Z",
      "id": "85395",
      "title": "Bizon Grzesia Elbordo Edit",
      "url": "https://www.kingmods.net/en/fs25/mods/85395/bizon-grzesia-elbordo-edit",
      "image": "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-dsCsy.jpg",
-     "downloads": 2720,
+     "downloads": 2721,
      "rating": 4,
      "version": "2.0.0.1",
      "date": "2026-12-06T14:45:33Z",
@@ -3543,7 +3543,7 @@
      "first": "2026-12-05T10:44:10Z"
     },
     "85401": {
-     "checked": "2026-12-20T01:27:16.348Z",
+     "checked": "2026-12-20T01:54:11.885Z",
      "id": "85401",
      "title": "Field Birds & Farm Friends",
      "url": "https://www.kingmods.net/en/fs25/mods/85401/field-birds-farm-friends",
@@ -3577,5 +3577,5 @@
   "86082",
   "86097"
  ],
- "updated": "2026-12-20T01:27:22.522Z"
+ "updated": "2026-12-20T01:54:18.072Z"
 }
