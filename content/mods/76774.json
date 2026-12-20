@@ -2,29 +2,34 @@
  "id": "76774",
  "title": "PTK-9.35",
  "url": "https://www.kingmods.net/en/fs25/mods/76774/ptk-935",
- "download": "https://modsfire.com/BNLfFvtMIfSq2Xz",
+ "download": "https://modsfire.com/3K82uJ31lwsGeYv",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-HnVip.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-3D5Ay.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-KAJps.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-vtbNR.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-Q5c6b.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-Td3GH.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-5HoC3.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-g4P1e.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-LSidk.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-4WHxc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-0wiJ8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ptk-935-fs25-QiQpO.jpg"
  ],
- "rating": 2.2,
- "version": "1.0.0.0",
- "date": "2026-04-14T07:19:19Z",
- "downloads": 5613,
+ "rating": 2.5,
+ "version": "1.1.0.0",
+ "date": "2026-12-20T10:03:35Z",
+ "downloads": 6031,
  "categoryEn": "Plows",
  "credits": [
   "Agro Kamilos"
  ],
  "description": {
-  "en": "PTK plow that allows you to create and plow fields with ease.\n\n– Cost: 5,500 euros;\n\n– Required power: 221 kW / 300 HP;\n\n– Working width: 3.2 m;\n\n– Working speed: 12 km/h;\n\n– Selection of the main color;\n\n– Choice of rim color;",
-  "pl": "Pług PTK, który pozwala z łatwością tworzyć i orać pola.\n\n– Koszt: 5500 euro;\n\n– Wymagana moc: 221 kW / 300 KM;\n\n– Szerokość robocza: 3,2 m;\n\n– Prędkość robocza: 12 km/h;\n\n– Wybór koloru głównego;\n\n– Wybór koloru felgi;"
+  "en": "PTK plough, which allows you to easily create and plough fields.\n\n– Cost: 5,500 euros;\n\n– Required power: 221 kW / 300 hp;\n\n– Working width: 3.2 m;\n\n– Working speed: 12 km/h;\n\n– Main colour selection;\n\n– Rim colour selection;\n\n– Furrow configuration: yes/no",
+  "pl": "Pług PTK, który pozwala z łatwością tworzyć i orać pola.\n\n– Koszt: 5500 euro;\n\n– Wymagana moc: 221 kW / 300 KM;\n\n– Szerokość robocza: 3,2 m;\n\n– Prędkość robocza: 12 km/h;\n\n– Wybór koloru głównego;\n\n– Wybór koloru felgi;\n\n-konifguacja bruzdy tak/nie"
  },
  "changelog": {
   "en": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-12-20T10:03:35Z",
+    "text": "Added a furrow and its yes/no configuration\n\nFixed all errors in the log\n\nAdded a better color palette"
+   },
    {
     "version": "1.0.0.0",
     "date": "2026-04-14T07:19:19Z",
@@ -32,6 +37,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-12-20T10:03:35Z",
+    "text": "Dodano bruzdę oraz jej konfigurację tak/nie\n\nnaprawiono wszystkie błędy w logu\n\ndodano lepszą paletę barw"
+   },
    {
     "version": "1.0.0.0",
     "date": "2026-04-14T07:19:19Z",
@@ -48,9 +58,9 @@
    "date": "2026-04-15T09:34:46Z",
    "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
    "likes": 0,
-   "version": null,
+   "version": "1.0.0.0",
    "replies": 0
   }
  ],
- "updated": "2026-12-17T22:54:52.928Z"
+ "updated": "2026-12-20T15:19:56.967Z"
 }
