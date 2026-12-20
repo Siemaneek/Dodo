@@ -11,10 +11,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-Murpo.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/warfama-t670-fs25-TKc1u.jpg"
  ],
- "rating": 1.5,
+ "rating": 2,
  "version": "2.0.0.0",
  "date": "2026-12-19T08:27:57Z",
- "downloads": 4855,
+ "downloads": 5731,
  "categoryEn": "Trailers",
  "credits": [
   "GIANTS Software",
@@ -50,8 +50,18 @@
    }
   ]
  },
- "commentCount": 1,
+ "commentCount": 2,
  "comments": [
+  {
+   "id": "286200",
+   "author": "MajsterNh",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-20T16:51:25Z",
+   "text": "Dziękuje Za Tego Moda <3 Pozdrawiam Z Warfamą",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "234437",
    "author": "FarmJonasz3",
@@ -63,5 +73,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-19T08:29:56.431Z"
+ "updated": "2026-12-20T17:10:09.164Z"
 }
