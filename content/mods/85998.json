@@ -11,7 +11,7 @@
  "rating": 4.8,
  "version": "1.0.0.1",
  "date": "2026-12-19T08:28:40Z",
- "downloads": 7894,
+ "downloads": 8003,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -46,7 +46,7 @@
    }
   ]
  },
- "commentCount": 34,
+ "commentCount": 35,
  "comments": [
   {
    "id": "286107",
@@ -56,7 +56,7 @@
    "text": "Quais são as teclas",
    "likes": 0,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "285670",
@@ -149,5 +149,5 @@
    "replies": 5
   }
  ],
- "updated": "2026-12-20T11:31:16.756Z"
+ "updated": "2026-12-20T12:52:37.685Z"
 }
