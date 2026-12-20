@@ -11,7 +11,7 @@
  "rating": 4.8,
  "version": "1.0.0.1",
  "date": "2026-12-19T08:28:40Z",
- "downloads": 8403,
+ "downloads": 8547,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -46,7 +46,7 @@
    }
   ]
  },
- "commentCount": 36,
+ "commentCount": 37,
  "comments": [
   {
    "id": "286219",
@@ -54,9 +54,9 @@
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
    "date": "2026-12-20T18:21:57Z",
    "text": "super mods , lensilage ce remplie bien mais  traverse la benne",
-   "likes": 0,
+   "likes": 1,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "286107",
@@ -149,5 +149,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-20T18:33:00.792Z"
+ "updated": "2026-12-20T20:51:27.958Z"
 }
