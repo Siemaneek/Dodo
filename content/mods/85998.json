@@ -8,10 +8,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-lyj6Z.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-4lQd0.jpg"
  ],
- "rating": 4.9,
+ "rating": 4.8,
  "version": "1.0.0.1",
  "date": "2026-12-19T08:28:40Z",
- "downloads": 5855,
+ "downloads": 7894,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -46,8 +46,18 @@
    }
   ]
  },
- "commentCount": 33,
+ "commentCount": 34,
  "comments": [
+  {
+   "id": "286107",
+   "author": "Josecarloskruger",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-20T11:24:05Z",
+   "text": "Quais são as teclas",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "285670",
    "author": "ModelFarmingLads7911",
@@ -137,17 +147,7 @@
    "likes": 1,
    "version": null,
    "replies": 5
-  },
-  {
-   "id": "285071",
-   "author": "D3rHabicht",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-95621-uPEleYg7Yq.jpg",
-   "date": "2026-12-16T12:33:10Z",
-   "text": "sieht sehr gut aus aber der Strahl spawnt zu weit weg vom Endstück",
-   "likes": 1,
-   "version": null,
-   "replies": 1
   }
  ],
- "updated": "2026-12-19T08:30:04.987Z"
+ "updated": "2026-12-20T11:31:16.756Z"
 }
