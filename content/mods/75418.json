@@ -11,10 +11,11 @@
   "https://www.kingmods.net/uploads/fs25/mods/farmtrac-675-dt-fs25-A7wYf.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/farmtrac-675-dt-fs25-8NRmi.jpg"
  ],
+ "videos": [],
  "rating": 2.6,
  "version": "2.0.0.0",
  "date": "2026-12-07T07:53:30Z",
- "downloads": 8198,
+ "downloads": 8483,
  "categoryEn": "Small Tractors",
  "credits": [
   "Agro Kamilos"
@@ -69,8 +70,18 @@
    }
   ]
  },
- "commentCount": 12,
+ "commentCount": 13,
  "comments": [
+  {
+   "id": "286620",
+   "author": "Cichygracz",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-21T19:45:35Z",
+   "text": "Nie podłączają się kable i węże od maszyn i przyczep, a tak prawie idealny",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "273407",
    "author": "kamix991",
@@ -162,5 +173,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-18T18:46:24.866Z"
+ "updated": "2026-12-21T19:51:01.164Z"
 }
