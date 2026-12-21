@@ -8,13 +8,13 @@
 	const ROOT = sheet.dataset.root || '';
 	const PL = document.documentElement.lang === 'pl';
 	const L = PL ? {
-		dl: 'Pobierz', km: 'Strona na KingMods', desc: 'Opis', more: 'Pokaż więcej', less: 'Pokaż mniej', changes: 'Historia zmian',
+		dl: 'Pobierz', km: 'Strona na KingMods', videos: 'Filmy', play: 'Odtwórz film', desc: 'Opis', more: 'Pokaż więcej', less: 'Pokaż mniej', changes: 'Historia zmian',
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
 		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
 		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', share: 'Udostępnij', copied: 'Skopiowano link', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
-		dl: 'Download', km: 'View on KingMods', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
+		dl: 'Download', km: 'View on KingMods', videos: 'Videos', play: 'Play video', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
 		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
@@ -489,6 +489,10 @@
 					safe(d.download) ? h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl, h('small', { class: 'dl-host', text: ` (${(() => { try { return new URL(d.download).hostname.replace(/^www\./, ''); } catch { return ''; } })()})` })) : null,
 					safe(d.url) ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
 					shareBtn(d, title))),
+			// filmy YouTube przypięte do moda (z KingMods i dodane w panelu) — odtwarzacz ładuje się dopiero po kliknięciu
+			(d.videos || []).filter(v => /^[\w-]{11}$/.test(v)).length ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.videos }),
+				h('div', { class: 'yt-list' }, (d.videos || []).filter(v => /^[\w-]{11}$/.test(v)).map((v, i) => h('button', { type: 'button', class: 'yt-lite', 'data-yt': v, 'aria-label': `${L.play} ${i + 1}: ${title}` },
+					h('img', { src: `https://i.ytimg.com/vi/${v}/hqdefault.jpg`, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }), h('span', { class: 'yt-play', 'aria-hidden': 'true' }))))) : null,
 			desc ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.desc }), descBox, moreBtn) : null,
 			changes.length ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.changes }),
 				h('div', { class: 'changes' }, changes.map((c, k) => h('details', { open: k === 0 },

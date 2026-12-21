@@ -356,3 +356,18 @@
 	addEventListener('dodo-mode', sync);
 	sync();
 })();
+
+/* filmy YouTube przy modach: miniatura → po kliknięciu odtwarzacz youtube-nocookie (bez ciasteczek, dopóki ktoś nie kliknie) */
+(() => {
+	document.addEventListener('click', e => {
+		const b = e.target.closest?.('.yt-lite[data-yt]'); if (!b) return;
+		const id = b.dataset.yt; if (!/^[\w-]{11}$/.test(id)) return;
+		const f = document.createElement('iframe');
+		f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+		f.title = b.getAttribute('aria-label') || 'YouTube';
+		f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+		f.allowFullscreen = true; f.loading = 'lazy'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+		f.className = 'yt-frame';
+		b.replaceWith(f);
+	});
+})();

@@ -1818,3 +1818,12 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	.nav-contact span { display: none; }
 	html[data-site="mods"] .nav .mode-sw { display: none; } /* na telefonie tryb jasny/ciemny jest w okienku „Wygląd” — miejsce w pasku zajmuje Kontakt */
 }
+
+/* filmy YouTube przy modach (strona moda i podgląd) */
+.yt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.yt-lite, .yt-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; overflow: hidden; background: #000; }
+.yt-lite { padding: 0; cursor: pointer; }
+.yt-lite img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s, filter .35s; }
+.yt-lite:hover img, .yt-lite:focus-visible img { transform: scale(1.03); filter: brightness(1.08); }
+.yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: rgba(255, 0, 0, .9); box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+.yt-play::after { content: ''; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }

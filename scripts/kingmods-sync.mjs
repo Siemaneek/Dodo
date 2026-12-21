@@ -68,13 +68,19 @@ mkdirSync(DETAIL_DIR, { recursive: true });
 let detailsChanged = 0;
 
 // szczegóły do podglądu moda na stronie: opis PL/EN, zdjęcia, historia zmian, komentarze
+// filmy z KingMods dopisujemy do zapisanych szczegółów bez pobierania opisu PL i komentarzy od nowa
+function patchVideos(id, videos) {
+	const dPath = join(DETAIL_DIR, `${id}.json`), old = readJson(dPath);
+	if (!old || JSON.stringify(old.videos || []) === JSON.stringify(videos || [])) return;
+	writeFileSync(dPath, JSON.stringify({ ...old, videos: videos || [] }, null, 1) + '\n'); detailsChanged++;
+}
 async function saveDetail(id, url, p, en) {
 	const dPath = join(DETAIL_DIR, `${id}.json`), old = readJson(dPath) || {};
 	let pl = null, comments = old.comments || [];
 	try { await sleep(700); pl = parseModDetail(await get(`https://www.kingmods.net/pl/fs25/mods/${id}/x`)); } catch (e) { console.warn(`  ${id}: opis PL — ${e.message}`); }
 	try { await sleep(700); comments = (await fetchComments(en)) ?? comments; } catch (e) { console.warn(`  ${id}: ${e.message} — zostawiam poprzednie komentarze`); }
 	const detail = {
-		id, title: p.title, url: p.url || url, download: en.download, images: en.images.length ? en.images : [p.image].filter(Boolean),
+		id, title: p.title, url: p.url || url, download: en.download, images: en.images.length ? en.images : [p.image].filter(Boolean), videos: en.videos || [],
 		rating: p.rating, version: p.version, date: p.date, downloads: p.downloads, categoryEn: p.categoryEn, credits: en.credits,
 		description: { en: en.description, pl: pl?.description || old.description?.pl || '' },
 		changelog: { en: en.changelog, pl: pl?.changelog?.length ? pl.changelog : (old.changelog?.pl || []) },
@@ -146,6 +152,7 @@ for (const pt of site.modding?.partners || []) {
 			// opis PL i komentarze (2 dodatkowe zapytania) tylko gdy coś się zmieniło — przy ponad 100 modach współtwórców oszczędzamy KingMods
 			const old = before.mods?.[id];
 			if (!old || old.version !== p.version || old.comments !== en.commentCount || old.date !== p.date || !existsSync(join(DETAIL_DIR, `${id}.json`))) await saveDetail(id, url, p, en);
+			else patchVideos(id, en.videos);
 			console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}${isAuto ? ' (nowy z profilu)' : ''}${p.author !== slug ? ` (wrzucił: ${p.author})` : ''}`);
 		} catch (e) { console.warn(`  ${id}: BŁĄD ${e.message}`); if (before.mods?.[id]) out.mods[id] = before.mods[id]; }
 	}

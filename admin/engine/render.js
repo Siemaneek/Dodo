@@ -39,11 +39,11 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261219-u';
+export const ASSET_V = '20261221-a';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests";
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
 function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-width: 1180px) 50vw, 640px', lazy = false, extra = '', high = false, IMG = {} } = {}) {
@@ -363,6 +363,9 @@ export function mergesOf(M) {
 }
 /* zmiany strony moda z panelu (pełny opis, zdjęcia, link pobierania, autorzy) nałożone na dane z KingMods.
    Zdjęcia: zapisana kolejność + nowe zdjęcia, które twórca dodał na KingMods już po zapisaniu; usunięte z KingMods znikają. */
+export const YTID = /^[\w-]{11}$/;
+// id filmu z dowolnego linku YouTube (watch, youtu.be, shorts, embed) albo samego id
+export const ytId = u => { const s = String(u || '').trim(); if (YTID.test(s)) return s; const m = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(s); return m ? m[1] : ''; };
 export function pageEdit(C, id, D = {}) {
 	const E = C?.modding?.modEdits?.[id]; if (!E) return null;
 	const out = {}, ok = u => /^https:\/\//.test(u || '') || /^images\/[\w./-]+$/.test(u || '');
@@ -372,6 +375,11 @@ export function pageEdit(C, id, D = {}) {
 		const src = (D.images || []).filter(ok), seen = new Set(E.images.seen || []), has = new Set(src);
 		const list = E.images.order.filter(u => ok(u) && (!seen.has(u) || has.has(u) || !src.length));
 		out.images = [...list, ...src.filter(u => !seen.has(u) && !list.includes(u))];
+	}
+	if (Array.isArray(E.videos?.order)) {
+		const src = (D.videos || []).filter(v => YTID.test(v)), seen = new Set(E.videos.seen || []), has = new Set(src);
+		const list = E.videos.order.filter(v => YTID.test(v) && (!seen.has(v) || has.has(v) || !src.length));
+		out.videos = [...list, ...src.filter(v => !seen.has(v) && !list.includes(v))];
 	}
 	if (/^https:\/\//.test(E.download || '')) out.download = E.download;
 	if (Array.isArray(E.credits) && E.credits.length) out.credits = E.credits.map(x => String(x).slice(0, 80)).slice(0, 20);
@@ -1218,6 +1226,8 @@ ${modTop(lang)}
 							<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>
 							${(() => { const yt = authorYt(C, m); return yt ? `<a class="btn yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} ${pl ? `YouTube: ${esc(m.author || 'Siemanek')}` : `${esc(m.author || 'Siemanek')} on YouTube`}</a>` : ''; })()}
 						</div>
+						${(D.videos || []).filter(v => YTID.test(v)).length ? `<h2>${pl ? 'Filmy' : 'Videos'}</h2>
+						<div class="yt-list">${(D.videos || []).filter(v => YTID.test(v)).map((v, i) => ytLite(v, `${m.title} — ${pl ? 'film' : 'video'} ${i + 1}`, pl)).join('')}</div>` : ''}
 						${desc ? `<h2>${pl ? 'Opis' : 'Description'}</h2>
 						<div class="mod-desc">${richHtml(desc)}</div>` : ''}
 						${imgs.length > 1 ? `<div class="mod-thumbs">${imgs.slice(1, 9).map((u, i) => `<img src="${esc(u)}" alt="${esc(m.title)} (${i + 2})" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
@@ -1289,6 +1299,8 @@ ${modTop(lang)}
 }
 
 /* ------------------------------------------------------------------ narzędzia dla modderów (Perf Profiler, Icon generator…) — osobna podstrona + karty */
+// film YouTube „na żądanie”: najpierw sama miniatura (bez ciasteczek i skryptów YouTube), odtwarzacz ładuje się po kliknięciu
+export const ytLite = (id, title, pl) => `<button type="button" class="yt-lite" data-yt="${esc(id)}" aria-label="${esc((pl ? 'Odtwórz: ' : 'Play: ') + title)}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="yt-play" aria-hidden="true"></span></button>`;
 // kanał YouTube autora moda: Siemanek → kanał strony, twórca współpracy → jego kanał z panelu
 const authorYt = (C, m) => {
 	if (!m.partner || m.a === 'siemanek') return ytUrl(C);

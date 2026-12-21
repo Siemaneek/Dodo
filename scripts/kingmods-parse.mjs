@@ -83,7 +83,9 @@ export function parseModDetail(html) {
 	const cc = />\s*(?:Comments|Komentarze)\s*<\/div>\s*<div[^>]*>\s*(\d+)\s*</i.exec(html);
 	const snapEl = [...html.matchAll(/wire:snapshot="([^"]*)"/g)].map(m => decode(m[1])).find(s => s.includes('"infinite-loading.comments"'));
 	const csrf = (/data-csrf="([^"]+)"/.exec(html) || /<meta name="csrf-token" content="([^"]+)"/.exec(html) || [])[1] || null;
-	return { description: d ? textOf(d[1]) : '', images, changelog, credits, download: dl ? dl[1] : null, commentCount: cc ? +cc[1] : 0, commentsSnapshot: snapEl || null, csrf };
+	// filmy YouTube przypięte do moda (galeria KingMods: medias → {type: video, youtube_video_id})
+	const videos = [...new Set([...html.matchAll(/youtube_video_id(?:\\u0022|&quot;|\\?")\s*:\s*(?:\\u0022|&quot;|\\?")([\w-]{11})/g)].map(m => m[1]))].slice(0, 12);
+	return { description: d ? textOf(d[1]) : '', images, videos, changelog, credits, download: dl ? dl[1] : null, commentCount: cc ? +cc[1] : 0, commentsSnapshot: snapEl || null, csrf };
 }
 
 export function parseComments(html) {

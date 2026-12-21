@@ -2,7 +2,7 @@
 import { GitHub, GitHubError, REPO } from './github.js';
 import { processImage, watermark, wmAssets, wmLogoRect, wmNormalize, WM_DEFAULT } from './images.js';
 import { PARTNER_MOD_FIELDS, SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
-import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, profSlug } from '../engine/render.js';
+import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, profSlug, ytId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
 
@@ -1022,9 +1022,9 @@ const trimS = v => String(v ?? '').trim();
 const liveAny = id => S.live?.mods?.[id] || Object.values(S.live?.partners || {}).map(p => p.mods?.[id]).find(Boolean) || null;
 // strona moda: to, co widać teraz (dane z KingMods + wcześniejsze zmiany z panelu), i źródło do porównania przy zapisie
 function pageStart(id, D) {
-	const src = { description: { pl: D?.description?.pl || '', en: D?.description?.en || '' }, images: (D?.images || []).filter(okImg), download: D?.download || '', credits: (D?.credits || []).join(', ') };
+	const src = { description: { pl: D?.description?.pl || '', en: D?.description?.en || '' }, images: (D?.images || []).filter(okImg), videos: (D?.videos || []).filter(v => /^[\w-]{11}$/.test(v)), download: D?.download || '', credits: (D?.credits || []).join(', ') };
 	const ed = (id && pageEdit(S.draft.site, id, D || {})) || {};
-	return { src, val: { description: { pl: ed.description?.pl ?? src.description.pl, en: ed.description?.en ?? src.description.en }, images: [...(ed.images || src.images)], download: ed.download || src.download, credits: ed.credits ? ed.credits.join(', ') : src.credits } };
+	return { src, val: { description: { pl: ed.description?.pl ?? src.description.pl, en: ed.description?.en ?? src.description.en }, images: [...(ed.images || src.images)], videos: [...(ed.videos || src.videos)], download: ed.download || src.download, credits: ed.credits ? ed.credits.join(', ') : src.credits } };
 }
 function pageCommit(id, src, val) {
 	const M = S.draft.site.modding, E = {};
@@ -1032,16 +1032,19 @@ function pageCommit(id, src, val) {
 	if (cp || ce) E.description = { pl: cp ? dp : '', en: ce ? de : '' };
 	const imgs = (val.images || []).filter(okImg);
 	if (JSON.stringify(imgs) !== JSON.stringify(src.images)) E.images = { order: imgs, seen: src.images };
+	const vids = (val.videos || []).filter(v => /^[\w-]{11}$/.test(v));
+	if (JSON.stringify(vids) !== JSON.stringify(src.videos)) E.videos = { order: vids, seen: src.videos };
 	if (/^https:\/\//.test(trimS(val.download)) && trimS(val.download) !== src.download) E.download = trimS(val.download);
 	const cr = trimS(val.credits).split(',').map(trimS).filter(Boolean);
 	if (cr.length && cr.join(', ') !== src.credits) E.credits = cr;
 	if (Object.keys(E).length) (M.modEdits ||= {})[id] = E;
 	else if (M.modEdits) { delete M.modEdits[id]; if (!Object.keys(M.modEdits).length) delete M.modEdits; }
 }
-const pageFields = (pg, D) => ({ k: '_page', t: 'group', label: 'Strona moda — pełny opis, zdjęcia, pobieranie', fields: [
+const pageFields = (pg, D) => ({ k: '_page', t: 'group', label: 'Strona moda — pełny opis, zdjęcia, filmy, pobieranie', fields: [
 	{ k: '_n', t: 'note', text: D ? 'To jest dokładnie to, co widać teraz na stronie moda i w jego podglądzie. Możesz poprawić opis, usunąć albo dodać zdjęcia, zmienić ich kolejność i link pobierania. Nowe zdjęcia, które twórca doda później na KingMods, i tak się pojawią.' : 'Bot nie pobrał jeszcze szczegółów tego moda z KingMods (zwykle trwa to do pół godziny), więc pola są puste. Możesz już dodać własny opis i zdjęcia.' },
 	{ k: 'description', t: 'i18nArea', tall: true, label: 'Pełny opis', hint: '**tekst** = pogrubienie, pusta linia = nowy akapit. Puste pole = wraca opis z KingMods.', reset: () => clone(pg.src.description), resetLabel: '↺ opis z KingMods' },
 	{ k: 'images', t: 'images', label: 'Zdjęcia', hint: 'Pierwsze zdjęcie jest główne (duże na górze strony moda). Bez żadnego zdjęcia pokaże się sama miniaturka.', reset: () => [...pg.src.images], resetLabel: '↺ zdjęcia z KingMods' },
+	{ k: 'videos', t: 'videos', label: 'Filmy YouTube', hint: 'Jak na KingMods: filmy przypięte do moda, dowolnie wiele. Filmy z KingMods są tu od razu; nowe, które twórca doda tam później, też się pojawią. Pierwszy film jest na górze.', reset: () => [...pg.src.videos], resetLabel: '↺ filmy z KingMods' },
 	{ k: 'download', t: 'url', label: 'Link pobierania', placeholder: 'https://modsfire.com/…', hint: 'Przycisk „Pobierz”. Puste pole = wraca link z KingMods.' },
 	{ k: 'credits', t: 'text', label: 'Autorzy (credits)', hint: 'Po przecinku. Puste pole = wracają autorzy z KingMods.' },
 ] });
@@ -1297,6 +1300,8 @@ function renderFieldRaw(f, obj, ctx) {
 			return f.el();
 		case 'images':
 			return imagesField(f, obj, ctx);
+		case 'videos':
+			return videosField(f, obj, ctx);
 		case 'check':
 			return h('div', { class: 'field' }, h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: f.off ? obj[f.k] === true : obj[f.k] !== false, onchange: e => set(e.target.checked) }), f.label), f.hint ? h('span', { class: 'hint', text: f.hint }) : null);
 		case 'icon': {
@@ -1359,6 +1364,22 @@ function renderFieldRaw(f, obj, ctx) {
 		}
 	}
 	return h('div');
+}
+/* filmy YouTube moda: kolejność, usuwanie, dodawanie z linku (watch, youtu.be, shorts) */
+function videosField(f, obj, ctx) {
+	const arr = Array.isArray(obj[f.k]) ? obj[f.k] : (obj[f.k] = []);
+	const grid = h('div', { class: 'img-list' }), info = h('span', { class: 'hint' });
+	const swap = (i, j) => { if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; ctx.onChange(); draw(); };
+	const draw = () => grid.replaceChildren(...(arr.length ? arr.map((v, i) => h('div', { class: 'img-it' },
+		h('a', { href: `https://www.youtube.com/watch?v=${v}`, target: '_blank', rel: 'noopener noreferrer', title: 'Otwórz na YouTube' }, h('img', { src: `https://i.ytimg.com/vi/${v}/hqdefault.jpg`, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' })),
+		h('div', { class: 'img-tags' }, i ? null : h('span', { text: 'pierwszy' }), h('span', { text: '▶ ' + v })),
+		h('div', { class: 'img-acts' }, icoBtn('up', 'Przesuń wcześniej', () => swap(i, i - 1), 'btn ghost icon small'), icoBtn('down', 'Przesuń dalej', () => swap(i, i + 1), 'btn ghost icon small'),
+			icoBtn('trash', 'Usuń ten film', () => { arr.splice(i, 1); ctx.onChange(); draw(); }, 'btn ghost icon small')))) : [h('div', { class: 'empty', text: 'Brak filmów.' })]));
+	const url = h('input', { type: 'url', class: 'grow', placeholder: 'Wklej link do filmu (youtube.com/watch?v=…, youtu.be/…, shorts/…)' });
+	const add = () => { const v = ytId(url.value); if (!v) { info.textContent = '⚠ To nie wygląda na link do filmu YouTube.'; return; } if (arr.includes(v)) { info.textContent = 'Ten film już jest na liście.'; return; } arr.push(v); url.value = ''; info.textContent = ''; ctx.onChange(); draw(); };
+	url.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+	draw();
+	return wrapField(f, ctx, grid, h('div', { class: 'row-inline img-add' }, url, h('button', { type: 'button', class: 'btn', onclick: add }, svgEl('plus'), 'Dodaj film')), info);
 }
 /* lista zdjęć strony moda: usuwanie, kolejność, dodawanie z dysku albo z linku */
 function imagesField(f, obj, ctx) {

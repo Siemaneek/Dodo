@@ -19,7 +19,7 @@ class Inject {
 }
 
 // te same zasady co w <meta> stron (admin/engine/render.js → CSP) i panelu (admin/index.html); tu nieco szersze connect-src, bo adres licznika jest w ustawieniach strony
-const CSP_SITE = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
+const CSP_SITE = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests";
 const CSP_ADMIN = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://*.workers.dev; frame-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'";
 
 export default {
