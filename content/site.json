@@ -6168,7 +6168,38 @@
      "en": "Farming Simulator 25 map maker — Romanian villages and farmland, including Săpata, Pogoanele and Portăreşti."
     },
     "links": [],
-    "mods": [],
+    "mods": [
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85974/sapata",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/79893/pogoanele",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/79842/x2-sample-map",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/73061/dunareni-x4",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/74855/dunareni-x4-row-crop-system",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/68194/dunareni",
+      "title": "",
+      "visible": true
+     }
+    ],
     "onlyMaps": true,
     "visible": true
    },
@@ -6183,7 +6214,73 @@
      "en": "Farming Simulator 25 modder — Polish classics: Ursus tractors (including the C-385 V8 TwinTurbo and 6cyl 4x4 Turbo) and the Massey Ferguson 135."
     },
     "links": [],
-    "mods": [],
+    "mods": [
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/84078/ursus-c-385-v8-twinturbo",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/62052/ursus-6cyl-4x4-turbo",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/67825/massey-ferguson-135",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/77845/ursus-1614-de-luxe-pietriv-edit-gps",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/66314/use-up-your-tyres",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/66862/kommunal-services",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/66192/agromet-z644-anna",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/61794/sipma-z276",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/61322/polish-plows-pack",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/60969/old-polish-house",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/60686/garage-with-a-carport",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/60439/cultivator-with-tires",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/60342/poor-shelter",
+      "title": "",
+      "visible": true
+     }
+    ],
     "visible": true
    }
   ],
