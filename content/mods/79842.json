@@ -1,0 +1,40 @@
+{
+ "id": "79842",
+ "title": "X2 Sample Map",
+ "url": "https://www.kingmods.net/en/fs25/mods/79842/x2-sample-map",
+ "download": "https://modsfire.com/rs92iYViIGFWvfV",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/x2-sample-map-fs25-8CgXj.jpg"
+ ],
+ "rating": 3.7,
+ "version": "1.0.0.0",
+ "date": "2026-07-20T07:38:23Z",
+ "downloads": 5192,
+ "categoryEn": "i3D",
+ "credits": [
+  "Andrey.1"
+ ],
+ "description": {
+  "en": "This is a blank X2 map designed to give you an error-free base so you can create whatever map you want!\n\n\n\nFeatures included:\n\n-New crops: Rye, mustard, lavender, millet, and poppy.\n\n-25 custom collectibles.\n\n-2 selling points, 1 vehicle selling station, and 1 animal dealer.\n\n\n\nThe best part? It has NO errors, meaning you can safely plan to release your map to ModHub. Feel free to check it with TestRunner—you will see it's completely clean and safe to use for a perfect modding start.\n\n\n\nGood luck with your modding!",
+  "pl": "Jest to pusta mapa X2 zaprojektowana tak, aby zapewnić wolną od błędów bazę, dzięki której możesz stworzyć dowolną mapę, jaką chcesz!\n\n\n\nZawiera funkcje:\n\n-Nowe uprawy: żyto, gorczyca, lawenda, proso i mak.\n\n-25 niestandardowych przedmiotów kolekcjonerskich.\n\n-2 punkty sprzedaży, 1 stacja sprzedaży pojazdów i 1 handlarz zwierzętami.\n\n\n\nNajlepsza część? Nie zawiera żadnych błędów, co oznacza, że ​​możesz bezpiecznie zaplanować publikację swojej mapy w ModHubie. Możesz to sprawdzić za pomocą TestRunner — przekonasz się, że jest całkowicie czysty i bezpieczny w użyciu, co zapewnia doskonały początek modowania.\n\n\n\nPowodzenia w modowaniu!"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-20T07:38:23Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-20T07:38:23Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 2,
+ "comments": [],
+ "updated": "2026-12-21T06:40:26.962Z"
+}

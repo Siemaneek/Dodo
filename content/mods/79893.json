@@ -1,0 +1,106 @@
+{
+ "id": "79893",
+ "title": "Pogoanele",
+ "url": "https://www.kingmods.net/en/fs25/mods/79893/pogoanele",
+ "download": "https://www.farming-simulator.com/mod.php?mod_id=367402&amp;title=fs2025",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/pogoanele-fs25-i7LPR.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pogoanele-fs25-g7dFP.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pogoanele-fs25-iD9ni.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pogoanele-fs25-r9odM.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pogoanele-fs25-arJ0e.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/pogoanele-fs25-0gd1L.jpg"
+ ],
+ "rating": 4,
+ "version": "1.0.0.1",
+ "date": "2026-08-05T11:32:24Z",
+ "downloads": 19704,
+ "categoryEn": "European Maps",
+ "credits": [
+  "Andrey.1"
+ ],
+ "description": {
+  "en": "Welcome to Pogoanele! A fictional Romanian village. This is a small map that captures the atmosphere of the old maps and away from modern civilization. Due to the small field sizes, using any GPS is not recommended. The map has: 56 farmlands. 1 forrest. 1 farm. 1 pig farm. 2 selling points. Vehicle shop. 25 custom collectibles spread. New crops: Rye,mustard,levender,millet and poppy. I hope you will like the map!",
+  "pl": "Witamy w Pogoanele! Fikcyjna rumuńska wioska. Jest to niewielka mapa, która oddaje klimat starych map z dala od współczesnej cywilizacji. Ze względu na małe rozmiary pól nie zaleca się używania jakiegokolwiek GPS-u. Na mapie znajduje się: 56 pól uprawnych. 1 las. 1 gospodarstwo. 1 hodowla świń. 2 punkty sprzedaży. Sklep z pojazdami. 25 niestandardowych przedmiotów kolekcjonerskich. Nowe uprawy: żyto, gorczyca, lewenda, proso i mak. Mam nadzieję, że mapa przypadnie Ci do gustu!"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-08-05T11:32:24Z",
+    "text": "-New PDA overview\n\n-Fixed the Start from Scratch mode\n\n-Added AI pedestrians"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-20T14:07:46Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.1",
+    "date": "2026-08-05T11:32:24Z",
+    "text": "-Nowy przegląd PDA\n\n-Naprawiono tryb Start od zera\n\n-Dodano pieszych AI"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2026-07-20T14:07:46Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 13,
+ "comments": [
+  {
+   "id": "261185",
+   "author": "RaresLikesTractors",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-08-26T09:21:16Z",
+   "text": "poti sa lucrezi pe un mod cu tractoarele irum tagro te rog",
+   "likes": 1,
+   "version": null,
+   "replies": 2
+  },
+  {
+   "id": "254993",
+   "author": "RaresLikesTractors",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-07-31T07:02:07Z",
+   "text": "unde instalez pt ca nu gasesc",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 2
+  },
+  {
+   "id": "254270",
+   "author": "Farm Tech Game",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-104915-oZbbk8noa5.jpg",
+   "date": "2026-07-27T20:13:02Z",
+   "text": "Harta merita eforturile depuse de autor, dar mai e foarte mult de lucru. Foarte multa mizerie care indeosebi nu se foloseste pe harta mie personal asa tipuri de harti nu ma atrag. Mai sunt si greseli legate de config.xml map.xml si map.i3d autorul ar trebui sa elimine codul de prisos care doar coplica totul",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 0
+  },
+  {
+   "id": "254057",
+   "author": "IDFarmer09",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-07-27T06:58:55Z",
+   "text": "I started to play yesterday. It's really good. I love it. I try to have East European tractors to feel the environment. I've just changed the main farm beacuse I love to build my own.  Thanks for contribution!",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "252728",
+   "author": "OviC",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-138290-0NiYrRf3pZ.jpg",
+   "date": "2026-07-20T19:17:29Z",
+   "text": "testai si eu acm harta. prea buna. asta nu e hartă, e ARTĂ.",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-21T06:40:23.602Z"
+}
