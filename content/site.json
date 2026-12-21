@@ -6072,6 +6072,35 @@
      }
     ],
     "visible": true
+   },
+   {
+    "name": "Andrey.1",
+    "profile": "https://www.kingmods.net/en/profile/andrey-1",
+    "youtube": "",
+    "support": "",
+    "avatar": "",
+    "intro": {
+     "pl": "Twórca map do Farming Simulator 25 — rumuńskie wsie i pola, m.in. Săpata, Pogoanele i Portăreşti.",
+     "en": "Farming Simulator 25 map maker — Romanian villages and farmland, including Săpata, Pogoanele and Portăreşti."
+    },
+    "links": [],
+    "mods": [],
+    "onlyMaps": true,
+    "visible": true
+   },
+   {
+    "name": "ferbiasty",
+    "profile": "https://www.kingmods.net/en/profile/ferbiasty",
+    "youtube": "",
+    "support": "",
+    "avatar": "",
+    "intro": {
+     "pl": "Twórca modów do Farming Simulator 25 — polskie klasyki: Ursusy (m.in. C-385 V8 TwinTurbo i 6cyl 4x4 Turbo) oraz Massey Ferguson 135.",
+     "en": "Farming Simulator 25 modder — Polish classics: Ursus tractors (including the C-385 V8 TwinTurbo and 6cyl 4x4 Turbo) and the Massey Ferguson 135."
+    },
+    "links": [],
+    "mods": [],
+    "visible": true
    }
   ],
   "tools": [

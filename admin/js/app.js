@@ -514,7 +514,7 @@ function partnerModRow(pt, author, [id, t, auto], st) {
 	const MI = mergeInfo(id), X = { id, title: t, pt, entry: (pt.mods || []).find(m => kmId(m.url) === id), url: L?.url, author };
 	const off = E.visible === false || !!MI.into;
 	// mod jest na liście, ale strona go nie pokaże: brak danych z KingMods albo nie przechodzi progu dat twórcy
-	const why = off || !st || st.ids.has(id) ? '' : !L ? '⏳ czeka na dane z KingMods — pokaże się po najbliższej aktualizacji' : pt.since ? '⏸ poza progiem dat twórcy — nie pokazuje się' : !L.image ? '⏸ bez miniaturki — nie pokazuje się' : '';
+	const why = off || !st || st.ids.has(id) ? '' : !L ? '⏳ czeka na dane z KingMods — pokaże się po najbliższej aktualizacji' : pt.onlyMaps && !/\bmaps?\b/i.test(L.categoryEn || '') && E.filter !== 'map' ? '⏸ nie mapa — u tego twórcy pokazujemy tylko mapy' : pt.since ? '⏸ poza progiem dat twórcy — nie pokazuje się' : !L.image ? '⏸ bez miniaturki — nie pokazuje się' : '';
 	const redraw = () => listView.redraw?.();
 	return h('div', { class: 'item' + (off || why ? ' hidden-item' : ''), ondblclick: () => editPartnerMod(pt, id, L) }, h('span'), thumb(E.image || L?.image),
 		h('div', { class: 'tt' }, h('b', { text: t }), h('div', { class: 'meta' }, (E.category?.pl || L?.categoryEn) ? h('span', { text: E.category?.pl || L.categoryEn }) : null, L?.downloads != null ? h('span', { text: `⬇ ${fmtNum(L.downloads)}` }) : null, L?.rating != null ? h('span', { text: `★ ${L.rating}` }) : null, L?.version ? h('span', { text: `v${L.version}` }) : null, L?.date ? h('span', { text: fmtDate(L.date.slice(0, 10)) }) : null,

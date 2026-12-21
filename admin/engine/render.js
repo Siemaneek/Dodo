@@ -326,6 +326,8 @@ export function applyLive(C, K) {
 			for (const x of Object.values(L.mods)) if (x.auto && !have.has(x.id) && !hid.has(x.id)) (pt.mods ||= []).push({ url: x.url, title: '', visible: true, auto: true }); }
 		// starsze mody wracają po aktualizacji: po dacie „sinceUpdated” (ustawionej w panelu), a bez niej — po ostatniej wersji moda progowego
 		const min = Number(kmId(pt.since)) || 0, minDate = String(pt.sinceUpdated || L?.mods?.[String(min)]?.date || '').slice(0, 10);
+		// umowa z twórcą: tylko mapy (własna kategoria z panelu albo kategoria z KingMods)
+		if (pt.onlyMaps) pt.mods = (pt.mods || []).filter(x => { const d = L?.mods?.[kmId(x.url)]; return x.filter === 'map' || (!x.filter && /\bmaps?\b/i.test(d?.categoryEn || '')); });
 		if (min) pt.mods = (pt.mods || []).filter(x => { const id = Number(kmId(x.url)) || 0, d = (L?.mods?.[String(id)]?.date || '').slice(0, 10); return id >= min || !minDate || (d && (pt.sinceUpdated ? d > minDate : d >= minDate)); });
 		if (!L) continue;
 		pt.live = { subscribers: L.subscribers, modsCount: L.modsCount, avatar: L.avatar, youtube: L.youtube };

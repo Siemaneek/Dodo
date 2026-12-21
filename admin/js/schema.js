@@ -138,6 +138,7 @@ export const SECTIONS = [
 				{ k: 'label', t: 'i18n', label: 'Napis na przycisku', required: 'pl', placeholder: 'np. Discord' },
 				{ k: 'url', t: 'url', label: 'Adres', required: true },
 			] },
+			{ k: 'onlyMaps', t: 'check', off: true, label: 'Pokazuj tylko mapy', hint: 'Umowa z twórcą obejmuje tylko mapy — jego pojazdy i inne mody nie pokażą się na stronie (także te, które bot doda sam).' },
 			{ k: 'since', t: 'url', label: 'Pokazuj tylko mody od… (link do moda na KingMods)', placeholder: 'https://www.kingmods.net/en/fs25/mods/75472/amazone-d1', hint: 'Prośba twórcy: pokażą się tylko mody nowsze od tego albo takie, które dostały nową wersję po jego ostatniej wersji (np. Farmtrac V2.0.0.0). Starsze, nieaktualizowane mody się nie pokażą, nawet jeśli są na liście twórcy — w panelu mają wtedy dopisek „poza progiem dat”. Zostaw puste, żeby pokazywać wszystkie.' },
 			{ k: 'sinceUpdated', t: 'date', label: 'Starsze mody pokazuj dopiero po aktualizacji po dniu…', hint: 'Starszy mod (sprzed moda z pola wyżej) pojawi się sam, gdy twórca wyda jego nową wersję po tym dniu. Puste = liczy się ostatnia wersja moda z pola wyżej.' },
 			{ k: 'visible', t: 'check', label: 'Karta widoczna na stronie' },
