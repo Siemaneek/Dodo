@@ -2849,7 +2849,7 @@
        "ZiomsoN"
       ],
       "configs": [],
-      "hidden": true
+      "hidden": false
      },
      {
       "key": "misio-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa",
@@ -2918,7 +2918,7 @@
        "Parczewska Klątwa"
       ],
       "configs": [],
-      "hidden": true
+      "hidden": false
      },
      {
       "key": "ursus-misio",
@@ -7232,5 +7232,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-21T07:06:29.015Z Siemaneek"
+ "_version": "2026-12-21T07:19:28.551Z Siemaneek"
 }
