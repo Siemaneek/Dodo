@@ -82,23 +82,28 @@
 		// pas zdjęć przesuwany myszką lub palcem (jak na KingMods): przeciągnij, puść — dociąga do najbliższego zdjęcia
 		let i = 0, x = 0, drag = null, moved = false;
 		const n = images.length;
-		const slides = images.map((src, k) => h('div', { class: 'sheet-slide' }, h('img', { alt: k ? `${title} (${k + 1})` : title, referrerpolicy: 'no-referrer', decoding: 'async', draggable: 'false', 'data-src': src })));
+		// element galerii: zdjęcie (adres) albo film YouTube ({ yt: id }) — film jak na KingMods: w tej samej galerii, odtwarzacz po kliknięciu
+		const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+		const ytBtn = (id, k) => h('button', { type: 'button', class: 'yt-lite yt-slide', 'data-yt': id, 'aria-label': `${L.play}: ${title} (${k + 1})` }, h('img', { alt: '', referrerpolicy: 'no-referrer', decoding: 'async', draggable: 'false', 'data-src': ytThumb(id) }), h('span', { class: 'yt-play', 'aria-hidden': 'true' }));
+		const slides = images.map((src, k) => h('div', { class: 'sheet-slide' + (src.yt ? ' is-video' : '') }, src.yt ? ytBtn(src.yt, k) : h('img', { alt: k ? `${title} (${k + 1})` : title, referrerpolicy: 'no-referrer', decoding: 'async', draggable: 'false', 'data-src': src })));
 		const track = h('div', { class: 'sheet-track' }, slides);
 		const counter = h('span', { class: 'chip br' });
 		const thumbs = h('div', { class: 'sheet-thumbs', role: 'tablist' });
 		const width = () => stage.clientWidth || 1;
-		const load = k => { const im = slides[(k + n) % n]?.firstChild; if (im && !im.src) im.src = im.dataset.src; };
+		const load = k => { const im = slides[(k + n) % n]?.querySelector('img'); if (im && !im.src && im.dataset.src) im.src = im.dataset.src; };
+		// po przejściu do innego zdjęcia film wraca do miniatury (inaczej grałby dalej w tle)
+		const stopVideos = () => slides.forEach((s, k) => { const f = k !== i && s.querySelector('iframe.yt-frame'); if (f) { const b = ytBtn(f.dataset.yt, k); s.replaceChildren(b); load(k); } });
 		const place = (anim) => { track.classList.toggle('anim', !!anim); track.style.transform = `translate3d(${x}px,0,0)`; };
 		const go = (to, anim = true) => {
 			i = Math.max(0, Math.min(n - 1, to < 0 && n > 1 && to === -1 && anim === 'wrap' ? n - 1 : to));
 			if (to >= n && anim === 'wrap') i = 0;
-			[i - 1, i, i + 1].forEach(load);
+			[i - 1, i, i + 1].forEach(load); stopVideos();
 			x = -i * width(); place(anim);
 			counter.textContent = `${i + 1} / ${n}`;
 			[...thumbs.children].forEach((t, k) => t.setAttribute('aria-selected', k === i));
 			thumbs.children[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
 		};
-		images.forEach((src, k) => thumbs.append(h('button', { role: 'tab', 'aria-label': `${k + 1}`, onclick: () => { hideInline(); go(k); } }, h('img', { src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }))));
+		images.forEach((src, k) => thumbs.append(h('button', { role: 'tab', class: src.yt ? 'is-video' : null, 'aria-label': src.yt ? `${L.play} ${k + 1}` : `${k + 1}`, onclick: () => { hideInline(); go(k); } }, h('img', { src: src.yt ? ytThumb(src.yt) : src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }))));
 		const stage = h('div', { class: 'sheet-stage' + (n > 1 ? ' draggable' : '') }, track,
 			n > 1 ? h('button', { class: 'lb-nav prev', 'aria-label': L.prev, onclick: () => go(i - 1, 'wrap') }, icon('chevL')) : null,
 			n > 1 ? h('button', { class: 'lb-nav next', 'aria-label': L.next, onclick: () => go(i + 1, 'wrap') }, icon('chevR')) : null,
@@ -458,7 +463,9 @@
 		const desc = (PL ? d.description?.pl : d.description?.en) || d.description?.en || d.description?.pl || '';
 		const changes = (PL && d.changelog?.pl?.length ? d.changelog.pl : d.changelog?.en) || [];
 		const imgs = (d.images || []).map(u => safe(u) || (/^images\/[\w./-]+$/.test(u || '') ? ROOT + u : null)).filter(Boolean); // images/… = zdjęcia dodane w panelu
-		car = imgs.length ? carousel(imgs, title) : null;
+		const vids = (d.videos || []).filter(v => /^[\w-]{11}$/.test(v)).map(v => ({ yt: v }));
+		const media = [...imgs, ...vids]; // jak na KingMods: najpierw zdjęcia, na końcu filmy
+		car = media.length ? carousel(media, title) : null;
 		const cat = card?.querySelector('.meta span')?.textContent;
 
 		const descBox = h('div', { class: 'sheet-desc clamp' }, richText(desc));
@@ -489,10 +496,6 @@
 					safe(d.download) ? h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl, h('small', { class: 'dl-host', text: ` (${(() => { try { return new URL(d.download).hostname.replace(/^www\./, ''); } catch { return ''; } })()})` })) : null,
 					safe(d.url) ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
 					shareBtn(d, title))),
-			// filmy YouTube przypięte do moda (z KingMods i dodane w panelu) — odtwarzacz ładuje się dopiero po kliknięciu
-			(d.videos || []).filter(v => /^[\w-]{11}$/.test(v)).length ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.videos }),
-				h('div', { class: 'yt-list' }, (d.videos || []).filter(v => /^[\w-]{11}$/.test(v)).map((v, i) => h('button', { type: 'button', class: 'yt-lite', 'data-yt': v, 'aria-label': `${L.play} ${i + 1}: ${title}` },
-					h('img', { src: `https://i.ytimg.com/vi/${v}/hqdefault.jpg`, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }), h('span', { class: 'yt-play', 'aria-hidden': 'true' }))))) : null,
 			desc ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.desc }), descBox, moreBtn) : null,
 			changes.length ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.changes }),
 				h('div', { class: 'changes' }, changes.map((c, k) => h('details', { open: k === 0 },

@@ -1827,3 +1827,9 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 .yt-lite:hover img, .yt-lite:focus-visible img { transform: scale(1.03); filter: brightness(1.08); }
 .yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: rgba(255, 0, 0, .9); box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
 .yt-play::after { content: ''; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+
+/* filmy w galerii podglądu moda (jak na KingMods) */
+.sheet-slide.is-video { display: grid; place-items: center; background: #000; }
+.sheet-slide .yt-slide, .sheet-slide .yt-frame { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.sheet-thumbs button.is-video { position: relative; }
+.sheet-thumbs button.is-video::after { content: ''; position: absolute; left: 50%; top: 50%; margin: -7px 0 0 -5px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .8)); }

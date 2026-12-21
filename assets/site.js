@@ -367,7 +367,7 @@
 		f.title = b.getAttribute('aria-label') || 'YouTube';
 		f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
 		f.allowFullscreen = true; f.loading = 'lazy'; f.referrerPolicy = 'strict-origin-when-cross-origin';
-		f.className = 'yt-frame';
+		f.className = 'yt-frame'; f.dataset.yt = id;
 		b.replaceWith(f);
 	});
 })();
