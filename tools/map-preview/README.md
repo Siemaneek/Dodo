@@ -15,14 +15,16 @@ z warstw, które strona i panel umieją zbudować z plików mapy, plus kilku obr
 
 Sprawdzone na Bjornholm 1.0.6.5: 41 pól (82,2 ha), 73 działki (419,4 ha), 60 punktów; pola idealnie pokrywają się z rzeźbą terenu.
 
-**Uwaga:** `maps/overview.dds` (obraz z minimapy) nie zawsze pasuje do mapy — w Bjornholm to wciąż stary obraz z FS15
-wciśnięty w środek, a pola leżą na całym terenie 2048 m. Dlatego obraz z góry najlepiej robić osobno (niżej).
+**Obraz z minimapy (`maps/overview.dds`) da się użyć wprost.** W FS22/FS25 obejmuje on dwa razy większy obszar niż mapa
+(teren mapy plus otoczenie), więc sam teren gry to **środkowa połowa obrazu** (dla 4096 px: od 1024 do 3072 w obu osiach).
+Po takim wycięciu pola z `map.i3d` pasują idealnie (sprawdzone na Bjornholm). Obraz z programu do renderów jest więc
+ulepszeniem (wyższa rozdzielczość, ładniejsze światło), a nie warunkiem.
 
 ## Co ma wyeksportować program do renderów
 
 Wszystko do jednego folderu `<nazwa_mapy>/`:
 
-1. **`top.jpg` — widok z góry (najważniejsze).** Rzut prostokątny (ortograficzny), dokładnie cały teren od −W/2 do +W/2,
+1. **`top.jpg` — widok z góry (opcjonalny, lepsza jakość niż minimapa).** Rzut prostokątny (ortograficzny), dokładnie cały teren od −W/2 do +W/2,
    północ (−Z) u góry, kwadrat, min. 4096 px (dla map 4× i większych 8192 px). Dzień, miękkie cienie, bez mgły, bez interfejsu.
    Ten sam obraz posłuży jako tekstura lekkiego 3D terenu.
 2. **`shots/*.jpg` + `shots.json` — zdjęcia przypięte do mapy.** 1920×1080 albo większe. Do każdego:
