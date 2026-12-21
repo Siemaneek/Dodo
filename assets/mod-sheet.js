@@ -288,6 +288,12 @@
 			ctx.imageSmoothingQuality = 'high';
 			ctx.clearRect(0, 0, cw, ch); ctx.drawImage(im, sx, sy, sw, sh, 0, 0, cw, ch);
 			if (k2 != null) { ctx.globalAlpha = f; ctx.drawImage(imgs.get(k2), sx, sy, sw, sh, 0, 0, cw, ch); ctx.globalAlpha = 1; }
+			if (crop) {
+				// logo wypalone w rogu renderu: gdy przycięty kadr je obejmuje (pojazd albo cień sięga do rogu), wycinamy je,
+				// żeby nie było dwóch logo — nasze rysujemy niżej w rogu kadru
+				const zx = .83 * W, zy = (1 - .105 * W / H) * H;
+				if (sx + sw > zx && sy + sh > zy) ctx.clearRect((zx - sx) * cw / sw, (zy - sy) * ch / sh, cw, ch);
+			}
 			if (crop && LOGO.complete && LOGO.naturalWidth) {
 				const lw = Math.round(Math.min(cw, ch * 1.6) * .13), lh = Math.round(LOGO.naturalHeight * lw / LOGO.naturalWidth), mg = Math.round(lw * .12);
 				ctx.globalAlpha = .9; ctx.drawImage(LOGO, cw - lw - mg, ch - lh - mg, lw, lh); ctx.globalAlpha = 1;
