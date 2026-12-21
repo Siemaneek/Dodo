@@ -1,0 +1,144 @@
+{
+ "id": "66862",
+ "title": "Kommunal Services",
+ "url": "https://www.kingmods.net/en/fs25/mods/66862/kommunal-services",
+ "download": "https://www.farming-simulator.com/mod.php?mod_id=316057&amp;title=fs2025",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/kommunal-services-fs25-ZfMmy.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kommunal-services-fs25-ns62g.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kommunal-services-fs25-2kYJs.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/kommunal-services-fs25-1Yj37.jpg"
+ ],
+ "rating": 4.9,
+ "version": "1.1.0.0",
+ "date": "2025-06-04T14:46:25Z",
+ "downloads": 14763,
+ "categoryEn": "Scripts",
+ "credits": [
+  "SMI Modding Team"
+ ],
+ "description": {
+  "en": "Through this mod you will integrate municipal contracts for mowing grass along roadsides, through the mulching arms you will have the possibility to create new business for your farm.\n\n\n\nThrough the contract you can accept the rented vehicles or buy them for more revenue.\n\n\n\nThe revenue is around 37500$/ha worked.\n\n\n\nThe following mods MUST be downloaded to get this script work:\n\n- Hymach Energy",
+  "pl": "Za pośrednictwem tego modu zintegrujesz umowy miejskie na koszenie trawy wzdłuż poboczy, przez ramiona ściółkowania będziesz mieć możliwość stworzenia nowego biznesu dla swojej farmy.\n\n\n\nW ramach umowy możesz zaakceptować wynajęte pojazdy lub kupić je w celu uzyskania większych przychodów.\n\n\n\nPrzychody wynoszą około 37500 $/ha.\n\n\n\nNależy pobrać następujące mody, aby uzyskać ten skrypt:\n\n- Energia Hymacha"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.1.0.0",
+    "date": "2025-06-04T14:46:25Z",
+    "text": "- Fixed problem in multiplayer.\n\n- Guaranteed compatibility with Better Contracts from version 1.1.1.5 onward."
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2025-05-23T15:46:18Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.1.0.0",
+    "date": "2025-06-04T14:46:25Z",
+    "text": "- Naprawiono problem w trybie wieloosobowym.\n\n- Gwarantowana zgodność z lepszymi umowami z wersji 1.1.1.5."
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2025-05-23T15:46:18Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 24,
+ "comments": [
+  {
+   "id": "205441",
+   "author": "Pietu",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2025-11-08T13:59:30Z",
+   "text": "Any possibility to add couple mulchers for these contracts, like gyrax gyramax, wee.no hamney agn200 prof and namyslo maxian pack.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "201204",
+   "author": "ferbiasty",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-119116-YG9WYtjFU3.jpg",
+   "date": "2025-10-12T14:30:05Z",
+   "text": "Zapraszam na krótką prezentacje moda! 👇️\n\nhttps://www.youtube.com/watch?v=QA1qvDM-_gs",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "201007",
+   "author": "Tony35",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2025-10-11T09:56:00Z",
+   "text": "Depuis quelque temps le pourcentage de la barre du contrat n'augmente pas, j'utilise le mod sur la map et tout était ok avant, j'ai enlever tous mes mods du dossier et ce n'est pas un conflit avec un autre mod. Peut-être dû à une mise à jour de FS25 ?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "187276",
+   "author": "Seppi0607",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2025-07-19T11:37:55Z",
+   "text": "Bonjour, malheureusement  le mod ne marche que dans les champs et pas avec les contrats sur les bords de route. Une idée?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "181391",
+   "author": "Tabacione Farm",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2025-06-09T00:22:00Z",
+   "text": "Ciao a tutti, per scaricare la vostra Kommunal Service chiedete la Better Contract dalla versione  1.1.1.5 che non c'e' ancora, come posso fare devo aspettare fino quando esce o mi date un link per scaricare la Kommunal Service versione vecchia ?grazie",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "180080",
+   "author": "CazeFX",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-144691-DhiNlkS3mW.jpg",
+   "date": "2025-05-31T19:19:29Z",
+   "text": "Will leave a rate when mod is updated and working. Gets the game stuck at 60% in multiplayer, even on dedicated servers. Cant accept any contract and cant join a farm without restarting the game. No errors in log tho.",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "179764",
+   "author": "Lincolnn",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2025-05-30T00:39:15Z",
+   "text": "We are experiencing a problem with the mode, loading remains blocked at 60% in multiplayer",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 1
+  },
+  {
+   "id": "179666",
+   "author": "booba",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2025-05-29T13:59:10Z",
+   "text": "nice mod ,but for me is not working,with the mod i cant take any misison at all,i dont know why :(",
+   "likes": 0,
+   "version": "1.0.0.0",
+   "replies": 3
+  },
+  {
+   "id": "178785",
+   "author": "ANzeI1",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-153139-Ssb59229Kh.jpg",
+   "date": "2025-05-23T16:05:22Z",
+   "text": "interesting mod, but I have another suggestion: add a mission to plow the main roads and this option only when it is winter season or when there is snow",
+   "likes": 1,
+   "version": "1.0.0.0",
+   "replies": 9
+  }
+ ],
+ "updated": "2026-12-21T06:46:40.582Z"
+}

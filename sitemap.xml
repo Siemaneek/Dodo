@@ -252,6 +252,8 @@
   <url><loc>https://dodoscompany.com/en/mod-76754</loc><lastmod>2026-07-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-79824</loc><lastmod>2026-07-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-79824</loc><lastmod>2026-07-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-73061</loc><lastmod>2026-07-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-73061</loc><lastmod>2026-07-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-78009</loc><lastmod>2026-07-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-78009</loc><lastmod>2026-07-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-79651</loc><lastmod>2026-07-13</lastmod><priority>0.6</priority></url>
@@ -300,6 +302,8 @@
   <url><loc>https://dodoscompany.com/en/mod-77854</loc><lastmod>2026-06-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-77386</loc><lastmod>2026-06-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-77386</loc><lastmod>2026-06-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-66314</loc><lastmod>2026-06-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-66314</loc><lastmod>2026-06-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-78086</loc><lastmod>2026-05-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-78086</loc><lastmod>2026-05-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-75571</loc><lastmod>2026-05-25</lastmod><priority>0.6</priority></url>
@@ -324,12 +328,16 @@
   <url><loc>https://dodoscompany.com/en/mod-78016</loc><lastmod>2026-05-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-77964</loc><lastmod>2026-05-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-77964</loc><lastmod>2026-05-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-74855</loc><lastmod>2026-05-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-74855</loc><lastmod>2026-05-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-77878</loc><lastmod>2026-05-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-77878</loc><lastmod>2026-05-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-77862</loc><lastmod>2026-05-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-77862</loc><lastmod>2026-05-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-75584</loc><lastmod>2026-05-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-75584</loc><lastmod>2026-05-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-77845</loc><lastmod>2026-05-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-77845</loc><lastmod>2026-05-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-77800</loc><lastmod>2026-05-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-77800</loc><lastmod>2026-05-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-77794</loc><lastmod>2026-05-14</lastmod><priority>0.6</priority></url>
@@ -388,8 +396,26 @@
   <url><loc>https://dodoscompany.com/en/mod-75485</loc><lastmod>2026-03-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-62052</loc><lastmod>2026-01-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-62052</loc><lastmod>2026-01-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-68194</loc><lastmod>2025-07-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-68194</loc><lastmod>2025-07-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-67825</loc><lastmod>2025-06-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-67825</loc><lastmod>2025-06-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-66862</loc><lastmod>2025-06-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-66862</loc><lastmod>2025-06-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-66192</loc><lastmod>2025-05-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-66192</loc><lastmod>2025-05-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-61794</loc><lastmod>2025-01-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-61794</loc><lastmod>2025-01-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-61322</loc><lastmod>2025-01-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-61322</loc><lastmod>2025-01-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-60969</loc><lastmod>2025-01-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-60969</loc><lastmod>2025-01-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-60686</loc><lastmod>2024-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-60686</loc><lastmod>2024-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-60439</loc><lastmod>2024-12-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-60439</loc><lastmod>2024-12-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-60342</loc><lastmod>2024-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-60342</loc><lastmod>2024-12-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/wip-fs25-raytracing</loc><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/wip-fs25-raytracing</loc><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/wip-fs25-bjornholm</loc><priority>0.6</priority></url>

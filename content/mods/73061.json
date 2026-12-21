@@ -1,0 +1,195 @@
+{
+ "id": "73061",
+ "title": "Dunăreni X4",
+ "url": "https://www.kingmods.net/en/fs25/mods/73061/dunareni-x4",
+ "download": "https://modsfire.com/r2q3dqVZHqT2Fm1",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/dunareni-x4-fs25-lgXr6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/dunareni-x4-fs25-Nybh6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/dunareni-x4-fs25-dKVUw.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/dunareni-x4-fs25-KZl5Q.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/dunareni-x4-fs25-fjYFS.jpg"
+ ],
+ "rating": 4.3,
+ "version": "2.1.1.2",
+ "date": "2026-07-17T07:32:34Z",
+ "downloads": 50360,
+ "categoryEn": "European Maps",
+ "credits": [
+  "Andrey.1"
+ ],
+ "description": {
+  "en": "Welcome to Dunăreni X4! 🇷🇴\n\n🗺️ It’s based on a real location in Dolj, Romania and is perfect for all farming styles and sizes! 🌽 🇷🇴\n\n\n\nThe map includes:\n\n-254 farmlands\n\n-2 villages\n\n-Some factories\n\n-3 grain selling points\n\n-3 farms: one small/medium, one large old farm ( 🇷🇴 -SMT / 🇵🇱-PGR) , one large modern farm.\n\n-1 shop\n\n-2 gas station\n\n-1 animal dealer\n\n-Animal pens: pigs, cows, sheep\n\n-SUPER LARGE electrical network\n\n-Abandoned irrigation canals\n\n-100 Ha of Forests\n\n-Dense vegetation\n\n-Detailed mud roads\n\n-A large pond\n\n-Precision Farming support\n\n\n\n… and many more details! Explore it by Yourself ! 😉\n\nI will continue improving this map in the future, adding even more features and details!\n\n\n\n❤️I’m Andrey.1 and I hope you enjoy this 100% Romanian map! 🇷🇴\n\n\n\nHave fun!",
+  "pl": "Witamy w Dunăreni X4! 🇷🇴\n\n🗺️ Opiera się na prawdziwej lokalizacji w Dolj w Rumunii i jest idealny dla wszystkich stylów i rozmiarów gospodarstw rolnych! 🌽 🇷🇴\n\n\n\nMapa zawiera:\n\n-254 pola uprawne\n\n-2 wsie\n\n-Niektóre fabryki\n\n-3 punkty sprzedaży zboża\n\n-3 gospodarstwa: jedno małe/średnie, jedno duże stare gospodarstwo ( 🇷🇴 -SMT / 🇵🇱-PGR), jedno duże nowoczesne gospodarstwo.\n\n-1 sklep\n\n-2 stacje benzynowe\n\n-1 handlarz zwierzętami\n\n-Zagrody dla zwierząt: świnie, krowy, owce\n\n-SUPER DUŻA sieć elektryczna\n\n-Opuszczone kanały irygacyjne\n\n-100 ha lasów\n\n-Gęsta roślinność\n\n-Szczegółowe drogi błotne\n\n-Duży staw\n\n-Wsparcie rolnictwa precyzyjnego\n\n\n\n… i wiele więcej szczegółów! Odkryj to sam! 😉\n\nW przyszłości będę nadal ulepszać tę mapę, dodając jeszcze więcej funkcji i szczegółów!\n\n\n\n❤️Jestem Andrey.1 i mam nadzieję, że spodoba Ci się ta w 100% rumuńska mapa! 🇷🇴\n\n\n\nMiłej zabawy!"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "2.1.1.2",
+    "date": "2026-07-17T07:32:34Z",
+    "text": "⚠️ NEW SAVEGAME REQUIRED!\n\n\n\n🌟 Major Additions & Gameplay\n\n-Added multi-terrain angle (allows soil and field textures to align in much more realistic angles).\n\n-Added +10 new fields ready for use.\n\n-Added workable garden fields in backyards (available only where gates/doors are open).\n\n-New default starting vehicles for your career.\n\n-Added Romanian license plates.\n\n-Added sleep building (sleep trigger) at the old farm.\n\n-Added 2 more mod dependencies required for the map to run properly.\n\n\n\n🏗️ Map Changes & Reworks\n\n-Completely reworked the big modern farm.\n\n-Replaced the roads in Goicea village.\n\n-Lowered ground deformation deepness (for smoother driving on fields and dirt roads).\n\n\n\n🛠️ Bug Fixes & Optimizations\n\n-Fixed \"Start from Scratch\" mode: players no longer start with free vehicles and buildings.\n\n-Fixed selling other farmlands stuff without owning (blocked the exploit of selling assets on land you don't own).\n\n-Fixed flying traffic issues near the shop.\n\n-Removed the AI airplane.\n\n-Fixed a broken collectible that was glitched/unobtainable.\n\n-Removed collisions from some decorative people.\n\n-Deleted stray tomato boxes left in the fields.\n\n-Removed a static car from the scenery.\n\n\n\n🎨 Visuals & Textures\n\n-New foliage textures.\n\n-Better road vegetation and improved ground textures.\n\n-Rebuilt the dirt road to the lake"
+   },
+   {
+    "version": "1.1.1.2",
+    "date": "2026-01-03T09:26:38Z",
+    "text": "- Removed some visually broken poles near default farm\n\n- Removed the polish-style signs"
+   },
+   {
+    "version": "1.1.0.2",
+    "date": "2025-12-25T20:45:04Z",
+    "text": "⚠️ Important: A new savegame is required for this update.\n\n\n\nUPDATE 1.1.0.2\n\n- Reworked the main roads – now are of better quality.\n\n- Fixed the BGA.\n\n- Removed default farm concrete walls in the middle.\n\n- Replaced default farm main garage.\n\n- Changed the Industrial areas ground texture\n\n- Fixed 2 north fields that were not compatible with Easy Development Tool.\n\n- Fixed underground house.\n\n- Reworked the pedestrian crossings.\n\n- Repositioned the small bridges at the exits of the yards.\n\n- Removed poles collision near the default farm.\n\n- Added Collectibles – Can you find ALL golden apples on the map?\n\n- Changed the texture of vacant places.\n\n- Removed static cows.\n\n- Deleted 1 mod dependency."
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2025-12-22T07:47:15Z",
+    "text": "- Added mods dependency's to map description"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2025-12-20T20:42:53Z",
+    "text": "- Updated the modDesc to be able to appear on lower versions in game"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2025-12-20T09:18:29Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "2.1.1.2",
+    "date": "2026-07-17T07:32:34Z",
+    "text": "⚠️ WYMAGANY NOWY ZAPIS GRY!\n\n\n\n🌟 Główne dodatki i rozgrywka\n\n-Dodano kąt dla wielu terenów (pozwala na wyrównanie tekstur gleby i pola pod znacznie bardziej realistycznymi kątami).\n\n-Dodano +10 nowych pól gotowych do użycia.\n\n-Dodano pola ogrodowe na podwórkach, które można zagospodarować (dostępne tylko wtedy, gdy bramy/drzwi są otwarte).\n\n-Nowe domyślne pojazdy początkowe dla Twojej kariery.\n\n-Dodano rumuńskie tablice rejestracyjne.\n\n-Dodano budowanie snu (wyzwalacz snu) na starej farmie.\n\n-Dodano 2 dodatkowe zależności modów wymagane do prawidłowego działania mapy.\n\n\n\n🏗️ Zmiany i przeróbki map\n\n-Całkowicie przerobiono dużą, nowoczesną farmę.\n\n-Wymieniono drogi w wiosce Goicea.\n\n- Zmniejszona głębokość deformacji podłoża (dla płynniejszej jazdy po polach i drogach gruntowych).\n\n\n\n🛠️ Poprawki błędów i optymalizacje\n\n-Naprawiono tryb „Zacznij od zera”: gracze nie zaczynają już z darmowymi pojazdami i budynkami.\n\n-Naprawiono sprzedaż innych gruntów rolnych bez posiadania ich na własność (zablokowano wykorzystanie możliwości sprzedaży aktywów na ziemi, której nie jesteś właścicielem).\n\n-Naprawiono problemy z ruchem latającym w pobliżu sklepu.\n\n-Usunięto samolot AI.\n\n-Naprawiono uszkodzony przedmiot kolekcjonerski, który był uszkodzony/niemożliwy do zdobycia.\n\n-Usunięto kolizje niektórych dekoracyjnych ludzi.\n\n-Usunięto bezpańskie skrzynki po pomidorach pozostawione na polach.\n\n-Usunięto statyczny samochód ze scenerii.\n\n\n\n🎨 Elementy wizualne i tekstury\n\n-Nowe tekstury liści.\n\n-Lepsza roślinność na drogach i ulepszone tekstury podłoża.\n\n-Przebudowano drogę gruntową do jeziora"
+   },
+   {
+    "version": "1.1.1.2",
+    "date": "2026-01-03T09:26:38Z",
+    "text": "- Usunięto kilka wizualnie uszkodzonych słupów w pobliżu domyślnej farmy\n\n- Usunięto znaki w stylu polskim"
+   },
+   {
+    "version": "1.1.0.2",
+    "date": "2025-12-25T20:45:04Z",
+    "text": "⚠️ Ważne: dla tej aktualizacji wymagany jest nowy zapis stanu gry.\n\n\n\nAKTUALIZACJA 1.1.0.2\n\n- Przerobiono główne drogi – teraz są lepszej jakości.\n\n- Naprawiono BGA.\n\n- Usunięto domyślne betonowe ściany farmy na środku.\n\n- Zastąpiono domyślny główny garaż farmy.\n\n- Zmieniono teksturę podłoża na obszarach przemysłowych\n\n- Naprawiono 2 pola północne, które nie były kompatybilne z narzędziem Easy Development Tool.\n\n- Naprawiono podziemny dom.\n\n- Przebudowano przejścia dla pieszych.\n\n- Przeniesiono małe mostki przy wyjściach ze stoczni.\n\n- Usunięto kolizję słupów w pobliżu domyślnej farmy.\n\n- Dodano przedmioty kolekcjonerskie - Czy potrafisz znaleźć WSZYSTKIE złote jabłka na mapie?\n\n- Zmieniono teksturę pustych miejsc.\n\n- Usunięto statyczne krowy.\n\n- Usunięto 1 zależność mod."
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2025-12-22T07:47:15Z",
+    "text": "- Dodano zależności modów do opisu mapy"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2025-12-20T20:42:53Z",
+    "text": "- Zaktualizowano opis modDesc, aby móc pojawiać się w niższych wersjach gry"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2025-12-20T09:18:29Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 98,
+ "comments": [
+  {
+   "id": "281584",
+   "author": "Peter Bone",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-11-30T21:17:31Z",
+   "text": "Can a map update be expected?\n\nThat would be great, because in my opinion this is the best map, and many people—myself included—are looking forward to it.\n\nPlease Please Please 😀😀😀😀😀😀😀😀😀😀",
+   "likes": 1,
+   "version": null,
+   "replies": 2
+  },
+  {
+   "id": "259609",
+   "author": "Ainiuxsass",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-08-20T10:57:55Z",
+   "text": "My fav map so far it would be realy nice to have costum crops like mayby alfa clover summer wheet summer barley and more. Would be nice to have more custum crop textures. Its a realy nice map I love it💪",
+   "likes": 2,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "256136",
+   "author": "IgorPetrovich",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-223531-Q8ayBHd21v.jpg",
+   "date": "2026-08-05T12:26:31Z",
+   "text": "Здравствуйте , на карте не работают тригеры на суповой фабрике , на консервном заводе и на цементном заводе ни чего там не выгружается и есть вопрос по элеватору музею после постройки нет ни каких тригеров он просто как декорация  ?",
+   "likes": 0,
+   "version": null,
+   "replies": 2
+  },
+  {
+   "id": "255671",
+   "author": "Ceglak",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-08-03T11:35:11Z",
+   "text": "One factory where potatoes are added isn't working; it's impossible to unload the contract potatoes.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "254968",
+   "author": "lukaaas",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-07-31T02:11:44Z",
+   "text": "não está aparecendo trafego de carros nas ruas",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "254053",
+   "author": "Ceglak",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-07-27T06:12:45Z",
+   "text": "The best map!",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "252780",
+   "author": "Marduk",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-07-21T01:12:26Z",
+   "text": "Excellent map, but I'm having trouble with it in multiplayer. I downloaded all the required mods, but the map still won't activate.\n\n\n\n\"selected mod has missing dependencies\"",
+   "likes": 1,
+   "version": null,
+   "replies": 5
+  },
+  {
+   "id": "252329",
+   "author": "Siemanek",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-168785-8X4BMBac1u.jpg",
+   "date": "2026-07-18T19:28:49Z",
+   "text": "HELL YEAH MY MAN NEW UPDATE THE GAME WILL BE PLAYED",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "232596",
+   "author": "Hwbeihbweovbwe v8e96",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-04-05T11:34:24Z",
+   "text": "poti face ca atunci cand merg la arat sa fie aliniat dupa directia mea,nu dupa cea a jocului",
+   "likes": 1,
+   "version": "1.1.1.2",
+   "replies": 2
+  },
+  {
+   "id": "227591",
+   "author": "Hwbeihbweovbwe v8e96",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-03-11T13:39:59Z",
+   "text": "salut,am o rugaminte.Cand incerc sa fac o harta fara ferma, tot primesc utilajele si tractoarele. Poti rezolva asta te rog?",
+   "likes": 1,
+   "version": "1.1.1.2",
+   "replies": 2
+  }
+ ],
+ "updated": "2026-12-21T06:46:20.065Z"
+}

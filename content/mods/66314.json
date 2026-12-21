@@ -1,0 +1,190 @@
+{
+ "id": "66314",
+ "title": "Use Up Your Tyres",
+ "url": "https://www.kingmods.net/en/fs25/mods/66314/use-up-your-tyres",
+ "download": "https://www.farming-simulator.com/mod.php?mod_id=321793&amp;title=fs2025",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/use-up-your-tyres-fs25-uhJ7S.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/use-up-your-tyres-fs25-QyDsm.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/use-up-your-tyres-fs25-NiKjD.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/use-up-your-tyres-fs25-CAz0r.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/use-up-your-tyres-fs25-F4cO0.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/use-up-your-tyres-fs25-mT9y4.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/alive-terrain-fs25-y8Vz0.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-P0V9m.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/manual-coupling-fs25-irbzo.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/real-rain-fs25-GjBny.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/mud-system-physics-fs25-jyi23.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-physics-fs25-xq5Tf.jpg"
+ ],
+ "rating": 4.3,
+ "version": "1.1.0.0",
+ "date": "2026-06-03T13:35:10Z",
+ "downloads": 87203,
+ "categoryEn": "Scripts",
+ "credits": [],
+ "description": {
+  "en": "Use-up-Your-Tyres takes your driving experience and vehicle maintenance to another level.\n\n\n\nDid you ever wonder what happens when tyres get old and used?\n\nThis mod gives you perfect chance to experience tyres usage progression (visual and physical) and manage their replacement.\n\n\n\nTyres will get used with the traveled distance. By default tyre with diameter of 2m,\n\nwill get fully worn at around 38km of traveled ground distance,\n\nwhich at normal vehicle usage should last around 1 in-game year.\n\n\n\nPossible settings for tyre usage:\n\n* 0.1x - tyre with diameter 2m will last for 3.8km\n\n* 1x (DEFAULT) - tyre with diameter 2m will last for 38km\n\n* 2x - tyre with diameter 2m will last for 76km\n\n* 5x - tyre with diameter 2m will last for 190km\n\n* 10x - tyre with diameter 2m will last for 380km\n\n* 20x - tyre with diameter 2m will last for 760km\n\n* 50x - tyre with diameter 2m will last for 1900km\n\n\n\nFunctions:\n\n* Tyre thread gets visually used and resized with traveled distance\n\n* Each bought tyre set has persistent wear value, changing between sets will restore previous wear instead of resetting it to zero\n\n* Grip reduced on loose surface when tyre gets visually used\n\n* Replacement mechanics added to the workshop screens\n\n* Ability to change tyre wear rate trough settings: Game Settings -> Use Your Tyres -> Tyre Usage Rate",
+  "pl": "Funkcja Use-up-Your-Tyres przenosi Twoje wrażenia z jazdy i konserwację pojazdu na wyższy poziom.\n\n\n\nCzy zastanawiałeś się kiedyś, co się dzieje, gdy opony się starzeją i są używane?\n\nTen mod daje ci doskonałą szansę na sprawdzenie postępu użytkowania opon (wizualnego i fizycznego) oraz zarządzanie ich wymianą.\n\n\n\nOpony zużywają się wraz z przebytym dystansem. Domyślnie opona o średnicy 2m,\n\ncałkowicie się zużyje po przejechaniu około 38 km,\n\nco przy normalnym użytkowaniu pojazdu powinno wystarczyć na około 1 rok w grze.\n\n\n\nMożliwe ustawienia użytkowania opon:\n\n* 0,1x - opona o średnicy 2m wystarczy na 3,8km\n\n* 1x (DOMYŚLNY) - opona o średnicy 2m wystarczy na 38km\n\n* 2x - opona o średnicy 2m wystarczy na 76km\n\n* 5x - opona o średnicy 2m wytrzymuje 190km\n\n* 10x - opona o średnicy 2m wytrzymuje 380km\n\n* 20x - opona o średnicy 2m wytrzymuje 760km\n\n* 50x - opona o średnicy 2m wytrzymuje 1900km\n\n\n\nFunkcje:\n\n* Gwint opony jest wizualnie wykorzystywany i zmieniany w zależności od przebytej odległości\n\n* Każdy zakupiony komplet opon ma stałą wartość zużycia, zmiana pomiędzy kompletami przywróci poprzednie zużycie zamiast wyzerować je do zera\n\n* Przyczepność zmniejszona na luźnej nawierzchni, gdy opona jest zużyta wizualnie\n\n* Do ekranów warsztatu dodano mechanikę zastępczą\n\n* Możliwość zmiany stopnia zużycia opon w ustawieniach: Ustawienia gry -> Użyj opon -> Wskaźnik zużycia opon"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-06-03T13:35:10Z",
+    "text": "- Fixed warnings/errors in the game.log related to missing textures when using modded vehicles\n\n- Settings reworked to state lasting distance instead of wear rate, added more lasting options 2x, 5x, 20x, 50x\n\n- Tyre wear does not reset anymore when vehicle is reset\n\n- Each tyre set has it own tyre usage calculation! Changing between already bought sets will restore tyre wear to its previous value instead of resetting it to zero\n\n- Added notification when tyre wear reaches 85% to warn player about upcoming need of replacement"
+   },
+   {
+    "version": "1.0.0.3",
+    "date": "2025-07-15T18:19:25Z",
+    "text": "* Fixed FPS drops when a lot of vehicles is present\n\n* German translation fix"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2025-05-16T15:39:37Z",
+    "text": "* Improved fully dirt tyre visual\n\n* Fixed warnings in the game.log"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2025-05-12T15:30:32Z",
+    "text": "* Prevent mod conflicts with unsupported mods\n\n* Added Polish translation"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2025-05-07T13:09:13Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.1.0.0",
+    "date": "2026-06-03T13:35:10Z",
+    "text": "- Naprawiono ostrzeżenia/błędy w game.log związane z brakującymi teksturami podczas korzystania ze zmodyfikowanych pojazdów\n\n- Przerobiono ustawienia, aby podawać trwały dystans zamiast szybkości zużycia, dodano bardziej trwałe opcje 2x, 5x, 20x, 50x\n\n- Zużycie opon nie jest już resetowane po zresetowaniu pojazdu\n\n- Każdy zestaw opon ma własną kalkulację zużycia opon! Zmiana pomiędzy już zakupionymi kompletami przywróci zużycie opony do poprzedniej wartości, zamiast wyzerować je do zera\n\n- Dodano powiadomienie, gdy zużycie opon osiągnie 85%, aby ostrzec gracza o zbliżającej się potrzebie wymiany"
+   },
+   {
+    "version": "1.0.0.3",
+    "date": "2025-07-15T18:19:25Z",
+    "text": "* Naprawiono spadki FPS, gdy obecne jest wiele pojazdów\n\n* Niemiecka poprawka tłumaczeń"
+   },
+   {
+    "version": "1.0.0.2",
+    "date": "2025-05-16T15:39:37Z",
+    "text": "* Ulepszona w pełni brudna opona wizualna\n\n* Naprawiono ostrzeżenia w grze.log"
+   },
+   {
+    "version": "1.0.0.1",
+    "date": "2025-05-12T15:30:32Z",
+    "text": "* Zapobiegaj konfliktom modów z nieobsługiwanymi modami\n\n* Dodano polskie tłumaczenie"
+   },
+   {
+    "version": "1.0.0.0",
+    "date": "2025-05-07T13:09:13Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 47,
+ "comments": [
+  {
+   "id": "278741",
+   "author": "Gamingtruck3376",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-154933-Dl2L9N4iD5.jpg",
+   "date": "2026-11-16T18:47:03Z",
+   "text": "bonjour est ce que la nouvelle version de ce mod fonctionne bien avec le mod advanced dommage system ? svp pour ma carte le mechet",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "278161",
+   "author": "Hanks potash",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-83347-1HnEJD5UvL.jpg",
+   "date": "2026-11-13T23:47:57Z",
+   "text": "cool idea... and has potential, but dont you think in real life they would last a LOT longer? maybe there would be options for unexpected tire failure and like maybe for some reason its different where you are from but around home for me tracters can last decades with the same tires... and only some would give out at like 3years....",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "252593",
+   "author": "yoyo1050",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-07-20T11:44:08Z",
+   "text": "le mod est super et j'adore le principe mais serai t'il possible de faire un menu pour pouvoir choisir l'usure des pneu manuellement",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "250836",
+   "author": "Matias123",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-07-11T01:26:33Z",
+   "text": "Sera posible que el mod llegue a FS22?",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "244885",
+   "author": "TITIPREV",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-06-08T17:51:52Z",
+   "text": "bonjour avec cette dernier mise a jour des pneus on pus de textur",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "244381",
+   "author": "The farmer 1978",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-06-05T14:50:12Z",
+   "text": "i still get white texture on tires",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "244064",
+   "author": "Kollosix",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-06-03T17:30:54Z",
+   "text": "When mod is activated, the savegame stop loading at 89%...",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "218543",
+   "author": "kev33760",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-01-24T11:05:24Z",
+   "text": "Bonjour serait t'il possible dans de futurs mise a jour de faire en sorte que quand on modifie les roue dans son garage dans sa ferme elle garde en tète l'usure quelle avait avant de changé et quand on les remet je ne sais pas si ses complexe a faire mais sa rajouterai du réalisme et on serait quand même obliger de changé ses roue avec le temps sa ne repartirais pas a zéro a chaque fois que on ce met en pneu étroits et que on reprend ces pneu qu'on avait avant.",
+   "likes": 0,
+   "version": "1.0.0.3",
+   "replies": 0
+  },
+  {
+   "id": "201205",
+   "author": "ferbiasty",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-119116-YG9WYtjFU3.jpg",
+   "date": "2025-10-12T14:31:43Z",
+   "text": "Zapraszam na krótką prezentacje moda! 👇️\n\nhttps://www.youtube.com/watch?v=xi2_mRSPvlo",
+   "likes": 2,
+   "version": "1.0.0.3",
+   "replies": 0
+  },
+  {
+   "id": "195165",
+   "author": "kinder",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2025-08-30T16:07:34Z",
+   "text": "Bonjour, j`ai installé le mods mais impossible de le retrouver dans le jeux comment faire svp?",
+   "likes": 1,
+   "version": "1.0.0.3",
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-21T06:46:37.023Z"
+}
