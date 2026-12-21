@@ -2721,6 +2721,90 @@
      }
     ]
    },
+   "81979": {
+    "zip": "FS25_ursus6MISIO.zip",
+    "vehicles": [
+     {
+      "key": "misio-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa",
+      "brand": "Misio_parczewska_klatwa",
+      "name": "Parczewska Klątwa\n            Parczewska Klątwa\n            Parczewska Klątwa",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/misio-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-sidio.webp",
+      "spin": null,
+      "options": [],
+      "configs": [],
+      "hidden": true
+     },
+     {
+      "key": "ursus-ursus-1624-i-po",
+      "brand": "Ursus",
+      "name": "Ursus 1624 i pół",
+      "category": "tractorsS",
+      "power": 155,
+      "maxSpeed": 28,
+      "models": [
+       {
+        "name": "1614",
+        "hp": 155
+       },
+       {
+        "name": "1614 Fast transmission (49 km/h)",
+        "hp": 200
+       }
+      ],
+      "thumb": "images/vehicles/ursus-ursus-1624-i-po-jjpqu.webp",
+      "spin": null,
+      "options": [
+       "Type 6",
+       "High",
+       "Type 2",
+       "Type 3",
+       "Plastic",
+       "Short",
+       "Type 1",
+       "Type 12",
+       "Nic",
+       "Pusta",
+       "RadeOn",
+       "ZiomsoN"
+      ],
+      "configs": [],
+      "hidden": true
+     },
+     {
+      "key": "misio-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa",
+      "brand": "Misio_parczewska_klatwa",
+      "name": "Parczewska Klątwa\n            Parczewska Klątwa\n            Parczewska Klątwa",
+      "category": "weights",
+      "power": null,
+      "maxSpeed": null,
+      "models": [],
+      "thumb": "images/vehicles/misio-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-uzj25.webp",
+      "spin": null,
+      "options": [
+       "Parczewska Klątwa"
+      ],
+      "configs": [],
+      "hidden": true
+     },
+     {
+      "key": "ursus-misio",
+      "brand": "Ursus",
+      "name": "Misio",
+      "category": "tractorsS",
+      "power": 155,
+      "maxSpeed": 49,
+      "models": [],
+      "thumb": "images/vehicles/ursus-misio-bzjg0.webp",
+      "spin": null,
+      "options": [],
+      "configs": []
+     }
+    ]
+   },
    "83758": {
     "zip": "FS25_ursusC3120.zip",
     "vehicles": [
@@ -6806,5 +6890,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-19T08:45:52.312Z Siemaneek"
+ "_version": "2026-12-21T06:41:08.107Z Siemaneek"
 }
