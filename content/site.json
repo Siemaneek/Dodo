@@ -5458,6 +5458,52 @@
   },
   "partners": [
    {
+    "name": "Andrey.1",
+    "profile": "https://www.kingmods.net/en/profile/andrey-1",
+    "youtube": "",
+    "support": "",
+    "avatar": "",
+    "intro": {
+     "pl": "Twórca map do Farming Simulator 25 — rumuńskie wsie i pola, m.in. Săpata, Pogoanele i Portăreşti.",
+     "en": "Farming Simulator 25 map maker — Romanian villages and farmland, including Săpata, Pogoanele and Portăreşti."
+    },
+    "links": [],
+    "mods": [
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85974/sapata",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/79893/pogoanele",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/79842/x2-sample-map",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/73061/dunareni-x4",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/74855/dunareni-x4-row-crop-system",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/68194/dunareni",
+      "title": "",
+      "visible": true
+     }
+    ],
+    "onlyMaps": true,
+    "visible": true
+   },
+   {
     "name": "Agro Kamilos",
     "profile": "https://www.kingmods.net/en/profile/agro-kamilos",
     "youtube": "https://www.youtube.com/@AgroKamilos",
@@ -6140,56 +6186,6 @@
     "sinceUpdated": "2026-12-18"
    },
    {
-    "name": "Dor Jannik",
-    "profile": "https://www.kingmods.net/en/profile/dor-jannik",
-    "youtube": "",
-    "support": "",
-    "avatar": "",
-    "intro": {
-     "pl": "Twórca modów do Farming Simulator 25 — maszyny Krone i realistyczne animacje.",
-     "en": "Farming Simulator 25 modder — Krone machinery and realistic animations."
-    },
-    "links": [],
-    "mods": [
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/85998/realistic-discharge-animation-for-forage-harvesters",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/85030/krone-bigx-480-630-new-gen",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/82522/krone-easy-flow-300s-with-warning-panel",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/85085/krone-gps-prefab",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/79171/lamborghini-r6-190-dcr",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/84022/new-holland-t7-275-315-hd",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/81105/same-iron-190200",
-      "title": "",
-      "visible": true
-     }
-    ],
-    "visible": true
-   },
-   {
     "name": "RadeON24",
     "profile": "https://www.kingmods.net/en/profile/radeon24",
     "youtube": "https://www.youtube.com/@RadeON24",
@@ -6283,52 +6279,6 @@
     "visible": true
    },
    {
-    "name": "Andrey.1",
-    "profile": "https://www.kingmods.net/en/profile/andrey-1",
-    "youtube": "",
-    "support": "",
-    "avatar": "",
-    "intro": {
-     "pl": "Twórca map do Farming Simulator 25 — rumuńskie wsie i pola, m.in. Săpata, Pogoanele i Portăreşti.",
-     "en": "Farming Simulator 25 map maker — Romanian villages and farmland, including Săpata, Pogoanele and Portăreşti."
-    },
-    "links": [],
-    "mods": [
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/85974/sapata",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/79893/pogoanele",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/79842/x2-sample-map",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/73061/dunareni-x4",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/74855/dunareni-x4-row-crop-system",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/68194/dunareni",
-      "title": "",
-      "visible": true
-     }
-    ],
-    "onlyMaps": true,
-    "visible": true
-   },
-   {
     "name": "ferbiasty",
     "profile": "https://www.kingmods.net/en/profile/ferbiasty",
     "youtube": "",
@@ -6397,6 +6347,56 @@
      "66314",
      "66862"
     ]
+   },
+   {
+    "name": "Dor Jannik",
+    "profile": "https://www.kingmods.net/en/profile/dor-jannik",
+    "youtube": "",
+    "support": "",
+    "avatar": "",
+    "intro": {
+     "pl": "Twórca modów do Farming Simulator 25 — maszyny Krone i realistyczne animacje.",
+     "en": "Farming Simulator 25 modder — Krone machinery and realistic animations."
+    },
+    "links": [],
+    "mods": [
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85998/realistic-discharge-animation-for-forage-harvesters",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85030/krone-bigx-480-630-new-gen",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/82522/krone-easy-flow-300s-with-warning-panel",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/85085/krone-gps-prefab",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/79171/lamborghini-r6-190-dcr",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/84022/new-holland-t7-275-315-hd",
+      "title": "",
+      "visible": true
+     },
+     {
+      "url": "https://www.kingmods.net/en/fs25/mods/81105/same-iron-190200",
+      "title": "",
+      "visible": true
+     }
+    ],
+    "visible": true
    }
   ],
   "tools": [
@@ -7102,5 +7102,5 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
- "_version": "2026-12-21T06:57:51.621Z Siemaneek"
+ "_version": "2026-12-21T06:59:48.895Z Siemaneek"
 }
