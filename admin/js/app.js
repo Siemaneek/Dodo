@@ -835,8 +835,9 @@ async function readModVehicles(list) {
 		const doc = xml(await get()); const root = doc.documentElement;
 		if (!root || root.nodeName !== 'vehicle') continue;
 		const sd = root.querySelector(':scope > storeData'); if (!sd) continue;
-		const q = s => sd.querySelector(s)?.textContent?.trim() || '';
-		const brandRaw = q(':scope > brand'), brand = BRANDS[brandRaw] || (brandRaw ? brandRaw[0] + brandRaw.slice(1).toLowerCase() : '');
+		// <name> bywa wielojęzyczny (<name><en>…</en><de>…</de></name>) — bierzemy jedną wersję, a nie wszystkie sklejone
+		const q = s => { const el = sd.querySelector(s); if (!el) return ''; const kid = el.children.length ? (el.querySelector(':scope > en') || el.querySelector(':scope > pl') || el.children[0]) : el; return (kid.textContent || '').trim().split(/\s*\n\s*/)[0]; };
+		const brandRaw = q(':scope > brand'), brand = BRANDS[brandRaw] || (brandRaw ? brandRaw.replace(/_+/g, ' ').toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()) : '');
 		const name = tr(q(':scope > name'));
 		const models = [];
 		root.querySelectorAll('motorized > motorConfigurations > motorConfiguration').forEach(c => { const nm = tr(c.getAttribute('name') || ''); const hp = c.getAttribute('hp'); if (nm && !models.some(x => x.name === nm)) models.push({ name: nm, ...(hp ? { hp: Math.round(+hp) } : {}) }); });

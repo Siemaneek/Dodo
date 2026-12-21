@@ -2726,8 +2726,8 @@
     "vehicles": [
      {
       "key": "misio-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa",
-      "brand": "Misio_parczewska_klatwa",
-      "name": "Parczewska Klątwa\n            Parczewska Klątwa\n            Parczewska Klątwa",
+      "brand": "Misio",
+      "name": "Parczewska Klątwa",
       "category": "weights",
       "power": null,
       "maxSpeed": null,
@@ -2853,8 +2853,8 @@
      },
      {
       "key": "misio-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa-parczewska-klatwa",
-      "brand": "Misio_parczewska_klatwa",
-      "name": "Parczewska Klątwa\n            Parczewska Klątwa\n            Parczewska Klątwa",
+      "brand": "Misio",
+      "name": "Parczewska Klątwa",
       "category": "weights",
       "power": null,
       "maxSpeed": null,
