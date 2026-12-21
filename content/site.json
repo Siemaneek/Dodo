@@ -6231,21 +6231,6 @@
       "visible": true
      },
      {
-      "url": "https://www.kingmods.net/en/fs25/mods/77845/ursus-1614-de-luxe-pietriv-edit-gps",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/66314/use-up-your-tyres",
-      "title": "",
-      "visible": true
-     },
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/66862/kommunal-services",
-      "title": "",
-      "visible": true
-     },
-     {
       "url": "https://www.kingmods.net/en/fs25/mods/66192/agromet-z644-anna",
       "title": "",
       "visible": true
@@ -6281,7 +6266,12 @@
       "visible": true
      }
     ],
-    "visible": true
+    "visible": true,
+    "hiddenMods": [
+     "77845",
+     "66314",
+     "66862"
+    ]
    }
   ],
   "tools": [
