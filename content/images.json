@@ -1239,6 +1239,20 @@
      "images/collab/siemanek-x-dodos-light-1600.webp"
     ]
    ]
+  },
+  "images/uploads/2026/preview-lw16s.png": {
+   "w": 1400,
+   "h": 840,
+   "variants": [
+    [
+     480,
+     "images/uploads/2026/preview-lw16s-480.webp"
+    ],
+    [
+     960,
+     "images/uploads/2026/preview-lw16s-960.webp"
+    ]
+   ]
   }
  }
 }
