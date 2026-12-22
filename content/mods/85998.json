@@ -12,7 +12,7 @@
  "rating": 4.7,
  "version": "1.0.0.1",
  "date": "2026-12-19T08:28:40Z",
- "downloads": 10193,
+ "downloads": 10283,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -47,7 +47,7 @@
    }
   ]
  },
- "commentCount": 39,
+ "commentCount": 40,
  "comments": [
   {
    "id": "286954",
@@ -57,7 +57,7 @@
    "text": "Can you do the same when unloading grain from the combine? That would be great.",
    "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "286219",
@@ -150,5 +150,5 @@
    "replies": 3
   }
  ],
- "updated": "2026-12-22T18:17:15.273Z"
+ "updated": "2026-12-22T20:09:30.736Z"
 }
