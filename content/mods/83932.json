@@ -11,10 +11,11 @@
   "https://www.kingmods.net/uploads/fs25/mods/ursus-1232-1234-1235-1634-pack-fs25-KSXxm.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/ursus-1232-1234-1235-1634-pack-fs25-ZHoXU.jpg"
  ],
+ "videos": [],
  "rating": 2.9,
  "version": "1.0.4.0",
  "date": "2026-12-03T07:31:17Z",
- "downloads": 7094,
+ "downloads": 7589,
  "categoryEn": "Small Tractors",
  "credits": [
   "kasztan18m",
@@ -70,8 +71,18 @@
    }
   ]
  },
- "commentCount": 8,
+ "commentCount": 9,
  "comments": [
+  {
+   "id": "287046",
+   "author": "BUGII",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-22T21:51:57Z",
+   "text": "Po zapsie gry felgi robią się pomarańczowe  a w skepie jest kolor który wybrałem jak naprawić",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "282151",
    "author": "Albert09",
@@ -113,5 +124,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-17T22:32:46.312Z"
+ "updated": "2026-12-22T21:54:32.794Z"
 }
