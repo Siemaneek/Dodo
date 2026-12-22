@@ -8,10 +8,11 @@
   "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-lyj6Z.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/realistic-discharge-animation-for-forage-harvesters-fs25-4lQd0.jpg"
  ],
- "rating": 4.8,
+ "videos": [],
+ "rating": 4.7,
  "version": "1.0.0.1",
  "date": "2026-12-19T08:28:40Z",
- "downloads": 8547,
+ "downloads": 10171,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -46,8 +47,18 @@
    }
   ]
  },
- "commentCount": 37,
+ "commentCount": 38,
  "comments": [
+  {
+   "id": "286954",
+   "author": "Ray300",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-22T17:49:11Z",
+   "text": "Can you do the same when unloading grain from the combine? That would be great.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "286219",
    "author": "Agrimax10",
@@ -137,17 +148,7 @@
    "likes": 1,
    "version": null,
    "replies": 3
-  },
-  {
-   "id": "285104",
-   "author": "Smoky07",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-60896-8fjRembZ25.jpg",
-   "date": "2026-12-16T14:15:06Z",
-   "text": "volle 5 Sterne verdient Klasse Arbeit 👍🏼👍🏼",
-   "likes": 1,
-   "version": null,
-   "replies": 2
   }
  ],
- "updated": "2026-12-20T20:51:27.958Z"
+ "updated": "2026-12-22T17:49:47.213Z"
 }
