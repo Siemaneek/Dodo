@@ -1352,6 +1352,7 @@ img[width] { height: auto; }
 .mods-site .page-hero .eyebrow { margin: 0; }
 .tools-page, .wip-index { padding-top: 6px; }
 @media (max-width: 600px) { .stats .stat b { font-size: clamp(26px, 8vw, 34px); white-space: nowrap; } }
+@media (max-width: 380px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .stats .stat { padding: 20px 10px; } .stats .stat b { font-size: 24px; } }
 @media (max-width: 600px) { .page-hero .glass.collab > .actions:not(.collab-more) > a.btn { width: 100%; min-width: 0; justify-self: stretch; margin: 0; } }
 @media (max-width: 600px) { .page-hero .glass.collab > .actions:not(.collab-more) > a.btn.support { grid-column: 1 / -1; } .page-hero .glass.collab > .actions:not(.collab-more) > a.btn.yt { grid-column: 1 / -1; } }
 /* porządki: ikony konturowe w przyciskach (pobierz, YouTube…) zawsze jako linie, nie wypełnione trójkąty */

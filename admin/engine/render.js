@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261222-b';
+export const ASSET_V = '20261222-c';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -636,7 +636,7 @@ function kmCard(m, lang, IMG, first = 0) { // first: 2 = pierwsza karta listy (w
 let CATBAR = { pl: '', en: '' };
 const buildCatBar = (C, lang) => {
 	const pl = lang === 'pl', p = PAGES[lang], cnt = new Map();
-	for (const m of allMods(C, DETAILS)) if (m.ck) { const e = cnt.get(m.ck) || { n: 0, m }; e.n++; cnt.set(m.ck, e); }
+	for (const m of allMods(C, DETAILS)) if (m.ck && !m.in) { const e = cnt.get(m.ck) || { n: 0, m }; e.n++; cnt.set(m.ck, e); }
 	const top = [...cnt.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 9);
 	const name = (k, m) => pl ? (CAT_EN[k]?.[0] || m.cat?.pl || k) : catTitle(m.cat?.en || k);
 	const item = (href, label, icon, n) => `<a class="km-cat glass" href="${href}">${icon}<span>${esc(label)}</span>${n ? `<small>${n}</small>` : ''}</a>`;
@@ -1555,7 +1555,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	const IMG = images.images || images;
 	C = applyLive(C, live);
 	const out = {};
-	{ const m = new Map(); for (const x of allMods(C, DETAILS)) if (x.brand?.slug) { const e = m.get(x.brand.slug) || { ...x.brand, n: 0 }; e.n++; m.set(x.brand.slug, e); }
+	{ const m = new Map(); for (const x of allMods(C, DETAILS)) if (x.brand?.slug && !x.in) { const e = m.get(x.brand.slug) || { ...x.brand, n: 0 }; e.n++; m.set(x.brand.slug, e); }
 		BRANDS = [...m.values()].sort((a, b) => a.name.localeCompare(b.name, 'pl')); }
 	CATBAR = { pl: buildCatBar(C, 'pl'), en: buildCatBar(C, 'en') };
 	MODS_THEME = ['farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern'].includes(C.settings?.modsTheme) ? C.settings.modsTheme : '';
