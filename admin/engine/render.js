@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261221-c';
+export const ASSET_V = '20261222-b';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -276,7 +276,18 @@ const CAT_EN = {
 	'front loaders': ['Ładowacze czołowe', 'tractor'], 'loaders': ['Ładowarki', 'tractor'], 'trucks': ['Ciężarówki', 'tractor'], 'cars': ['Samochody', 'tractor'], 'forestry': ['Leśnictwo', 'tractor'],
 	'animal pens': ['Budynki dla zwierząt', 'map'], 'sheds': ['Wiaty', 'map'], 'silos': ['Silosy', 'map'], 'farmhouses': ['Domy', 'map'], 'fences': ['Ogrodzenia', 'map'], 'objects': ['Obiekty', 'map'],
 	'other decorations': ['Dekoracje', 'map'], 'decorations': ['Dekoracje', 'map'], 'productions': ['Produkcje', 'map'], 'placeables': ['Obiekty', 'map'],
+	'european maps': ['Mapy europejskie', 'map'], 'north american maps': ['Mapy północnoamerykańskie', 'map'], 'south american maps': ['Mapy południowoamerykańskie', 'map'], 'asian maps': ['Mapy azjatyckie', 'map'], 'other maps': ['Inne mapy', 'map'],
+	'houses': ['Domy', 'map'], 'combine harvesters': ['Kombajny zbożowe', 'tractor'], 'cutter headers': ['Hedery', 'tractor'], 'corn headers': ['Hedery do kukurydzy', 'tractor'], 'headers': ['Hedery', 'tractor'],
+	'feed mixers': ['Paszowozy', 'tractor'], 'other mods': ['Inne mody', 'tractor'], 'other': ['Inne', 'tractor'], 'bale flatbed trailers': ['Przyczepy do bel', 'tractor'], 'bale loaders': ['Ładowacze bel', 'tractor'],
+	'other animals': ['Inne zwierzęta', 'map'], 'pigs': ['Świnie', 'map'], 'cows': ['Krowy', 'map'], 'sheep': ['Owce', 'map'], 'chickens': ['Kury', 'map'], 'horses': ['Konie', 'map'], 'goats': ['Kozy', 'map'], 'animals': ['Zwierzęta', 'map'],
+	'wardrobe': ['Garderoba', 'map'], 'slurry tanks': ['Beczki na gnojowicę', 'tractor'], 'manure spreaders': ['Rozrzutniki obornika', 'tractor'], 'silos & extensions': ['Silosy i rozbudowy', 'map'],
+	'beet harvesters': ['Kombajny do buraków', 'tractor'], 'potato harvesters': ['Kombajny do ziemniaków', 'tractor'], 'round balers': ['Prasy zwijające', 'tractor'], 'square balers': ['Prasy kostkujące', 'tractor'],
+	'water tanks': ['Beczki na wodę', 'tractor'], 'low loaders': ['Przyczepy niskopodwoziowe', 'tractor'], 'wheel loaders': ['Ładowarki kołowe', 'tractor'], 'telehandlers': ['Ładowarki teleskopowe', 'tractor'], 'skid steers': ['Miniładowarki', 'tractor'],
+	'front loader tools': ['Osprzęt do ładowaczy', 'tractor'], 'subsoilers': ['Głębosze', 'tractor'], 'mulchers': ['Mulczery', 'tractor'], 'weeders': ['Chwastowniki', 'tractor'], 'forage wagons': ['Przyczepy samozbierające', 'tractor'], 'auger wagons': ['Przyczepy przeładowcze', 'tractor'],
+	'greenhouses': ['Szklarnie', 'map'], 'generators': ['Generatory', 'map'], 'factories': ['Fabryki', 'map'], 'selling points': ['Punkty sprzedaży', 'map'], 'trees': ['Drzewa', 'map'], 'lights': ['Oświetlenie', 'map'], 'tools': ['Narzędzia', 'script'],
 };
+/* skraca tekst do n znaków na granicy słowa (opisy w Google i w podglądzie linku) */
+const cutText = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[\s,;:–—-]+$/, '') + '…';
 const catOf = en => { const k = String(en || '').toLowerCase(); if (CAT_EN[k]) return CAT_EN[k]; return [en || 'Mod', /pen|shed|build|silo|barn|house|fence|decor|place|product|sty|stable|tree|map/.test(k) ? 'map' : /script|tool|i3d/.test(k) ? 'script' : 'tractor']; };
 /* ikony kategorii z KingMods: /uploads/fs25/categories/<slug>.png (np. „Small Tractors” → small-tractors.png) */
 export const catIcon = en => { const k = String(en || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return k ? `https://www.kingmods.net/uploads/fs25/categories/${k}.png` : null; };
@@ -647,7 +658,7 @@ const brandMenu = lang => {
 	if (!BRANDS.length) return '';
 	const pl = lang === 'pl', p = PAGES[lang];
 	return `<details class="km-brands">
-						<summary aria-label="${pl ? 'Wybierz producenta' : 'Choose a brand'}"><span>${pl ? 'Producenci' : 'Brands'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<summary aria-label="${pl ? 'Producenci — wybierz' : 'Brands — choose'}"><span>${pl ? 'Producenci' : 'Brands'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 						<div class="km-brands-panel" role="menu">
 							${BRANDS.map(b => `<a role="menuitem" href="${p.mods}?${pl ? 'marka' : 'brand'}=${encodeURIComponent(b.slug)}">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">` : '<i></i>'}<span>${esc(b.name)}</span><small>${b.n}</small></a>`).join('')}
 						</div>
@@ -1207,8 +1218,8 @@ function modDetailPage(C, lang, m, all) {
 	const plainDesc = desc.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 	// opis w Google: zawsze zaczyna się od nazwy moda (opisy z KingMods bywają samą listą parametrów)
 	const named = plainDesc.toLowerCase().includes(String(m.title).toLowerCase().slice(0, 18)) ? '' : `${m.title}${catName ? ` (${catName})` : ''} — `;
-	const cut = 150 - named.length;
-	const metaDesc = named + (plainDesc ? plainDesc.slice(0, cut) + (plainDesc.length > cut ? '…' : '') + ' ' : '') + (pl ? `Mod do Farming Simulator 25 — ${m.author}.` : `Farming Simulator 25 mod by ${m.author}.`);
+	const by = pl ? `Mod do Farming Simulator 25 — ${m.author}.` : `Farming Simulator 25 mod by ${m.author}.`;
+	const metaDesc = named + (plainDesc ? cutText(plainDesc, Math.max(40, 158 - named.length - by.length)) + ' ' : '') + by;
 	const body = `		<section class="mod-page">
 			<div class="wrap">
 ${modTop(lang)}
@@ -1321,7 +1332,7 @@ function toolCard({ t, m, d }, lang, big = false) {
 					<a class="tool-img" href="${modFile(lang, m.id).replace(/^en\//, '')}" data-mod="${esc(m.id)}"><img src="${esc(img)}" alt="${esc(t.name || m.title)}" loading="lazy" referrerpolicy="no-referrer" width="640" height="360"></a>
 					<div class="tool-body">
 						<span class="tool-tag">${pl ? 'Narzędzie · Windows' : 'Tool · Windows'}</span>
-						<h3>${esc(t.name || m.title)}</h3>
+						<${big ? 'h2' : 'h3'}>${esc(t.name || m.title)}</${big ? 'h2' : 'h3'}>
 						<p class="tool-pitch">${esc(L.pitch || '')}</p>
 						${big && L.points?.length ? `<ul class="tool-points">${L.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 						<p class="tool-facts">${m.version ? `<span>v${esc(m.version)}</span>` : ''}<span>${I.dl || ''} ${num(m.dl, lang)} ${pl ? 'pobrań' : 'downloads'}</span>${m.rating != null ? `<span>★ ${Number(m.rating).toFixed(1)}</span>` : ''}</p>
@@ -1523,7 +1534,7 @@ ${modTop(lang)}
 	const head = `
 	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
 	const og = imgs[0] ? (/^https?:/.test(imgs[0].src) ? imgs[0].src : imgs[0].src + '-1600.webp') : 'images/collab/siemanek-x-dodos.jpg';
-	return [fname, shell(C, lang, fname, 'mods', `${w.name} — Work in progress | Dodos Modding`, plain(L.lead || '').slice(0, 200), body, og, head)];
+	return [fname, shell(C, lang, fname, 'mods', `${w.name} — ${pl ? 'w budowie' : 'work in progress'} | Dodos Modding`, cutText(plain(L.lead || ''), 158), body, og, head)];
 }
 
 /* ------------------------------------------------------------------ wszystko naraz */
@@ -1563,7 +1574,9 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 		{ t: 'Work in progress', k: 'w budowie projekty wip work in progress', href: { pl: PAGES.pl.wip, en: PAGES.en.wip }, kind: { pl: 'Strona', en: 'Page' } },
 	];
 	const FEAT = featuredIds(C);
-	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL.map(m => FEAT.has(String(m.id)) ? { ...m, feat: true } : m), pages: PAGES_IDX }) + '\n';
+	// nazwy pojazdów z paczek (np. „1224” w Ursus 6 Pack) — żeby wyszukiwarka znajdowała je po modelu
+	const VEHW = Object.fromEntries(Object.entries(vehiclesData(C)).map(([id, vs]) => [id, [...new Set(vs.flatMap(v => [...(v.brands || []), v.name, ...(v.models || []).map(x => x.name)]).filter(Boolean).join(' ').split(/[\s/()]+/).filter(w => w.length > 1))].join(' ')]).filter(([, w]) => w));
+	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL.map(m => ({ ...m, ...(FEAT.has(String(m.id)) ? { feat: true } : {}), ...(VEHW[m.id] ? { veh: VEHW[m.id] } : {}) })), pages: PAGES_IDX }) + '\n';
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }

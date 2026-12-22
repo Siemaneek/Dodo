@@ -458,8 +458,9 @@ ul.clean li::before { content: ""; position: absolute; left: 2px; top: .62em; wi
 /* ---------- CTA + contact ---------- */
 .cta { padding: clamp(40px, 6vw, 70px); text-align: center; overflow: hidden; }
 .cta::before { opacity: 1; background: radial-gradient(600px circle at 50% 0%, rgba(var(--acc), .18), transparent 60%); }
-.contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; }
+.contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; }
 .contact-info { padding: 34px; display: flex; flex-direction: column; gap: 22px; }
+.contact-info > p { margin: 0; }
 .contact-info h2 { font-size: clamp(32px, 4vw, 46px); }
 .info-row { display: flex; gap: 14px; align-items: center; }
 .info-row .icon { width: 42px; height: 42px; border-radius: 12px; flex: none; }
@@ -512,7 +513,7 @@ footer.site a:hover { color: var(--text); }
 	.feature .media { min-height: 240px; aspect-ratio: 16/9; }
 	.stats { grid-template-columns: repeat(2, 1fr); }
 	.steps { grid-template-columns: repeat(2, 1fr); }
-	.contact { grid-template-columns: 1fr; }
+	.contact { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
 	.nav-links { display: none; }
@@ -785,7 +786,7 @@ img[width] { height: auto; }
 .partner-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .partner-stats > div { padding: 14px 16px; border-radius: 16px; background: rgba(var(--fg), .05); box-shadow: inset 0 0 0 1px rgba(var(--fg), .08); }
 .partner-stats b { display: block; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.partner-stats span { font-size: 13px; color: var(--muted); }
+.partner-stats span { display: block; font-size: 13px; line-height: 1.35; margin-top: 4px; color: var(--muted); }
 .partner .actions { margin: 0; }
 .partner-mods { margin-top: 4px; }
 @media (max-width: 560px) { .partner-head { flex-direction: column; align-items: flex-start; } }
@@ -1047,7 +1048,7 @@ img[width] { height: auto; }
 .mod-page .km-top { margin-bottom: 14px; }
 @media (max-width: 600px) { .mod-home b { font-size: 14px; } .mods-bar { padding-top: 86px; } }
 .mod-home .km-fs { position: static; inset: auto; margin: 0; flex: 0 0 auto; box-shadow: none; }
-.mc-topics { margin: 14px 0 18px; padding-left: 20px; display: grid; gap: 6px; }
+.mc-topics { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .mods-site .mods-bar:has(+ #kontakt) { padding-bottom: 0; }
 .mods-site #kontakt { padding-top: 28px; }
 .mods-site #kontakt h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 10px 0 8px; }
@@ -1105,7 +1106,7 @@ img[width] { height: auto; }
 .tool-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .tool-card:hover .tool-img img { transform: scale(1.03); }
 .tool-body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 10px; }
-.tool-body h3 { font-size: 1.6rem; margin: 0; }
+.tool-body :is(h2, h3) { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.02em; margin: 0; }
 .tool-tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #4ade80; }
 .tool-pitch { margin: 0; color: var(--muted); font-size: 1.02rem; }
 .tool-points { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 6px; }
@@ -1805,7 +1806,7 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	.contact-grid { grid-template-columns: 1fr; }
 	.contact-strip { grid-template-columns: 1fr; padding: 20px; }
 	.contact.with-chat { grid-template-areas: "info" "chat" "form"; }
-	.contact.with-chat > .chat { position: static; max-height: 640px; }
+	.contact.with-chat > .chat { position: relative; top: auto; max-height: 640px; } /* nie static: krawędź szkła (::after) liczy się od tego elementu */
 	.chat { min-height: 460px; max-height: 640px; }
 }
 
@@ -1833,3 +1834,7 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 .sheet-slide .yt-slide, .sheet-slide .yt-frame { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
 .sheet-thumbs button.is-video { position: relative; }
 .sheet-thumbs button.is-video::after { content: ''; position: absolute; left: 50%; top: 50%; margin: -7px 0 0 -5px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .8)); }
+
+/* wąskie telefony: mniej marginesu w kartach kontaktu; ścieżka u góry wygodniejsza do trafienia palcem */
+@media (max-width: 380px) { .contact-info, form.glass { padding: 24px 20px; } }
+@media (max-width: 760px) { .crumbs a { display: inline-block; padding: 6px 0; } }

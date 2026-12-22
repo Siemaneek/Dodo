@@ -11,12 +11,12 @@
 	const P = { q: 'q', page: 'page', sort: 'sort', a: PL ? 'tworca' : 'creator', k: PL ? 'kategoria' : 'category', b: PL ? 'marka' : 'brand' };
 	const L = PL ? {
 		results: n => `${n} ${n === 1 ? 'wynik' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'wyniki' : 'wyników'}`,
-		searchFor: q => `Wyniki wyszukiwania dla „${q}”`, title: 'Nowe mody FS25', page: n => `Strona ${n}`, all: n => `Zobacz wszystkie wyniki (${n})`,
-		brand: n => `${n} ${n === 1 ? 'mod' : 'modów'} na stronie`, creator: n => `Twórca · ${n} ${n === 1 ? 'mod' : 'modów'}`, none: 'Brak wyników', updated: 'Zaktualizowano', fresh: 'Nowość',
+		searchFor: q => `Wyniki wyszukiwania dla „${q}”`, near: q => `Podobne do „${q}”`, didYou: 'Może chodziło o:', title: 'Nowe mody FS25', page: n => `Strona ${n}`, all: n => `Zobacz wszystkie wyniki (${n})`,
+		brand: n => `${n} ${pf(n, 'mod', 'mody', 'modów')} na stronie`, creator: n => `Twórca · ${n} ${pf(n, 'mod', 'mody', 'modów')}`, none: 'Brak wyników', updated: 'Zaktualizowano', fresh: 'Nowość',
 		by: 'Autor', clear: 'Wyczyść filtry', creatorOf: n => `Mody: ${n}`, next: 'Następna strona', prev: 'Poprzednia strona', more: 'Więcej — pokaż wszystkie mody',
 		profile: 'Profil na KingMods', about: 'O współpracy',
 	} : {
-		results: n => `${n} result${n === 1 ? '' : 's'}`, searchFor: q => `Search results for “${q}”`, title: 'New FS25 Mods', page: n => `Page ${n}`, all: n => `See all ${n} results`,
+		results: n => `${n} result${n === 1 ? '' : 's'}`, searchFor: q => `Search results for “${q}”`, near: q => `Similar to “${q}”`, didYou: 'Did you mean:', title: 'New FS25 Mods', page: n => `Page ${n}`, all: n => `See all ${n} results`,
 		brand: n => `${n} mod${n === 1 ? '' : 's'} on our site`, creator: n => `Creator · ${n} mod${n === 1 ? '' : 's'}`, none: 'No results', updated: 'Updated', fresh: 'New',
 		by: 'By', clear: 'Clear filters', creatorOf: n => `Mods: ${n}`, next: 'Next page', prev: 'Previous page', more: 'More — show all mods',
 		profile: 'KingMods profile', about: 'About the collab',
@@ -61,7 +61,7 @@
 	// jeden wspólny odczyt indeksu dla katalogu i podglądu moda (assets/mod-sheet.js)
 	const rawIndex = () => window.__dodoIdx ||= fetch(ROOT + 'content/mods-index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { mods: [] }).catch(() => ({ mods: [] }));
 	const load = () => DATA ||= rawIndex().then(j => {
-		const mods = (j.mods || []).map(m => ({ ...m, _t: norm(m.title), _b: norm(m.brand?.name), _a: norm(m.author), _c: norm(`${m.cat?.pl} ${m.cat?.en}`), _d: norm(`${m.desc?.pl} ${m.desc?.en}`) }));
+		const mods = (j.mods || []).map(m => ({ ...m, _t: norm(m.title), _b: norm(m.brand?.name), _a: norm(m.author), _c: norm(`${m.cat?.pl} ${m.cat?.en}`), _v: norm(m.veh), _d: norm(`${m.desc?.pl} ${m.desc?.en}`) }));
 		PAGES_IDX = (j.pages || []).map(p => ({ ...p, _s: norm(`${typeof p.t === 'object' ? `${p.t.pl} ${p.t.en}` : p.t} ${p.k || ''}`) }));
 		return mods;
 	}).catch(() => []);
@@ -76,7 +76,7 @@
 			let score = 0, ok = true;
 			for (const t of toks) {
 				let best = 0;
-				for (const [f, w] of [[m._t, 10], [m._b, 6], [m._a, 5], [m._c, 3], [m._d, 1]]) {
+				for (const [f, w] of [[m._t, 10], [m._b, 6], [m._a, 5], [m._v, 4], [m._c, 3], [m._d, 1]]) {
 					if (!f) continue;
 					const words = f.split(' ');
 					const v = words.includes(t) ? w * 1.6 : words.some(x => x.startsWith(t)) ? w * 1.2 : f.includes(t) ? w * .7 : 0;
@@ -90,18 +90,45 @@
 		return out.sort((a, b) => b.s - a.s || String(b.m.date).localeCompare(String(a.m.date)));
 	}
 
+	/* literówki: gdy zwykłe szukanie nic nie znajdzie, słowa (bez liczb) mogą się różnić o 1–2 litery; liczby (modele) muszą się zgadzać */
+	const dist = (a, b, max) => {
+		if (Math.abs(a.length - b.length) > max) return 9;
+		let p2 = [], p1 = Array.from({ length: b.length + 1 }, (_, i) => i);
+		for (let i = 1; i <= a.length; i++) {
+			const r = [i];
+			for (let j = 1; j <= b.length; j++) {
+				r[j] = Math.min(p1[j] + 1, r[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+				if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) r[j] = Math.min(r[j], p2[j - 2] + 1); // zamienione litery
+			}
+			p2 = p1; p1 = r;
+		}
+		return p1[b.length];
+	};
+	function near(mods, q) {
+		const words = new Set(mods.flatMap(m => `${m._t} ${m._b} ${m._a} ${m._c} ${m._v}`.split(' ')).filter(w => w.length > 2 && !/\d/.test(w)));
+		const fixed = norm(q).split(' ').filter(Boolean).map(t => {
+			if (/\d/.test(t) || t.length < 4) return t;
+			let best = t, d = (t.length >= 7 ? 2 : 1) + 1;
+			for (const w of words) { const x = w === t ? 0 : dist(t, w, d - 1); if (x < d) { d = x; best = w; } }
+			return best;
+		}).join(' ');
+		return fixed === norm(q) ? [] : search(mods, fixed);
+	}
+
 	/* ---------- pole wyszukiwania z podpowiedziami ---------- */
 	function setupSearch(form) {
 		const input = $('input', form), box = $('.km-suggest', form), clear = $('.km-clear', form);
 		const target = (ROOT && !EN ? '' : '') + (location.pathname.endsWith(MODS) ? '' : MODS);
-		let items = [], idx = -1, t = 0;
-		const close = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); idx = -1; };
+		let items = [], idx = -1, t = 0, run = 0;
+		const close = () => { clearTimeout(t); run++; // spóźnione podpowiedzi nie mogą zasłonić wyników
+			 box.hidden = true; input.setAttribute('aria-expanded', 'false'); idx = -1; };
 		const go = q => { location.href = `${MODS}?${P.q}=${encodeURIComponent(q)}`; };
 		const highlight = () => $$('[role=option]', box).forEach((el, i) => { el.classList.toggle('on', i === idx); el.setAttribute('aria-selected', i === idx ? 'true' : 'false'); });
 		async function suggest() {
 			const q = input.value.trim(); clear.hidden = !q;
 			if (q.length < 2) { close(); return; }
-			const mods = await load(), hits = search(mods, q);
+			const my = ++run, mods = await load(); if (my !== run) return;
+			const exact = search(mods, q), sim = !exact.length, hits = sim ? near(mods, q) : exact;
 			const nq = norm(q);
 			const brands = new Map(), creators = new Map();
 			for (const m of mods) {
@@ -116,7 +143,7 @@
 				...[...brands.values()].slice(0, 2).map(b => `<a role="option" class="s-brand" href="${MODS}?${P.b}=${encodeURIComponent(b.slug)}">${b.logo ? `<img class="logo" src="${esc(b.logo)}" alt="" referrerpolicy="no-referrer">` : `<i>${esc(b.name.slice(0, 1))}</i>`}<span>${esc(b.name)}<small>${L.brand(b.n)}</small></span>${FS}</a>`),
 				...[...creators.values()].slice(0, 3).map(c => `<a role="option" class="s-user" href="${MODS}?${P.a}=${encodeURIComponent(c.key)}">${c.avatar ? `<img src="${esc(c.avatar)}" alt="" referrerpolicy="no-referrer">` : `<i>${esc(c.name.slice(0, 1))}</i>`}<span>${esc(c.name)}<small>${L.creator(c.n)}</small></span></a>`),
 			];
-			box.innerHTML = (items.length ? items.join('') : `<p class="s-none">${L.none}</p>`) + `<a role="option" class="s-all" href="${MODS}?${P.q}=${encodeURIComponent(q)}"><span>${L.all(hits.length)}</span>${icon('arrow')}</a>`;
+			box.innerHTML = (sim && hits.length ? `<p class="s-none">${L.didYou}</p>` : '') + (items.length ? items.join('') : `<p class="s-none">${L.none}</p>`) + (!hits.length ? '' : `<a role="option" class="s-all" href="${MODS}?${P.q}=${encodeURIComponent(q)}"><span>${L.all(hits.length)}</span>${icon('arrow')}</a>`);
 			box.hidden = false; input.setAttribute('aria-expanded', 'true'); idx = -1;
 			$$('a', box).forEach(a => a.addEventListener('mousedown', e => e.preventDefault())); // klik nie zabiera fokusu przed nawigacją
 		}
@@ -202,7 +229,8 @@
 	async function render(scroll) {
 		const mods = await load();
 		// bez wyszukiwania części zestawów są schowane w modzie głównym; wyszukiwarka znajduje je normalnie
-		let list = st.q ? search(mods, st.q).map(x => x.m) : mods.filter(m => !m.in);
+		let list = st.q ? search(mods, st.q).map(x => x.m) : mods.filter(m => !m.in), sim = false;
+		if (st.q && !list.length) { list = near(mods, st.q).map(x => x.m); sim = list.length > 0; }
 		for (const k of ['a', 'k', 'b']) if (st.f[k].size) list = list.filter(m => st.f[k].has(k === 'a' ? m.a : k === 'k' ? m.ck : m.brand?.slug));
 		const by = { new: (a, b) => String(b.date).localeCompare(String(a.date)), old: (a, b) => String(a.date).localeCompare(String(b.date)), top: (a, b) => b.dl - a.dl, rate: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.dl - a.dl, trend: (a, b) => (b.trend || 0) - (a.trend || 0) || b.dl - a.dl };
 		SHOW_TREND = st.sort === 'trend';
@@ -213,7 +241,7 @@
 		grid.innerHTML = slice.map(st.q ? row : card).join('');
 		empty.hidden = list.length > 0;
 		pagesEl.innerHTML = pager(st.page, pages);
-		title.textContent = st.q ? L.searchFor(st.q) : L.title;
+		title.textContent = st.q ? (sim ? L.near : L.searchFor)(st.q) : L.title;
 		pill.textContent = st.q ? L.results(list.length) : L.page(st.page);
 		document.title = (st.q ? L.searchFor(st.q) : L.title) + ' — Siemanek × Dodos Company';
 		if (input && document.activeElement !== input) input.value = st.q;
