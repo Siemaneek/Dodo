@@ -10,7 +10,7 @@
  "rating": 4.9,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 1271,
+ "downloads": 1331,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,7 +35,7 @@
    }
   ]
  },
- "commentCount": 11,
+ "commentCount": 13,
  "comments": [
   {
    "id": "287316",
@@ -43,9 +43,9 @@
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
    "date": "2026-12-23T18:54:36Z",
    "text": "Hello, I think nice mod. But this is difficult to set up, and will it automatically adjust to each combine harvester going forward?",
-   "likes": 0,
+   "likes": 1,
    "version": null,
-   "replies": 0
+   "replies": 2
   },
   {
    "id": "287306",
@@ -108,5 +108,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T19:05:28.964Z"
+ "updated": "2026-12-23T19:32:59.138Z"
 }
