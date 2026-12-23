@@ -10,7 +10,7 @@
  "rating": 4.9,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 974,
+ "downloads": 1030,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,8 +35,18 @@
    }
   ]
  },
- "commentCount": 7,
+ "commentCount": 8,
  "comments": [
+  {
+   "id": "287277",
+   "author": "Ray300",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-23T16:43:23Z",
+   "text": "I wrote it yesterday, and today it’s already been brought to life. Cool! Thanks",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "287255",
    "author": "debil261",
@@ -78,5 +88,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T16:35:34.822Z"
+ "updated": "2026-12-23T17:04:29.014Z"
 }
