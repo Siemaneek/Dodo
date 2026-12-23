@@ -7,10 +7,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/realistic-unloading-animation-for-combines-fs25-TR4oD.jpg"
  ],
  "videos": [],
- "rating": 4.6,
+ "rating": 4.7,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 130,
+ "downloads": 190,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,7 +35,18 @@
    }
   ]
  },
- "commentCount": 0,
- "comments": [],
- "updated": "2026-12-23T10:33:25.108Z"
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "287143",
+   "author": "Masterkiff92",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-23T10:52:42Z",
+   "text": "Hi, does the exemption now apply to other crops as well? Or is it just for maize and grass?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-23T11:00:38.846Z"
 }
