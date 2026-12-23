@@ -15,7 +15,7 @@
  "rating": 2.9,
  "version": "1.0.4.0",
  "date": "2026-12-03T07:31:17Z",
- "downloads": 7589,
+ "downloads": 7621,
  "categoryEn": "Small Tractors",
  "credits": [
   "kasztan18m",
@@ -71,17 +71,17 @@
    }
   ]
  },
- "commentCount": 9,
+ "commentCount": 10,
  "comments": [
   {
    "id": "287046",
    "author": "BUGII",
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
    "date": "2026-12-22T21:51:57Z",
-   "text": "Po zapsie gry felgi robią się pomarańczowe  a w skepie jest kolor który wybrałem jak naprawić",
+   "text": "Po zapsie gry felgi robią się pomarańczowe  a w skepie jest kolor który wybrałem jak naprawić koła lizard",
    "likes": 0,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "282151",
@@ -124,5 +124,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-22T21:54:32.794Z"
+ "updated": "2026-12-23T09:38:21.623Z"
 }
