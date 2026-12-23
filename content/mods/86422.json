@@ -10,7 +10,7 @@
  "rating": 4.9,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 1030,
+ "downloads": 1220,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,15 +35,25 @@
    }
   ]
  },
- "commentCount": 8,
+ "commentCount": 9,
  "comments": [
+  {
+   "id": "287306",
+   "author": "kaybara",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-290906-PhcvYEZfYm.jpg",
+   "date": "2026-12-23T18:32:05Z",
+   "text": "tu l'a eu ou la new hollande",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "287277",
    "author": "Ray300",
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
    "date": "2026-12-23T16:43:23Z",
    "text": "I wrote it yesterday, and today it’s already been brought to life. Cool! Thanks",
-   "likes": 0,
+   "likes": 1,
    "version": null,
    "replies": 0
   },
@@ -88,5 +98,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T17:04:29.014Z"
+ "updated": "2026-12-23T18:37:36.172Z"
 }

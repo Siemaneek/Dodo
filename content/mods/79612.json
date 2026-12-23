@@ -9,10 +9,11 @@
   "https://www.kingmods.net/uploads/fs25/mods/unia-pilmet-rex-2518-fs25-kt41d.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/unia-pilmet-rex-2518-fs25-AaNje.jpg"
  ],
+ "videos": [],
  "rating": 2,
  "version": "1.0.0.0",
  "date": "2026-07-11T05:14:26Z",
- "downloads": 7314,
+ "downloads": 7457,
  "categoryEn": "Sprayers",
  "credits": [
   "Agro Kamilos"
@@ -37,7 +38,7 @@
    }
   ]
  },
- "commentCount": 3,
+ "commentCount": 4,
  "comments": [
   {
    "id": "250847",
@@ -47,8 +48,8 @@
    "text": "Hello, great mod ! it's equipped for Farming precison ?",
    "likes": 0,
    "version": null,
-   "replies": 2
+   "replies": 3
   }
  ],
- "updated": "2026-12-17T22:51:47.465Z"
+ "updated": "2026-12-23T18:34:57.147Z"
 }
