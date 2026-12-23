@@ -1,0 +1,41 @@
+{
+ "id": "86422",
+ "title": "Realistic unloading animation for combines",
+ "url": "https://www.kingmods.net/en/fs25/mods/86422/realistic-unloading-animation-for-combines",
+ "download": "https://workupload.com/file/fUyekHtqGFc",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/realistic-unloading-animation-for-combines-fs25-TR4oD.jpg"
+ ],
+ "videos": [],
+ "rating": 4.6,
+ "version": "1.0.0.0",
+ "date": "2026-12-23T10:13:59Z",
+ "downloads": 130,
+ "categoryEn": "Scripts",
+ "credits": [
+  "Dor Jannik"
+ ],
+ "description": {
+  "en": "Replaces the smooth grain stream of all combine harvesters when unloading with flying grain in the texture of the crop (wheat, barley, oat, canola, maize, sorghum, soybean, sunflower). Settings menu in game: Ctrl+K. The discharge may be in incorrect direction but that is changeable with the menu. If you have Problems with your FPS then turn down Density and maximum pieces\n\n\n\nWhen you find problems pls tell me\n\n\n\nHave fun :)",
+  "pl": "Zastępuje równy strumień ziarna ze wszystkich kombajnów podczas rozładunku unoszącym się ziarnem z teksturą danej uprawy (pszenica, jęczmień, owies, rzepak, kukurydza, sorgo, soja, słonecznik). Menu ustawień w grze: Ctrl+K. Zrzut może odbywać się w niewłaściwym kierunku, ale można to zmienić w menu. Jeśli macie problemy z FPS, zmniejszcie gęstość oraz maksymalną liczbę cząsteczek.\n\n\n\nJeśli zauważycie problemy, proszę, poinformujcie mnie.\n\n\n\nMiłej zabawy :)"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-12-23T10:13:59Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.0.0.0",
+    "date": "2026-12-23T10:13:59Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2026-12-23T10:33:25.108Z"
+}

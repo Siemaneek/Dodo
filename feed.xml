@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/mody-fs25.html"/>
   <id>https://dodoscompany.com/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-21T08:52:40.000Z</updated>
+  <updated>2026-12-23T10:13:59.000Z</updated>
+  <entry>
+    <title>Realistic unloading animation for combines 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86422"/>
+    <id>https://dodoscompany.com/mod-86422#1.0.0.0</id>
+    <updated>2026-12-23T10:13:59.000Z</updated>
+    <author><name>Dor Jannik</name></author>
+    <category term="Skrypty"/>
+    <summary>Zastępuje równy strumień ziarna ze wszystkich kombajnów podczas rozładunku unoszącym się ziarnem z teksturą danej uprawy (pszenica, jęczmień, owies, rzepak, kukurydza, sorgo, soja, słonecznik). Menu ustawień w grze: Ctrl+K. Zrzut może odbywać się w niewłaściwym kierunku, ale można to zmienić w menu. Jeśli macie problemy z FPS, zmniejszcie gęstość oraz maksymalną liczbę cząsteczek. Jeśli zauważycie</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-unloading-animation-for-combines-fs25-TR4oD.jpg"/>
+  </entry>
   <entry>
     <title>Minion Weight 2.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86212"/>
@@ -396,15 +406,5 @@
     <category term="Samochody"/>
     <summary>-koszt 8000 -prędkość 105KM/H -moc silnika 81KM -waga 2,1 T -bak paliwa 60L -skrzynia biegów manualna konfigurację -silnik -felgi -nadbudowy -tablice rejestracyjne Interactive control</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-Jy3Fc.jpg"/>
-  </entry>
-  <entry>
-    <title>Nysa 522 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-78083"/>
-    <id>https://dodoscompany.com/mod-78083#2.0.0.0</id>
-    <updated>2026-10-27T08:10:08.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Samochody"/>
-    <summary>Nysa 522 to jeden z najbardziej rozpoznawalnych polskich samochodów dostawczych epoki PRL — model, który przez lata służył milicji, pogotowiu, administracji, rolnictwu i zwykłym ludziom. koszt 5400 moc 70km prędkość 80km/h interacive control</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-J6fLs.jpg"/>
   </entry>
 </feed>

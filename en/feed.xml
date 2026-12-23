@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-21T08:52:40.000Z</updated>
+  <updated>2026-12-23T10:13:59.000Z</updated>
+  <entry>
+    <title>Realistic unloading animation for combines 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86422"/>
+    <id>https://dodoscompany.com/en/mod-86422#1.0.0.0</id>
+    <updated>2026-12-23T10:13:59.000Z</updated>
+    <author><name>Dor Jannik</name></author>
+    <category term="Scripts"/>
+    <summary>Replaces the smooth grain stream of all combine harvesters when unloading with flying grain in the texture of the crop (wheat, barley, oat, canola, maize, sorghum, soybean, sunflower). Settings menu in game: Ctrl+K. The discharge may be in incorrect direction but that is changeable with the menu. If you have Problems with your FPS then turn down Density and maximum pieces When you find problems pl</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-unloading-animation-for-combines-fs25-TR4oD.jpg"/>
+  </entry>
   <entry>
     <title>Minion Weight 2.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86212"/>
@@ -396,15 +406,5 @@
     <category term="Cars"/>
     <summary>-cost 8000 -speed 105 km/h -engine power 81 HP -weight 2.1 t -fuel tank 60 l -manual gearbox configuration -engine -rims -superstructures -license plates Interactive control</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-Jy3Fc.jpg"/>
-  </entry>
-  <entry>
-    <title>Nysa 522 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-78083"/>
-    <id>https://dodoscompany.com/en/mod-78083#2.0.0.0</id>
-    <updated>2026-10-27T08:10:08.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Cars"/>
-    <summary>Nysa 522 is one of the most recognizable Polish delivery vans of the PRL era — a model that served the militia, emergency services, administration, agriculture and ordinary people for years. cost 5400 power 70km speed 80km/h interactive control</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-J6fLs.jpg"/>
   </entry>
 </feed>
