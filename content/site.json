@@ -6493,8 +6493,8 @@
     "support": "",
     "avatar": "",
     "intro": {
-     "pl": "Twórca modów do Farming Simulator 25 — polskie maszyny (Bizon, Ursus), mapa Bobrowo i dodatki na pole.",
-     "en": "Farming Simulator 25 modder — Polish machinery (Bizon, Ursus), the Bobrowo map and field add-ons."
+     "pl": "Twórca modów do Farming Simulator 25 — polskie maszyny (Bizon, Ursus) i dodatki na pole.",
+     "en": "Farming Simulator 25 modder — Polish machinery (Bizon, Ursus) and field add-ons."
     },
     "links": [
      {
@@ -6506,11 +6506,6 @@
      }
     ],
     "mods": [
-     {
-      "url": "https://www.kingmods.net/en/fs25/mods/85392/bobrowo",
-      "title": "",
-      "visible": true
-     },
      {
       "url": "https://www.kingmods.net/en/fs25/mods/85395/bizon-grzesia-elbordo-edit",
       "title": "",
@@ -6577,7 +6572,10 @@
       "visible": true
      }
     ],
-    "visible": true
+    "visible": true,
+    "hiddenMods": [
+     "85392"
+    ]
    },
    {
     "name": "ferbiasty",

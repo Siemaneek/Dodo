@@ -128,16 +128,6 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-932-934-1132-1134-1034-1035-pack-fs25-pltBo.jpg"/>
   </entry>
   <entry>
-    <title>Bobrowo</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-85392"/>
-    <id>https://dodoscompany.com/mod-85392#2026-12-06T14:42:35.000Z</id>
-    <updated>2026-12-06T14:42:35.000Z</updated>
-    <author><name>RadeON24</name></author>
-    <category term="Mapy europejskie"/>
-    <summary>Bobrowo v0.9 Bobrowo to fikcyjna mapa 2 × 2 km w klimacie polskiej wsi, na której znajdują się 4 miejscowości. Mapę stworzył zespół Cztery Konie Mocy (4KM) we współpracy z Farming Agency. Możesz zacząć na jednym z dwóch gotowych gospodarstw - małym lub średnim - albo wybrać jedną z 7 działek przeznaczonych pod budowę własnego gospodarstwa. Co znajdziesz na Bobrowie? 230 pól, a między nimi łąki, la</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bobrowo-fs25-50c06.jpg"/>
-  </entry>
-  <entry>
     <title>Field Birds &amp; Farm Friends 2.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-85401"/>
     <id>https://dodoscompany.com/mod-85401#2.0.0.0</id>
@@ -406,5 +396,15 @@
     <category term="Skrypty"/>
     <summary>🌧️ Rain Glass v1.0 – Realistyczny deszcz na szybach i działające wycieraczki 🚜 Wynieś realizm jazdy w Farming Simulator 25 na zupełnie nowy poziom! Mod Rain Glass całkowicie odmienia doświadczenie pracy w trudnych warunkach pogodowych, wprowadzając zaawansowane efekty wizualne do kabin wszystkich maszyn. Koniec z idealnie suchymi szybami podczas ulewy – teraz naprawdę poczujesz atmosferę nieprze</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-rain-on-windows-fs25-0zIIO.jpg"/>
+  </entry>
+  <entry>
+    <title>Trioliet U-165 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-83392"/>
+    <id>https://dodoscompany.com/mod-83392#1.0.0.0</id>
+    <updated>2026-10-22T07:14:22.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Paszowozy"/>
+    <summary>koszt 2.500 Pojemność 4.5M3 waga 450KG wymagana moc: 30 hp</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/trioliet-u-165-fs25-ZOxAs.jpg"/>
   </entry>
 </feed>

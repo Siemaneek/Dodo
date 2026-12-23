@@ -128,16 +128,6 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-932-934-1132-1134-1034-1035-pack-fs25-pltBo.jpg"/>
   </entry>
   <entry>
-    <title>Bobrowo</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85392"/>
-    <id>https://dodoscompany.com/en/mod-85392#2026-12-06T14:42:35.000Z</id>
-    <updated>2026-12-06T14:42:35.000Z</updated>
-    <author><name>RadeON24</name></author>
-    <category term="European Maps"/>
-    <summary>Bobrowo v0.9 Bobrowo is a fictional 2 × 2 km map set in the Polish countryside, featuring 4 settlements. The map was created by the Cztery Konie Mocy (4KM) team in cooperation with Farming Agency. You can start on one of two ready-made farms—small or medium—or choose one of 7 plots intended for building your own farm. What will you find in Bobrowo? 230 fields, with meadows, forests, rural building</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bobrowo-fs25-50c06.jpg"/>
-  </entry>
-  <entry>
     <title>Field Birds &amp; Farm Friends 2.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85401"/>
     <id>https://dodoscompany.com/en/mod-85401#2.0.0.0</id>
@@ -406,5 +396,15 @@
     <category term="Scripts"/>
     <summary>🌧️ Rain Glass v1.0 – Realistic Rain on Windows &amp; Working Wipers 🚜 Take the realism of driving in Farming Simulator 25 to a whole new level! The Rain Glass mod completely transforms your experience of working in harsh weather conditions by introducing advanced visual effects to all machinery cabins. No more perfectly dry windows during a heavy downpour – now you can truly feel the atmosphere of u</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/realistic-rain-on-windows-fs25-0zIIO.jpg"/>
+  </entry>
+  <entry>
+    <title>Trioliet U-165 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83392"/>
+    <id>https://dodoscompany.com/en/mod-83392#1.0.0.0</id>
+    <updated>2026-10-22T07:14:22.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Feed Mixers"/>
+    <summary>cost 2.500 Capacity 4.5M3 Weight 450KG Required power: 30 hp</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/trioliet-u-165-fs25-ZOxAs.jpg"/>
   </entry>
 </feed>
