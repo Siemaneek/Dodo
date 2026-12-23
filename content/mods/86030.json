@@ -11,7 +11,7 @@
  "rating": 4.6,
  "version": "1.0.0.7",
  "date": "2026-12-17T07:36:44Z",
- "downloads": 2724,
+ "downloads": 2727,
  "categoryEn": "Other Decorations",
  "credits": [
   "Siemanek",
@@ -37,7 +37,7 @@
    }
   ]
  },
- "commentCount": 3,
+ "commentCount": 4,
  "comments": [
   {
    "id": "286767",
@@ -45,9 +45,9 @@
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
    "date": "2026-12-22T09:23:23Z",
    "text": "Hi! If you add the seasonal mask, it will be perfect! Until then, unfortunately, it’s unusable—it stays green even in winter!",
-   "likes": 0,
+   "likes": 1,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "285496",
@@ -60,5 +60,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T01:05:32.302Z"
+ "updated": "2026-12-23T01:09:40.610Z"
 }
