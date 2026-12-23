@@ -10,7 +10,7 @@
  "rating": 4.9,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 1220,
+ "downloads": 1271,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,8 +35,18 @@
    }
   ]
  },
- "commentCount": 9,
+ "commentCount": 11,
  "comments": [
+  {
+   "id": "287316",
+   "author": "k1cher",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-23T18:54:36Z",
+   "text": "Hello, I think nice mod. But this is difficult to set up, and will it automatically adjust to each combine harvester going forward?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "287306",
    "author": "kaybara",
@@ -45,7 +55,7 @@
    "text": "tu l'a eu ou la new hollande",
    "likes": 1,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "287277",
@@ -98,5 +108,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T18:37:36.172Z"
+ "updated": "2026-12-23T19:05:28.964Z"
 }
