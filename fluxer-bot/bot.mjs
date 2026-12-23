@@ -186,8 +186,17 @@ async function announce() {
 /* ------------------------------------------------------------------ YouTube: nowe filmy z kanału → #renders-and-3d (bez listy w repozytorium: bot sprawdza, co już wrzucił) */
 async function youtube() {
 	const Y = CFG.youtube; if (!Y?.channelId) return log('Brak youtube.channelId w server.json.');
-	const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${Y.channelId}`, { signal: AbortSignal.timeout(20000) });
-	if (!r.ok) throw new Error(`YouTube: HTTP ${r.status}`);
+	// YouTube bywa chwilowo niedostępny (HTTP 5xx, 429, brak odpowiedzi): próbujemy 4 razy, a potem odpuszczamy bez błędu —
+	// następny przebieg nadrobi, bo bot i tak porównuje filmy z tym, co już jest na kanale. Inne błędy (np. zły channelId) nadal zgłaszamy.
+	let r = null, why = '';
+	for (const wait of [0, 5000, 15000, 40000]) {
+		if (wait) await sleep(wait);
+		r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${Y.channelId}`, { signal: AbortSignal.timeout(20000) }).catch(e => { why = e.message; return null; });
+		if (r?.ok) break;
+		if (r) { why = `HTTP ${r.status}`; if (r.status < 500 && r.status !== 429) throw new Error(`YouTube: ${why}`); }
+		log(`YouTube: ${why}`);
+	}
+	if (!r?.ok) return log(`::warning::YouTube chwilowo nie odpowiada (${why}) — nowe filmy sprawdzę w następnym przebiegu.`);
 	const xml = await r.text();
 	const dec = t => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 	const videos = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(m => ({ id: (/<yt:videoId>([^<]+)</.exec(m[1]) || [])[1], title: dec((/<title>([^<]*)</.exec(m[1]) || [])[1] || '').replace(/\s+/g, ' ').trim(), date: (/<published>([^<]+)</.exec(m[1]) || [])[1] || '' })).filter(v => v.id);
