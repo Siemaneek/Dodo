@@ -7,10 +7,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/realistic-unloading-animation-for-combines-fs25-TR4oD.jpg"
  ],
  "videos": [],
- "rating": 4.8,
+ "rating": 4.9,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 270,
+ "downloads": 974,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,8 +35,38 @@
    }
   ]
  },
- "commentCount": 2,
+ "commentCount": 7,
  "comments": [
+  {
+   "id": "287255",
+   "author": "debil261",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-23T15:46:59Z",
+   "text": "Great idea",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
+  {
+   "id": "287250",
+   "author": "LittleEgg",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-23T15:37:55Z",
+   "text": "Does this mod also change what it looks like in the tank or no?",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
+  {
+   "id": "287222",
+   "author": "Lagriducoin6",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-15737-GgAMnlmNQX.jpg",
+   "date": "2026-12-23T14:29:13Z",
+   "text": "Bonjour, que pensez-vous de ma cr ?",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
   {
    "id": "287143",
    "author": "Masterkiff92",
@@ -48,5 +78,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T11:27:44.176Z"
+ "updated": "2026-12-23T16:35:34.822Z"
 }

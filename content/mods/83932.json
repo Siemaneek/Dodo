@@ -15,7 +15,7 @@
  "rating": 2.9,
  "version": "1.0.4.0",
  "date": "2026-12-03T07:31:17Z",
- "downloads": 7621,
+ "downloads": 7661,
  "categoryEn": "Small Tractors",
  "credits": [
   "kasztan18m",
@@ -71,7 +71,7 @@
    }
   ]
  },
- "commentCount": 10,
+ "commentCount": 11,
  "comments": [
   {
    "id": "287046",
@@ -81,7 +81,7 @@
    "text": "Po zapsie gry felgi robią się pomarańczowe  a w skepie jest kolor który wybrałem jak naprawić koła lizard",
    "likes": 0,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "282151",
@@ -124,5 +124,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T09:38:21.623Z"
+ "updated": "2026-12-23T16:34:32.138Z"
 }
