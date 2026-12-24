@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-23T10:13:59.000Z</updated>
+  <updated>2026-12-24T08:57:17.000Z</updated>
+  <entry>
+    <title>Unia Pilmet PLUS 1615 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86471"/>
+    <id>https://dodoscompany.com/en/mod-86471#1.0.0.0</id>
+    <updated>2026-12-24T08:57:17.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Sprayers"/>
+    <summary>Cost 27,500 width 18 m Capacity 1800</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/unia-pilmet-plus-1615-fs25-A9NA6.jpg"/>
+  </entry>
   <entry>
     <title>Realistic unloading animation for combines 1.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86422"/>
@@ -396,15 +406,5 @@
     <category term="i3D"/>
     <summary>------Note----- this is a tool for modders of Farming Simulator 25 not a mod for the game itself ------Note----- Re-render every store icon in an FS25 mod ZIP with one click: drag the ZIP in and the icons are rendered by GIANTS Editor and saved back into the mod. FS25 Icons is a simple Windows tool for modders and players who want clean, consistent store icons in Farming Simulator 25. Drag a mod Z</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-KQGAH.jpg"/>
-  </entry>
-  <entry>
-    <title>Polonez Cargo 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-75604"/>
-    <id>https://dodoscompany.com/en/mod-75604#2.0.0.0</id>
-    <updated>2026-10-28T10:01:45.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Cars"/>
-    <summary>-cost 8000 -speed 105 km/h -engine power 81 HP -weight 2.1 t -fuel tank 60 l -manual gearbox configuration -engine -rims -superstructures -license plates Interactive control</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-Jy3Fc.jpg"/>
   </entry>
 </feed>
