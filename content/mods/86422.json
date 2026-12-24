@@ -7,10 +7,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/realistic-unloading-animation-for-combines-fs25-TR4oD.jpg"
  ],
  "videos": [],
- "rating": 4.5,
+ "rating": 4.3,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 2177,
+ "downloads": 2726,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,8 +35,18 @@
    }
   ]
  },
- "commentCount": 17,
+ "commentCount": 18,
  "comments": [
+  {
+   "id": "287588",
+   "author": "Kreatos79",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-24T16:06:34Z",
+   "text": "Hi! Could you perhaps provide a Hungarian translation for it? Thanks!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "287316",
    "author": "k1cher",
@@ -108,5 +118,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-24T08:47:37.275Z"
+ "updated": "2026-12-24T16:27:59.501Z"
 }
