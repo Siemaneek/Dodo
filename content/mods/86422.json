@@ -10,7 +10,7 @@
  "rating": 4.5,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 1504,
+ "downloads": 1895,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,7 +35,7 @@
    }
   ]
  },
- "commentCount": 15,
+ "commentCount": 16,
  "comments": [
   {
    "id": "287316",
@@ -95,7 +95,7 @@
    "text": "Bonjour, que pensez-vous de ma cr ?",
    "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "287143",
@@ -108,5 +108,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T20:58:08.289Z"
+ "updated": "2026-12-24T02:03:14.049Z"
 }
