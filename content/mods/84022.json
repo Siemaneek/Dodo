@@ -8,10 +8,11 @@
   "https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-275-315-hd-fs25-rGfet.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-275-315-hd-fs25-J5jjv.jpg"
  ],
+ "videos": [],
  "rating": 4.2,
  "version": "1.0.0.1",
  "date": "2026-11-08T13:36:14Z",
- "downloads": 8685,
+ "downloads": 9222,
  "categoryEn": "Medium Tractors",
  "credits": [
   "Dor Jannik"
@@ -46,8 +47,18 @@
    }
   ]
  },
- "commentCount": 10,
+ "commentCount": 12,
  "comments": [
+  {
+   "id": "287618",
+   "author": "Hotdogwithmayonnaise",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-24T17:42:35Z",
+   "text": "Great Mod!\n\nI was just wondering if we could change the texture of the Beacons, they look weird",
+   "likes": 1,
+   "version": null,
+   "replies": 1
+  },
   {
    "id": "279456",
    "author": "toto44ouest",
@@ -99,5 +110,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-17T22:33:34.219Z"
+ "updated": "2026-12-24T19:47:54.720Z"
 }
