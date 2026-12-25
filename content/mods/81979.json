@@ -2,19 +2,22 @@
  "id": "81979",
  "title": "Ursus \"MISIO\" 1624 and 1/2",
  "url": "https://www.kingmods.net/en/fs25/mods/81979/ursus-misio-1624-and-12",
- "download": "https://modsfire.com/NKPVrY77nmxAef8",
+ "download": "https://modsfire.com/x7rKXH9BIX78xjH",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-OHtqZ.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-g5izP.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-igkSG.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-E5Hmz.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-CAuy2.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-Ja2yP.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-X5ky7.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-NXiIc.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-vbA6d.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-LpBl4.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-cCyhF.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-misio-1624-and-12-fs25-ozIag.jpg"
+ ],
+ "videos": [
+  "w3RkZNlSdk4"
  ],
  "rating": 4.1,
- "version": "2.0.0.0",
- "date": "2026-12-20T10:06:59Z",
- "downloads": 12233,
+ "version": "2.0.0.1",
+ "date": "2026-12-25T12:44:16Z",
+ "downloads": 13897,
  "categoryEn": "Small Tractors",
  "credits": [
   "RadeON24",
@@ -26,6 +29,11 @@
  },
  "changelog": {
   "en": [
+   {
+    "version": "2.0.0.1",
+    "date": "2026-12-25T12:44:16Z",
+    "text": "- 🎄 Christmas tree on the hood and a festive wreath on the front grille.\n\n- 🦌 Festive antlers on the cab.\n\n- 💡 Colorful Christmas lights.\n\n- 🎁 A large present at the front of the tractor.\n\n- 🎁 Special rear weight with three presents, weighing 600 kg.\n\n- ✨ Festive inscriptions “Merry Christmas” and “Happy New Year”.\n\n- 🔊 Festive “Merry Christmas” horn.\n\n- ❄️ New winter mod icon and store thumbnail.\n\n- 🎨 Improved framing of the store thumbnail."
+   },
    {
     "version": "2.0.0.0",
     "date": "2026-12-20T10:06:59Z",
@@ -48,6 +56,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "2.0.0.1",
+    "date": "2026-12-25T12:44:16Z",
+    "text": "- 🎄 Choinka na masce i świąteczny wieniec na przednim grillu.\n\n- 🦌 Świąteczne poroże na kabinie.\n\n- 💡 Kolorowe oświetlenie świąteczne.\n\n- 🎁 Wielki prezent z przodu ciągnika.\n\n- 🎁 Specjalny tylny obciążnik z trzema prezentami o masie 600 kg.\n\n- ✨ Świąteczne napisy „Merry Christmas” oraz „Happy New Year”.\n\n- 🔊 Świąteczny klakson „Merry Christmas”.\n\n- ❄️ Nowa zimowa ikona moda oraz miniatura sklepowa.\n\n- 🎨 Poprawione kadrowanie miniatury w sklepie."
+   },
    {
     "version": "2.0.0.0",
     "date": "2026-12-20T10:06:59Z",
@@ -79,7 +92,7 @@
    "date": "2026-12-20T18:06:11Z",
    "text": "SZKODA ZE MOD MA NADAL KILKA BLEDOW I OSTRZEZEN",
    "likes": 0,
-   "version": null,
+   "version": "2.0.0.0",
    "replies": 0
   },
   {
@@ -89,7 +102,7 @@
    "date": "2026-12-20T14:41:01Z",
    "text": "Hmmm mod kradziony od Kasztan 18 nawet te same bledy sa",
    "likes": 0,
-   "version": null,
+   "version": "2.0.0.0",
    "replies": 1
   },
   {
@@ -173,8 +186,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-20T18:33:21.082Z",
- "videos": [
-  "w3RkZNlSdk4"
- ]
+ "updated": "2026-12-25T13:08:04.194Z"
 }

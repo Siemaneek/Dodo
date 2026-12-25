@@ -10,7 +10,7 @@
  "rating": 4.3,
  "version": "1.0.0.0",
  "date": "2026-12-23T10:13:59Z",
- "downloads": 2762,
+ "downloads": 3475,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -35,7 +35,7 @@
    }
   ]
  },
- "commentCount": 19,
+ "commentCount": 20,
  "comments": [
   {
    "id": "287588",
@@ -95,7 +95,7 @@
    "text": "Does this mod also change what it looks like in the tank or no?",
    "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "287222",
@@ -118,5 +118,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-24T16:55:22.227Z"
+ "updated": "2026-12-25T13:08:24.698Z"
 }
