@@ -14,7 +14,7 @@
  "rating": 4.6,
  "version": "2.0.0.0",
  "date": "2026-12-05T19:49:53Z",
- "downloads": 5842,
+ "downloads": 5854,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -40,7 +40,7 @@
    }
   ]
  },
- "commentCount": 47,
+ "commentCount": 48,
  "comments": [
   {
    "id": "284386",
@@ -60,7 +60,7 @@
    "text": "Niestety, mod prawdopodobnie koliduje z Animal Package Vanilla Edition, a szkoda.\n\n• Animal Package Vanilla Edition: Wyrzuca następujące błędy odnośnie zwierząt:\n\nAnimal type 'COW' already defined\n\nAnimal type 'PIG' already defined\n\nAnimal type 'SHEEP' already defined\n\nAnimal type 'HORSE' already defined\n\nAnimal type 'CHICKEN' already defined\n\nDodatkowo zauważyłem problem z kotami, który nie wynika z konfliktu z innymi modami (sprawdziłem to również przy wyłączonych modach RedTape, Enhanced Animal System oraz Animal Package Vanilla Edition):\n\n• Koty po zakupie mają 0% zdrowia.\n\n• Nie jedzą karmy i ich zdrowie w ogóle nie rośnie.\n\n• Przy włączonym modzie Enhanced Animal System skutkuje to tym, że po upływie miesiąca po prostu zdychają.",
    "likes": 0,
    "version": null,
-   "replies": 5
+   "replies": 6
   },
   {
    "id": "283347",
@@ -143,5 +143,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-25T07:40:32.930Z"
+ "updated": "2026-12-25T09:00:56.227Z"
 }
