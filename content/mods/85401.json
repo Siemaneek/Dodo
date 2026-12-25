@@ -10,10 +10,11 @@
   "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-dXyfx.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-Gl06X.jpg"
  ],
+ "videos": [],
  "rating": 4.6,
  "version": "2.0.0.0",
  "date": "2026-12-05T19:49:53Z",
- "downloads": 4938,
+ "downloads": 5842,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -39,7 +40,7 @@
    }
   ]
  },
- "commentCount": 46,
+ "commentCount": 47,
  "comments": [
   {
    "id": "284386",
@@ -47,9 +48,9 @@
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
    "date": "2026-12-13T10:50:40Z",
    "text": "Mod removes preplaced buildings on several maps. I've tested 7 different maps and it's the same problem on every map. Without mod no problem.",
-   "likes": 0,
+   "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "283419",
@@ -142,5 +143,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-18T07:18:05.861Z"
+ "updated": "2026-12-25T07:40:32.930Z"
 }
