@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-24T08:57:17.000Z</updated>
+  <updated>2026-12-25T09:47:54.000Z</updated>
+  <entry>
+    <title>Gift 1000 kg Weight 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86530"/>
+    <id>https://dodoscompany.com/en/mod-86530#2.0.0.0</id>
+    <updated>2026-12-25T09:47:54.000Z</updated>
+    <author><name>RadeON24</name></author>
+    <category term="Weights"/>
+    <summary>🎁 1000 kg Gift Bring a festive atmosphere to your farm. This unique weight, shaped like a Christmas gift, combines practical use with a one-of-a-kind appearance. Ensure your tractor's stability and stand out during winter fieldwork! Technical data - Price - 1 100 € - Weight - 1 000 kg - Mounting - Three-point hitch - Category - Weights - Multiplayer support Available wrapping variants - 🔴 Red an</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/gift-1000-kg-weight-fs25-6WN3X.jpg"/>
+  </entry>
   <entry>
     <title>Unia Pilmet PLUS 1615 1.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86471"/>
@@ -396,15 +406,5 @@
     <category term="Scripts"/>
     <summary>New mods!!! from outside ModHub!!! can be added without closing the FS25 application by reloading the savegame. The game itself scans the mods folder — Mod Refresh provides diagnostics for this process. Installation and usage: 1. Place FS25_ModRefresh.zip in the mods folder and select it when loading the savegame. 2. While the map is running, copy the new mod in ZIP format into the mods folder. 3.</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ingame-mod-refresh-fs25-cEx3i.jpg"/>
-  </entry>
-  <entry>
-    <title>Icon generator 1.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83877"/>
-    <id>https://dodoscompany.com/en/mod-83877#1.0.0.0</id>
-    <updated>2026-10-31T15:05:01.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="i3D"/>
-    <summary>------Note----- this is a tool for modders of Farming Simulator 25 not a mod for the game itself ------Note----- Re-render every store icon in an FS25 mod ZIP with one click: drag the ZIP in and the icons are rendered by GIANTS Editor and saved back into the mod. FS25 Icons is a simple Windows tool for modders and players who want clean, consistent store icons in Farming Simulator 25. Drag a mod Z</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-KQGAH.jpg"/>
   </entry>
 </feed>
