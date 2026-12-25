@@ -11,10 +11,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-0mTnu.jpg"
  ],
  "videos": [],
- "rating": 5,
+ "rating": 4,
  "version": "2.0.0.1",
  "date": "2026-12-25T13:20:52Z",
- "downloads": 116,
+ "downloads": 423,
  "categoryEn": "Other Mods",
  "credits": [
   "RadeON24"
@@ -49,7 +49,18 @@
    }
   ]
  },
- "commentCount": 0,
- "comments": [],
- "updated": "2026-12-25T13:36:38.911Z"
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "287839",
+   "author": "RadeON24",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-147894-d3jFSCo1MP.jpg",
+   "date": "2026-12-25T15:53:57Z",
+   "text": "Pełny opis moda na DC",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-25T16:35:31.335Z"
 }
