@@ -11,10 +11,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-JwIiQ.jpg"
  ],
  "videos": [],
- "rating": 4.6,
+ "rating": 4.4,
  "version": "2.0.0.1",
  "date": "2026-12-25T12:49:17Z",
- "downloads": 5943,
+ "downloads": 6310,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -50,8 +50,18 @@
    }
   ]
  },
- "commentCount": 41,
+ "commentCount": 42,
  "comments": [
+  {
+   "id": "287886",
+   "author": "johandenver",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-25T18:02:47Z",
+   "text": "I tried running this with RLRM and placed some cat bowls but I couldn't buy any cats. It just says that there aren't any of this animal type at the dealer. Is there some other way to buy cats?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "284386",
    "author": "robster76",
@@ -141,17 +151,7 @@
    "likes": 1,
    "version": "2.0.0.0",
    "replies": 0
-  },
-  {
-   "id": "282795",
-   "author": "RadeON24",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-147894-d3jFSCo1MP.jpg",
-   "date": "2026-12-06T12:57:34Z",
-   "text": "Tak sobie czytam wasze komentarze i się zastanawiam co jest z Wami nie tak? Czy naprawdę tak ciężko obsłużyć podstawowe czynności moda?",
-   "likes": 0,
-   "version": "2.0.0.0",
-   "replies": 0
   }
  ],
- "updated": "2026-12-25T13:07:52.415Z"
+ "updated": "2026-12-25T18:06:02.273Z"
 }
