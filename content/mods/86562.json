@@ -2,19 +2,19 @@
  "id": "86562",
  "title": "Fuel Theft and Transfer",
  "url": "https://www.kingmods.net/en/fs25/mods/86562/fuel-theft-and-transfer",
- "download": "https://modsfire.com/x7rKXH9BIX78xjH",
+ "download": "https://modsfire.com/HEpZjdi5bnWSqVf",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-3c1Nc.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-Ha7Y1.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-ZrEg4.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-0J5oR.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-YxERZ.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-noENe.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-uvY6O.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-xbOR6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-H5JY6.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-0mTnu.jpg"
  ],
  "videos": [],
- "rating": 2.3,
- "version": "2.0.0.0",
- "date": "2026-12-25T12:57:17Z",
- "downloads": 61,
+ "rating": 5,
+ "version": "2.0.0.1",
+ "date": "2026-12-25T13:20:52Z",
+ "downloads": 116,
  "categoryEn": "Other Mods",
  "credits": [
   "RadeON24"
@@ -26,12 +26,22 @@
  "changelog": {
   "en": [
    {
+    "version": "2.0.0.1",
+    "date": "2026-12-25T13:20:52Z",
+    "text": "The heartbeat sound has been converted."
+   },
+   {
     "version": "2.0.0.0",
     "date": "2026-12-25T12:57:17Z",
     "text": ""
    }
   ],
   "pl": [
+   {
+    "version": "2.0.0.1",
+    "date": "2026-12-25T13:20:52Z",
+    "text": "Dźwięk bicia serca został przekonwertowany."
+   },
    {
     "version": "2.0.0.0",
     "date": "2026-12-25T12:57:17Z",
@@ -41,5 +51,5 @@
  },
  "commentCount": 0,
  "comments": [],
- "updated": "2026-12-25T13:08:10.550Z"
+ "updated": "2026-12-25T13:36:38.911Z"
 }

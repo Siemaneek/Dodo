@@ -6,17 +6,7 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-25T12:57:17.000Z</updated>
-  <entry>
-    <title>Fuel Theft and Transfer 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86562"/>
-    <id>https://dodoscompany.com/en/mod-86562#2.0.0.0</id>
-    <updated>2026-12-25T12:57:17.000Z</updated>
-    <author><name>RadeON24</name></author>
-    <category term="Other Mods"/>
-    <summary>Fuel Theft and Transfer Run out of fuel in the middle of a field? Want to carry an extra supply of diesel on your tractor? Or perhaps you're looking for a slightly less legal way to get some fuel? Fuel Theft and Transfer introduces a new system for transferring, transporting and stealing fuel in Farming Simulator 25, bringing more realism, new gameplay possibilities and an element of risk to your </summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fuel-theft-and-transfer-fs25-3c1Nc.jpg"/>
-  </entry>
+  <updated>2026-12-25T09:47:54.000Z</updated>
   <entry>
     <title>Gift 1000 kg Weight 2.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86530"/>
@@ -406,5 +396,15 @@
     <category term="Scripts"/>
     <summary>New mods!!! from outside ModHub!!! can be added without closing the FS25 application by reloading the savegame. The game itself scans the mods folder — Mod Refresh provides diagnostics for this process. Installation and usage: 1. Place FS25_ModRefresh.zip in the mods folder and select it when loading the savegame. 2. While the map is running, copy the new mod in ZIP format into the mods folder. 3.</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ingame-mod-refresh-fs25-cEx3i.jpg"/>
+  </entry>
+  <entry>
+    <title>Icon generator 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83877"/>
+    <id>https://dodoscompany.com/en/mod-83877#1.0.0.0</id>
+    <updated>2026-10-31T15:05:01.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="i3D"/>
+    <summary>------Note----- this is a tool for modders of Farming Simulator 25 not a mod for the game itself ------Note----- Re-render every store icon in an FS25 mod ZIP with one click: drag the ZIP in and the icons are rendered by GIANTS Editor and saved back into the mod. FS25 Icons is a simple Windows tool for modders and players who want clean, consistent store icons in Farming Simulator 25. Drag a mod Z</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-KQGAH.jpg"/>
   </entry>
 </feed>
