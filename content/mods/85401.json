@@ -14,7 +14,7 @@
  "rating": 4.4,
  "version": "2.0.0.1",
  "date": "2026-12-25T12:49:17Z",
- "downloads": 6595,
+ "downloads": 6737,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -50,8 +50,18 @@
    }
   ]
  },
- "commentCount": 44,
+ "commentCount": 45,
  "comments": [
+  {
+   "id": "288096",
+   "author": "Sper62",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-26T10:27:53Z",
+   "text": "👏👏👏 great job !!! thank you so much",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "287886",
    "author": "johandenver",
@@ -141,17 +151,7 @@
    "likes": 2,
    "version": "2.0.0.0",
    "replies": 1
-  },
-  {
-   "id": "282842",
-   "author": "Bauer Schlapphut",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
-   "date": "2026-12-06T17:24:23Z",
-   "text": "Bardzo lubię ten mod! Uwielbiam słuchać wróbli, tak jak znam to z domu. Poza tym koty zostały jak dotąd zintegrowane tylko z mapą \"Farm Bergmann\". Nie było ani jednego moda na koty. Bociany, wrony, wróble, myszy, koty. Rzeczywiście, wszyscy przyjaciele! \n\nJestem ciekaw następnej aktualizacji. Błędy zawsze mogą się zdarzyć. Tak to już bywa z modowaniem. Jestem całkowicie spokojny, wszystko będzie dobrze!😘",
-   "likes": 1,
-   "version": "2.0.0.0",
-   "replies": 0
   }
  ],
- "updated": "2026-12-26T04:49:45.126Z"
+ "updated": "2026-12-26T10:29:17.640Z"
 }
