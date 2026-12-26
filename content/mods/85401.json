@@ -14,7 +14,7 @@
  "rating": 4.4,
  "version": "2.0.0.1",
  "date": "2026-12-25T12:49:17Z",
- "downloads": 6354,
+ "downloads": 6595,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -50,7 +50,7 @@
    }
   ]
  },
- "commentCount": 43,
+ "commentCount": 44,
  "comments": [
   {
    "id": "287886",
@@ -60,7 +60,7 @@
    "text": "I tried running this with RLRM and placed some cat bowls but I couldn't buy any cats. It just says that there aren't any of this animal type at the dealer. Is there some other way to buy cats?",
    "likes": 0,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "284386",
@@ -153,5 +153,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-25T19:04:06.004Z"
+ "updated": "2026-12-26T04:49:45.126Z"
 }
