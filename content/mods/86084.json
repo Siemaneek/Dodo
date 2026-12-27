@@ -2,20 +2,20 @@
  "id": "86084",
  "title": "FS15 Classics Pack",
  "url": "https://www.kingmods.net/en/fs25/mods/86084/fs15-classics-pack",
- "download": "https://modsfire.com/7w12WCcSvUXOw3p",
+ "download": "https://modsfire.com/kW0bgjO0yDA8dE8",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-zTyr6.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-J5NvR.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-NHJUe.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-quzGZ.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-hB0tm.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-OUrub.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-iaQYP.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-7KRuT.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-V2JNj.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-U7yta.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-tS8fL.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-pZqrO.jpg"
  ],
  "videos": [],
  "rating": 4,
- "version": "1.0.0.2",
- "date": "2026-12-18T08:18:30Z",
- "downloads": 6195,
+ "version": "1.0.0.4",
+ "date": "2026-12-27T17:58:08Z",
+ "downloads": 6295,
  "categoryEn": "Small Tractors",
  "credits": [
   "Siemanek",
@@ -26,11 +26,16 @@
   "Puszkap"
  ],
  "description": {
-  "en": "Machines of Farming Simulator 15 that are not part of Farming Simulator 25, collected in one pack.\n\nThis first version holds the complete Bjornholm starting fleet and is the default machinery of the FS25 Bjornholm conversion. More FS15 machines will follow.\n\n\n\nIncluded machines:\n\n- Sampo Rosenlew Comia C6 with its 14 ft header\n\n- Hürlimann H 488\n\n- Deutz-Fahr AgroStar 6.61\n\n- Brantner E 6535 EURO-LINE (the 8000 l body carries the E 8041 lettering)\n\n- Köckerling Trio 300 M\n\n- Pöttinger Vitasem 302 with Lion 303\n\n- Pöttinger Fox 303\n\n- Kuhn Vari-Master 153\n\n- Suer SB 700, SB 1000, SB 1600 and SB 2400 weights\n\n\n\nChanges compared to the original mods:\n\n- All machines merged into a single mod, no further dependencies\n\n- Hürlimann H 488: doors and roof hatch are operated with Interactive Control instead of mouse control\n\n- Deutz-Fahr AgroStar 6.61: mouse control of doors and windows removed, option names translated, 143 hp version for 51 000 as in FS15, bonnet guard comes with the front loader consoles, sticker options removed\n\n- Hürlimann H 488: front three-point hitch is base equipment, FS15 price\n\n- FS15 shop prices for all machines that were sold in FS15\n\n- Brantner: E 8041 side lettering for the 8000 l configuration, based on the FS22 Brantner E 8041\n\n\n\nProduction years are set for Vehicle Years where the start of production is known.\n\nInteractive Control (optional) is needed to open doors, windows and the roof hatch.\n\n\n\nOriginal mods and authors:\n\n- Sampo Rosenlew Comia C6 by Losiol: https://www.farming-simulator.com/mod.php?mod_id=310362&title=fs2025\n\n- Hürlimann H 488 by MTL Modding Team: https://www.kingmods.net/pl/fs25/mods/75966/hurlimann-h-488\n\n- Deutz-Fahr AgroStar 6.61 by OstblockAgrar_TV, Agro Kamilos: https://www.kingmods.net/pl/fs25/mods/79651/deutz-fahr-agrostar-661\n\n- Brantner E 6535 EURO-LINE by Agrar Manhartsberg: https://www.kingmods.net/pl/fs25/mods/76929/brantner-e-6535-euro-line\n\n- Brantner E 8041 (FS22) by Mlody98: https://www.kingmods.net/pl/fs22/mods/27546/brantner-e-8041\n\n- Köckerling Trio 300 M by kawokulski, Wireframe Modding: https://www.kingmods.net/pl/fs25/mods/66333/kockerling-trio-300-m\n\n- Pöttinger Vitasem 302 by MefiuFs, Miziuu: https://www.kingmods.net/pl/fs25/mods/79711/pottinger-vitasem-302\n\n- Pöttinger Fox 303 by MefiuFs, Miziuu: https://www.kingmods.net/pl/fs25/mods/79712/pottinger-fox-303\n\n- Kuhn Vari-Master 153 by Puszkap: https://www.farming-simulator.com/mod.php?mod_id=318852&title=fs2025\n\n- Suer Weight Pack by RedCat3D: https://www.farming-simulator.com/mod.php?mod_id=306362&title=fs2025\n\n\n\nCredits: Siemanek, Losiol, MTL Modding Team, OstblockAgrar_TV, Agro Kamilos, Agrar Manhartsberg, Mlody98, kawokulski, Wireframe Modding, MefiuFs, Miziuu, Puszkap, RedCat3D",
-  "pl": "Maszyny z Farming Simulator 15, których nie ma w Farming Simulator 25, zebrane w jednym pakiecie.\n\nTa pierwsza wersja zawiera kompletny zestaw początkowy Bjornholm i stanowi domyślny park maszynowy konwersji Bjornholm do FS25. Wkrótce pojawią się kolejne maszyny z FS15.\n\n\n\nZawarte maszyny:\n\n- Sampo Rosenlew Comia C6 z hederem 14-stopowym\n\n- Hürlimann H 488\n\n- Deutz-Fahr AgroStar 6.61\n\n- Brantner E 6535 EURO-LINE (zbiornik o pojemności 8000 l ma oznaczenie E 8041)\n\n- Köckerling Trio 300 M\n\n- Pöttinger Vitasem 302 z Lion 303\n\n- Pöttinger Fox 303\n\n- Kuhn Vari-Master 153\n\n- Obciążniki Suer SB 700, SB 1000, SB 1600 i SB 2400\n\n\n\nZmiany w porównaniu z oryginalnymi modami:\n\n- Wszystkie maszyny połączone w jeden mod, bez dodatkowych zależności\n\n- Hürlimann H 488: drzwi i klapa dachowa są obsługiwane za pomocą Interactive Control zamiast sterowania myszą\n\n- Deutz-Fahr AgroStar 6.61: usunięto sterowanie myszą drzwiami i oknami, przetłumaczono nazwy opcji, wersja 143 KM za 51 000, tak jak w FS15, osłona maski jest dostarczana z konsolami ładowacza czołowego, usunięto opcje naklejek\n\n- Hürlimann H 488: przedni trzypunktowy układ zawieszenia jest wyposażeniem podstawowym, cena z FS15\n\n- Ceny sklepowe z FS15 dla wszystkich maszyn, które były sprzedawane w FS15\n\n- Brantner: boczne oznaczenie E 8041 dla konfiguracji 8000 l, na podstawie Brantner E 8041 z FS22\n\n\n\nLata produkcji są ustawione w Vehicle Years, jeśli znany jest początek produkcji.\n\nInteractive Control (opcjonalny) jest wymagany do otwierania drzwi, okien i klapy dachowej.\n\n\n\nOryginalne mody i autorzy:\n\n- Sampo Rosenlew Comia C6 autorstwa Losiol: https://www.farming-simulator.com/mod.php?mod_id=310362&title=fs2025\n\n- Hürlimann H 488 autorstwa MTL Modding Team: https://www.kingmods.net/pl/fs25/mods/75966/hurlimann-h-488\n\n- Deutz-Fahr AgroStar 6.61 autorstwa OstblockAgrar_TV, Agro Kamilos: https://www.kingmods.net/pl/fs25/mods/79651/deutz-fahr-agrostar-661\n\n- Brantner E 6535 EURO-LINE autorstwa Agrar Manhartsberg: https://www.kingmods.net/pl/fs25/mods/76929/brantner-e-6535-euro-line\n\n- Brantner E 8041 (FS22) autorstwa Mlody98: https://www.kingmods.net/pl/fs22/mods/27546/brantner-e-8041\n\n- Köckerling Trio 300 M autorstwa kawokulski, Wireframe Modding: https://www.kingmods.net/pl/fs25/mods/66333/kockerling-trio-300-m\n\n- Pöttinger Vitasem 302 autorstwa MefiuFs, Miziuu: https://www.kingmods.net/pl/fs25/mods/79711/pottinger-vitasem-302\n\n- Pöttinger Fox 303 autorstwa MefiuFs, Miziuu: https://www.kingmods.net/pl/fs25/mods/79712/pottinger-fox-303\n\n- Kuhn Vari-Master 153 autorstwa Puszkap: https://www.farming-simulator.com/mod.php?mod_id=318852&title=fs2025\n\n- Suer Weight Pack autorstwa RedCat3D: https://www.farming-simulator.com/mod.php?mod_id=306362&title=fs2025\n\n\n\nPodziękowania: Siemanek, Losiol, MTL Modding Team, OstblockAgrar_TV, Agro Kamilos, Agrar Manhartsberg, Mlody98, kawokulski, Wireframe Modding, MefiuFs, Miziuu, Puszkap, RedCat3D"
+  "en": "Machines of Farming Simulator 15 that are not part of Farming Simulator 25, collected in one pack.\n\nThis first version holds the complete Bjornholm starting fleet and is the default machinery of the FS25 Bjornholm conversion. More FS15 machines will follow.\n\n\n\nIncluded machines:\n\n- Sampo Rosenlew Comia C6 with its 14 ft header\n\n- Hürlimann H 488\n\n- Deutz-Fahr AgroStar 6.61\n\n- Brantner E 6535 EURO-LINE (the 8000 l body carries the E 8041 lettering)\n\n- Köckerling Trio 300 M\n\n- Pöttinger Vitasem 302 A/ADD with Lion 303 (also as a bundle)\n\n- Kuhn Vari-Master 153\n\n- Suer SB 700, SB 1000, SB 1600 and SB 2400 weights\n\n\n\nChanges compared to the original mods:\n\n- All machines merged into a single mod, no further dependencies\n\n- Hürlimann H 488: doors and roof hatch are operated with Interactive Control instead of mouse control\n\n- Deutz-Fahr AgroStar 6.61: mouse control of doors and windows removed, option names translated, 143 hp version for 51 000 as in FS15, bonnet guard comes with the front loader consoles, sticker options removed\n\n- Hürlimann H 488: front three-point hitch is base equipment, FS15 price\n\n- FS15 shop prices for all machines that were sold in FS15\n\n- Brantner: E 8041 side lettering for the 8000 l configuration, based on the FS22 Brantner E 8041\n\n- Pöttinger Vitasem 302 A/ADD and Lion 303: converted from the FS22 materials to the FS25 vehicle shader and material library\n\n\n\nProduction years are set for Vehicle Years where the start of production is known.\n\nInteractive Control (optional) is needed to open doors, windows and the roof hatch.\n\n\n\nOriginal mods and authors:\n\n- Sampo Rosenlew Comia C6 by Losiol: https://www.farming-simulator.com/mod.php?mod_id=310362&title=fs2025\n\n- Hürlimann H 488 by MTL Modding Team: https://www.kingmods.net/pl/fs25/mods/75966/hurlimann-h-488\n\n- Deutz-Fahr AgroStar 6.61 by OstblockAgrar_TV, Agro Kamilos: https://www.kingmods.net/pl/fs25/mods/79651/deutz-fahr-agrostar-661\n\n- Brantner E 6535 EURO-LINE by Agrar Manhartsberg: https://www.kingmods.net/pl/fs25/mods/76929/brantner-e-6535-euro-line\n\n- Brantner E 8041 (FS22) by Mlody98: https://www.kingmods.net/pl/fs22/mods/27546/brantner-e-8041\n\n- Köckerling Trio 300 M by kawokulski, Wireframe Modding: https://www.kingmods.net/pl/fs25/mods/66333/kockerling-trio-300-m\n\n- Pöttinger Vitasem 302 A/ADD + Lion 303 (FS22) by Arek\n\n- Kuhn Vari-Master 153 by Puszkap: https://www.farming-simulator.com/mod.php?mod_id=318852&title=fs2025\n\n- Suer Weight Pack by RedCat3D: https://www.farming-simulator.com/mod.php?mod_id=306362&title=fs2025\n\n\n\nCredits: Siemanek, Losiol, MTL Modding Team, OstblockAgrar_TV, Agro Kamilos, Agrar Manhartsberg, Mlody98, kawokulski, Wireframe Modding, MefiuFs, Miziuu, Puszkap, RedCat3D",
+  "pl": "Maszyny z Farming Simulator 15, których nie ma w Farming Simulator 25, zebrane w jednym pakiecie.\n\nTa pierwsza wersja zawiera kompletny zestaw startowy Bjornholm i stanowi domyślny park maszynowy konwersji Bjornholm do FS25. Wkrótce pojawią się kolejne maszyny z FS15.\n\n\n\nZawarte maszyny:\n\n- Sampo Rosenlew Comia C6 z hederem o szerokości 14 stóp\n\n- Hürlimann H 488\n\n- Deutz-Fahr AgroStar 6.61\n\n- Brantner E 6535 EURO-LINE (zbiornik o pojemności 8000 l ma oznaczenie E 8041)\n\n- Köckerling Trio 300 M\n\n- Pöttinger Vitasem 302 A/ADD z Lion 303 (również jako zestaw)\n\n- Kuhn Vari-Master 153\n\n- Obciążniki Suer SB 700, SB 1000, SB 1600 i SB 2400\n\n\n\nZmiany w porównaniu z oryginalnymi modami:\n\n- Wszystkie maszyny połączono w jeden mod, bez dodatkowych zależności\n\n- Hürlimann H 488: drzwi i klapa dachowa są obsługiwane za pomocą Interactive Control zamiast sterowania myszą\n\n- Deutz-Fahr AgroStar 6.61: usunięto sterowanie myszą drzwiami i szybami, przetłumaczono nazwy opcji, dodano wersję 143 KM za 51 000, tak jak w FS15, osłona maski jest dostarczana wraz z konsolami ładowacza czołowego, usunięto opcje naklejek\n\n- Hürlimann H 488: przedni trzypunktowy układ zawieszenia jest wyposażeniem standardowym, cena z FS15\n\n- Ceny sklepowe z FS15 dla wszystkich maszyn, które były sprzedawane w FS15\n\n- Brantner: boczne oznaczenie E 8041 dla konfiguracji 8000 l, na podstawie Brantner E 8041 z FS22\n\n- Pöttinger Vitasem 302 A/ADD i Lion 303: przekonwertowane z materiałów FS22 na shader pojazdów i bibliotekę materiałów FS25\n\n\n\nLata produkcji są ustawiane w Vehicle Years, jeśli znany jest początek produkcji.\n\nInteractive Control (opcjonalny) jest wymagany do otwierania drzwi, szyb i klapy dachowej.\n\n\n\nOryginalne mody i autorzy:\n\n- Sampo Rosenlew Comia C6 autorstwa Losiol: https://www.farming-simulator.com/mod.php?mod_id=310362&title=fs2025\n\n- Hürlimann H 488 autorstwa MTL Modding Team: https://www.kingmods.net/pl/fs25/mods/75966/hurlimann-h-488\n\n- Deutz-Fahr AgroStar 6.61 autorstwa OstblockAgrar_TV, Agro Kamilos: https://www.kingmods.net/pl/fs25/mods/79651/deutz-fahr-agrostar-661\n\n- Brantner E 6535 EURO-LINE autorstwa Agrar Manhartsberg: https://www.kingmods.net/pl/fs25/mods/76929/brantner-e-6535-euro-line\n\n- Brantner E 8041 (FS22) autorstwa Mlody98: https://www.kingmods.net/pl/fs22/mods/27546/brantner-e-8041\n\n- Köckerling Trio 300 M autorstwa kawokulski, Wireframe Modding: https://www.kingmods.net/pl/fs25/mods/66333/kockerling-trio-300-m\n\n- Pöttinger Vitasem 302 A/ADD + Lion 303 (FS22) autorstwa Arek\n\n- Kuhn Vari-Master 153 autorstwa Puszkap: https://www.farming-simulator.com/mod.php?mod_id=318852&title=fs2025\n\n- Suer Weight Pack autorstwa RedCat3D: https://www.farming-simulator.com/mod.php?mod_id=306362&title=fs2025\n\n\n\nAutorzy: Siemanek, Losiol, MTL Modding Team, OstblockAgrar_TV, Agro Kamilos, Agrar Manhartsberg, Mlody98, kawokulski, Wireframe Modding, MefiuFs, Miziuu, Puszkap, RedCat3D"
  },
  "changelog": {
   "en": [
+   {
+    "version": "1.0.0.4",
+    "date": "2026-12-27T17:58:08Z",
+    "text": "- New Pöttinger Vitasem 302 A/ADD and Lion 303 models (by Arek): 600 l and 1000 l hopper, warning boards and handrail options, working lights, ridge markers on the Lion\n\n- Lion 303 and Vitasem 302 available as a bundle in the shop\n\n- Pöttinger Fox 303 removed from the pack - sell it before updating if you own one\n\n- New store icons and mod icon\n\n- Fixed a duplicate node in the tyres of the Deutz-Fahr AgroStar 6.61"
+   },
    {
     "version": "1.0.0.2",
     "date": "2026-12-18T08:18:30Z",
@@ -38,6 +43,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "1.0.0.4",
+    "date": "2026-12-27T17:58:08Z",
+    "text": "- Nowe modele Pöttinger Vitasem 302 A/ADD i Lion 303 (autorstwa Areka): zbiornik 600 l i 1000 l, opcje tablic ostrzegawczych i poręczy, światła robocze, znaczniki śladów w Lionie\n\n- Lion 303 i Vitasem 302 są dostępne w sklepie jako pakiet\n\n- Pöttinger Fox 303 został usunięty z pakietu — jeśli go posiadasz, sprzedaj go przed aktualizacją\n\n- Nowe ikony sklepu i moda\n\n- Naprawiono duplikat węzła w oponach Deutz-Fahr AgroStar 6.61"
+   },
    {
     "version": "1.0.0.2",
     "date": "2026-12-18T08:18:30Z",
@@ -54,7 +64,7 @@
    "date": "2026-12-22T08:44:16Z",
    "text": "This is awesome, i might just go back and play 15.. If you can find it. I'd love to see the Ford Forces pack in 22 or25",
    "likes": 1,
-   "version": null,
+   "version": "1.0.0.2",
    "replies": 1
   },
   {
@@ -64,7 +74,7 @@
    "date": "2026-12-18T22:01:12Z",
    "text": "https://www.kingmods.net/pl/fs25/mods/60668/pottinger-vitasem-302aadd lepiej jak byś użył tego siewnika",
    "likes": 1,
-   "version": null,
+   "version": "1.0.0.2",
    "replies": 1
   },
   {
@@ -74,7 +84,7 @@
    "date": "2026-12-18T14:26:10Z",
    "text": "nice do pls fs13 classic pack that one with buehrer and fahr combine and some other stuff",
    "likes": 1,
-   "version": null,
+   "version": "1.0.0.2",
    "replies": 0
   },
   {
@@ -84,9 +94,9 @@
    "date": "2026-12-18T10:25:52Z",
    "text": "Bravo je ne sais si tu feras dautres adaptation de fs (13, 17, 19) mais merci pour tes partages",
    "likes": 1,
-   "version": null,
+   "version": "1.0.0.2",
    "replies": 0
   }
  ],
- "updated": "2026-12-27T17:53:43.098Z"
+ "updated": "2026-12-27T18:22:22.845Z"
 }
