@@ -15,7 +15,7 @@
  "rating": 4.1,
  "version": "2.0.0.6",
  "date": "2026-12-25T12:44:29Z",
- "downloads": 13023,
+ "downloads": 13035,
  "categoryEn": "Medium Tractors",
  "credits": [
   "RadeON24",
@@ -102,7 +102,7 @@
    }
   ]
  },
- "commentCount": 104,
+ "commentCount": 105,
  "comments": [
   {
    "id": "288462",
@@ -112,7 +112,7 @@
    "text": "Se ve genial pero en mi casa me desaparece las categorías en la tienda todos los tractores camión y más cosas no e podido encontrar el por qué está en este mod Noce si asé conflicto con otro o los script algo está mal",
    "likes": 0,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "284531",
@@ -205,5 +205,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-27T02:02:42.488Z"
+ "updated": "2026-12-27T03:24:29.881Z"
 }
