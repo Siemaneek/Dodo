@@ -14,7 +14,7 @@
  "rating": 4.4,
  "version": "2.0.0.2",
  "date": "2026-12-27T08:05:43Z",
- "downloads": 7157,
+ "downloads": 7187,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -60,8 +60,18 @@
    }
   ]
  },
- "commentCount": 47,
+ "commentCount": 48,
  "comments": [
+  {
+   "id": "288486",
+   "author": "JesperDK",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2026-12-27T08:38:55Z",
+   "text": "Hi RadeON24, thanks for a great mod, and for the quick updates!  One small suggestion: the \"Sell feeder or nest\" action (Ctrl+F9) is always active when you are on foot. The help text is on screen all the time, and the list lets you sell feeders and nests anywhere on the map. Could you make it active only when the player is close to their own feeder or nest, and only list the ones nearby? I tried this in my own copy with a 6 m limit: 001/013.lua checks the distance about twice a second and uses setActionEventActive and setActionEventTextVisibility to turn the action and its help text on and off. The construction menu can stay as it is. I'm happy to send you the changed file if you want it. Thanks!",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "288096",
    "author": "Sper62",
@@ -151,17 +161,7 @@
    "likes": 0,
    "version": "2.0.0.0",
    "replies": 1
-  },
-  {
-   "id": "282934",
-   "author": "piermit",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
-   "date": "2026-12-07T08:03:30Z",
-   "text": "bonjour a tous bon moi avec le mod tous mes bâtiments et les usines  disparaisses  , j'enleve le mod tous reviens pourquoi ?  je joue sur la carte catuai  merci",
-   "likes": 2,
-   "version": "2.0.0.0",
-   "replies": 1
   }
  ],
- "updated": "2026-12-27T08:27:58.414Z"
+ "updated": "2026-12-27T08:55:34.137Z"
 }
