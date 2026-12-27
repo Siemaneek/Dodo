@@ -15,7 +15,7 @@
  "rating": 3.9,
  "version": "1.0.7.4",
  "date": "2026-12-27T18:04:44Z",
- "downloads": 6768,
+ "downloads": 6833,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -41,7 +41,7 @@
    }
   ]
  },
- "commentCount": 6,
+ "commentCount": 7,
  "comments": [
   {
    "id": "288600",
@@ -51,7 +51,7 @@
    "text": "to jest pełna wersja ?",
    "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "285810",
@@ -74,5 +74,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-27T18:22:38.352Z"
+ "updated": "2026-12-27T18:54:10.036Z"
 }
