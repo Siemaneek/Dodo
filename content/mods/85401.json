@@ -2,19 +2,19 @@
  "id": "85401",
  "title": "Field Birds & Farm Friends",
  "url": "https://www.kingmods.net/en/fs25/mods/85401/field-birds-farm-friends",
- "download": "https://modsfire.com/tuC2tVTyftFCvej",
+ "download": "https://modsfire.com/j5ox6TDubN6Nbc5",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-uVduq.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-303tB.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-uUyvY.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-glmUf.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-JwIiQ.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-JmkFv.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-81lW8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-QQbRJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-iZp9g.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-JE1jq.jpg"
  ],
  "videos": [],
  "rating": 4.4,
- "version": "2.0.0.1",
- "date": "2026-12-25T12:49:17Z",
- "downloads": 6982,
+ "version": "2.0.0.2",
+ "date": "2026-12-27T08:05:43Z",
+ "downloads": 7157,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -27,6 +27,11 @@
  "changelog": {
   "en": [
    {
+    "version": "2.0.0.2",
+    "date": "2026-12-27T08:05:43Z",
+    "text": "Fixed RLRM compatibility. All cat varieties are now available for purchase regardless of dealer stock. Tested with RLRM v1.5.0.0."
+   },
+   {
     "version": "2.0.0.1",
     "date": "2026-12-25T12:49:17Z",
     "text": "- Fixed disappearing buildings and production points on maps.\n\n- Added compatibility with Realistic Livestock RM.\n\n- Improved cat growth, breeding and hunting behavior.\n\n- Fixed kittens not switching to adult models without restarting the game.\n\n- Improved cat bowl placement and collisions."
@@ -38,6 +43,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "2.0.0.2",
+    "date": "2026-12-27T08:05:43Z",
+    "text": "Naprawiono kompatybilność z RLRM. Wszystkie odmiany kotów są teraz dostępne w sprzedaży niezależnie od stanu magazynowego dealera. Przetestowano z RLRM v1.5.0.0."
+   },
    {
     "version": "2.0.0.1",
     "date": "2026-12-25T12:49:17Z",
@@ -59,7 +69,7 @@
    "date": "2026-12-26T10:27:53Z",
    "text": "👏👏👏 great job !!! thank you so much",
    "likes": 1,
-   "version": null,
+   "version": "2.0.0.1",
    "replies": 0
   },
   {
@@ -69,7 +79,7 @@
    "date": "2026-12-25T18:02:47Z",
    "text": "I tried running this with RLRM and placed some cat bowls but I couldn't buy any cats. It just says that there aren't any of this animal type at the dealer. Is there some other way to buy cats?",
    "likes": 0,
-   "version": null,
+   "version": "2.0.0.1",
    "replies": 3
   },
   {
@@ -153,5 +163,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-26T19:58:44.866Z"
+ "updated": "2026-12-27T08:27:58.414Z"
 }
