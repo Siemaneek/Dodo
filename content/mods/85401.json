@@ -14,7 +14,7 @@
  "rating": 4.5,
  "version": "2.0.0.2",
  "date": "2026-12-27T08:05:43Z",
- "downloads": 7252,
+ "downloads": 7440,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -60,7 +60,7 @@
    }
   ]
  },
- "commentCount": 49,
+ "commentCount": 50,
  "comments": [
   {
    "id": "288500",
@@ -80,7 +80,7 @@
    "text": "Hi RadeON24, thanks for a great mod, and for the quick updates!  One small suggestion: the \"Sell feeder or nest\" action (Ctrl+F9) is always active when you are on foot. The help text is on screen all the time, and the list lets you sell feeders and nests anywhere on the map. Could you make it active only when the player is close to their own feeder or nest, and only list the ones nearby? I tried this in my own copy with a 6 m limit: 001/013.lua checks the distance about twice a second and uses setActionEventActive and setActionEventTextVisibility to turn the action and its help text on and off. The construction menu can stay as it is. I'm happy to send you the changed file if you want it. Thanks!",
    "likes": 0,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "288096",
@@ -163,5 +163,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-27T09:50:07.264Z"
+ "updated": "2026-12-27T16:21:13.631Z"
 }
