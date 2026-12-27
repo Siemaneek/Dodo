@@ -11,10 +11,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/field-birds-farm-friends-fs25-JE1jq.jpg"
  ],
  "videos": [],
- "rating": 4.4,
+ "rating": 4.5,
  "version": "2.0.0.2",
  "date": "2026-12-27T08:05:43Z",
- "downloads": 7187,
+ "downloads": 7252,
  "categoryEn": "Other Animals",
  "credits": [
   "RadeON24",
@@ -60,8 +60,18 @@
    }
   ]
  },
- "commentCount": 48,
+ "commentCount": 49,
  "comments": [
+  {
+   "id": "288500",
+   "author": "Nils140220",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-27T09:38:31Z",
+   "text": "Ist der Mod mit denn Tierpack aus'm Modhub kompatibel?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "288486",
    "author": "JesperDK",
@@ -151,17 +161,7 @@
    "likes": 0,
    "version": "2.0.0.0",
    "replies": 1
-  },
-  {
-   "id": "283043",
-   "author": "Tankieboy",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
-   "date": "2026-12-07T15:54:30Z",
-   "text": "mod removes buildings on Witcombe!",
-   "likes": 0,
-   "version": "2.0.0.0",
-   "replies": 1
   }
  ],
- "updated": "2026-12-27T08:55:34.137Z"
+ "updated": "2026-12-27T09:50:07.264Z"
 }
