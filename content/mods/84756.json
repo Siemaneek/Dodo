@@ -12,10 +12,10 @@
   "https://www.kingmods.net/uploads/fs25/mods/madafaker-v2-ursus-1614-150250hp-fs25-GJjIj.jpg"
  ],
  "videos": [],
- "rating": 4.3,
+ "rating": 4.1,
  "version": "2.0.0.6",
  "date": "2026-12-25T12:44:29Z",
- "downloads": 12194,
+ "downloads": 13023,
  "categoryEn": "Medium Tractors",
  "credits": [
   "RadeON24",
@@ -102,8 +102,18 @@
    }
   ]
  },
- "commentCount": 103,
+ "commentCount": 104,
  "comments": [
+  {
+   "id": "288462",
+   "author": "Yonmei",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-117807-uyBBSRDd8t.jpg",
+   "date": "2026-12-27T01:52:54Z",
+   "text": "Se ve genial pero en mi casa me desaparece las categorías en la tienda todos los tractores camión y más cosas no e podido encontrar el por qué está en este mod Noce si asé conflicto con otro o los script algo está mal",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "284531",
    "author": "ferrar1225",
@@ -193,17 +203,7 @@
    "likes": 1,
    "version": "2.0.0.4",
    "replies": 1
-  },
-  {
-   "id": "281370",
-   "author": "Arti56boos",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
-   "date": "2026-11-29T21:10:36Z",
-   "text": "Tak masz racje za pomocą myszki można te siewniki opuścić , Przepraszam Cie ale mam 57 lat i czasami trudno cos ogarnąć a Madafaker to sztos w Fs25 i chcialbym by był idealny hihi , na wszystkich zapisach go mam ale fajny też jest Misio . Pozdrawiam.",
-   "likes": 0,
-   "version": "2.0.0.4",
-   "replies": 0
   }
  ],
- "updated": "2026-12-25T13:07:55.947Z"
+ "updated": "2026-12-27T02:02:42.488Z"
 }
