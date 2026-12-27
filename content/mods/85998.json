@@ -12,7 +12,7 @@
  "rating": 4.7,
  "version": "1.0.0.1",
  "date": "2026-12-19T08:28:40Z",
- "downloads": 10283,
+ "downloads": 12870,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -47,8 +47,18 @@
    }
   ]
  },
- "commentCount": 40,
+ "commentCount": 41,
  "comments": [
+  {
+   "id": "288634",
+   "author": "AgrarlohnMarling",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-356029-h1mv9lMu5q.jpg",
+   "date": "2026-12-27T19:14:25Z",
+   "text": "Geiler Mod Weiter So😍",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "286954",
    "author": "Ray300",
@@ -138,17 +148,7 @@
    "likes": 1,
    "version": null,
    "replies": 1
-  },
-  {
-   "id": "285111",
-   "author": "Pascal WA",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-96461-QvanXUonpm.jpg",
-   "date": "2026-12-16T14:47:14Z",
-   "text": "Hab sowas schon fertig einfliegen komplett mit neuer Physik und allem",
-   "likes": 1,
-   "version": null,
-   "replies": 3
   }
  ],
- "updated": "2026-12-22T20:09:30.736Z"
+ "updated": "2026-12-27T19:25:34.309Z"
 }
