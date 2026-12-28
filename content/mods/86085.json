@@ -2,20 +2,20 @@
  "id": "86085",
  "title": "Bjornholm FS15 Remake",
  "url": "https://www.kingmods.net/en/fs25/mods/86085/bjornholm-fs15-remake",
- "download": "https://modsfire.com/rY9Kw2UpWZdlW2l",
+ "download": "https://modsfire.com/JtVYAEY8b5KDgSn",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-QNh5C.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-JxNn6.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-8Ev59.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-A3ZJE.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-kdJb6.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-nzOwW.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-flR3n.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-HIhX4.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-qg3zs.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-r2maO.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-OJp5f.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-18VVu.jpg"
  ],
  "videos": [],
  "rating": 2.4,
- "version": "1.0.7.4",
- "date": "2026-12-27T18:03:33Z",
- "downloads": 4562,
+ "version": "1.0.7.5",
+ "date": "2026-12-28T13:26:31Z",
+ "downloads": 4568,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -28,12 +28,22 @@
  "changelog": {
   "en": [
    {
+    "version": "1.0.7.5",
+    "date": "2026-12-28T13:26:31Z",
+    "text": "- Carpenter moved from the farm yard, where it had no building, to the sawmill\n\n- Potato processing, preserved food, soup factory and oil mill moved right next to their buildings\n\n- Works in running savegames, no new game needed"
+   },
+   {
     "version": "1.0.7.4",
     "date": "2026-12-27T18:03:33Z",
     "text": "SEASONS AND LOOK\n\n- The trees change with the seasons: fresh leaves in spring, autumn colours, bare in winter\n\n- Meadows bloom from May to the beginning of September and turn dry in autumn and winter\n\n- Snow and rain wetness on fences, rocks, logs and other outdoor objects\n\n- Real 3D trees in the distance\n\n- Brighter daylight and more neutral colours\n\n- 63 missing Farming Simulator 15 objects are back: road signs, manhole covers, the weighbridge plate and more\n\n- Lamps with a light switch in the barns and sheds\n\n\n\nGAMEPLAY\n\n- Seeds and fertiliser can be taken on the farm and at the garden centre again; on the farm both can be switched to storage\n\n- The four grass heaps and the hay barn buy grass, hay and bales; the hay barn also buys straw and can be switched to storage\n\n- New productions: carpenter, potato processing, preserved food, soup factory and oil mill\n\n- AI road network, deadwood, tree transport and rock missions\n\n- Precision Farming soil map, electric charging and methane station\n\n- In a new career the fields of the other farmers start with crops\n\n\n\nFIXES FROM YOUR REPORTS\n\n- Transport company: the gold coin can be reached by the stairs, one unloading point instead of two\n\n- Map icons of the selling points sit on the unloading pits\n\n- Biomass heating plant: the unloading point is on the pit, the doubled building is gone\n\n- Chicken pen: feeding works, egg pallets get a level spot\n\n- Sawmill and farm kiosk: unloading areas can be reached\n\n- Fixed flickering surfaces\n\n- Removed invisible collisions at the harbour and the sawmill\n\n\n\nIMPORTANT\n\n- Update FS15 Buildings, Bjornholm Farmhouse, FS15 Trees and FS15 Classics Pack together with the map\n\n- The switchable points and the starting crops need a new savegame"
    }
   ],
   "pl": [
+   {
+    "version": "1.0.7.5",
+    "date": "2026-12-28T13:26:31Z",
+    "text": "- Carpenter przeniesiono z gospodarstwa, gdzie nie miał żadnego budynku, do tartaku\n\n- Przetwórnię ziemniaków, przetwórnię konserw, fabrykę zup i olejarnię przeniesiono tuż obok ich budynków\n\n- Działa z istniejącymi zapisami gry, nie trzeba rozpoczynać nowej gry"
+   },
    {
     "version": "1.0.7.4",
     "date": "2026-12-27T18:03:33Z",
@@ -50,7 +60,7 @@
    "date": "2026-12-28T12:07:15Z",
    "text": "Esto no es una critica es solo informativo en la granja al lado del silo hay una produccion invisible (carpinteria) estan los triggers pero no hay edificio",
    "likes": 1,
-   "version": null,
+   "version": "1.0.7.4",
    "replies": 1
   },
   {
@@ -74,5 +84,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-28T13:11:24.849Z"
+ "updated": "2026-12-28T13:27:59.232Z"
 }
