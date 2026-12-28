@@ -659,7 +659,8 @@
      "en": "A mod for Farming Simulator 15: separate field of view on foot, behind the vehicle, in tractor and combine cabs, fluent steering wheel and camera. Settings: Left Ctrl + K."
     },
     "badge": "new",
-    "visible": true
+    "visible": true,
+    "pageId": "15000001"
    },
    {
     "title": "FS15 Trees",

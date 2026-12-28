@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261228-f';
+export const ASSET_V = '20261228-g';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -296,6 +296,8 @@ const catTitle = en => String(en || '').trim().split(/\s+/).map(w => /^i3d$/i.te
 const catKey = m => String(m.categoryEn || m.category?.en || '').toLowerCase().trim();
 const catName = (m, lang) => { const k = catKey(m); return lang === 'pl' ? (CAT_EN[k]?.[0] || tr(m.category, 'pl') || m.categoryEn || '') : (m.categoryEn || tr(m.category, 'en') || ''); };
 export const profSlug = u => ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(u || '') || [])[1] || '').toLowerCase();
+// mod spoza KingMods (np. FS15 na ModsFire) dostaje własną stronę szczegółów po numerze „pageId” i pliku content/mods/<pageId>.json
+export const modIdOf = m => kmId(m?.url) || (/^\d{8,9}$/.test(String(m?.pageId || '')) ? String(m.pageId) : null);
 export const kmId = u => (/kingmods\.net\/.*\/mods\/(\d+)(?:\/|$)/.exec(u || '') || [])[1] || null;
 /* Łączy treść z panelu z aktualnymi danymi z KingMods. Treść z panelu (nazwa, opis, kolejność) ma pierwszeństwo,
    a liczby (pobrania, ocena, wersja, data) są brane na żywo. Mody wykryte na KingMods, których nie ma w panelu, dochodzą automatycznie. */
@@ -697,7 +699,7 @@ export function allMods(C, details = {}) {
 		.map(m => ({ ...m, author: x.name, authorKey: profSlug(x.profile) || 'partner', avatar: (/^images\//.test(x.avatar || '') || /^https:/.test(x.avatar || '') ? x.avatar : x.live?.avatar) || null, partner: true })));
 	const now = Date.now(), recent = d => d && now - Date.parse(d) < 30 * 864e5;
 	const list = [...own, ...theirs].map(m => {
-		const id = kmId(m.url), d = details[id] || {}, c = m.category ? null : catOf(m.categoryEn);
+		const id = modIdOf(m), d = details[id] || {}, c = m.category ? null : catOf(m.categoryEn);
 		const cat0 = m.category || { pl: c[0], en: m.categoryEn || c[0] };
 		const cat = { pl: cat0.pl, en: catTitle(m.categoryEn || cat0.en) };
 		const full = m.dateFull || (m.date ? m.date + 'T12:00:00Z' : '');
@@ -815,7 +817,7 @@ function modCard(m, lang, IMG) {
 		// opis tylko prawdziwy — bez sztucznego „<kategoria> do Farming Simulator 25.”, które powtarzało kategorię z góry karty
 		const desc = T(m.description);
 		const by = m.author ? `<span class="by${m.partner ? ' partner' : ''}">${pl ? 'Autor' : 'By'}: <b>${esc(m.author)}</b></span>` : '';
-		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${m.authorKey ? ` data-a="${esc(m.authorKey)}"` : ''}${catKey(m) ? ` data-k="${esc(catKey(m))}"` : ''}${m.brand?.slug ? ` data-b="${esc(m.brand.slug)}"` : ''}${kmId(m.url) ? ` data-mod="${kmId(m.url)}" href="mod-${kmId(m.url)}.html"` : ` href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer"`}>
+		return `					<a class="glass card media-card reveal" data-cat="${esc(m.filter || 'tractor')}"${m.authorKey ? ` data-a="${esc(m.authorKey)}"` : ''}${catKey(m) ? ` data-k="${esc(catKey(m))}"` : ''}${m.brand?.slug ? ` data-b="${esc(m.brand.slug)}"` : ''}${modIdOf(m) ? ` data-mod="${modIdOf(m)}" href="mod-${modIdOf(m)}.html"` : ` href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer"`}>
 						<div class="media">${imgTag(m.image, m.title, { lazy: true, IMG, sizes: '(max-width: 760px) 92vw, (max-width: 1180px) 46vw, 380px' })}${chip}<span class="chip bl">⬇ ${num(m.downloads, lang)}</span>${stars}</div>
 						<div class="body">
 							<div class="meta"><span>${esc(catName(m, lang) || T(m.category))}</span><span>·</span><span>${dateFmt(m.date)}</span>${m.version ? `<span>·</span><span>v${esc(m.version)}</span>` : ''}</div>
@@ -1365,7 +1367,7 @@ ${modTop(lang)}
 						<div class="actions">
 							<button class="btn primary" type="button" data-mod="${esc(m.id)}">${pl ? 'Podgląd, zdjęcia i 3D' : 'Preview, photos and 3D'}</button>
 							${/^https:\/\//.test(D.download || '') ? `<a class="btn" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
-							<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>
+							${kmId(m.url) ? `<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>` : ''}
 							${(() => { const yt = authorYt(C, m); return yt ? `<a class="btn yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} ${pl ? `YouTube: ${esc(m.author || 'Siemanek')}` : `${esc(m.author || 'Siemanek')} on YouTube`}</a>` : ''; })()}
 						</div>
 						${(D.videos || []).filter(v => YTID.test(v)).length ? `<h2>${pl ? 'Filmy' : 'Videos'}</h2>

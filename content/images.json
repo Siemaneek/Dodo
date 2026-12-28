@@ -1271,6 +1271,96 @@
      "images/mods/fs15-first-person-camera-1600.webp"
     ]
    ]
+  },
+  "images/mods/fs15-first-person-camera-tractor-cab.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/fs15-first-person-camera-tractor-cab-480.webp"
+    ],
+    [
+     960,
+     "images/mods/fs15-first-person-camera-tractor-cab-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/fs15-first-person-camera-tractor-cab-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/fs15-first-person-camera-combine-cab.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/fs15-first-person-camera-combine-cab-480.webp"
+    ],
+    [
+     960,
+     "images/mods/fs15-first-person-camera-combine-cab-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/fs15-first-person-camera-combine-cab-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/fs15-first-person-camera-from-behind.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/fs15-first-person-camera-from-behind-480.webp"
+    ],
+    [
+     960,
+     "images/mods/fs15-first-person-camera-from-behind-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/fs15-first-person-camera-from-behind-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/fs15-first-person-camera-on-foot.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/fs15-first-person-camera-on-foot-480.webp"
+    ],
+    [
+     960,
+     "images/mods/fs15-first-person-camera-on-foot-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/fs15-first-person-camera-on-foot-1600.webp"
+    ]
+   ]
+  },
+  "images/mods/fs15-first-person-camera-settings.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/fs15-first-person-camera-settings-480.webp"
+    ],
+    [
+     960,
+     "images/mods/fs15-first-person-camera-settings-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/fs15-first-person-camera-settings-1600.webp"
+    ]
+   ]
   }
  }
 }

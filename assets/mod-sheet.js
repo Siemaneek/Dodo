@@ -466,6 +466,7 @@
 	}
 	function render(d, card) {
 		if (inline) { inline.viewer?.stop(); inline = null; }
+		const onKm = /^https:\/\/(www\.)?kingmods\.net\//.test(d.url || ''); // mody spoza KingMods nie mają tam strony ani komentarzy
 		const title = d.title || card?.querySelector('h3')?.textContent || '';
 		const desc = (PL ? d.description?.pl : d.description?.en) || d.description?.en || d.description?.pl || '';
 		const changes = (PL && d.changelog?.pl?.length ? d.changelog.pl : d.changelog?.en) || [];
@@ -501,17 +502,17 @@
 				d.credits?.length ? h('p', { class: 'sheet-credits' }, h('small', { text: L.authors + ': ' }), d.credits.join(', ')) : null,
 				h('div', { class: 'actions' },
 					safe(d.download) ? h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl, h('small', { class: 'dl-host', text: ` (${(() => { try { return new URL(d.download).hostname.replace(/^www\./, ''); } catch { return ''; } })()})` })) : null,
-					safe(d.url) ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
+					onKm ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
 					shareBtn(d, title))),
 			desc ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.desc }), descBox, moreBtn) : null,
 			changes.length ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.changes }),
 				h('div', { class: 'changes' }, changes.map((c, k) => h('details', { open: k === 0 },
 					h('summary', {}, h('b', { text: 'v' + c.version }), h('time', { datetime: c.date, text: fmtDate(c.date) })),
 					c.text ? h('div', { class: 'c-text' }, richText(c.text)) : null)))) : null,
-			h('section', { class: 'sheet-sec' },
+			onKm ? h('section', { class: 'sheet-sec' },
 				h('h3', {}, L.comments, d.commentCount ? h('span', { class: 'count', text: String(d.commentCount) }) : null),
 				comments.length ? h('ul', { class: 'comments' }, comments) : h('p', { class: 'muted', text: L.noComments }),
-				h('p', { class: 'sheet-src' }, h('small', { text: L.fromKm + ' · ' }), safe(d.url) ? h('a', { href: d.url + '#comments', target: '_blank', rel: 'noopener noreferrer', text: d.commentCount > comments.length ? L.allComments(d.commentCount) : 'KingMods' }) : null))].filter(Boolean));
+				h('p', { class: 'sheet-src' }, h('small', { text: L.fromKm + ' · ' }), safe(d.url) ? h('a', { href: d.url + '#comments', target: '_blank', rel: 'noopener noreferrer', text: d.commentCount > comments.length ? L.allComments(d.commentCount) : 'KingMods' }) : null)) : null].filter(Boolean));
 		loadIndex().then(ix => { const m = ix.get(String(d.id)), slot = body.querySelector('.tag-slot'); if (m && slot && openId === String(d.id)) { slot.replaceWith(tagRow(m)); body.querySelector('.sheet-head .eyebrow')?.remove(); } });
 		loadVehicles().then(all => { const list = all[d.id]; const slot = body.querySelector('.veh-slot'); if (list && list.length && slot && openId === String(d.id)) slot.replaceWith(vehicleRow(list)); });
 		// po wyrenderowaniu: przycisk „Pokaż więcej” tylko gdy opis jest naprawdę obcięty

@@ -1,0 +1,33 @@
+{
+ "id": "15000001",
+ "title": "First Person Camera and FOV (FS15)",
+ "url": "https://modsfire.com/hCldk1KPoV6NvHy",
+ "download": "https://modsfire.com/hCldk1KPoV6NvHy",
+ "images": [
+  "images/mods/fs15-first-person-camera.jpg",
+  "images/mods/fs15-first-person-camera-tractor-cab.jpg",
+  "images/mods/fs15-first-person-camera-combine-cab.jpg",
+  "images/mods/fs15-first-person-camera-from-behind.jpg",
+  "images/mods/fs15-first-person-camera-on-foot.jpg",
+  "images/mods/fs15-first-person-camera-settings.jpg"
+ ],
+ "videos": [],
+ "rating": null,
+ "version": "1.0.0.0",
+ "date": "2026-12-28T12:00:00Z",
+ "downloads": null,
+ "categoryEn": "Scripts",
+ "credits": [
+  "Siemanek"
+ ],
+ "description": {
+  "en": "First Person Camera and FOV brings the first person view of newer Farming Simulator games to Farming Simulator 15, in the cab and on foot. The mod needs no changes in the vehicles.\n\nField of view\n- separate setting for walking\n- separate setting for the view from behind the vehicle\n- separate setting for tractor cabs\n- separate setting for combine cabs\n- from 40 to 110 degrees, or the original value of the vehicle\n\nSteering wheel\n- turns fluently with a soft start and a soft stop instead of in steps\n\nCamera\n- smooth look around, from 0 to 200 percent\n- head that reacts to acceleration, braking, bumps and steps, from 0 to 200 percent\n- more room to look up and down\n- mouse wheel zoom in the cab and on foot\n\nSettings\n- Left Ctrl + K opens the settings, the key can be changed in the controls of the game\n- every change is visible at once\n- settings are saved for all savegames\n- English, German, French, Polish, Spanish, Italian and Czech",
+  "pl": "First Person Camera and FOV przenosi widok z pierwszej osoby z nowszych części Farming Simulator do Farming Simulator 15, w kabinie i pieszo. Mod nie wymaga żadnych zmian w pojazdach.\n\nPole widzenia\n- osobne ustawienie dla chodzenia pieszo\n- osobne ustawienie dla widoku zza pojazdu\n- osobne ustawienie dla kabin ciągników\n- osobne ustawienie dla kabin kombajnów\n- od 40 do 110 stopni albo oryginalna wartość pojazdu\n\nKierownica\n- obraca się płynnie, z miękkim początkiem i końcem ruchu, zamiast skokowo\n\nKamera\n- płynne rozglądanie się, od 0 do 200 procent\n- głowa reaguje na przyspieszanie, hamowanie, nierówności i kroki, od 0 do 200 procent\n- większy zakres patrzenia w górę i w dół\n- przybliżanie kółkiem myszy w kabinie i pieszo\n\nUstawienia\n- lewy Ctrl + K otwiera ustawienia, klawisz można zmienić w sterowaniu gry\n- każdą zmianę widać od razu\n- ustawienia zapisują się dla wszystkich zapisów gry\n- angielski, niemiecki, francuski, polski, hiszpański, włoski i czeski"
+ },
+ "changelog": {
+  "en": [],
+  "pl": []
+ },
+ "commentCount": 0,
+ "comments": []
+}

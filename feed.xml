@@ -28,6 +28,16 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-hv1VT.jpg"/>
   </entry>
   <entry>
+    <title>First Person Camera and FOV (FS15) 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-15000001"/>
+    <id>https://dodoscompany.com/mod-15000001#1.0.0.0</id>
+    <updated>2026-12-28T12:00:00.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Skrypty"/>
+    <summary>First Person Camera and FOV przenosi widok z pierwszej osoby z nowszych części Farming Simulator do Farming Simulator 15, w kabinie i pieszo. Mod nie wymaga żadnych zmian w pojazdach. Pole widzenia - osobne ustawienie dla chodzenia pieszo - osobne ustawienie dla widoku zza pojazdu - osobne ustawienie dla kabin ciągników - osobne ustawienie dla kabin kombajnów - od 40 do 110 stopni albo oryginalna </summary>
+    <link rel="enclosure" type="image/jpeg" href="images/mods/fs15-first-person-camera.jpg"/>
+  </entry>
+  <entry>
     <title>FS15 Classics Pack 1.0.0.5</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86084"/>
     <id>https://dodoscompany.com/mod-86084#1.0.0.5</id>
@@ -396,15 +406,5 @@
     <category term="Skrypty"/>
     <summary>Nowe mody!!! spoza ModHub!!! można dodać bez zamykania aplikacji FS25, korzystając z ponownego wczytania zapisu. Skanowanie folderu modów wykonuje sama gra - Mod Refresh dostarcza diagnostykę tego procesu. Instalacja i obsługa: 1. Umieść FS25_ModRefresh.zip w folderze mods i zaznacz go przy wczytywaniu zapisu. 2. Podczas działania mapy skopiuj nowego moda w formacie ZIP do folderu mods. 3. Poczeka</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ingame-mod-refresh-fs25-cEx3i.jpg"/>
-  </entry>
-  <entry>
-    <title>Icon generator 1.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-83877"/>
-    <id>https://dodoscompany.com/mod-83877#1.0.0.0</id>
-    <updated>2026-10-31T15:05:01.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="Narzędzia i3D"/>
-    <summary>------Uwaga----- to narzędzie dla modderów Farming Simulator 25, a nie mod do samej gry ------Uwaga----- Ponownie renderuj wszystkie ikony sklepu w ZIP-ie moda FS25 jednym kliknięciem: przeciągnij ZIP do okna, a ikony zostaną wyrenderowane przez GIANTS Editor i zapisane z powrotem w modzie. FS25 Icons to proste narzędzie dla systemu Windows przeznaczone dla modderów i graczy, którzy chcą mieć este</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/icon-generator-fs25-KQGAH.jpg"/>
   </entry>
 </feed>
