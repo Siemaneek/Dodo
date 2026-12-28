@@ -581,7 +581,7 @@ function pcPage(C, lang) {
 				</div>
 				<div class="pc-por">
 					<div class="glass reveal"><h3>${t('W wersji online', 'In the online version')}</h3><ul>${li(pl ? ['Suma, budżet i podział kosztów na części', 'Odczyt cen ze sklepów, które na to pozwalają', 'Import z arkusza Google, XLSX i CSV', 'Link do zestawu, który wyślesz znajomemu'] : ['Total, budget and cost split by part', 'Prices read from shops that allow it', 'Import from Google Sheets, XLSX and CSV', 'A build link you can send to a friend'])}</ul></div>
-					<div class="glass reveal"><h3>${t('Dodatkowo w aplikacji', 'Extra in the app')}</h3><ul>${li(pl ? ['Import list i koszyków z x-kom, Morele i Komputronika', 'Cena odczytana z otwartego okna sklepu, gdy automat nie wystarcza', 'Podgląd zestawu w 3D w BuildCores', 'Stałe połączenie z arkuszem Google'] : ['Import lists and carts from x-kom, Morele and Komputronik', 'Price read from an open shop window when automatic reading fails', '3D view of the build in BuildCores', 'Live connection to a Google Sheet'])}</ul></div>
+					<div class="glass reveal"><h3>${t('Dodatkowo w aplikacji', 'Extra in the app')}</h3><ul>${li(pl ? ['Import list i koszyków z x-kom, Morele i Komputronika', 'Cena odczytana z otwartego okna sklepu, gdy automat nie wystarcza', 'Podgląd zestawu w 3D w BuildCores', 'Lista zakupów podzielona na sklepy, z odhaczaniem kupionych części'] : ['Import lists and carts from x-kom, Morele and Komputronik', 'Price read from an open shop window when automatic reading fails', '3D view of the build in BuildCores', 'Shopping list split by shop, where you tick off what you bought'])}</ul></div>
 				</div>
 			</div>
 		</section>`;

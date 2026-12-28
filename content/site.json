@@ -7431,16 +7431,16 @@
    "en": "Add parts from shop links or type them in. You see the total, what is left of your budget and which parts are still missing."
   },
   "appLead": {
-   "pl": "Na komputerze aplikacja potrafi więcej, bo otwiera strony sklepów tak jak zwykła przeglądarka.",
-   "en": "On a computer the app can do more, because it opens shop pages like a regular browser."
+   "pl": "Aplikacja potrafi więcej niż strona, bo otwiera sklepy tak jak zwykła przeglądarka. Zestaw przeniesiesz między komputerem a telefonem plikiem XLSX.",
+   "en": "The app can do more than the website, because it opens shops like a regular browser. Move your build between computer and phone with an XLSX file."
   },
-  "version": "3.0.0",
+  "version": "4.0.0",
   "downloads": [
    {
     "os": "windows",
     "url": "",
-    "version": "3.0.0",
-    "size": "97 MB",
+    "version": "4.0.0",
+    "size": "",
     "note": {
      "pl": "Wersja przenośna, bez instalacji. Windows może ostrzec o nieznanym wydawcy.",
      "en": "Portable, no installation. Windows may warn about an unknown publisher."
@@ -7469,11 +7469,11 @@
    {
     "os": "android",
     "url": "",
-    "version": "",
+    "version": "4.0.0",
     "size": "",
     "note": {
-     "pl": "",
-     "en": ""
+     "pl": "Plik APK. Przy instalacji telefon poprosi o zgodę na nieznane źródła.",
+     "en": "APK file. Your phone will ask you to allow unknown sources."
     }
    }
   ],
