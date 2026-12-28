@@ -15,7 +15,7 @@
  "rating": 2.4,
  "version": "1.0.7.5",
  "date": "2026-12-28T13:26:31Z",
- "downloads": 4670,
+ "downloads": 4796,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -51,8 +51,18 @@
    }
   ]
  },
- "commentCount": 11,
+ "commentCount": 12,
  "comments": [
+  {
+   "id": "289009",
+   "author": "Maskio",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-28T15:40:28Z",
+   "text": "noah is on middle of the road",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "288922",
    "author": "Maskio",
@@ -94,5 +104,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-28T14:52:22.862Z"
+ "updated": "2026-12-28T17:42:02.817Z"
 }
