@@ -57,6 +57,7 @@ export const SECTIONS = [
 			{ k: 'title', t: 'text', label: 'Nazwa moda', required: true, placeholder: 'np. Ursus 1614', hint: 'Tak jak na KingMods. Nazwa jest ta sama w obu językach.' },
 			{ k: 'url', t: 'url', label: 'Link do moda', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…', hint: 'Skopiuj adres strony moda z KingMods (albo ModsFire).' },
 			{ k: 'image', t: 'image', label: 'Miniaturka', required: true, hint: 'Wgraj zdjęcie z komputera albo wklej link do obrazka z KingMods (prawy przycisk na obrazku → „Kopiuj adres obrazu”).' },
+			{ k: 'game', t: 'select', label: 'Wersja gry', options: [['', 'Sama z linku (KingMods) / FS25'], ['fs25', 'Farming Simulator 25'], ['fs22', 'Farming Simulator 22'], ['fs19', 'Farming Simulator 19'], ['fs17', 'Farming Simulator 17'], ['fs15', 'Farming Simulator 15'], ['fs13', 'Farming Simulator 13']], hint: 'Każda odsłona ma na stronie własną listę modów. Lista pojawia się sama, gdy dodasz do niej pierwszy mod.' },
 			{ k: '_cat', t: 'modCategory', label: 'Kategoria', hint: 'Decyduje też, pod którym filtrem mod się pokaże.' },
 			{ k: 'date', t: 'date', label: 'Data dodania / aktualizacji', required: true },
 			{ k: 'downloads', t: 'number', label: 'Liczba pobrań', min: 0, hint: 'Dla modów z KingMods uzupełnia się automatycznie (co ok. 30 min) — tak samo ocena, wersja i data. Ręcznie wpisuj tylko dla linków spoza KingMods.' },

@@ -1957,3 +1957,13 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 @media (max-width: 600px) { .chat textarea, .chat input[type="text"] { font-size: 16px; } }
 @media (max-width: 350px) { .page-hero .glass.collab > .actions:not(.collab-more) > a.btn:not(.yt):not(.support) > svg { display: none; } .mod-page .actions:not(.center) .btn { font-size: 12.5px; padding-inline: 4px; } }
 @media (max-width: 350px) { .sheet-head .actions > .btn:not(.primary) { font-size: 12.5px; } .sheet-head .actions > .btn:not(.primary) > svg { display: none; } }
+
+/* odsłony gry (FS25, FS22, FS19, FS17, FS15…) nad listą modów — każda ma własną stronę, jak na KingMods */
+.km-games { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.km-games a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 7px 14px 7px 9px; border-radius: 14px; font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; background: rgba(var(--fg), .07); border: 1px solid rgba(var(--fg), .12); transition: background .2s, border-color .2s; }
+.km-games a:hover { background: rgba(var(--fg), .13); }
+.km-games a[aria-current] { background: rgba(122, 193, 67, .2); border-color: #7ac143; }
+.km-games img { width: 26px; height: 26px; border-radius: 6px; }
+.km-games small { font-size: 12.5px; font-weight: 600; opacity: .7; }
+[data-latest] .km-games { justify-content: center; }
+@media (max-width: 600px) { .km-games { gap: 6px; margin-bottom: 14px; } .km-games a { font-size: 14px; padding: 6px 12px 6px 8px; } .km-games img { width: 22px; height: 22px; } [data-latest] .km-games { justify-content: flex-start; } }

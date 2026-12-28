@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261228-b';
+export const ASSET_V = '20261228-c';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -558,9 +558,15 @@ ${services}				</div>
 
 /* ------------------------------------------------------------------ modding */
 /* ------------------------------------------------------------------ wszystkie mody na stronie (Siemanek + współprace) — jak ogłoszenia z KingMods */
-export const FS25_LOGO = 'https://www.kingmods.net/uploads/games/farming-simulator-25/fs25-logo-small.png';
-const FS15_LOGO = 'https://www.kingmods.net/uploads/games/farming-simulator-15/fs15-logo-small.png';
-const fsBadge = g => `<img class="km-fs" src="${g === 'fs15' ? FS15_LOGO : FS25_LOGO}" alt="${g === 'fs15' ? 'FS15' : 'FS25'}" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">`;
+/* odsłony gry: fs25, fs22, fs19, fs17, fs15… — z pola „Wersja gry” w panelu albo z adresu moda na KingMods (…/fs22/mods/…) */
+export const gameOf = m => (/^fs\d{2}$/.test(m?.game || '') ? m.game : (/kingmods\.net\/[a-z]{2}\/(fs\d{2})\//.exec(m?.url || '') || [])[1]) || 'fs25';
+const gameLogo = g => `https://www.kingmods.net/uploads/games/farming-simulator-${g.slice(2)}/${g}-logo-small.png`;
+const gameName = g => 'Farming Simulator ' + g.slice(2);
+const gamePage = (g, lang) => lang === 'pl' ? `mody-${g}.html` : `${g}-mods.html`; // każda odsłona ma własną listę, jak na KingMods (/fs22/new-mods)
+let GAMES = []; // [{ g, n }] od najnowszej; tylko odsłony, do których mamy mody
+const gameTabs = (lang, cur) => GAMES.length < 2 ? '' : `<nav class="km-games" aria-label="${lang === 'pl' ? 'Wersja gry' : 'Game version'}">${GAMES.map(x => `<a href="${gamePage(x.g, lang)}"${x.g === cur ? ' aria-current="page"' : ''} title="${gameName(x.g)}"><img src="${gameLogo(x.g)}" alt="" width="24" height="24" referrerpolicy="no-referrer"><span>${x.g.toUpperCase()}</span><small>${x.n}</small></a>`).join('')}</nav>`;
+export const FS25_LOGO = gameLogo('fs25');
+const fsBadge = g => `<img class="km-fs" src="${gameLogo(g || 'fs25')}" alt="${(g || 'fs25').toUpperCase()}" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">`;
 const brandName = b => String(b?.name || '').replace(/^[\d\s,.]+mods?\s*/i, '').replace(/[\d\s,.]+mods?\s*$/i, '').trim() || b?.slug || '';
 const titleOf = m => m.title || ((/\/mods\/\d+\/([a-z0-9-]+)/i.exec(m.url || '') || [])[1] || 'Mod').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 export function allMods(C, details = {}) {
@@ -579,7 +585,7 @@ export function allMods(C, details = {}) {
 		const isNew = !upd && (m.badge === 'new' || (!m.badge && recent(m.first || full)));
 		const ed = id ? pageEdit(C, id, d.d || {}) : null;
 		const desc = { pl: tr(m.description, 'pl') || ed?.description?.pl || d.pl || '', en: tr(m.description, 'en') || ed?.description?.en || d.en || tr(m.description, 'pl') || '' };
-		return { id, url: m.url, ...(m.game ? { game: m.game } : {}), title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
+		return { id, url: m.url, ...(gameOf(m) !== 'fs25' ? { game: gameOf(m) } : {}), title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
 			cat, ck: String(m.categoryEn || cat.en || '').toLowerCase().trim(), ci: catIcon(m.categoryEn || cat.en), type: m.filter || (c ? c[1] : catOf(cat.en)[1]),
 			brand: m.brand?.slug ? { slug: m.brand.slug, name: brandName(m.brand), ...(/^https:\/\/www\.kingmods\.net\/uploads\//.test(m.brand.logo || '') ? { logo: m.brand.logo } : {}) } : null,
 			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew, ...trendOf(id, Number(m.downloadsOwn ?? m.downloads) || 0), ...(ed ? { ed } : {}), ...(m.merged?.length ? { merged: m.merged } : {}),
@@ -637,7 +643,7 @@ function kmCard(m, lang, IMG, first = 0) { // first: 2 = pierwsza karta listy (w
 let CATBAR = { pl: '', en: '' };
 const buildCatBar = (C, lang) => {
 	const pl = lang === 'pl', p = PAGES[lang], cnt = new Map();
-	for (const m of allMods(C, DETAILS)) if (m.ck && !m.in) { const e = cnt.get(m.ck) || { n: 0, m }; e.n++; cnt.set(m.ck, e); }
+	for (const m of allMods(C, DETAILS)) if (m.ck && !m.in && !m.game) { const e = cnt.get(m.ck) || { n: 0, m }; e.n++; cnt.set(m.ck, e); }
 	const top = [...cnt.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 9);
 	const name = (k, m) => pl ? (CAT_EN[k]?.[0] || m.cat?.pl || k) : catTitle(m.cat?.en || k);
 	const item = (href, label, icon, n) => `<a class="km-cat glass" href="${href}">${icon}<span>${esc(label)}</span>${n ? `<small>${n}</small>` : ''}</a>`;
@@ -646,6 +652,7 @@ const buildCatBar = (C, lang) => {
 					${item(p.mods, pl ? 'Nowe' : 'New', `<i class="km-cat-new" aria-hidden="true">✦</i>`, 0)}
 					${(C.modding?.wip || []).some(w => w.visible !== false) ? item(p.wip, pl ? 'W budowie' : 'In progress', `<i class="km-cat-new wip" aria-hidden="true">⚙</i>`, 0) : ''}
 					${(C.modding?.tools || []).length ? item(p.tools, pl ? 'Narzędzia' : 'Tools', `<i class="km-cat-new tools" aria-hidden="true">${I.code}</i>`, 0) : ''}
+					${GAMES.filter(x => x.g !== 'fs25').map(x => item(gamePage(x.g, lang), x.g.toUpperCase(), `<img src="${gameLogo(x.g)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">`, x.n)).join('')}
 					${top.map(([k, e]) => item(`${p.mods}?${pl ? 'kategoria' : 'category'}=${encodeURIComponent(k)}`, name(k, e.m), e.m.ci ? `<img src="${esc(e.m.ci)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : '', e.n)).join('\n\t\t\t\t\t')}
 				</nav>`;
 };
@@ -826,11 +833,12 @@ ${projects}
 					<span class="eyebrow glass"><i></i>KingMods</span>
 					<h2>${pl ? 'Najnowsze mody' : 'Latest mods'}</h2>
 				</div>
+				${gameTabs(lang)}
 				${creatorChips(C, lang)}
 				<div class="km-grid" data-grid>
 					${latest.map(m => kmCard(m, lang, IMG)).join('\n\t\t\t\t\t')}
 				</div>
-				<div class="actions center km-more reveal"><a class="btn primary" href="${p.mods}" data-more>${pl ? 'Więcej — pokaż wszystkie mody' : 'More — show all mods'} <span class="n">${catalogAll.length}</span> ${I.arrow}</a></div>
+				<div class="actions center km-more reveal"><a class="btn primary" href="${p.mods}" data-more>${pl ? 'Więcej — wszystkie mody FS25' : 'More — all FS25 mods'} <span class="n">${catalogAll.filter(m => gameOf(m) === 'fs25').length}</span> ${I.arrow}</a></div>
 				<p class="form-note center">${pl ? 'Stan na' : 'As of'} ${dateFmt(M.updated)}</p>
 			</div>
 		</section>
@@ -859,8 +867,9 @@ ${modSheet(lang)}`;
 	return [fname, shell(C, lang, fname, 'mods', pl ? 'Modding FS25 — Siemanek × Dodos Company' : 'FS25 Modding — Siemanek × Dodos Company', desc, body, 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 /* ------------------------------------------------------------------ wszystkie mody: kopia „New FS25 Mods” z KingMods (strony po 12, filtry, sortowanie, wyszukiwarka) */
-function modsPage(C, lang, IMG) {
-	const p = PAGES[lang], pl = lang === 'pl', all = allMods(C, DETAILS).filter(m => !m.in), PER = 12, pages = Math.max(1, Math.ceil(all.length / PER));
+function modsPage(C, lang, IMG, game = 'fs25') {
+	const G = game.toUpperCase();
+	const p = { ...PAGES[lang], mods: gamePage(game, lang) }, pl = lang === 'pl', all = allMods(C, DETAILS).filter(m => !m.in && gameOf(m) === game), PER = 12, pages = Math.max(1, Math.ceil(all.length / PER));
 	const top = [...all].sort((a, b) => b.dl - a.dl).slice(0, 6);
 	const tally = (key, name) => { const mp = new Map(); for (const m of all) { const k = key(m); if (!k) continue; const e = mp.get(k) || { k, name: name(m), n: 0 }; e.n++; mp.set(k, e); } return [...mp.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, lang)); };
 	const pics = {};
@@ -872,13 +881,14 @@ function modsPage(C, lang, IMG) {
 	].filter(g => g[2].length > 1);
 	const pic = (k, v) => pics[k + ':' + v] ? `<img class="km-pic${k === 'b' ? ' logo' : k === 'k' ? ' cat' : ''}" src="${esc(pics[k + ':' + v])}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : '';
 	const pagination = n => `<nav class="km-pages" aria-label="${pl ? 'Strony' : 'Pages'}">${Array.from({ length: Math.min(pages, 7) }, (_, i) => i + 1).map(i => i === n ? `<span aria-current="page">${i}</span>` : `<a href="${p.mods}?page=${i}" data-page="${i}">${i}</a>`).join('')}${pages > 7 ? `<span class="dots">…</span><a href="${p.mods}?page=${pages}" data-page="${pages}">${pages}</a>` : ''}${n < pages ? `<a class="next" href="${p.mods}?page=${n + 1}" data-page="${n + 1}" aria-label="${pl ? 'Następna strona' : 'Next page'}">${I.chevR}</a>` : ''}</nav>`;
-	const body = `		<section class="km-page" data-catalog data-per="${PER}">
+	const body = `		<section class="km-page" data-catalog data-game="${game}" data-per="${PER}">
 			<div class="wrap">
 ${modTop(lang)}
 				<div class="km-layout">
 					<div class="km-main">
+						${gameTabs(lang, game)}
 						<div class="km-head">
-							<h1 data-title>${pl ? 'Nowe mody FS25' : 'New FS25 Mods'}</h1>
+							<h1 data-title>${pl ? `Nowe mody ${G}` : `New ${G} Mods`}</h1>
 							<span class="km-pill" data-pill>${pl ? 'Strona 1' : 'Page 1'}</span>
 						</div>
 						<div class="km-active" data-active hidden></div>
@@ -919,8 +929,8 @@ ${modSheet(lang)}`;
 	<link rel="preconnect" href="${K}">
 	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>
 	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
-	return [fname, shell(C, lang, fname, 'mods', pl ? 'Mody FS25 — Siemanek × Dodos Company' : 'FS25 mods — Siemanek × Dodos Company',
-		pl ? `Wszystkie mody FS25 na naszej stronie (${all.length}) — Siemanek i twórcy, z którymi współpracujemy. Szukaj, filtruj i pobieraj.` : `All FS25 mods on our site (${all.length}) — Siemanek and the creators we work with. Search, filter and download.`, body, 'images/collab/siemanek-x-dodos.jpg', head)];
+	return [fname, shell(C, lang, fname, 'mods', pl ? `Mody ${G} — Siemanek × Dodos Company` : `${G} mods — Siemanek × Dodos Company`,
+		pl ? `Wszystkie mody do ${gameName(game)} na naszej stronie (${all.length}) — Siemanek i twórcy, z którymi współpracujemy. Szukaj, filtruj i pobieraj.` : `All ${gameName(game)} mods on our site (${all.length}) — Siemanek and the creators we work with. Search, filter and download.`, body, 'images/collab/siemanek-x-dodos.jpg', head)];
 }
 /* ------------------------------------------------------------------ współprace: osobny profil każdego twórcy */
 function collabPage(C, lang, IMG) {
@@ -1212,14 +1222,14 @@ function modDetailPage(C, lang, m, all) {
 	if (!imgs.length && m.image) imgs.push(m.image);
 	const changes = ((pl && D.changelog?.pl?.length ? D.changelog.pl : D.changelog?.en) || []).slice(0, 5);
 	const day = iso => { const t = Date.parse(iso); return t ? new Date(t).toLocaleDateString(pl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' }) : ''; };
-	const catUrl = (k, v) => `${p.mods}?${{ a: pl ? 'tworca' : 'creator', k: pl ? 'kategoria' : 'category', b: pl ? 'marka' : 'brand' }[k]}=${encodeURIComponent(v)}`;
+	const catUrl = (k, v) => `${gamePage(gameOf(m), lang)}?${{ a: pl ? 'tworca' : 'creator', k: pl ? 'kategoria' : 'category', b: pl ? 'marka' : 'brand' }[k]}=${encodeURIComponent(v)}`;
 	const chip = (k, v, pic, text, cls) => `<a class="sheet-tag glass ${cls}" href="${esc(catUrl(k, v))}">${pic ? `<img src="${esc(pic)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(text)}</a>`;
 	const catName = pl ? (m.cat.pl || m.cat.en) : (m.cat.en || m.cat.pl);
 	const more = all.filter(x => x.id !== m.id && !x.in && !(m.parts || []).includes(String(x.id)) && (x.a === m.a || (m.brand && x.brand?.slug === m.brand.slug))).slice(0, 4);
 	const plainDesc = desc.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 	// opis w Google: zawsze zaczyna się od nazwy moda (opisy z KingMods bywają samą listą parametrów)
 	const named = plainDesc.toLowerCase().includes(String(m.title).toLowerCase().slice(0, 18)) ? '' : `${m.title}${catName ? ` (${catName})` : ''} — `;
-	const by = pl ? `Mod do Farming Simulator 25 — ${m.author}.` : `Farming Simulator 25 mod by ${m.author}.`;
+	const by = pl ? `Mod do ${gameName(gameOf(m))} — ${m.author}.` : `${gameName(gameOf(m))} mod by ${m.author}.`;
 	const metaDesc = named + (plainDesc ? cutText(plainDesc, Math.max(40, 158 - named.length - by.length)) + ' ' : '') + by;
 	const body = `		<section class="mod-page">
 			<div class="wrap">
@@ -1252,20 +1262,20 @@ ${modTop(lang)}
 				<div class="km-grid">${ps.map(x => kmCard(x, lang, {})).join('')}</div>` : ''; })()}
 				${more.length ? `<h2 class="mod-more-h">${pl ? 'Zobacz też' : 'See also'}</h2>
 				<div class="km-grid">${more.map(x => kmCard(x, lang, {})).join('')}</div>` : ''}
-				<div class="actions center"><a class="btn" href="${p.mods}">${I.arrowL} ${pl ? 'Wszystkie mody FS25' : 'All FS25 mods'}</a></div>
+				<div class="actions center"><a class="btn" href="${gamePage(gameOf(m), lang)}">${I.arrowL} ${pl ? `Wszystkie mody ${gameOf(m).toUpperCase()}` : `All ${gameOf(m).toUpperCase()} mods`}</a></div>
 			</div>
 		</section>
 ${modSheet(lang, m.id)}`;
 	const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: m.title, applicationCategory: 'GameApplication', operatingSystem: 'Windows, macOS',
 		description: plainDesc.slice(0, 500) || undefined, image: imgs.slice(0, 5).map(u => /^https:/.test(u) ? u : SITE + u), url: urlOf(fname), author: { '@type': 'Person', name: m.author }, softwareVersion: m.version || undefined,
-		dateModified: m.date || undefined, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, isPartOf: { '@type': 'VideoGame', name: 'Farming Simulator 25' } }).replace(/</g, '\\u003c');
+		dateModified: m.date || undefined, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, isPartOf: { '@type': 'VideoGame', name: gameName(gameOf(m)) } }).replace(/</g, '\\u003c');
 	const head = `
 	<link rel="preconnect" href="${K}">
 	<meta property="og:type" content="article">
 	<script type="application/ld+json">${ld}</script>
 	<script src="assets/mod-sheet.js?v=${ASSET_V}" defer></script>
 	<script src="assets/mods-browser.js?v=${ASSET_V}" defer></script>`;
-	const html = shell(C, lang, fname, 'mods', `${m.title} — ${pl ? 'mod FS25' : 'FS25 mod'} | ${m.author} × Dodos Company`, metaDesc, body, imgs[0] || 'images/collab/siemanek-x-dodos.jpg', head)
+	const html = shell(C, lang, fname, 'mods', `${m.title} — ${pl ? `mod ${gameOf(m).toUpperCase()}` : `${gameOf(m).toUpperCase()} mod`} | ${m.author} × Dodos Company`, metaDesc, body, imgs[0] || 'images/collab/siemanek-x-dodos.jpg', head)
 		.replace('<meta property="og:type" content="website">\n', '');
 	return [fname, html];
 }
@@ -1556,13 +1566,17 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	const IMG = images.images || images;
 	C = applyLive(C, live);
 	const out = {};
-	{ const m = new Map(); for (const x of allMods(C, DETAILS)) if (x.brand?.slug && !x.in) { const e = m.get(x.brand.slug) || { ...x.brand, n: 0 }; e.n++; m.set(x.brand.slug, e); }
+	{ const m = new Map(); for (const x of allMods(C, DETAILS)) if (x.brand?.slug && !x.in && !x.game) { const e = m.get(x.brand.slug) || { ...x.brand, n: 0 }; e.n++; m.set(x.brand.slug, e); }
 		BRANDS = [...m.values()].sort((a, b) => a.name.localeCompare(b.name, 'pl')); }
+	const gn = new Map();
+	for (const m of allMods(C, DETAILS)) if (!m.in) gn.set(gameOf(m), (gn.get(gameOf(m)) || 0) + 1);
+	GAMES = [...gn].map(([g, n]) => ({ g, n })).sort((a, b) => b.g.localeCompare(a.g));
+	for (const { g } of GAMES) { const a = gamePage(g, 'pl'), b = 'en/' + gamePage(g, 'en'); PAIR[a] = b; PAIR[b] = a; }
 	CATBAR = { pl: buildCatBar(C, 'pl'), en: buildCatBar(C, 'en') };
 	MODS_THEME = ['farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern'].includes(C.settings?.modsTheme) ? C.settings.modsTheme : '';
 	STATS_URL = /^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(C.settings?.statsUrl || '') ? C.settings.statsUrl.replace(/\/$/, '') : '';
 	for (const lang of ['pl', 'en']) {
-		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), collabPage(C, lang, IMG), modsContactPage(C, lang), contactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), ...GAMES.filter(x => x.g !== 'fs25').map(x => modsPage(C, lang, IMG, x.g)), collabPage(C, lang, IMG), modsContactPage(C, lang), contactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
@@ -1590,7 +1604,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	// strony projektów „Work in progress”
 	for (const w of wipList(C)) for (const lang of ['pl', 'en']) { const [f, h] = wipPage(C, lang, w); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const lang of ['pl', 'en']) { const [f, h] = wipIndexPage(C, lang); out[f] = fixPaths(f, h); }
-	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'kontakt.html', 'en/contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html'];
+	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'kontakt.html', 'en/contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html', ...GAMES.filter(x => x.g !== 'fs25').flatMap(x => [gamePage(x.g, 'pl'), 'en/' + gamePage(x.g, 'en')])];
 
 	// kanał Atom z nowymi i zaktualizowanymi modami (czytniki RSS, Discord/Fluxer, Feedly)
 	const xe = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -37,7 +37,7 @@
 		return new Date(t).toLocaleDateString(PL ? 'pl-PL' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 	};
 	const stars = r => r == null ? '' : `<span class="km-stars" role="img" aria-label="${Number(r).toFixed(1)} / 5">${[1, 2, 3, 4, 5].map(i => `<i class="${r >= i - .25 ? 'f' : r >= i - .75 ? 'h' : ''}"></i>`).join('')}</span>`;
-	const FS = m => { const g = m.game === 'fs15' ? ['15', 'FS15'] : ['25', 'FS25']; return `<img class="km-fs" src="https://www.kingmods.net/uploads/games/farming-simulator-${g[0]}/fs${g[0]}-logo-small.png" alt="${g[1]}" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">`; };
+	const FS = m => { const n = /^fs\d{2}$/.test(m.game || '') ? m.game.slice(2) : '25', g = [n, 'FS' + n]; return `<img class="km-fs" src="https://www.kingmods.net/uploads/games/farming-simulator-${g[0]}/fs${g[0]}-logo-small.png" alt="${g[1]}" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">`; };
 	const catName = m => PL ? (m.cat?.pl || m.cat?.en || '') : (m.cat?.en || m.cat?.pl || '');
 	const img = (m, cls) => m.image ? `<img class="${cls}" src="${esc(/^https?:/.test(m.image) ? m.image : ROOT + m.image)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer">` : '';
 	// „Nowe od Twojej ostatniej wizyty” — tylko w tej przeglądarce (localStorage), bez konta i bez wysyłania czegokolwiek
@@ -178,7 +178,7 @@
 			// części zestawów są w środku moda głównego; mody wyróżnione w „Co nowego” nie powtarzają się w najnowszych
 			const list = (a === 'all' ? mods : mods.filter(m => m.a === a)).filter(m => !m.in && !m.feat);
 			grid.innerHTML = list.slice(0, 12).map(card).join('');
-			if (more) { more.href = a === 'all' ? MODS : `${MODS}?${P.a}=${encodeURIComponent(a)}`; const n = $('.n', more); if (n) n.textContent = String(list.length); }
+			if (more) { more.href = a === 'all' ? MODS : `${MODS}?${P.a}=${encodeURIComponent(a)}`; const n = $('.n', more); if (n) n.textContent = String(list.filter(m => !m.game).length); }
 		});
 	}
 
@@ -192,14 +192,14 @@
 	document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const d of $$('.km-brands[open]')) { d.open = false; d.querySelector('summary').focus(); } });
 	const cat = $('[data-catalog]');
 	if (!cat) return;
-	const PER = +cat.dataset.per || 12;
+	const PER = +cat.dataset.per || 12, GAME = cat.dataset.game || 'fs25', inGame = m => (m.game || 'fs25') === GAME; // każda odsłona gry ma własną listę; wyszukiwarka szuka we wszystkich
 	// telefon: filtry schowane pod przyciskiem, żeby mody były od razu widoczne
 	// filtry rozwinięte tylko na dużym ekranie (w HTML są zwinięte, żeby telefon nie pobierał ikon kategorii i logo marek)
 	const fd = $('.km-filters', cat); if (fd) fd.open = !matchMedia('(max-width: 1020px)').matches;
 	const grid = $('[data-grid]', cat), pagesEl = $('[data-pages]', cat), title = $('[data-title]', cat), pill = $('[data-pill]', cat), empty = $('[data-empty]', cat), active = $('[data-active]', cat);
 	const form = $('[data-ms]', cat), input = form && $('input', form);
 	if (form) form.dataset.live = '1';
-	const relBtn = $('[data-sort="rel"]', cat);
+	const relBtn = $('[data-sort="rel"]', cat), TITLE = title.textContent;
 	const st = { q: '', sort: 'new', page: 1, f: { a: new Set(), k: new Set(), b: new Set() } };
 	const fromUrl = () => {
 		const u = new URLSearchParams(location.search);
@@ -229,7 +229,7 @@
 	async function render(scroll) {
 		const mods = await load();
 		// bez wyszukiwania części zestawów są schowane w modzie głównym; wyszukiwarka znajduje je normalnie
-		let list = st.q ? search(mods, st.q).map(x => x.m) : mods.filter(m => !m.in), sim = false;
+		let list = st.q ? search(mods, st.q).map(x => x.m) : mods.filter(m => !m.in && inGame(m)), sim = false;
 		if (st.q && !list.length) { list = near(mods, st.q).map(x => x.m); sim = list.length > 0; }
 		for (const k of ['a', 'k', 'b']) if (st.f[k].size) list = list.filter(m => st.f[k].has(k === 'a' ? m.a : k === 'k' ? m.ck : m.brand?.slug));
 		const by = { new: (a, b) => String(b.date).localeCompare(String(a.date)), old: (a, b) => String(a.date).localeCompare(String(b.date)), top: (a, b) => b.dl - a.dl, rate: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.dl - a.dl, trend: (a, b) => (b.trend || 0) - (a.trend || 0) || b.dl - a.dl };
@@ -241,9 +241,9 @@
 		grid.innerHTML = slice.map(st.q ? row : card).join('');
 		empty.hidden = list.length > 0;
 		pagesEl.innerHTML = pager(st.page, pages);
-		title.textContent = st.q ? (sim ? L.near : L.searchFor)(st.q) : L.title;
+		title.textContent = st.q ? (sim ? L.near : L.searchFor)(st.q) : TITLE;
 		pill.textContent = st.q ? L.results(list.length) : L.page(st.page);
-		document.title = (st.q ? L.searchFor(st.q) : L.title) + ' — Siemanek × Dodos Company';
+		document.title = (st.q ? L.searchFor(st.q) : TITLE) + ' — Siemanek × Dodos Company';
 		if (input && document.activeElement !== input) input.value = st.q;
 		if (relBtn) relBtn.hidden = !st.q;
 		$$('[data-sort]', cat).forEach(b => b.classList.toggle('on', b.dataset.sort === st.sort));
@@ -252,7 +252,7 @@
 		const one = st.f.a.size === 1 ? [...st.f.a][0] : null, cm = one && mods.find(m => m.a === one);
 		active.hidden = !cm;
 		if (cm) {
-			const n = mods.filter(m => m.a === one && !m.in).length;
+			const n = mods.filter(m => m.a === one && !m.in && (st.q || inGame(m))).length;
 			active.innerHTML = `${cm.avatar ? `<img src="${esc(cm.avatar)}" alt="" referrerpolicy="no-referrer">` : `<i>${esc(cm.author.slice(0, 1))}</i>`}<div><b>${esc(cm.author)}</b><span>${L.creator(n)}</span></div>` +
 				(one === 'siemanek' ? `<a class="btn small" href="https://www.kingmods.net/en/profile/siemanek" target="_blank" rel="noopener noreferrer">${L.profile} ${icon('ext')}</a>` : `<a class="btn small" href="https://www.kingmods.net/en/profile/${encodeURIComponent(one)}" target="_blank" rel="noopener noreferrer">${L.profile} ${icon('ext')}</a><a class="btn small" href="${COLLAB}#${encodeURIComponent(one)}">${L.about}</a>`);
 		}

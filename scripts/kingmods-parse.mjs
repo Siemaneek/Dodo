@@ -10,7 +10,7 @@ export const modIdFromUrl = u => (/\/mods\/(\d+)(?:\/|$)/.exec(u || '') || [])[1
 export function parseProfile(html) {
 	const subs = /([\d][\d\s,.]*)\s*subscribers/i.exec(strip(html));
 	const ids = new Map();
-	for (const m of html.matchAll(/https?:\/\/www\.kingmods\.net\/[a-z]{2}\/fs25\/mods\/(\d+)\/([a-z0-9-]+)/g)) ids.set(m[1], `https://www.kingmods.net/en/fs25/mods/${m[1]}/${m[2]}`);
+	for (const m of html.matchAll(/https?:\/\/www\.kingmods\.net\/[a-z]{2}\/(fs\d{2})\/mods\/(\d+)\/([a-z0-9-]+)/g)) ids.set(m[2], `https://www.kingmods.net/en/${m[1]}/mods/${m[2]}/${m[3]}`);
 	return { subscribers: subs ? int(subs[1]) : null, candidates: [...ids].map(([id, url]) => ({ id, url })) };
 }
 
@@ -29,16 +29,16 @@ export const profileSlug = u => ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.
 export function parseMod(html) {
 	const author = (/href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/profile\/([^"/?#]+)"/i.exec(html) || [])[1] || '';
 	const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
-	const title = (h1 && strip(h1[1])) || meta(html, 'og:title').replace(/\s+FS25\s+-\s+KingMods$/i, '').trim();
+	const title = (h1 && strip(h1[1])) || meta(html, 'og:title').replace(/\s+FS\d{2}\s+-\s+KingMods$/i, '').trim();
 	const url = meta(html, 'og:url');
 	const dl = /aria-label="([\d\s,.]+)\s+downloads"/i.exec(html);
 	const rating = /aria-label="([\d.]+)\s+stars"/i.exec(html);
 	const time = /<time[^>]*datetime="([^"]+)"/i.exec(html);
 	const ver = />\s*V(\d+(?:\.\d+){0,3})\s*<\/div>/i.exec(html);
-	const cat = /mod \((.+?)\) for FS25/i.exec(meta(html, 'og:description'));
+	const cat = /mod \((.+?)\) for (?:FS\d{2}|Farming Simulator)/i.exec(meta(html, 'og:description'));
 	// marka: link do /fs25/brands/… w opisie moda (z licznikiem „N mods”), a nie z menu strony
 	let brand = null;
-	for (const b of html.matchAll(/<a[^>]+href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/fs25\/brands\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+	for (const b of html.matchAll(/<a[^>]+href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/fs\d{2}\/brands\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
 		const txt = strip(b[2]);
 		if (!/\d\s*mods?\b/i.test(txt)) continue;
 		const name = txt.replace(/[\d\s,.]+mods?\s*$/i, '').replace(/^[\d\s,.]+mods?\s*/i, '').trim();
@@ -68,7 +68,7 @@ export function parseModDetail(html) {
 	const d = /x-data="lineClamp\(12,\s*\d+\)"[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/i.exec(html);
 	// zdjęcia moda: z uploads/fs25/mods, przed pierwszym awatarem (dalej są „podobne mody”)
 	const av = html.indexOf('/uploads/members/avatars/');
-	const images = [...new Set([...html.slice(0, av > 0 ? av : html.length).matchAll(/https:\/\/www\.kingmods\.net\/uploads\/fs25\/mods\/[a-z0-9-]+\.(?:jpe?g|png|webp)/gi)].map(m => m[0]))].slice(0, 12);
+	const images = [...new Set([...html.slice(0, av > 0 ? av : html.length).matchAll(/https:\/\/www\.kingmods\.net\/uploads\/fs\d{2}\/mods\/[a-z0-9-]+\.(?:jpe?g|png|webp)/gi)].map(m => m[0]))].slice(0, 12);
 	// historia zmian: rozwijane pozycje <li x-data="{ expanded: … }"> (tak samo w każdym języku)
 	const changelog = [];
 	for (const m of html.matchAll(/<li x-data="\{ expanded: (?:true|false) \}"[\s\S]*?<button[^>]*>\s*V([\d.]+)\s*<time[^>]*datetime="([^"]+)"[\s\S]*?<\/button>([\s\S]*?)<\/li>/gi)) {

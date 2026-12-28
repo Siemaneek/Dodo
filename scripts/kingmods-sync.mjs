@@ -77,7 +77,7 @@ function patchVideos(id, videos) {
 async function saveDetail(id, url, p, en) {
 	const dPath = join(DETAIL_DIR, `${id}.json`), old = readJson(dPath) || {};
 	let pl = null, comments = old.comments || [];
-	try { await sleep(700); pl = parseModDetail(await get(`https://www.kingmods.net/pl/fs25/mods/${id}/x`)); } catch (e) { console.warn(`  ${id}: opis PL — ${e.message}`); }
+	try { await sleep(700); pl = parseModDetail(await get(`https://www.kingmods.net/pl/${(/\/(fs\d{2})\/mods\//.exec(url || '') || [])[1] || 'fs25'}/mods/${id}/x`)); } catch (e) { console.warn(`  ${id}: opis PL — ${e.message}`); }
 	try { await sleep(700); comments = (await fetchComments(en)) ?? comments; } catch (e) { console.warn(`  ${id}: ${e.message} — zostawiam poprzednie komentarze`); }
 	const detail = {
 		id, title: p.title, url: p.url || url, download: en.download, images: en.images.length ? en.images : [p.image].filter(Boolean), videos: en.videos || [],
