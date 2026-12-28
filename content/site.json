@@ -7421,5 +7421,66 @@
    "en": "Car detailing, paint polishing and small repairs — coming soon at Dodos Company."
   }
  },
+ "pcapp": {
+  "title": {
+   "pl": "Policz, ile kosztuje *Twój komputer*",
+   "en": "See what *your PC* costs"
+  },
+  "lead": {
+   "pl": "Dodawaj części z linków ze sklepów albo wpisz je ręcznie. Od razu widzisz sumę, ile zostało z budżetu i czego jeszcze brakuje w zestawie.",
+   "en": "Add parts from shop links or type them in. You see the total, what is left of your budget and which parts are still missing."
+  },
+  "appLead": {
+   "pl": "Na komputerze aplikacja potrafi więcej, bo otwiera strony sklepów tak jak zwykła przeglądarka.",
+   "en": "On a computer the app can do more, because it opens shop pages like a regular browser."
+  },
+  "version": "3.0.0",
+  "downloads": [
+   {
+    "os": "windows",
+    "url": "",
+    "version": "3.0.0",
+    "size": "97 MB",
+    "note": {
+     "pl": "Wersja przenośna, bez instalacji. Windows może ostrzec o nieznanym wydawcy.",
+     "en": "Portable, no installation. Windows may warn about an unknown publisher."
+    }
+   },
+   {
+    "os": "linux",
+    "url": "",
+    "version": "",
+    "size": "",
+    "note": {
+     "pl": "",
+     "en": ""
+    }
+   },
+   {
+    "os": "mac",
+    "url": "",
+    "version": "",
+    "size": "",
+    "note": {
+     "pl": "",
+     "en": ""
+    }
+   },
+   {
+    "os": "android",
+    "url": "",
+    "version": "",
+    "size": "",
+    "note": {
+     "pl": "",
+     "en": ""
+    }
+   }
+  ],
+  "seoDescription": {
+   "pl": "Darmowy konfigurator PC: dodaj części z linków, policz sumę zestawu i pilnuj budżetu. Działa online, bez instalacji, albo jako aplikacja na Windows.",
+   "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as a Windows app."
+  }
+ },
  "_version": "2026-12-22T09:50:48.760Z Siemaneek"
 }

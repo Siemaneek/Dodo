@@ -231,6 +231,21 @@ export const SECTIONS = [
 		],
 	},
 	{
+		id: 'pcapp', icon: 'cart', group: 'Strony', label: 'Konfigurator PC', path: 'pcapp', kind: 'object', page: 'konfigurator-pc.html',
+		desc: 'Strona „Konfigurator PC”: teksty i linki do pobrania aplikacji na każdy system.',
+		fields: [
+			{ k: 'downloads', t: 'list', label: 'Wersje do pobrania', addLabel: 'Dodaj wersję', itemTitle: d => ({ windows: 'Windows', linux: 'Linux', mac: 'macOS', android: 'Android' }[d.os] || d.os) + (d.url ? '' : ' (wkrótce)'), newItem: () => ({ os: 'windows', url: '', version: '', size: '', note: T() }), fields: [
+				{ k: 'os', t: 'select', label: 'System', options: [['windows', 'Windows'], ['linux', 'Linux'], ['mac', 'macOS'], ['android', 'Android']] },
+				{ k: 'url', t: 'url', label: 'Link do pobrania', placeholder: 'https://…', hint: 'Puste = na stronie pokaże się „Wkrótce”.' },
+				{ k: 'version', t: 'text', label: 'Wersja', placeholder: 'np. 3.0.0' }, { k: 'size', t: 'text', label: 'Rozmiar pliku', placeholder: 'np. 97 MB' },
+				{ k: 'note', t: 'i18nArea', label: 'Dopisek pod nazwą systemu' }] },
+			{ k: 'title', t: 'i18nTitle', label: 'Tytuł strony', required: 'pl' },
+			{ k: 'lead', t: 'i18nArea', label: 'Tekst pod tytułem (także na stronie głównej)' },
+			{ k: 'appLead', t: 'i18nArea', label: 'Tekst nad wersjami do pobrania' },
+			{ k: 'seoDescription', t: 'i18nArea', label: 'Opis dla Google i podglądu linku' },
+		],
+	},
+	{
 		id: 'settings', icon: 'mail', group: 'Ustawienia', label: 'Kontakt i linki', path: 'settings', kind: 'object', page: 'index.html',
 		desc: 'Dane kontaktowe (stopka każdej strony) i linki do profili.',
 		fields: [

@@ -21,7 +21,7 @@ const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${c
 const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
 
 /* ------------------------------------------------------------------ adresy */
-const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'kontakt.html': 'en/contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html' };
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'kontakt.html': 'en/contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html', 'konfigurator-pc.html': 'en/pc-configurator.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
 const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : /(^|\/)mod-\d+\.html$/.test(f) ? f.slice(0, -5) : f); // strony modów bez .html: dodoscompany.com/mod-85411
 function rel(from, to) {
@@ -31,15 +31,15 @@ function rel(from, to) {
 	return (up + to2) || './';
 }
 const PAGES = {
-	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', contact: 'kontakt.html', tools: 'narzedzia-fs25.html', wip: 'w-budowie.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt'] },
-	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', contact: 'contact.html', tools: 'fs25-tools.html', wip: 'work-in-progress.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact'] },
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', contact: 'kontakt.html', tools: 'narzedzia-fs25.html', wip: 'w-budowie.html', pc: 'konfigurator-pc.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt', 'Konfigurator PC'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', contact: 'contact.html', tools: 'fs25-tools.html', wip: 'work-in-progress.html', pc: 'pc-configurator.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact', 'PC Configurator'] },
 };
 const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261228-c';
+export const ASSET_V = '20261228-d';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -68,11 +68,11 @@ function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-wid
 function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mods/bjornholm-1.jpg', extraHead = '') {
 	const p = PAGES[lang], u = UI[lang], S = C.settings;
 	const pre = fname.includes('/') ? 'en/' : '';
-	const hrefs = [p.home, p.plan, p.mod, p.contact]; // „Kontakt” otwiera osobną stronę: formularz + czat z zespołem
+	const hrefs = [p.home, p.plan, p.mod, p.contact, p.pc]; // „Kontakt” otwiera osobną stronę: formularz + czat z zespołem
 	// serwis modderski (katalog, strony modów, współprace): jak osobna strona w stylu KingMods — w nagłówku tylko
 	// „Dodos Company” (powrót na stronę firmy), bez menu reszty strony; stroną główną części modderskiej jest „Dodos Modding”
 	const modsSite = active === 'mods';
-	const links = modsSite ? '' : hrefs.map((h, i) => `<a href="${h}"${i === active ? ' class="active" aria-current="page"' : ''}>${p.nav[i]}</a>`).join('');
+	const links = modsSite ? '' : [0, 1, 2, 4, 3].map(i => `<a href="${hrefs[i]}"${i === active ? ' class="active" aria-current="page"' : ''}>${p.nav[i]}</a>`).join('');
 	const other = rel(fname, PAIR[fname]);
 	const plF = lang === 'pl' ? fname : PAIR[fname], enF = lang === 'en' ? fname : PAIR[fname];
 	// serwis modderski: bez telefonu, adresu i e-maila właściciela (także w danych dla wyszukiwarek)
@@ -147,7 +147,7 @@ ${modsSite || active === 3 ? '' : contact(C, lang)}
 			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
 			<nav>${modsSite
 				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.wip}">${lang === 'pl' ? 'W budowie' : 'In progress'}</a><a href="${p.tools}">${lang === 'pl' ? 'Narzędzia' : 'Tools'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="${p.home}">Dodos Company</a>`
-				: hrefs.slice(0, 3).map((h, i) => `<a href="${h}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
+				: [0, 1, 2, 4].map(i => `<a href="${hrefs[i]}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
 			<div class="social">
 				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
 				${S.github ? `<a href="${esc(S.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${I.github}</a>` : ''}
@@ -454,6 +454,7 @@ ${services}				</div>
 			</div>
 		</section>
 
+${pcTeaser(C, lang)}
 		<section id="studio">
 			<div class="wrap">
 				<div class="section-head reveal">
@@ -490,6 +491,125 @@ ${services}				</div>
 `;
 	const fname = (pl ? '' : 'en/') + p.home;
 	return [fname, shell(C, lang, fname, 0, T(H.seoTitle), T(H.seoDescription), body, MC.image)];
+}
+
+/* ------------------------------------------------------------------ Konfigurator PC: wersja online + pobieranie aplikacji */
+// Działanie narzędzia: assets/konfigurator.js, ceny ze sklepów: cloudflare/src/pc.js. Wersje do pobrania są w ustawieniach (C.pcapp.downloads);
+// system bez linku pokazuje się jako „Wkrótce”.
+const PC_OS = {
+	windows: ['Windows', '<path d="M4 5.5 11 4.5v7H4zM13 4.2 20 3v8.5h-7zM4 13.5h7v7l-7-1zM13 13.5h7V22l-7-1.200z"/>'],
+	linux: ['Linux', '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M12.5 15.5H17"/>'],
+	mac: ['macOS', '<rect x="5" y="5" width="14" height="10" rx="2"/><path d="M2.5 19h19M9.5 16.5h5"/>'],
+	android: ['Android', '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'],
+};
+const pcSvg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const pcLink = d => (/^https:\/\//i.test(d.url || '') ? d.url : '');
+function pcPage(C, lang) {
+	const p = PAGES[lang], pl = lang === 'pl', A = C.pcapp || {}, T = v => tr(v, lang), t = (a, b) => (pl ? a : b);
+	const fname = (pl ? '' : 'en/') + p.pc;
+	const cards = (A.downloads || []).filter(d => PC_OS[d.os]).map(d => {
+		const [name, svg] = PC_OS[d.os], url = pcLink(d), info = [d.version || (url ? A.version : ''), d.size].filter(Boolean).join(' · ');
+		return `<div class="glass pc-os reveal">${pcSvg(svg)}<h3>${name}</h3><p>${[info ? esc(info) : '', esc(T(d.note) || '')].filter(Boolean).join('<br>')}</p>${url
+			? `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t('Pobierz', 'Download')} ${I.dl}</a>`
+			: `<span class="tag soon">${t('Wkrótce', 'Coming soon')}</span>`}</div>`;
+	}).join('\n\t\t\t\t\t');
+	const li = a => a.map(x => `<li>${pcSvg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}<span>${x}</span></li>`).join('');
+	const body = `		<section class="page-hero pc-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>${t('Darmowe narzędzie', 'Free tool')}</span>
+				<h1 data-split>${title(T(A.title))}</h1>
+				<p class="lead reveal">${fmt(T(A.lead))}</p>
+				<div class="actions reveal"><a class="btn primary" href="#konfigurator">${t('Złóż zestaw online', 'Build online')} ${I.arrow}</a><a class="btn" href="#pobierz">${t('Pobierz aplikację', 'Get the app')}</a></div>
+			</div>
+		</section>
+		<section id="konfigurator" aria-label="${t('Konfigurator online', 'Online configurator')}">
+			<div class="wrap">
+				<div class="glass pc" data-pc>
+					<div class="pc-gl">
+						<form class="pc-dodaj" autocomplete="off" novalidate>
+							<select name="kategoria" aria-label="${t('Kategoria', 'Category')}"><option value="auto">${t('Auto kategoria', 'Auto category')}</option></select>
+							<input name="tekst" type="text" maxlength="1500" placeholder="${t('Wklej link do części albo wpisz nazwę', 'Paste a link to a part or type its name')}" aria-label="${t('Link do części albo nazwa', 'Link to a part or its name')}">
+							<input name="cena" type="text" inputmode="decimal" maxlength="20" placeholder="${t('Cena', 'Price')}" aria-label="${t('Cena (opcjonalnie)', 'Price (optional)')}">
+							<button class="btn primary" type="submit">${t('Dodaj', 'Add')}</button>
+						</form>
+						<div class="pc-narzedzia">
+							<button type="button" data-a="import">${pcSvg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/>')}${t('Importuj', 'Import')}</button>
+							<button type="button" data-a="odswiez">${pcSvg('<path d="M20 11a8 8 0 0 0-14.5-4L4 9m0-5v5h5M4 13a8 8 0 0 0 14.5 4L20 15m0 5v-5h-5"/>')}${t('Odśwież ceny', 'Refresh prices')}</button>
+							<details><summary>${pcSvg('<path d="M12 15V3m0 0 4 4m-4-4L8 7M4 14v6h16v-6"/>')}${t('Udostępnij', 'Share')}</summary><div class="pc-menu">
+								<button type="button" data-a="wyslij">${t('Kopiuj link do zestawu', 'Copy build link')}<small>${t('Otworzy się na tej stronie', 'Opens on this page')}</small></button>
+								<button type="button" data-a="html">${t('Plik HTML', 'HTML file')}<small>${t('Do wysłania albo wydruku', 'To send or print')}</small></button>
+								<button type="button" data-a="csv">${t('Plik CSV', 'CSV file')}<small>${t('Do arkusza albo aplikacji na komputer', 'For a spreadsheet or the desktop app')}</small></button>
+							</div></details>
+							<button type="button" data-a="wyczysc">${pcSvg('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>')}${t('Wyczyść', 'Clear')}</button>
+						</div>
+						<p class="pc-msg" role="status" aria-live="polite"></p>
+						<div class="pc-lista" aria-label="${t('Części w zestawie', 'Parts in the build')}" role="region"><noscript><p>${t('Konfigurator wymaga włączonego JavaScript.', 'The configurator needs JavaScript.')}</p></noscript></div>
+					</div>
+					<aside class="pc-bok" aria-label="${t('Podsumowanie', 'Summary')}">
+						<small>${t('Suma zestawu', 'Build total')}</small>
+						<div class="pc-suma">0</div>
+						<div class="pc-liczba"></div>
+						<div class="pc-udzialy" aria-hidden="true"></div>
+						<ul class="pc-legenda"></ul>
+						<label class="pc-pole pc-budzet"><span>${t('Budżet', 'Budget')}</span><input type="text" inputmode="decimal" maxlength="20" placeholder="${t('np. 6000', 'e.g. 6000')}"></label>
+						<div class="pc-pasek" hidden><i></i></div>
+						<div class="pc-zostaje"></div>
+						<div class="pc-braki"></div>
+					</aside>
+					<dialog class="pc-dlg" aria-label="${t('Importuj zestaw', 'Import a build')}">
+						<h2>${t('Importuj zestaw', 'Import a build')}</h2>
+						<div class="pc-dwybor">
+							<section><h3>Link</h3><p>${t('Arkusz Google udostępniony linkiem albo zestaw skopiowany z tej strony.', 'A Google Sheet shared by link, or a build copied from this page.')}</p>
+								<form novalidate><input name="link" type="text" inputmode="url" placeholder="https://docs.google.com/spreadsheets/…" aria-label="${t('Link do arkusza albo zestawu', 'Sheet or build link')}"><button class="btn primary small" type="submit">${t('Wczytaj', 'Load')}</button></form></section>
+							<section><h3>${t('Plik XLSX albo CSV', 'XLSX or CSV file')}</h3><p>${t('Tabela z kolumnami: Kategoria, Podzespół, Link, Cena, Ilość.', 'A table with columns: Category, Part, Link, Price, Quantity.')}</p>
+								<label class="btn small pc-plik">${t('Wybierz plik…', 'Choose a file…')}<input type="file" accept=".xlsx,.csv,.tsv" aria-label="${t('Plik z zestawem', 'Build file')}"></label></section>
+						</div>
+						<div class="pc-dpyt" hidden><p></p><div class="pc-dst"><button class="btn small" type="button" data-a="dopisz">${t('Dopisz do mojego', 'Add to mine')}</button><button class="btn primary small" type="button" data-a="zastap">${t('Zastąp mój', 'Replace mine')}</button></div></div>
+						<p class="pc-dmsg zly" role="status"></p>
+						<div class="pc-dst"><button class="btn small" type="button" data-a="zamknij">${t('Zamknij', 'Close')}</button></div>
+					</dialog>
+				</div>
+				<p class="pc-uwaga">${t('Zestaw zapisuje się tylko w tej przeglądarce. Ceny są orientacyjne, przed zakupem sprawdź je w sklepie. Część sklepów nie pozwala na automatyczny odczyt i wtedy cenę wpisujesz sam.', 'Your build is saved only in this browser. Prices are indicative, so check them in the shop before buying. Some shops don’t allow automatic reading; you enter those prices yourself.')}</p>
+			</div>
+		</section>
+		<section id="pobierz">
+			<div class="wrap">
+				<div class="section-head reveal"><h2>${t('Aplikacja na <span class="grad">Twoje urządzenie</span>', 'The app for <span class="grad">your device</span>')}</h2>
+					<p class="lead">${fmt(T(A.appLead))}</p></div>
+				<div class="pc-pob">
+					${cards}
+				</div>
+				<div class="pc-por">
+					<div class="glass reveal"><h3>${t('W wersji online', 'In the online version')}</h3><ul>${li(pl ? ['Suma, budżet i podział kosztów na części', 'Odczyt cen ze sklepów, które na to pozwalają', 'Import z arkusza Google, XLSX i CSV', 'Link do zestawu, który wyślesz znajomemu'] : ['Total, budget and cost split by part', 'Prices read from shops that allow it', 'Import from Google Sheets, XLSX and CSV', 'A build link you can send to a friend'])}</ul></div>
+					<div class="glass reveal"><h3>${t('Dodatkowo w aplikacji', 'Extra in the app')}</h3><ul>${li(pl ? ['Import list i koszyków z x-kom, Morele i Komputronika', 'Cena odczytana z otwartego okna sklepu, gdy automat nie wystarcza', 'Podgląd zestawu w 3D w BuildCores', 'Stałe połączenie z arkuszem Google'] : ['Import lists and carts from x-kom, Morele and Komputronik', 'Price read from an open shop window when automatic reading fails', '3D view of the build in BuildCores', 'Live connection to a Google Sheet'])}</ul></div>
+				</div>
+			</div>
+		</section>`;
+	const head = `
+	<link rel="stylesheet" href="assets/konfigurator.css?v=${ASSET_V}">
+	<script src="assets/konfigurator.js?v=${ASSET_V}" type="module"></script>`;
+	return [fname, shell(C, lang, fname, 4, t('Konfigurator PC online i aplikacja — Dodos Company', 'PC Configurator online and app — Dodos Company'), T(A.seoDescription), body, 'images/brand/icon-512.png', head)];
+}
+// kafelek na stronie głównej
+function pcTeaser(C, lang) {
+	const p = PAGES[lang], pl = lang === 'pl', A = C.pcapp; if (!A) return '';
+	const row = (d, w, n) => `<li>${pcSvg(d)}<span>${n}</span><i class="w${w}"></i></li>`;
+	const os = (A.downloads || []).filter(d => PC_OS[d.os]).map(d => `<span class="tag${pcLink(d) ? ' new' : ''}">${PC_OS[d.os][0]}${pcLink(d) ? '' : pl ? ' wkrótce' : ' soon'}</span>`).join('');
+	return `		<section id="konfigurator-pc">
+			<div class="wrap">
+				<div class="glass card feature pc-teaser reveal">
+					<div class="body">
+						<span class="tag new">${pl ? 'Nowość' : 'New'}</span>
+						<h3>${pl ? 'Konfigurator PC' : 'PC Configurator'}</h3>
+						<p>${fmt(tr(A.lead, lang))}</p>
+						<div class="actions"><a class="btn primary" href="${p.pc}#konfigurator">${pl ? 'Otwórz online' : 'Open online'} ${I.arrow}</a><a class="btn" href="${p.pc}#pobierz">${pl ? 'Pobierz aplikację' : 'Get the app'}</a></div>
+						<div class="pc-tags">${os}</div>
+					</div>
+					<ul class="pc-mini" aria-hidden="true">${row('<path d="M3 7h17v9H3zM3 5v14M7 16v2.5h7V16"/><circle cx="8.5" cy="11.5" r="2.2"/><circle cx="15" cy="11.5" r="2.2"/>', 88, pl ? 'Karta graficzna' : 'Graphics card')}${row('<path d="M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>', 56, pl ? 'Procesor' : 'CPU')}${row('<path d="M4 4h16v16H4zM8 8h5v5H8zM16 7v7M8 16.5h8"/>', 38, pl ? 'Płyta główna' : 'Motherboard')}${row('<path d="M3 8h18v7H3zM6 15v2.5M10 15v2.5M14 15v2.5M18 15v2.5"/>', 30, pl ? 'Pamięć RAM' : 'RAM')}${row('<path d="M3 9h18v6H3zM6 12h4M13 12h2M18 9v6"/>', 24, pl ? 'Dysk SSD' : 'SSD')}</ul>
+				</div>
+			</div>
+		</section>
+`;
 }
 
 /* ------------------------------------------------------------------ oferta */
@@ -1576,7 +1696,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	MODS_THEME = ['farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern'].includes(C.settings?.modsTheme) ? C.settings.modsTheme : '';
 	STATS_URL = /^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(C.settings?.statsUrl || '') ? C.settings.statsUrl.replace(/\/$/, '') : '';
 	for (const lang of ['pl', 'en']) {
-		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), ...GAMES.filter(x => x.g !== 'fs25').map(x => modsPage(C, lang, IMG, x.g)), collabPage(C, lang, IMG), modsContactPage(C, lang), contactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang)]) out[f] = fixPaths(f, h);
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), ...GAMES.filter(x => x.g !== 'fs25').map(x => modsPage(C, lang, IMG, x.g)), collabPage(C, lang, IMG), modsContactPage(C, lang), contactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang), pcPage(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
@@ -1604,7 +1724,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	// strony projektów „Work in progress”
 	for (const w of wipList(C)) for (const lang of ['pl', 'en']) { const [f, h] = wipPage(C, lang, w); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const lang of ['pl', 'en']) { const [f, h] = wipIndexPage(C, lang); out[f] = fixPaths(f, h); }
-	const pages = ['', 'oferta.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'kontakt.html', 'en/contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html', ...GAMES.filter(x => x.g !== 'fs25').flatMap(x => [gamePage(x.g, 'pl'), 'en/' + gamePage(x.g, 'en')])];
+	const pages = ['', 'oferta.html', 'konfigurator-pc.html', 'en/pc-configurator.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'kontakt.html', 'en/contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html', ...GAMES.filter(x => x.g !== 'fs25').flatMap(x => [gamePage(x.g, 'pl'), 'en/' + gamePage(x.g, 'en')])];
 
 	// kanał Atom z nowymi i zaktualizowanymi modami (czytniki RSS, Discord/Fluxer, Feedly)
 	const xe = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

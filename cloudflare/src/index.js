@@ -5,6 +5,7 @@
 import { handleApi, scanForNotifications } from './api.js';
 import { handleChat, chatCron, chatTick } from './chat.js';
 import { handlePanel, statsAuth } from './panel.js';
+import { handlePc } from './pc.js';
 import { cookies } from './util.js';
 
 const ACCOUNT_V = '20261218b';
@@ -47,6 +48,12 @@ export default {
 		// czat ze strony kontaktowej działa niezależnie od kont (ma własne tabele i własne zabezpieczenia)
 		if (url.pathname.startsWith('/api/chat/')) {
 			try { return await handleChat(req, env, ctx, url); }
+			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
+		}
+
+		// Konfigurator PC: ceny ze sklepów i arkusz Google (bez kont)
+		if (url.pathname.startsWith('/api/pc/')) {
+			try { return await handlePc(req, env, ctx, url); }
 			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
 		}
 

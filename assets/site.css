@@ -1967,3 +1967,16 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 .km-games small { font-size: 12.5px; font-weight: 600; opacity: .7; }
 [data-latest] .km-games { justify-content: center; }
 @media (max-width: 600px) { .km-games { gap: 6px; margin-bottom: 14px; } .km-games a { font-size: 14px; padding: 6px 12px 6px 8px; } .km-games img { width: 22px; height: 22px; } [data-latest] .km-games { justify-content: flex-start; } }
+
+/* strona główna: Konfigurator PC */
+.pc-teaser { min-height: 0; align-items: center; }
+.pc-teaser .body { display: grid; justify-items: start; }
+.pc-teaser h3 { font-size: clamp(24px, 3vw, 34px); margin: 0; }
+.pc-teaser .actions { margin-top: 8px; }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pc-mini { list-style: none; margin: 0; padding: clamp(20px, 4vw, 44px); display: grid; gap: 10px; }
+.pc-mini li { display: grid; grid-template-columns: 26px 1fr; gap: 4px 12px; align-items: center; padding: 11px 14px; border-radius: 14px; background: rgba(var(--fg), .06); font-size: 14px; color: var(--muted); }
+.pc-mini svg { width: 24px; height: 24px; color: var(--accent-ink); grid-row: span 2; }
+.pc-mini i { height: 5px; width: 88%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.pc-mini .w56 { width: 56%; } .pc-mini .w38 { width: 38%; } .pc-mini .w30 { width: 30%; } .pc-mini .w24 { width: 24%; }
+@media (max-width: 600px) { .pc-mini { padding: 0 18px 18px; } }
