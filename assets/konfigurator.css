@@ -143,6 +143,9 @@ a.pc-nazwa:hover { color: var(--accent-ink); }
 	.pc-edycja > :first-child { grid-column: 1 / -1; }
 	.pc-narzedzia { gap: 2px; }
 	.pc-narzedzia > button, .pc-narzedzia summary { padding: 8px 9px; font-size: 13.5px; }
+	.pc-narzedzia { position: relative; }
+	.pc-narzedzia details { position: static; }
+	.pc-menu { width: auto; right: 0; }
 	.pc-suma { font-size: 28px; }
 	.pc-por { grid-template-columns: 1fr; }
 	.pc-os { padding: 16px; }
