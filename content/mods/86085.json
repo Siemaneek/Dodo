@@ -15,7 +15,7 @@
  "rating": 2.4,
  "version": "1.0.7.4",
  "date": "2026-12-27T18:03:33Z",
- "downloads": 4553,
+ "downloads": 4557,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -41,7 +41,7 @@
    }
   ]
  },
- "commentCount": 8,
+ "commentCount": 9,
  "comments": [
   {
    "id": "288873",
@@ -51,7 +51,7 @@
    "text": "Esto no es una critica es solo informativo en la granja al lado del silo hay una produccion invisible (carpinteria) estan los triggers pero no hay edificio",
    "likes": 1,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "286262",
@@ -74,5 +74,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-28T12:33:48.531Z"
+ "updated": "2026-12-28T12:56:22.114Z"
 }
