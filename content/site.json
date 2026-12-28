@@ -7439,9 +7439,9 @@
   "downloads": [
    {
     "os": "windows",
-    "url": "",
+    "url": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.0.0/KalkulatorCenPC-4.0.0-portable.exe",
     "version": "4.0.0",
-    "size": "",
+    "size": "97 MB",
     "note": {
      "pl": "Wersja przenośna, bez instalacji. Windows może ostrzec o nieznanym wydawcy.",
      "en": "Portable, no installation. Windows may warn about an unknown publisher."
@@ -7469,9 +7469,9 @@
    },
    {
     "os": "android",
-    "url": "",
+    "url": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.0.0/KalkulatorCenPC-4.0.0.apk",
     "version": "4.0.0",
-    "size": "",
+    "size": "82 KB",
     "note": {
      "pl": "Plik APK. Przy instalacji telefon poprosi o zgodę na nieznane źródła.",
      "en": "APK file. Your phone will ask you to allow unknown sources."
