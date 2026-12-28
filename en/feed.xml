@@ -6,7 +6,17 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods.html"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-27T18:04:44.000Z</updated>
+  <updated>2026-12-28T07:23:07.000Z</updated>
+  <entry>
+    <title>FS15 Classics Pack 1.0.0.5</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86084"/>
+    <id>https://dodoscompany.com/en/mod-86084#1.0.0.5</id>
+    <updated>2026-12-28T07:23:07.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Small Tractors"/>
+    <summary>Machines of Farming Simulator 15 that are not part of Farming Simulator 25, collected in one pack. The pack holds the complete Bjornholm starting fleet and is the default machinery of the maps Bjornholm FS15 Remake and Bjornholm FS15 Remake RCS. More FS15 machines will follow. Included machines: - Sampo Rosenlew Comia C6 with its 14 ft header - Hürlimann H 488 - Deutz-Fahr AgroStar 6.61 - Brantner</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-xCmXW.jpg"/>
+  </entry>
   <entry>
     <title>Bjornholm FS15 Remake RCS 1.0.7.4</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86086"/>
@@ -36,16 +46,6 @@
     <category term="Other Buildings"/>
     <summary>The farmhouse of the Bjornholm map from Farming Simulator 15, rebuilt for Farming Simulator 25 as a fully furnished two storey log house. Buy it in the construction menu and place it on any map. OUTSIDE - The shape of the Farming Simulator 15 farmhouse: gables with carved horse heads, dormers, stone chimney, covered entrance and terrace - Round log walls, real 3D wooden shingle roof, stone base - </summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-3JXLX.jpg"/>
-  </entry>
-  <entry>
-    <title>FS15 Classics Pack 1.0.0.4</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-86084"/>
-    <id>https://dodoscompany.com/en/mod-86084#1.0.0.4</id>
-    <updated>2026-12-27T17:58:08.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="Small Tractors"/>
-    <summary>Machines of Farming Simulator 15 that are not part of Farming Simulator 25, collected in one pack. This first version holds the complete Bjornholm starting fleet and is the default machinery of the FS25 Bjornholm conversion. More FS15 machines will follow. Included machines: - Sampo Rosenlew Comia C6 with its 14 ft header - Hürlimann H 488 - Deutz-Fahr AgroStar 6.61 - Brantner E 6535 EURO-LINE (th</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-iaQYP.jpg"/>
   </entry>
   <entry>
     <title>FS15 Buildings 1.0.1.1</title>
