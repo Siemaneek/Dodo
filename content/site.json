@@ -7435,13 +7435,13 @@
    "pl": "Aplikacja potrafi więcej niż strona, bo otwiera sklepy tak jak zwykła przeglądarka. Zestaw przeniesiesz między komputerem a telefonem plikiem XLSX.",
    "en": "The app can do more than the website, because it opens shops like a regular browser. Move your build between computer and phone with an XLSX file."
   },
-  "version": "4.0.0",
+  "version": "4.1.0",
   "downloads": [
    {
     "os": "windows",
-    "url": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.0.0/KalkulatorCenPC-4.0.0-portable.exe",
-    "version": "4.0.0",
-    "size": "97 MB",
+    "url": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.1.0/KalkulatorCenPC-4.1.0-portable.exe",
+    "version": "4.1.0",
+    "size": "98 MB",
     "note": {
      "pl": "Wersja przenośna, bez instalacji. Windows może ostrzec o nieznanym wydawcy.",
      "en": "Portable, no installation. Windows may warn about an unknown publisher."
@@ -7449,12 +7449,12 @@
    },
    {
     "os": "linux",
-    "url": "",
-    "version": "",
-    "size": "",
+    "url": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.1.0/KalkulatorCenPC-4.1.0-linux.AppImage",
+    "version": "4.1.0",
+    "size": "118 MB",
     "note": {
-     "pl": "",
-     "en": ""
+     "pl": "Plik AppImage. Przed uruchomieniem zezwól na wykonywanie pliku. Pakiet .deb jest na stronie wydania.",
+     "en": "AppImage file. Allow it to run as a program before you start it. A .deb package is on the release page."
     }
    },
    {
@@ -7469,9 +7469,9 @@
    },
    {
     "os": "android",
-    "url": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.0.0/KalkulatorCenPC-4.0.0.apk",
-    "version": "4.0.0",
-    "size": "82 KB",
+    "url": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.1.0/KalkulatorCenPC-4.1.0.apk",
+    "version": "4.1.0",
+    "size": "129 KB",
     "note": {
      "pl": "Plik APK. Przy instalacji telefon poprosi o zgodę na nieznane źródła.",
      "en": "APK file. Your phone will ask you to allow unknown sources."
@@ -7479,8 +7479,8 @@
    }
   ],
   "seoDescription": {
-   "pl": "Darmowy konfigurator PC: dodaj części z linków, policz sumę zestawu i pilnuj budżetu. Działa online, bez instalacji, albo jako aplikacja na Windows.",
-   "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as a Windows app."
+   "pl": "Darmowy konfigurator PC: dodaj części z linków, policz sumę zestawu i pilnuj budżetu. Działa online, bez instalacji, albo jako aplikacja na Windows, Linux i Android.",
+   "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as an app for Windows, Linux and Android."
   }
  },
  "_version": "2026-12-22T09:50:48.760Z Siemaneek"
