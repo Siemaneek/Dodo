@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261228-d';
+export const ASSET_V = '20261228-e';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -569,7 +569,7 @@ function pcPage(C, lang) {
 						<div class="pc-dst"><button class="btn small" type="button" data-a="zamknij">${t('Zamknij', 'Close')}</button></div>
 					</dialog>
 				</div>
-				<p class="pc-uwaga">${t('Zestaw zapisuje się tylko w tej przeglądarce. Ceny są orientacyjne, przed zakupem sprawdź je w sklepie. Część sklepów nie pozwala na automatyczny odczyt i wtedy cenę wpisujesz sam.', 'Your build is saved only in this browser. Prices are indicative, so check them in the shop before buying. Some shops don’t allow automatic reading; you enter those prices yourself.')}</p>
+				<p class="pc-uwaga">${t('Zestaw zapisuje się tylko w tej przeglądarce. Ceny są orientacyjne, przed zakupem sprawdź je w sklepie. Automatyczny odczyt działa m.in. dla MediaMarkt, Ceneo, OLX i Amazona. x-kom, Morele, Komputronik i Allegro go blokują: link i nazwa się dodadzą, a cenę wpisujesz sam.', 'Your build is saved only in this browser. Prices are indicative, so check them in the shop before buying. Automatic reading works for shops such as MediaMarkt, Ceneo, OLX and Amazon. x-kom, Morele, Komputronik and Allegro block it: the link and name are added, and you enter the price yourself.')}</p>
 			</div>
 		</section>
 		<section id="pobierz">

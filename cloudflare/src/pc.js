@@ -52,6 +52,7 @@ async function bajty(r, max) {
 async function cena(req, env, ctx, url) {
 	const u = adres(String((await body(req)).url || '').slice(0, 1500), SKLEPY);
 	if (!u) return json({ blad: 'sklep' });
+	if (u.pathname === '/') return json({ blad: 'brak_ceny' }); // strona główna sklepu to nie produkt
 	const klucz = new Request(url.origin + '/api/pc/_cache/' + await sha256(u.href)), pamiec = caches.default;
 	const juz = await pamiec.match(klucz);
 	if (juz) return json(await juz.json());
