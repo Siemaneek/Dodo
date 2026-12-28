@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261228-a';
+export const ASSET_V = '20261228-b';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -559,7 +559,8 @@ ${services}				</div>
 /* ------------------------------------------------------------------ modding */
 /* ------------------------------------------------------------------ wszystkie mody na stronie (Siemanek + współprace) — jak ogłoszenia z KingMods */
 export const FS25_LOGO = 'https://www.kingmods.net/uploads/games/farming-simulator-25/fs25-logo-small.png';
-const fsBadge = `<img class="km-fs" src="${FS25_LOGO}" alt="FS25" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">`;
+const FS15_LOGO = 'https://www.kingmods.net/uploads/games/farming-simulator-15/fs15-logo-small.png';
+const fsBadge = g => `<img class="km-fs" src="${g === 'fs15' ? FS15_LOGO : FS25_LOGO}" alt="${g === 'fs15' ? 'FS15' : 'FS25'}" width="28" height="28" loading="lazy" referrerpolicy="no-referrer">`;
 const brandName = b => String(b?.name || '').replace(/^[\d\s,.]+mods?\s*/i, '').replace(/[\d\s,.]+mods?\s*$/i, '').trim() || b?.slug || '';
 const titleOf = m => m.title || ((/\/mods\/\d+\/([a-z0-9-]+)/i.exec(m.url || '') || [])[1] || 'Mod').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 export function allMods(C, details = {}) {
@@ -578,7 +579,7 @@ export function allMods(C, details = {}) {
 		const isNew = !upd && (m.badge === 'new' || (!m.badge && recent(m.first || full)));
 		const ed = id ? pageEdit(C, id, d.d || {}) : null;
 		const desc = { pl: tr(m.description, 'pl') || ed?.description?.pl || d.pl || '', en: tr(m.description, 'en') || ed?.description?.en || d.en || tr(m.description, 'pl') || '' };
-		return { id, url: m.url, title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
+		return { id, url: m.url, ...(m.game ? { game: m.game } : {}), title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
 			cat, ck: String(m.categoryEn || cat.en || '').toLowerCase().trim(), ci: catIcon(m.categoryEn || cat.en), type: m.filter || (c ? c[1] : catOf(cat.en)[1]),
 			brand: m.brand?.slug ? { slug: m.brand.slug, name: brandName(m.brand), ...(/^https:\/\/www\.kingmods\.net\/uploads\//.test(m.brand.logo || '') ? { logo: m.brand.logo } : {}) } : null,
 			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew, ...trendOf(id, Number(m.downloadsOwn ?? m.downloads) || 0), ...(ed ? { ed } : {}), ...(m.merged?.length ? { merged: m.merged } : {}),
@@ -624,7 +625,7 @@ function kmCard(m, lang, IMG, first = 0) { // first: 2 = pierwsza karta listy (w
 	const pl = lang === 'pl';
 	return `<a class="km-card" href="${m.id ? `mod-${m.id}.html` : esc(safeUrl(m.url))}"${m.id ? ` data-mod="${m.id}"` : ' target="_blank" rel="noopener noreferrer"'} data-a="${esc(m.a)}">
 						${imgTag(m.image, m.title, { lazy: !first, high: first === 2, IMG, sizes: '(max-width: 760px) 92vw, 560px', cls: 'km-img' })}
-						${fsBadge}
+						${fsBadge(m.game)}
 						<span class="km-shade">
 							<span class="km-tags">${m.upd ? `<span class="km-badge upd">${I.refresh} ${pl ? 'Zaktualizowano' : 'Updated'}</span>` : m.isNew ? `<span class="km-badge new">${pl ? 'Nowość' : 'New'}</span>` : ''}<span class="km-by${m.partner ? ' partner' : ''}">${esc(m.author)}</span></span>
 							${m.parts?.length ? `<span class="km-badge set">${pl ? `Zestaw · ${m.parts.length + 1} części` : `Bundle · ${m.parts.length + 1} parts`}</span>` : ''}<b class="km-title">${esc(m.title)}</b>

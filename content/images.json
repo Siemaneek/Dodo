@@ -1253,6 +1253,24 @@
      "images/uploads/2026/preview-lw16s-960.webp"
     ]
    ]
+  },
+  "images/mods/fs15-first-person-camera.jpg": {
+   "w": 1600,
+   "h": 900,
+   "variants": [
+    [
+     480,
+     "images/mods/fs15-first-person-camera-480.webp"
+    ],
+    [
+     960,
+     "images/mods/fs15-first-person-camera-960.webp"
+    ],
+    [
+     1600,
+     "images/mods/fs15-first-person-camera-1600.webp"
+    ]
+   ]
   }
  }
 }

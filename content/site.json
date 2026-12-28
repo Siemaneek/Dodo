@@ -642,6 +642,26 @@
   ],
   "mods": [
    {
+    "title": "First Person Camera and FOV (FS15)",
+    "game": "fs15",
+    "category": {
+     "pl": "Skrypty",
+     "en": "Scripts"
+    },
+    "filter": "script",
+    "date": "2026-12-28",
+    "downloads": 0,
+    "version": "1.0.0.0",
+    "url": "https://modsfire.com/hCldk1KPoV6NvHy",
+    "image": "images/mods/fs15-first-person-camera.jpg",
+    "description": {
+     "pl": "Mod do Farming Simulator 15: osobne pole widzenia pieszo, zza pojazdu, w kabinie ciągnika i kombajnu, płynna kierownica i kamera. Ustawienia: lewy Ctrl + K.",
+     "en": "A mod for Farming Simulator 15: separate field of view on foot, behind the vehicle, in tractor and combine cabs, fluent steering wheel and camera. Settings: Left Ctrl + K."
+    },
+    "badge": "new",
+    "visible": true
+   },
+   {
     "title": "FS15 Trees",
     "category": {
      "pl": "Dekoracje",
