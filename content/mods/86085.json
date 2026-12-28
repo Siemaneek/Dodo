@@ -15,7 +15,7 @@
  "rating": 2.4,
  "version": "1.0.7.5",
  "date": "2026-12-28T13:26:31Z",
- "downloads": 4950,
+ "downloads": 4967,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -51,7 +51,7 @@
    }
   ]
  },
- "commentCount": 12,
+ "commentCount": 13,
  "comments": [
   {
    "id": "289009",
@@ -61,7 +61,7 @@
    "text": "noah is on middle of the road",
    "likes": 1,
    "version": null,
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "288922",
@@ -104,5 +104,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-28T21:16:15.275Z"
+ "updated": "2026-12-28T21:43:54.405Z"
 }

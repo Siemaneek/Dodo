@@ -13,7 +13,7 @@
  "rating": 4.1,
  "version": "1.0.0.5",
  "date": "2026-12-28T07:23:07Z",
- "downloads": 7422,
+ "downloads": 7430,
  "categoryEn": "Small Tractors",
  "credits": [
   "Siemanek",
@@ -63,8 +63,18 @@
    }
   ]
  },
- "commentCount": 10,
+ "commentCount": 11,
  "comments": [
+  {
+   "id": "289191",
+   "author": "Maskio",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-28T21:28:30Z",
+   "text": "if you look back in the sampo rosenlew comia c6 you will see the sky throught the tank",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "288800",
    "author": "26leonidas",
@@ -116,5 +126,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-28T21:16:10.270Z"
+ "updated": "2026-12-28T21:43:50.101Z"
 }
