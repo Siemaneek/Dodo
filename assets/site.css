@@ -1980,3 +1980,15 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 .pc-mini i { height: 5px; width: 88%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 .pc-mini .w56 { width: 56%; } .pc-mini .w38 { width: 38%; } .pc-mini .w30 { width: 30%; } .pc-mini .w24 { width: 24%; }
 @media (max-width: 600px) { .pc-mini { padding: 0 18px 18px; } }
+
+/* część modderska na telefonie: w pasku jest też przycisk do dodoscompany.com, więc znika ikonka FS25, a na najwęższych ekranach odstępy są mniejsze */
+@media (max-width: 440px) { .nav .brand img.km-fs { display: none; } }
+@media (max-width: 370px) {
+	html[data-site="mods"] .nav { padding-left: 11px; }
+	html[data-site="mods"] .brand { gap: 6px; font-size: 14px; }
+	html[data-site="mods"] .brand img { width: 26px; height: 26px; }
+	html[data-site="mods"] .nav-actions { gap: 3px; }
+	html[data-site="mods"] .nav-contact { width: 32px; height: 32px; }
+	html[data-site="mods"] .nav .look-btn { width: 30px; }
+	html[data-site="mods"] .nav .lang { padding-inline: 6px; }
+}

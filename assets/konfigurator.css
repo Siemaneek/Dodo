@@ -117,7 +117,9 @@ a.pc-nazwa:hover { color: var(--accent-ink); }
 .pc-os p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
 .pc-os > :last-child { margin-top: auto; }
 .pc-os .btn { width: 100%; justify-content: center; padding-inline: 12px; }
-.pc-por { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pc-wes { margin-top: 14px; padding: 16px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.pc-wes p { margin: 0; color: var(--muted); font-size: 15px; }
+.pc-por { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .pc-por .glass { padding: 24px; }
 .pc-por ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 15px; }
 .pc-por li { display: grid; grid-template-columns: 20px 1fr; gap: 9px; }
