@@ -15,7 +15,7 @@
  "rating": 2.4,
  "version": "1.0.7.5",
  "date": "2026-12-28T13:26:31Z",
- "downloads": 4573,
+ "downloads": 4630,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -51,8 +51,18 @@
    }
   ]
  },
- "commentCount": 9,
+ "commentCount": 11,
  "comments": [
+  {
+   "id": "288922",
+   "author": "Maskio",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-28T13:31:10Z",
+   "text": "the new production points are annoying at best\n\nthe position dont make sense and the fact it doesnt have a building is bad\n\nthe rest of the map is amazing tho",
+   "likes": 0,
+   "version": null,
+   "replies": 1
+  },
   {
    "id": "288873",
    "author": "razyel69",
@@ -84,5 +94,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-28T13:28:39.791Z"
+ "updated": "2026-12-28T13:56:15.741Z"
 }
