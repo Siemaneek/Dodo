@@ -374,6 +374,11 @@ const AKCJE = {
 root.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && AKCJE[b.dataset.a]) { b.closest('details')?.removeAttribute('open'); AKCJE[b.dataset.a](); } });
 document.addEventListener('click', e => { for (const d of root.querySelectorAll('details[open]')) if (!d.contains(e.target)) d.removeAttribute('open'); });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+const wybor = document.querySelector('.pc-wybor'); // Windows: portable czy instalator (bez skryptu przycisk pobiera portable)
+if (wybor) {
+	document.querySelector('[data-pc-wybor]')?.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); wybor.showModal(); });
+	wybor.addEventListener('click', e => { if (e.target === wybor || e.target.closest('.pc-wersja')) wybor.close(); });
+}
 $('.pc-dlg input[type=file]').addEventListener('change', async e => {
 	const f = e.target.files[0]; e.target.value = ''; if (!f) return;
 	if (f.size > 20e6) { blad(L('Plik jest za duży (limit 20 MB).', 'The file is too large (20 MB limit).')); return; }

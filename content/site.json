@@ -7442,9 +7442,11 @@
     "url": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.1.0/KalkulatorCenPC-4.1.0-portable.exe",
     "version": "4.1.0",
     "size": "98 MB",
+    "installerUrl": "https://github.com/Siemaneek/Dodo/releases/download/konfigurator-pc-v4.1.0/KalkulatorCenPC-4.1.0-instalator.exe",
+    "installerSize": "107 MB",
     "note": {
-     "pl": "Wersja przenośna, bez instalacji. Windows może ostrzec o nieznanym wydawcy.",
-     "en": "Portable, no installation. Windows may warn about an unknown publisher."
+     "pl": "Instalator albo wersja portable, wybierasz przy pobieraniu. Windows może ostrzec o nieznanym wydawcy.",
+     "en": "Installer or portable, you choose when downloading. Windows may warn about an unknown publisher."
     }
    },
    {

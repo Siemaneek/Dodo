@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261228-g';
+export const ASSET_V = '20261228-h';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -506,15 +506,27 @@ const PC_OS = {
 };
 const pcSvg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const pcLink = d => (/^https:\/\//i.test(d.url || '') ? d.url : '');
+const pcInst = d => (d.os === 'windows' && pcLink(d) && /^https:\/\//i.test(d.installerUrl || '') ? d.installerUrl : ''); // drugi plik na Windowsa: „Pobierz” pyta wtedy o wersję
 function pcPage(C, lang) {
 	const p = PAGES[lang], pl = lang === 'pl', A = C.pcapp || {}, T = v => tr(v, lang), t = (a, b) => (pl ? a : b);
 	const fname = (pl ? '' : 'en/') + p.pc;
 	const cards = (A.downloads || []).filter(d => PC_OS[d.os]).map(d => {
 		const [name, svg] = PC_OS[d.os], url = pcLink(d), info = [d.version || (url ? A.version : ''), d.size].filter(Boolean).join(' · ');
 		return `<div class="glass pc-os reveal">${pcSvg(svg)}<h3>${name}</h3><p>${[info ? esc(info) : '', esc(T(d.note) || '')].filter(Boolean).join('<br>')}</p>${url
-			? `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t('Pobierz', 'Download')} ${I.dl}</a>`
+			? `<a class="btn primary" href="${esc(url)}"${pcInst(d) ? ' data-pc-wybor aria-haspopup="dialog"' : ''} target="_blank" rel="noopener noreferrer">${t('Pobierz', 'Download')} ${I.dl}</a>`
 			: `<span class="tag soon">${t('Wkrótce', 'Coming soon')}</span>`}</div>`;
 	}).join('\n\t\t\t\t\t');
+	const win = (A.downloads || []).find(pcInst);
+	const wersja = (nazwa, opis, url, rozmiar) => `<a class="pc-wersja" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><b>${nazwa}</b>${rozmiar ? `<small>${esc(rozmiar)}</small>` : ''}<span>${opis}</span>${I.dl}</a>`;
+	const wybor = win ? `
+				<dialog class="pc-dlg pc-wybor" aria-labelledby="pc-wybor-t">
+					<h2 id="pc-wybor-t">${t('Którą wersję pobrać?', 'Which version do you want?')}</h2>
+					<p>${t('Obie mają te same funkcje i zapisują listy na komputerze w tym samym miejscu.', 'Both have the same features and save your lists in the same place on the computer.')}</p>
+					${wersja(t('Instalator', 'Installer'), t('Do częstego używania. Instaluje się raz, dodaje skrót w menu Start i szybciej się uruchamia.', 'For regular use. Installs once, adds a Start menu shortcut and starts faster.'), win.installerUrl, win.installerSize)}
+					${wersja('Portable', t('Jeden plik bez instalacji, na przykład na pendrive. Rozpakowuje się przy każdym uruchomieniu, więc startuje wolniej.', 'A single file with no installation, for example for a USB stick. It unpacks on every launch, so it starts slower.'), win.url, win.size)}
+					<p class="pc-wybor-u">${t('Pliki nie mają podpisu, więc Windows może ostrzec o nieznanym wydawcy.', 'The files are unsigned, so Windows may warn about an unknown publisher.')}</p>
+					<form method="dialog" class="pc-dst"><button class="btn small">${t('Anuluj', 'Cancel')}</button></form>
+				</dialog>` : '';
 	const li = a => a.map(x => `<li>${pcSvg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}<span>${x}</span></li>`).join('');
 	const body = `		<section class="page-hero pc-hero">
 			<div class="wrap center">
@@ -580,7 +592,7 @@ function pcPage(C, lang) {
 					<p class="lead">${fmt(T(A.appLead))}</p></div>
 				<div class="pc-pob">
 					${cards}
-				</div>
+				</div>${wybor}
 				${/^https:\/\/(www\.)?paypal\.(com|me)\//i.test(C.settings.paypal || '') ? `<div class="glass pc-wes reveal"><p>${t('Aplikacja jest darmowa. Jeśli Ci się przydała, możesz wesprzeć jej autora.', 'The app is free. If you find it useful, you can support its author.')}</p>${ext(C.settings.paypal, `${I.heart} ${t('Wesprzyj przez PayPal', 'Support on PayPal')}`, 'btn support')}</div>` : ''}
 				<div class="pc-por">
 					<div class="glass reveal"><h3>${t('W wersji online', 'In the online version')}</h3><ul>${li(pl ? ['Suma, budżet i podział kosztów na części', 'Odczyt cen ze sklepów, które na to pozwalają', 'Import z arkusza Google, XLSX i CSV', 'Link do zestawu, który wyślesz znajomemu'] : ['Total, budget and cost split by part', 'Prices read from shops that allow it', 'Import from Google Sheets, XLSX and CSV', 'A build link you can send to a friend'])}</ul></div>
