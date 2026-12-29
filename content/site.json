@@ -196,7 +196,9 @@
     "link": ""
    },
    {
-    "image": "images/mods/deutz-7ttv.jpg",
+    "image": "",
+    "icon": "camera",
+    "color": "teal",
     "title": {
      "pl": "Fotografia",
      "en": "Photography"

@@ -1,7 +1,7 @@
 /* Opis sekcji panelu: co da się edytować, jak nazywają się pola i jakie mają podpowiedzi.
    Typy pól: text, area, i18n (PL+EN), i18nArea, i18nTitle, number, date, url, image, select, check, i18nList, list, modCategory, icon, color */
 
-export const ICON_CHOICES = [
+export const ICON_CHOICES = [['camera', 'Aparat'], ['person', 'Osoba'], 
 	['bolt', 'Błyskawica (automatyzacja)'], ['play', 'Odtwarzacz (video)'], ['globe', 'Glob (strony WWW)'], ['cart', 'Koszyk (sklep)'],
 	['code', 'Kod (programowanie)'], ['tractor', 'Ciągnik'], ['cube', 'Kostka (3D)'], ['pen', 'Pióro (grafika)'], ['camera', 'Aparat (foto)'],
 	['car', 'Samochód'], ['spark', 'Iskra (ogólne)'], ['users', 'Ludzie (zespół)'], ['map', 'Mapa'], ['mail', 'Koperta'],
