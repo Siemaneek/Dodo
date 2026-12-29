@@ -6,7 +6,7 @@
 .app-frame { display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 70px -30px rgba(var(--shd), .7); }
 .app-frame img { display: block; width: 100%; height: auto; }
 a.app-frame { cursor: zoom-in; transition: border-color .3s; }
-a.app-frame:hover, a.app-frame:focus-visible { border-color: var(--accent); }
+a.app-frame:hover, a.app-frame:focus-visible { border-color: var(--accent-ink); }
 html:not([data-mode="light"]) .app-frame.only-light, html:not([data-mode="light"]) .app-frame .only-light,
 html[data-mode="light"] .app-frame.only-dark, html[data-mode="light"] .app-frame .only-dark { display: none; }
 .app-note { margin: 40px auto 0; max-width: 70ch; text-align: center; font-size: 14px; }
