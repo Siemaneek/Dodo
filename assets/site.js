@@ -33,6 +33,12 @@
 			const open = nav.classList.toggle('open');
 			btn.setAttribute('aria-expanded', open);
 		});
+		// menu w telefonie zamyka też dotknięcie obok i Escape
+		const shut = () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+		if (btn) {
+			document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) shut(); });
+			addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { shut(); btn.focus(); } });
+		}
 		const links = $('.nav-links', nav), pill = $('.nav-pill', nav);
 		if (links && pill) {
 			const active = $('a.active', links);
