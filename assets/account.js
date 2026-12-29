@@ -131,7 +131,7 @@
 		// ulubione i obserwowani
 		const fl = h('div', { class: 'acct-favs' });
 		if (!ME.favorites.length) fl.append(h('p', { class: 'acct-empty', text: t('Kliknij serduszko na stronie moda, żeby go tu zapisać.', 'Tap the heart on a mod page to save it here.') }));
-		for (const id of ME.favorites) { const m = idx[id]; fl.append(h('a', { class: 'acct-fav', href: `${PREFIX}mod-${id}.html` }, m?.image ? h('img', { src: m.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : null, h('span', { text: m?.title || `#${id}` }))); }
+		for (const id of ME.favorites) { const m = idx[id]; fl.append(h('a', { class: 'acct-fav', href: `${PREFIX}mod-${id}` }, m?.image ? h('img', { src: m.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : null, h('span', { text: m?.title || `#${id}` }))); }
 		out.push(section(t('Ulubione mody', 'Favourite mods'), fl));
 		if (ME.follows.length) out.push(section(t('Obserwowani twórcy', 'Followed creators'), h('p', { class: 'acct-tags' }, ME.follows.map(c => h('span', { class: 'acct-tag' }, Object.values(idx).find(m => m.a === c)?.author || c, h('button', { type: 'button', 'aria-label': t('Przestań obserwować', 'Unfollow'), text: '×', onclick: async () => { await api(`/follows/${c}`, { method: 'DELETE' }); openPanel(); } }))))));
 
@@ -175,7 +175,7 @@
 			const [st, rep, cl] = await Promise.all([api('/admin/stats'), api('/admin/reports'), api('/admin/claims')]);
 			box.append(h('p', { class: 'acct-tags' }, [[t('kont', 'accounts'), st.users], [t('komentarzy', 'comments'), st.comments], [t('ulubionych', 'favourites'), st.favorites], [t('ocen', 'ratings'), st.ratings], [t('zgłoszeń', 'reports'), st.openReports]].map(([k, v]) => h('span', { class: 'acct-tag', text: `${v} ${k}` }))));
 			const rl = h('ul', { class: 'acct-list' });
-			for (const r of rep.reports) rl.append(h('li', {}, h('a', { href: `/mod-${r.mod_id}.html#komentarze`, text: `${r.author}: ${r.body.slice(0, 80)}` }), h('span', { text: `×${r.n}${r.reason ? ' — ' + r.reason : ''}` }),
+			for (const r of rep.reports) rl.append(h('li', {}, h('a', { href: `/mod-${r.mod_id}#komentarze`, text: `${r.author}: ${r.body.slice(0, 80)}` }), h('span', { text: `×${r.n}${r.reason ? ' — ' + r.reason : ''}` }),
 				h('button', { type: 'button', class: 'btn small', text: t('Ukryj', 'Hide'), onclick: async () => { await api(`/comments/${r.comment_id}/hide`, { method: 'POST', body: { hidden: true } }); openPanel(); } }),
 				h('button', { type: 'button', class: 'btn small', text: t('W porządku', 'Fine'), onclick: async () => { await api(`/comments/${r.comment_id}/hide`, { method: 'POST', body: { hidden: false } }); openPanel(); } })));
 			if (!rep.reports.length) rl.append(h('li', { class: 'acct-empty', text: t('Brak zgłoszeń.', 'No reports.') }));
@@ -253,7 +253,7 @@
 			try { data = await api(`/messages/${id}`); } catch { box.replaceChildren(msg(t('Nie znaleziono rozmowy.', 'Conversation not found.'), 'bad')); clearInterval(poll); return; }
 			const th = data.thread, mod = data.asMod;
 			head.replaceChildren(...[
-				h('div', {}, h('h2', { text: th.subject }), h('small', { text: (mod ? `${th.user.name} · ` : '') + (th.status === 'closed' ? t('rozmowa zamknięta', 'conversation closed') : t('rozmowa otwarta', 'conversation open')) + (th.mod_id ? ' · ' : '') }, th.mod_id ? h('a', { href: `${PREFIX}mod-${th.mod_id}.html`, text: idxTitle(th.mod_id) || `mod ${th.mod_id}` }) : null)),
+				h('div', {}, h('h2', { text: th.subject }), h('small', { text: (mod ? `${th.user.name} · ` : '') + (th.status === 'closed' ? t('rozmowa zamknięta', 'conversation closed') : t('rozmowa otwarta', 'conversation open')) + (th.mod_id ? ' · ' : '') }, th.mod_id ? h('a', { href: `${PREFIX}mod-${th.mod_id}`, text: idxTitle(th.mod_id) || `mod ${th.mod_id}` }) : null)),
 				mod ? h('button', { type: 'button', class: 'btn small', text: th.status === 'closed' ? t('Otwórz ponownie', 'Reopen') : t('Zamknij sprawę', 'Close case'), onclick: async () => { await api(`/messages/${id}/${th.status === 'closed' ? 'reopen' : 'close'}`, { method: 'POST' }); load(); } }) : null].filter(Boolean));
 			// zamknięta sprawa: użytkownik nie pisze dalej, tylko może zacząć nową wiadomość
 			const closedForUser = !mod && th.status === 'closed';
@@ -399,7 +399,7 @@
 		if (wid && ME.user) openThread(wid);
 		else if (location.hash === '#konto') openPanel();
 		window.addEventListener('hashchange', () => { if (location.hash === '#konto') openPanel(); });
-		const m = /\/mod-(\d+)\.html$/.exec(location.pathname);
+		const m = /\/mod-(\d+)(?:\.html)?$/.exec(location.pathname);
 		watchSheet();
 		if (m) modPage(m[1]);
 	})();

@@ -23,7 +23,11 @@ const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/
 /* ------------------------------------------------------------------ adresy */
 const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'kontakt.html': 'en/contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html', 'konfigurator-pc.html': 'en/pc-configurator.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
-const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : /(^|\/)mod-\d+\.html$/.test(f) ? f.slice(0, -5) : f); // strony modów bez .html: dodoscompany.com/mod-85411
+const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : f.replace(/\.html$/, '')); // adresy bez .html: dodoscompany.com/modding-fs25
+// Pliki dalej nazywają się *.html, ale odnośniki na stronie są bez końcówki (serwer: cloudflare/src/index.js). Zmienia tylko adresy u nas:
+// względne, od „/” i pełne z naszą domeną; index.html → sam folder.
+const cleanLinks = html => html.replace(/((?:\shref|\saction|\scontent)="(?:0; url=)?)(https:\/\/dodoscompany\.com\/|\/)?((?:\.{1,2}\/|[\w-]+\/)*)([\w-]+)\.html(?=["?#])/g,
+	(_, attr, root = '', dir, name) => attr + (name === 'index' ? root + dir || './' : root + dir + name));
 function rel(from, to) {
 	const up = from.includes('/') ? '../' : '';
 	const to2 = to.endsWith('index.html') ? to.slice(0, -10) : to;
@@ -39,7 +43,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261229-m';
+export const ASSET_V = '20261229-n';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -1853,9 +1857,9 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	const ALL = allMods(C, DETAILS);
 	// strony do podpowiedzi w wyszukiwarce: projekty w budowie i narzędzia
 	const PAGES_IDX = [
-		...wipList(C).map(w => ({ t: w.name, k: [w.pl?.tag, w.en?.tag, w.logo?.main, w.id].filter(Boolean).join(' '), href: { pl: wipFile('pl', w), en: wipFile('en', w).replace(/^en\//, '') }, kind: { pl: 'Projekt w budowie', en: 'Work in progress' } })),
-		...((C.modding?.tools || []).length ? [{ t: { pl: 'Narzędzia do modyfikacji', en: 'Modding tools' }, k: 'narzedzia tools perf profiler icon generator modding', href: { pl: PAGES.pl.tools, en: PAGES.en.tools }, kind: { pl: 'Strona', en: 'Page' } }] : []),
-		{ t: 'Work in progress', k: 'w budowie projekty wip work in progress', href: { pl: PAGES.pl.wip, en: PAGES.en.wip }, kind: { pl: 'Strona', en: 'Page' } },
+		...wipList(C).map(w => ({ t: w.name, k: [w.pl?.tag, w.en?.tag, w.logo?.main, w.id].filter(Boolean).join(' '), href: { pl: wipFile('pl', w).replace(/\.html$/, ''), en: wipFile('en', w).replace(/^en\/|\.html$/g, '') }, kind: { pl: 'Projekt w budowie', en: 'Work in progress' } })),
+		...((C.modding?.tools || []).length ? [{ t: { pl: 'Narzędzia do modyfikacji', en: 'Modding tools' }, k: 'narzedzia tools perf profiler icon generator modding', href: { pl: PAGES.pl.tools.replace(/\.html$/, ''), en: PAGES.en.tools.replace(/\.html$/, '') }, kind: { pl: 'Strona', en: 'Page' } }] : []),
+		{ t: 'Work in progress', k: 'w budowie projekty wip work in progress', href: { pl: PAGES.pl.wip.replace(/\.html$/, ''), en: PAGES.en.wip.replace(/\.html$/, '') }, kind: { pl: 'Strona', en: 'Page' } },
 	];
 	const FEAT = featuredIds(C);
 	// nazwy pojazdów z paczek (np. „1224” w Ursus 6 Pack) — żeby wyszukiwarka znajdowała je po modelu
@@ -1910,8 +1914,9 @@ ${recent.map(m => {
 `;
 	}
 	const today = new Date().toISOString().slice(0, 10);
+	for (const f of Object.keys(out)) if (f.endsWith('.html')) out[f] = cleanLinks(out[f]);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') +
-		modPages.map(([f, d]) => `  <url><loc>${SITE}${f.replace(/\.html$/, '')}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<priority>0.6</priority></url>\n`).join('') + '</urlset>\n';
+		pages.map(p => `  <url><loc>${urlOf(p)}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') +
+		modPages.map(([f, d]) => `  <url><loc>${urlOf(f)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<priority>0.6</priority></url>\n`).join('') + '</urlset>\n';
 	return out;
 }

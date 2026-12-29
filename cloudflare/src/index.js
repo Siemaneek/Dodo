@@ -8,7 +8,7 @@ import { handlePanel, statsAuth } from './panel.js';
 import { handlePc } from './pc.js';
 import { cookies } from './util.js';
 
-const ACCOUNT_V = '20261218b';
+const ACCOUNT_V = '20261229a';
 
 // skrypt i styl kont dokleja dopiero ten serwer — w plikach na GitHub Pages ich nie ma
 class Inject {
@@ -67,11 +67,16 @@ export default {
 
 		// strona kont: /konto → strona główna modów z otwartym panelem konta
 		if (url.pathname === '/konto' || url.pathname === '/account') {
-			return Response.redirect(new URL((url.pathname === '/account' ? '/en/fs25-modding.html' : '/modding-fs25.html') + '?konto=1#konto', url.origin).toString(), 302);
+			return Response.redirect(new URL((url.pathname === '/account' ? '/en/fs25-modding' : '/modding-fs25') + '?konto=1#konto', url.origin).toString(), 302);
 		}
 
 		// adresy folderów jak na GitHub Pages: / → /index.html, /en/ → /en/index.html
 		const res = url.pathname.endsWith('/') ? await env.ASSETS.fetch(new Request(new URL(url.pathname + 'index.html' + url.search, url.origin), req)) : await env.ASSETS.fetch(req);
+		// stary adres z „.html” → ten sam bez końcówki (301), index.html → folder; parametry zostają. Tylko istniejące strony (304 = przeglądarka ma ją
+		// w pamięci); panel, 404.html i przekierowania z _redirects bez zmian
+		if ((res.ok || res.status === 304) && (req.method === 'GET' || req.method === 'HEAD') && url.pathname.endsWith('.html') && url.pathname !== '/404.html' && !url.pathname.startsWith('/admin/')) {
+			return Response.redirect(new URL(url.pathname.replace(/(\/index)?\.html$/, (_, i) => i ? '/' : '') + url.search, url.origin).toString(), 301);
+		}
 		// adresy bez „.html” (tak wyglądają adresy kanoniczne i mapa strony): /mod-85030 → plik mod-85030.html, jak na GitHub Pages
 		if (res.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
 			const page = await env.ASSETS.fetch(new Request(new URL(url.pathname + '.html' + url.search, url.origin), req));

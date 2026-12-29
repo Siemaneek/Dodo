@@ -145,7 +145,7 @@
 	// indeks wszystkich modów (kategoria, marka, twórca) — do chipów prowadzących do katalogu z filtrem
 	let IDX = null;
 	const loadIndex = () => IDX ||= (window.__dodoIdx ||= fetch(`${ROOT}content/mods-index.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : { mods: [] }).catch(() => ({ mods: [] }))).then(j => new Map((j.mods || []).map(m => [String(m.id), m]))).catch(() => new Map());
-	const catPage = m => { const g = /^fs\d{2}$/.test(m.game || '') ? m.game : 'fs25'; return ROOT + (PL ? `mody-${g}.html` : `en/${g}-mods.html`); }; // lista modów tej odsłony gry
+	const catPage = m => { const g = /^fs\d{2}$/.test(m.game || '') ? m.game : 'fs25'; return ROOT + (PL ? `mody-${g}` : `en/${g}-mods`); }; // lista modów tej odsłony gry
 	const PRM = PL ? { a: 'tworca', k: 'kategoria', b: 'marka' } : { a: 'creator', k: 'category', b: 'brand' };
 	function tagRow(m) {
 		const link = (k, v, pic, text, cls) => h('a', { class: 'sheet-tag glass' + (cls ? ' ' + cls : ''), href: `${catPage(m)}?${PRM[k]}=${encodeURIComponent(v)}` }, pic ? h('img', { src: pic, alt: '', width: 20, height: 20, loading: 'lazy', referrerpolicy: 'no-referrer' }) : null, text);
@@ -448,7 +448,7 @@
 	async function setSection(id) {
 		const map = await loadIndex(), m = map.get(id);
 		if (!m || String(openId) !== id || body.querySelector('.sheet-set-sec')) return;
-		const row = (x, main) => h('a', { class: main ? 'main' : '', href: `${ROOT}mod-${x.id}.html`, 'data-mod': x.id },
+		const row = (x, main) => h('a', { class: main ? 'main' : '', href: `${ROOT}mod-${x.id}`, 'data-mod': x.id },
 			h('img', { src: x.image || '', alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }),
 			h('span', {}, h('b', { text: x.title }), h('small', { text: [main ? (PL ? 'główny mod' : 'main mod') : '', x.version ? 'v' + x.version : '', `${fmtNum(x.dl)} ${L.downloads}`].filter(Boolean).join(' · ') })));
 		let sec = null;
@@ -523,11 +523,11 @@
 	/* ---------- otwieranie / zamykanie ---------- */
 	const cache = new Map();
 	let opener = null, openId = null;
-	// adres moda: mod-<id>.html w tym samym katalogu (dodoscompany.com/mod-85411) — link do udostępnienia
+	// adres moda: mod-<id> w tym samym katalogu (dodoscompany.com/mod-85411) — link do udostępnienia
 	const PAGE_ID = sheet.dataset.modPage || null;
-	const modUrl = id => `mod-${id}.html`;
+	const modUrl = id => `mod-${id}`;
 	const idFromUrl = () => (/\/mod-(\d+)(?:\.html)?$/.exec(location.pathname) || /^#mod-(\d+)$/.exec(location.hash) || [])[1] || null;
-	const shareUrl = id => new URL(modUrl(id), location.href).href.replace(/\.html$/, '');
+	const shareUrl = id => new URL(modUrl(id), location.href).href;
 	async function open(id, card, push = true) {
 		openId = id; opener = card || null;
 		sheet.inert = false; sheet.classList.add('on'); document.documentElement.classList.add('sheet-open');

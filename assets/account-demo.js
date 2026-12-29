@@ -24,7 +24,7 @@
 				{ id: 'c3', mod: '85030', uid: 'u-gracz', parent: null, body: 'Czy będzie wersja z przyczepą do sieczki?', at: t - 7200, hidden: 0 }
 			],
 			reports: [{ comment: 'c3', uid: 'u-kamil', reason: 'Pytanie nie na temat', at: t - 3600, resolved: 0 }],
-			notifications: [{ id: 'n1', uid: 'u-gracz', kind: 'new_mod', mod_id: '85998', title: 'Nowy mod: Realistic discharge animation for forage harvesters', url: '/mod-85998.html', created_at: t - 5400, read_at: null }],
+			notifications: [{ id: 'n1', uid: 'u-gracz', kind: 'new_mod', mod_id: '85998', title: 'Nowy mod: Realistic discharge animation for forage harvesters', url: '/mod-85998', created_at: t - 5400, read_at: null }],
 			threads: [{ id: 't1', uid: 'u-gracz', subject: 'Krone BigX 480-630 New Gen', mod_id: '85030', status: 'open', last_from: 'user', created_at: t - 1800, updated_at: t - 1800, user_read_at: t - 1800, mod_read_at: 0 }],
 			messages: [{ id: 'm1', thread: 't1', mod: 0, by: 'u-gracz', body: 'Cześć, po załadowaniu moda kombajn nie składa hedera. Mapa Bjornholm, FS25 1.6.', at: t - 1800 }],
 			claims: []
@@ -102,7 +102,7 @@
 						const c = { id: rid(), mod: id, uid: u.id, parent: body.parent || null, body: text.slice(0, 2000), at: now(), hidden: 0 };
 						d.comments.push(c);
 						const parent = d.comments.find(x => x.id === c.parent);
-						if (parent && parent.uid !== u.id) d.notifications.unshift({ id: rid(), uid: parent.uid, kind: 'reply', mod_id: id, title: `${u.name} odpowiedział(a) na Twój komentarz`, url: `/mod-${id}.html#komentarze`, created_at: now(), read_at: null });
+						if (parent && parent.uid !== u.id) d.notifications.unshift({ id: rid(), uid: parent.uid, kind: 'reply', mod_id: id, title: `${u.name} odpowiedział(a) na Twój komentarz`, url: `/mod-${id}#komentarze`, created_at: now(), read_at: null });
 						return done({ ok: true, id: c.id }, 201);
 					}
 				}
@@ -155,7 +155,7 @@
 					d.messages.push({ id: rid(), thread: t.id, mod: asMod ? 1 : 0, by: u.id, body: text, at: now() });
 					Object.assign(t, { updated_at: now(), last_from: asMod ? 'mod' : 'user', [asMod ? 'mod_read_at' : 'user_read_at']: now() });
 					if (!asMod) t.status = 'open';
-					if (asMod) d.notifications.unshift({ id: rid(), uid: t.uid, kind: 'mod_reply', mod_id: t.mod_id, title: `Moderacja odpowiedziała: ${t.subject}`, url: `/modding-fs25.html?wiadomosc=${t.id}#konto`, created_at: now(), read_at: null });
+					if (asMod) d.notifications.unshift({ id: rid(), uid: t.uid, kind: 'mod_reply', mod_id: t.mod_id, title: `Moderacja odpowiedziała: ${t.subject}`, url: `/modding-fs25?wiadomosc=${t.id}#konto`, created_at: now(), read_at: null });
 					return done({ ok: true }, 201);
 				}
 				if ((p[2] === 'close' || p[2] === 'reopen') && asMod) { t.status = p[2] === 'close' ? 'closed' : 'open'; return done({ ok: true }); }
