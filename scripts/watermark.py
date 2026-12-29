@@ -20,6 +20,34 @@ def apply(im):
     im.alpha_composite(sh,(x-pad,y-pad+oy)); im.alpha_composite(lg,(x,y))
     return im
 
+def apply_photo(im):
+    """Fotografie Dodos Company (podstrona „Fotografia”): wzór, dodo na środku i podpis „© Dodos Company” zamiast logo Siemanek."""
+    im=im.convert('RGBA'); W,H=im.size; L=max(W,H); S=min(W,H)
+    im.alpha_composite(PAT.resize((L,L), Image.LANCZOS),((W-L)//2,(H-L)//2))
+    d=round(S*.62); im.alpha_composite(DODO.resize((d,d), Image.LANCZOS),((W-d)//2,(H-d)//2))
+    sg=Image.open(BR+'wm-dodos.png').convert('RGBA'); lw=round(S*.36); lh=round(sg.height*lw/sg.width); sg=sg.resize((lw,lh), Image.LANCZOS)
+    m=round(S*.03); x,y=W-lw-m, H-lh-m
+    sh=Image.new('RGBA',(W,H),(0,0,0,0)); a=Image.new('L',(W,H),0); a.paste(sg.split()[3],(x,y+max(1,lw//150)))
+    for blur,k in ((lw/40,.9),(lw/200,.7)):
+        b=a.filter(ImageFilter.GaussianBlur(blur)).point(lambda v:int(v*k)); sh.paste((0,0,0,255),(0,0),b); im.alpha_composite(sh); sh=Image.new('RGBA',(W,H),(0,0,0,0))
+    im.alpha_composite(sg,(x,y))
+    return im
+
+def photo(src,name,rotate=0):
+    """Jedna fotografia: obrót, zmniejszenie do 2000 px, znak wodny, wersje WebP; bez EXIF (data, aparat, miejsce). Zwraca wpis do images.json."""
+    from PIL import ImageOps
+    im=ImageOps.exif_transpose(Image.open(src)).convert('RGB')
+    if rotate: im=im.rotate(rotate,expand=True)
+    im.thumbnail((2000,2000),Image.LANCZOS); out=apply_photo(im).convert('RGB'); W,H=out.size
+    os.makedirs(os.path.join(ROOT,'images/foto'),exist_ok=True); base=f'images/foto/{name}'
+    clean=lambda i:Image.frombytes('RGB',i.size,i.tobytes())
+    clean(out).save(os.path.join(ROOT,base+'.jpg'),quality=85,progressive=True,optimize=True)
+    variants=[]
+    for w in (480,960,1600):
+        if w>W: break
+        clean(out.resize((w,round(H*w/W)),Image.LANCZOS)).save(os.path.join(ROOT,f'{base}-{w}.webp'),quality=78,method=6); variants.append([w,f'{base}-{w}.webp'])
+    return base+'.jpg',{'w':W,'h':H,'variants':variants,'wm':1}
+
 def batch():
     """Nakłada znak wodny na zdjęcia galerii bez znaku (content/site.json → images/gallery/), aktualizuje rejestr."""
     os.chdir(ROOT)

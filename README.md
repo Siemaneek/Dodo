@@ -62,6 +62,7 @@ Liczby pobrań na listach odświeżają się co rundę, a na osobnych stronach m
 
 ### Ochrona zdjęć galerii
 - Każde zdjęcie galerii ma wtopiony znak wodny (logo Siemanek w rogu, wzór „dodoscompany.com”, dodo na środku).
+  Fotografie na podstronie „Fotografia” (`images/foto/`) mają zamiast logo Siemanek podpis „© Dodos Company”.
   Panel nakłada go sam przy wgrywaniu (`admin/js/images.js`), a `python3 scripts/watermark.py` oznacza zdjęcia, które go jeszcze nie mają.
   Pliki ze znakiem leżą w `images/gallery/`, w rejestrze mają `"wm": 1`. Zdjęcia bez wtopionego znaku dostają logo nad zdjęciem.
 - Blokady: brak menu „Zapisz obraz”, przeciągania i długiego przytrzymania; przezroczysta warstwa w podglądzie; informacja o prawach;

@@ -1361,6 +1361,191 @@
      "images/mods/fs15-first-person-camera-settings-1600.webp"
     ]
    ]
+  },
+  "images/foto/liscie-na-wodzie.jpg": {
+   "w": 1126,
+   "h": 2000,
+   "variants": [
+    [
+     480,
+     "images/foto/liscie-na-wodzie-480.webp"
+    ],
+    [
+     960,
+     "images/foto/liscie-na-wodzie-960.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/osiedle-w-nocnej-mgle.jpg": {
+   "w": 2000,
+   "h": 1500,
+   "variants": [
+    [
+     480,
+     "images/foto/osiedle-w-nocnej-mgle-480.webp"
+    ],
+    [
+     960,
+     "images/foto/osiedle-w-nocnej-mgle-960.webp"
+    ],
+    [
+     1600,
+     "images/foto/osiedle-w-nocnej-mgle-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/drewniany-kosciol.jpg": {
+   "w": 1621,
+   "h": 2000,
+   "variants": [
+    [
+     480,
+     "images/foto/drewniany-kosciol-480.webp"
+    ],
+    [
+     960,
+     "images/foto/drewniany-kosciol-960.webp"
+    ],
+    [
+     1600,
+     "images/foto/drewniany-kosciol-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/jesienne-swiatlo.jpg": {
+   "w": 1126,
+   "h": 2000,
+   "variants": [
+    [
+     480,
+     "images/foto/jesienne-swiatlo-480.webp"
+    ],
+    [
+     960,
+     "images/foto/jesienne-swiatlo-960.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/miedzy-blokami.jpg": {
+   "w": 2000,
+   "h": 1500,
+   "variants": [
+    [
+     480,
+     "images/foto/miedzy-blokami-480.webp"
+    ],
+    [
+     960,
+     "images/foto/miedzy-blokami-960.webp"
+    ],
+    [
+     1600,
+     "images/foto/miedzy-blokami-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/mur-i-graffiti.jpg": {
+   "w": 2000,
+   "h": 1126,
+   "variants": [
+    [
+     480,
+     "images/foto/mur-i-graffiti-480.webp"
+    ],
+    [
+     960,
+     "images/foto/mur-i-graffiti-960.webp"
+    ],
+    [
+     1600,
+     "images/foto/mur-i-graffiti-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/kosciol-noca.jpg": {
+   "w": 1126,
+   "h": 2000,
+   "variants": [
+    [
+     480,
+     "images/foto/kosciol-noca-480.webp"
+    ],
+    [
+     960,
+     "images/foto/kosciol-noca-960.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/odbicie-w-kaluzy.jpg": {
+   "w": 1126,
+   "h": 2000,
+   "variants": [
+    [
+     480,
+     "images/foto/odbicie-w-kaluzy-480.webp"
+    ],
+    [
+     960,
+     "images/foto/odbicie-w-kaluzy-960.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/plac-budowy.jpg": {
+   "w": 2000,
+   "h": 1126,
+   "variants": [
+    [
+     480,
+     "images/foto/plac-budowy-480.webp"
+    ],
+    [
+     960,
+     "images/foto/plac-budowy-960.webp"
+    ],
+    [
+     1600,
+     "images/foto/plac-budowy-1600.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/fasada-z-zegarem.jpg": {
+   "w": 1126,
+   "h": 2000,
+   "variants": [
+    [
+     480,
+     "images/foto/fasada-z-zegarem-480.webp"
+    ],
+    [
+     960,
+     "images/foto/fasada-z-zegarem-960.webp"
+    ]
+   ],
+   "wm": 1
+  },
+  "images/foto/jesienny-dywan.jpg": {
+   "w": 1126,
+   "h": 2000,
+   "variants": [
+    [
+     480,
+     "images/foto/jesienny-dywan-480.webp"
+    ],
+    [
+     960,
+     "images/foto/jesienny-dywan-960.webp"
+    ]
+   ],
+   "wm": 1
   }
  }
 }

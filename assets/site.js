@@ -225,7 +225,8 @@
 	const note = () => {
 		let t = $('.copy-toast');
 		if (!t) { t = document.createElement('div'); t.className = 'copy-toast'; t.setAttribute('role', 'status'); document.body.append(t); }
-		t.textContent = document.documentElement.lang === 'pl' ? '© Siemanek × Dodos Company — zdjęcia są chronione prawem autorskim.' : '© Siemanek × Dodos Company — photos are protected by copyright.';
+		const who = $('[data-own]') ? '© Dodos Company' : '© Siemanek × Dodos Company'; // własne fotografie podpisuje samo Dodos Company
+		t.textContent = who + (document.documentElement.lang === 'pl' ? ' — zdjęcia są chronione prawem autorskim.' : ' — photos are protected by copyright.');
 		t.classList.add('on'); clearTimeout(noteT); noteT = setTimeout(() => t.classList.remove('on'), 2600);
 	};
 	document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest(PROT + ', .protected a')) { e.preventDefault(); note(); } });

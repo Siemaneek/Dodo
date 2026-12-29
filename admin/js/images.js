@@ -28,8 +28,8 @@ let WM = null;
 async function loadWM() {
 	if (WM) return WM;
 	const get = async f => { const r = await fetch(`../images/brand/${f}`, { cache: 'force-cache' }); if (!r.ok) throw new Error('Nie udało się wczytać znaku wodnego (' + f + ').'); return createImageBitmap(await r.blob()); };
-	const [pattern, dodo, logo] = await Promise.all([get('wm-pattern.webp'), get('wm-dodo.webp'), get('siemanek-logo.png')]);
-	return (WM = { pattern, dodo, logo });
+	const [pattern, dodo, logo, sign] = await Promise.all([get('wm-pattern.webp'), get('wm-dodo.webp'), get('siemanek-logo.png'), get('wm-dodos.png')]);
+	return (WM = { pattern, dodo, logo, sign });
 }
 /* Ustawienia znaku (wszystko względem rozmiaru zdjęcia, więc działa tak samo dla podglądu i pełnej wersji):
    x, y   — położenie logo w wolnym miejscu: 0 = lewo/góra, 1 = prawo/dół
@@ -54,7 +54,21 @@ function layer(ctx, img, x, y, w, h, k) { // siła 0–2: pełne nałożenia + r
 	if (f > .01) { ctx.globalAlpha = f; ctx.drawImage(img, x, y, w, h); ctx.globalAlpha = 1; }
 }
 export async function wmAssets() { return loadWM(); }
+/* Fotografie Dodos Company: podpis „© Dodos Company” zamiast logo Siemanek (jak apply_photo w scripts/watermark.py) */
+async function watermarkPhoto(canvas) {
+	const { pattern, dodo, sign } = await loadWM();
+	const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, L = Math.max(W, H), S = Math.min(W, H);
+	ctx.imageSmoothingQuality = 'high';
+	ctx.drawImage(pattern, (W - L) / 2, (H - L) / 2, L, L);
+	const d = S * .62; ctx.drawImage(dodo, (W - d) / 2, (H - d) / 2, d, d);
+	const w = S * .36, h = sign.height * w / sign.width, m = S * .03;
+	ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.9)';
+	for (const blur of [w / 20, w / 100]) { ctx.shadowBlur = blur; ctx.drawImage(sign, W - w - m, H - h - m, w, h); }
+	ctx.restore();
+	return canvas;
+}
 export async function watermark(canvas, opts = {}) {
+	if (opts.photo) return watermarkPhoto(canvas);
 	const o = wmNormalize(opts);
 	const { pattern, dodo, logo } = await loadWM();
 	const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, L = Math.max(W, H);
@@ -80,7 +94,7 @@ export async function processImage(file, { folder = 'images/uploads', watermark:
 	const k = Math.min(1, MAX / Math.max(bitmap.width, bitmap.height));
 	const W = Math.round(bitmap.width * k), H = Math.round(bitmap.height * k);
 	const now = new Date();
-	const base = wm ? `images/gallery/${slug(file.name.replace(/\.[^.]+$/, ''))}-${Math.random().toString(36).slice(2, 7)}`
+	const base = wm ? `images/${wm.photo ? 'foto' : 'gallery'}/${slug(file.name.replace(/\.[^.]+$/, ''))}-${Math.random().toString(36).slice(2, 7)}`
 		: `${folder}/${now.getFullYear()}/${slug(file.name.replace(/\.[^.]+$/, ''))}-${Math.random().toString(36).slice(2, 7)}`;
 	if (wm) { // najpierw zmniejszenie, potem znak — wszystkie wersje powstają z oznaczonego obrazu
 		const c = await watermark(draw(bitmap, W, H), wm === true ? {} : wm);

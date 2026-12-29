@@ -981,12 +981,13 @@ async function multiUpload(sec, files) {
 	files = [...files];
 	let wm = false;
 	if (sec.id === 'gallery') { wm = await wmDialog(files); if (!wm) return; }
+	const photos = sec.id === 'photos'; if (photos) wm = { photo: true };
 	let n = 0;
 	for (const f of files) {
 		try {
 			toast(`Przygotowywanie zdjęcia ${++n}/${files.length}…`);
 			const path = await addUpload(f, { watermark: wm });
-			items.push({ image: path, caption: niceCaption(f.name), ...(f.lastModified ? { taken: new Date(f.lastModified).toISOString() } : {}) });
+			items.push(photos ? { image: path, caption: { pl: '', en: '' } } : { image: path, caption: niceCaption(f.name), ...(f.lastModified ? { taken: new Date(f.lastModified).toISOString() } : {}) });
 		} catch (e) { toast(`${f.name}: ${e.message}`, 'err'); }
 	}
 	saveDraft(); listView.redraw?.();
@@ -1421,6 +1422,7 @@ function imageField(f, obj, ctx, set) {
 		drop.classList.add('busy'); info.textContent = ctx.sec?.id === 'gallery' ? 'Przygotowywanie zdjęcia (zmniejszanie, znak wodny Siemanek × Dodos Company)…' : 'Przygotowywanie zdjęcia (zmniejszanie i optymalizacja)…';
 		let wm = false;
 		if (ctx.sec?.id === 'gallery') { drop.classList.remove('busy'); wm = await wmDialog([fl]); if (!wm) { info.textContent = ''; return; } drop.classList.add('busy'); }
+		if (ctx.sec?.id === 'photos') wm = { photo: true };
 		try { const p = await addUpload(fl, { watermark: wm }); set(p); if (ctx.sec?.id === 'gallery' && fl.lastModified) obj.taken = new Date(fl.lastModified).toISOString(); url.value = ''; show(); drop.dispatchEvent(new Event('change', { bubbles: true })); toast('Zdjęcie gotowe.', 'ok'); }
 		catch (e) { info.textContent = '⚠ ' + e.message; toast(e.message, 'err'); }
 		finally { drop.classList.remove('busy'); }

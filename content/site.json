@@ -196,7 +196,9 @@
     "link": ""
    },
    {
-    "image": "images/mods/deutz-7ttv.jpg",
+    "image": "images/foto/liscie-na-wodzie.jpg",
+    "icon": "camera",
+    "color": "teal",
     "title": {
      "pl": "Fotografia",
      "en": "Photography"
@@ -206,7 +208,7 @@
      "en": "Photos and shots that show your product at its best."
     },
     "tag": "",
-    "link": ""
+    "link": "fotografia"
    },
    {
     "image": "",
@@ -224,6 +226,21 @@
     "link": "detailing"
    }
   ],
+  "team": {
+   "eyebrow": {
+    "pl": "Kto za tym stoi",
+    "en": "Who is behind this"
+   },
+   "name": {
+    "pl": "Dominik „Dodo” Kapała",
+    "en": "Dominik “Dodo” Kapała"
+   },
+   "text": {
+    "pl": "Dodos Company to projekt siedmiu osób. Prowadzi go Dominik.",
+    "en": "Dodos Company is a seven-person project led by Dominik."
+   },
+   "image": ""
+  },
   "cta": {
    "title": {
     "pl": "Nie wiesz jeszcze,\nczego potrzebujesz?",
@@ -7486,5 +7503,84 @@
    "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as an app for Windows, Linux and Android."
   }
  },
- "_version": "2026-12-29T19:51:46.402Z Siemaneek"
+ "_version": "2026-12-29T19:51:46.402Z Siemaneek",
+ "photos": [
+  {
+   "image": "images/foto/liscie-na-wodzie.jpg",
+   "caption": {
+    "pl": "Liście na wodzie",
+    "en": "Leaves on water"
+   }
+  },
+  {
+   "image": "images/foto/drewniany-kosciol.jpg",
+   "caption": {
+    "pl": "Drewniany kościół",
+    "en": "Wooden church"
+   }
+  },
+  {
+   "image": "images/foto/kosciol-noca.jpg",
+   "caption": {
+    "pl": "Kościół nocą",
+    "en": "Church at night"
+   }
+  },
+  {
+   "image": "images/foto/osiedle-w-nocnej-mgle.jpg",
+   "caption": {
+    "pl": "Osiedle w nocnej mgle",
+    "en": "Housing estate in night fog"
+   }
+  },
+  {
+   "image": "images/foto/odbicie-w-kaluzy.jpg",
+   "caption": {
+    "pl": "Odbicie w kałuży",
+    "en": "Reflection in a puddle"
+   }
+  },
+  {
+   "image": "images/foto/mur-i-graffiti.jpg",
+   "caption": {
+    "pl": "Płot, graffiti i blok",
+    "en": "Fence, graffiti and a building"
+   }
+  },
+  {
+   "image": "images/foto/fasada-z-zegarem.jpg",
+   "caption": {
+    "pl": "Fasada z zegarem",
+    "en": "Facade with a clock"
+   }
+  },
+  {
+   "image": "images/foto/miedzy-blokami.jpg",
+   "caption": {
+    "pl": "Między blokami o zmierzchu",
+    "en": "Between the blocks at dusk"
+   }
+  },
+  {
+   "image": "images/foto/jesienny-dywan.jpg",
+   "caption": {
+    "pl": "Jesienny dywan",
+    "en": "Autumn carpet"
+   }
+  },
+  {
+   "image": "images/foto/plac-budowy.jpg",
+   "caption": {
+    "pl": "Plac budowy",
+    "en": "Construction site"
+   }
+  },
+  {
+   "image": "images/foto/jesienne-swiatlo.jpg",
+   "caption": {
+    "pl": "Jesienne światło",
+    "en": "Autumn light"
+   }
+  }
+ ]
 }
