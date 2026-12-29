@@ -10,8 +10,8 @@ const out = renderSite(read('site.json'), read('images.json'), read('kingmods.js
 
 test('aplikacje: strony PL i EN istnieją, wskazują na siebie i są w ofercie oraz mapie strony', () => {
 	const pl = out['aplikacje.html'], en = out['en/apps.html'];
-	assert.match(pl, /class="lang" href="en\/apps\.html"/); assert.match(en, /class="lang" href="\.\.\/aplikacje\.html"/);
-	assert.match(out['oferta.html'], /app-teaser[^>]*href="aplikacje\.html"/); assert.match(out['en/services.html'], /app-teaser[^>]*href="apps\.html"/);
+	assert.match(pl, /class="lang" href="en\/apps"/); assert.match(en, /class="lang" href="\.\.\/aplikacje"/);
+	assert.match(out['oferta.html'], /app-teaser[^>]*href="aplikacje"/); assert.match(out['en/services.html'], /app-teaser[^>]*href="apps"/);
 	assert.match(out['sitemap.xml'], /\/aplikacje</); assert.match(out['sitemap.xml'], /\/en\/apps</);
 	for (const h of [pl, en]) assert.doesNotMatch(h, /undefined|\[object Object\]/);
 });

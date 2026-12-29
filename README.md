@@ -22,7 +22,7 @@ Dostęp: konto GitHub dodane jako współpracownik repozytorium (Settings → Co
 - `assets/` — wygląd (CSS), animacje i efekt Liquid Glass.
 - Wygenerowane pliki (`*.html`, `en/*.html`, `sitemap.xml`) nie powinny być edytowane ręcznie — zostaną nadpisane przy następnej publikacji.
 
-Adresy: PL `/`, `/oferta.html`, `/modding-fs25.html`, `/detailing.html`; EN `/en/…`; krótki link do modów `/fs25/` (EN) i `/fs25/pl/` (PL).
+Adresy: PL `/`, `/oferta`, `/modding-fs25`, `/detailing` (pliki mają końcówkę `.html`, adresy nie; stare adresy z `.html` przekierowuje serwer); EN `/en/…`; krótki link do modów `/fs25/` (EN) i `/fs25/pl/` (PL).
 
 ## Automatyczne dane z KingMods
 

@@ -124,7 +124,7 @@ export async function handleApi(req, env, url) {
 					if (b.parent) { const p = await db.prepare('SELECT id, user_id FROM comments WHERE id = ? AND mod_id = ?').bind(String(b.parent), id).first(); if (!p) return err(400, 'brak_rodzica'); parent = p; }
 					const cid = randomId(10);
 					await db.prepare('INSERT INTO comments (id, mod_id, user_id, parent_id, body, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(cid, id, user.id, parent?.id || null, text, now()).run();
-					if (parent && parent.user_id !== user.id) await notify(db, parent.user_id, 'reply', id, `${user.name} odpowiedział(a) na Twój komentarz`, `/mod-${id}.html#komentarze`);
+					if (parent && parent.user_id !== user.id) await notify(db, parent.user_id, 'reply', id, `${user.name} odpowiedział(a) na Twój komentarz`, `/mod-${id}#komentarze`);
 					return json({ ok: true, id: cid }, 201);
 				}
 			}
@@ -222,7 +222,7 @@ export async function handleApi(req, env, url) {
 					db.prepare('INSERT INTO messages (id, thread_id, from_mod, author_id, body, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(randomId(10), th.id, asMod ? 1 : 0, user.id, text, t),
 					db.prepare(`UPDATE threads SET updated_at = ?, last_from = ?, ${asMod ? 'mod_read_at' : 'user_read_at'} = ?, status = CASE WHEN ? THEN status ELSE 'open' END WHERE id = ?`).bind(t, asMod ? 'mod' : 'user', t, asMod ? 1 : 0, th.id)
 				]);
-				if (asMod) await notify(db, th.user_id, 'mod_reply', th.mod_id, `Moderacja odpowiedziała: ${th.subject}`, `/modding-fs25.html?wiadomosc=${th.id}#konto`);
+				if (asMod) await notify(db, th.user_id, 'mod_reply', th.mod_id, `Moderacja odpowiedziała: ${th.subject}`, `/modding-fs25?wiadomosc=${th.id}#konto`);
 				return json({ ok: true }, 201);
 			}
 			if ((parts[2] === 'close' || parts[2] === 'reopen') && M === 'POST' && asMod) {
@@ -303,10 +303,10 @@ export async function scanForNotifications(env, origin) {
 	for (const m of mods) {
 		if (!(m.id in prev)) {
 			const f = await db.prepare('SELECT user_id FROM follows WHERE creator = ?').bind(m.a).all();
-			for (const r of f.results) await notify(db, r.user_id, 'new_mod', m.id, `Nowy mod: ${m.title}`, `/mod-${m.id}.html`);
+			for (const r of f.results) await notify(db, r.user_id, 'new_mod', m.id, `Nowy mod: ${m.title}`, `/mod-${m.id}`);
 		} else if (prev[m.id] !== m.v) {
 			const f = await db.prepare('SELECT user_id FROM favorites WHERE mod_id = ?').bind(m.id).all();
-			for (const r of f.results) await notify(db, r.user_id, 'mod_update', m.id, `Aktualizacja: ${m.title}`, `/mod-${m.id}.html`);
+			for (const r of f.results) await notify(db, r.user_id, 'mod_update', m.id, `Aktualizacja: ${m.title}`, `/mod-${m.id}`);
 		}
 	}
 	// sprzątanie: stare sesje, limity, przeczytane powiadomienia starsze niż 90 dni
