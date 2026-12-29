@@ -6,6 +6,7 @@ import { handleApi, scanForNotifications } from './api.js';
 import { handleChat, chatCron, chatTick } from './chat.js';
 import { handlePanel, statsAuth } from './panel.js';
 import { handlePc } from './pc.js';
+import { countClick, clickCounts } from './clicks.js';
 import { cookies } from './util.js';
 
 const ACCOUNT_V = '20261229a';
@@ -32,7 +33,16 @@ export default {
 
 		// licznik ruchu pod własnym adresem strony: przeglądarka nie musi łączyć się z *.workers.dev (u części osób ten adres się nie otwiera —
 		// zawodny DNS albo bloker), a zapytanie jest „swoje”, więc nie potrzebuje CORS. Idzie wewnętrznym połączeniem do Workera dodos-stats.
+		if (url.pathname === '/api/m/d' && req.method === 'GET') {
+			try { return await clickCounts(env); }
+			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
+		}
 		if (url.pathname === '/api/m/v' || url.pathname === '/api/m/s') {
+			// kliknięcie „Pobierz” przy modzie spoza KingMods liczymy też u siebie (w tle, nie opóźnia ani nie psuje licznika ruchu)
+			if (url.pathname.endsWith('/v') && req.method === 'POST') {
+				const text = await req.clone().text(); // kopia: oryginał (z krajem w req.cf) idzie dalej do licznika ruchu
+				ctx.waitUntil(countClick(req, env, text).catch(e => console.error(e)));
+			}
 			if (!env.STATS) return new Response(JSON.stringify({ error: 'nie_ma' }), { status: 404, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 			const to = new URL(req.url); to.pathname = url.pathname.endsWith('/v') ? '/hit' : '/summary';
 			try { return await env.STATS.fetch(new Request(to, url.pathname.endsWith('/s') ? await statsAuth(req, env) : req)); }

@@ -314,6 +314,8 @@ export function applyLive(C, K) {
 	const seen = new Set();
 	for (const m of M.mods || []) {
 		const id = kmId(m.url), live = id && K.mods[id];
+		// mod spoza KingMods: liczba z panelu + kliknięcia „Pobierz” na naszej stronie
+		if (!id) { const c = Number(K.clicks?.[modIdOf(m)]) || 0; if (c) m.downloads = (Number(m.downloads) || 0) + c; }
 		if (!live) continue;
 		seen.add(id);
 		if (live.downloads != null) m.downloads = live.downloads;
