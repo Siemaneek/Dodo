@@ -575,6 +575,7 @@
 	addEventListener('popstate', () => {
 		const id = idFromUrl();
 		if (id) { if (String(openId) !== id) open(id, document.querySelector(`[data-mod="${id}"]`), false); }
+		else if (PAGE_ID) location.reload(); // powrót z odświeżonej strony moda: adres jest już inny, więc wczytaj właściwą stronę
 		else close(false);
 	});
 	// strona moda (mod-<id>.html): pełny podgląd od razu; stary link …/modding-fs25.html#mod-86029 też działa

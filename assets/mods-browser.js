@@ -13,12 +13,12 @@
 		results: n => `${n} ${n === 1 ? 'wynik' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'wyniki' : 'wyników'}`,
 		searchFor: q => `Wyniki wyszukiwania dla „${q}”`, near: q => `Podobne do „${q}”`, didYou: 'Może chodziło o:', title: 'Nowe mody FS25', page: n => `Strona ${n}`, all: n => `Zobacz wszystkie wyniki (${n})`,
 		brand: n => `${n} ${pf(n, 'mod', 'mody', 'modów')} na stronie`, creator: n => `Twórca · ${n} ${pf(n, 'mod', 'mody', 'modów')}`, none: 'Brak wyników', updated: 'Zaktualizowano', fresh: 'Nowość',
-		by: 'Autor', clear: 'Wyczyść filtry', creatorOf: n => `Mody: ${n}`, next: 'Następna strona', prev: 'Poprzednia strona', more: 'Więcej — pokaż wszystkie mody',
+		by: 'Autor', clear: 'Wyczyść filtry', off: t => `Usuń filtr: ${t}`, wide: n => `Szukaj bez filtrów (${n})`, creatorOf: n => `Mody: ${n}`, next: 'Następna strona', prev: 'Poprzednia strona', more: 'Więcej — pokaż wszystkie mody',
 		profile: 'Profil na KingMods', about: 'O współpracy',
 	} : {
 		results: n => `${n} result${n === 1 ? '' : 's'}`, searchFor: q => `Search results for “${q}”`, near: q => `Similar to “${q}”`, didYou: 'Did you mean:', title: 'New FS25 Mods', page: n => `Page ${n}`, all: n => `See all ${n} results`,
 		brand: n => `${n} mod${n === 1 ? '' : 's'} on our site`, creator: n => `Creator · ${n} mod${n === 1 ? '' : 's'}`, none: 'No results', updated: 'Updated', fresh: 'New',
-		by: 'By', clear: 'Clear filters', creatorOf: n => `Mods: ${n}`, next: 'Next page', prev: 'Previous page', more: 'More — show all mods',
+		by: 'By', clear: 'Clear filters', off: t => `Remove filter: ${t}`, wide: n => `Search without filters (${n})`, creatorOf: n => `Mods: ${n}`, next: 'Next page', prev: 'Previous page', more: 'More — show all mods',
 		profile: 'KingMods profile', about: 'About the collab',
 	};
 	const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -67,19 +67,26 @@
 	}).catch(() => []);
 	let PAGES_IDX = [];
 
+	/* odmiana i synonimy: „przyczepa” = „przyczepy”, „traktor” = „ciągnik”. Rdzeń to słowo bez końcówki (PL i angielskie -s), porównywany w całości */
+	const stem = w => w.length < 4 || /\d/.test(w) ? w : w.replace(/(?:ami|ach|ow|om|[yiaeu]|(?<![us])s)$/, '');
+	const SYN = [['traktor', 'ciagnik', 'tractor'], ['przyczepa', 'trailer'], ['mapa', 'map'], ['plug', 'plow', 'plough'], ['kosiarka', 'mower'], ['siewnik', 'seeder'], ['opryskiwacz', 'sprayer'],
+		['kombajn', 'harvester'], ['kultywator', 'cultivator'], ['obciaznik', 'balast', 'weight'], ['auto', 'samochod', 'car'], ['skrypt', 'script'], ['prasa', 'baler'], ['sadzarka', 'planter'],
+		['rozsiewacz', 'spreader'], ['rozrzutnik', 'spreader'], ['zgrabiarka', 'windrower'], ['przetrzasacz', 'tedder'], ['paszowoz', 'mixer'], ['heder', 'header'], ['sieczkarnia', 'forage']].map(g => g.map(stem));
+	const kin = t => { const s = stem(t); return new Set([s, ...SYN.filter(g => g.includes(s)).flat()]); };
+
 	/* ---------- wyszukiwanie: każde słowo musi pasować; tytuł waży najwięcej (jak na KingMods) ---------- */
 	function search(mods, q) {
 		const toks = norm(q).split(' ').filter(Boolean);
 		if (!toks.length) return mods.map(m => ({ m, s: 0 }));
-		const out = [];
+		const kins = toks.map(kin), out = [];
 		for (const m of mods) {
 			let score = 0, ok = true;
-			for (const t of toks) {
+			for (const [i, t] of toks.entries()) {
 				let best = 0;
 				for (const [f, w] of [[m._t, 10], [m._b, 6], [m._a, 5], [m._v, 4], [m._c, 3], [m._d, 1]]) {
 					if (!f) continue;
 					const words = f.split(' ');
-					const v = words.includes(t) ? w * 1.6 : words.some(x => x.startsWith(t)) ? w * 1.2 : f.includes(t) ? w * .7 : 0;
+					const v = words.includes(t) ? w * 1.6 : words.some(x => x.startsWith(t)) ? w * 1.2 : words.some(x => kins[i].has(stem(x))) ? w : f.includes(t) ? w * .7 : 0;
 					if (v > best) best = v;
 				}
 				if (!best) { ok = false; break; }
@@ -199,6 +206,17 @@
 	const grid = $('[data-grid]', cat), pagesEl = $('[data-pages]', cat), title = $('[data-title]', cat), pill = $('[data-pill]', cat), empty = $('[data-empty]', cat), active = $('[data-active]', cat);
 	const form = $('[data-ms]', cat), input = form && $('input', form);
 	if (form) form.dataset.live = '1';
+	// włączone filtry nad listą (każdy można zdjąć), ich liczba na przycisku i podpowiedź, gdy szukanie zawęża filtr
+	const chosen = document.createElement('div'); chosen.className = 'km-chosen'; chosen.hidden = true; active.before(chosen);
+	const sum = fd && $('summary', fd), SUM = sum ? sum.textContent : '';
+	const label = (k, v) => $(`input[data-f="${k}"][value="${CSS.escape(v)}"]`, cat)?.closest('label')?.querySelector('span')?.textContent || v;
+	const showChosen = (n, total) => {
+		const on = ['a', 'k', 'b'].flatMap(k => [...st.f[k]].map(v => [k, v]));
+		chosen.hidden = !on.length;
+		chosen.innerHTML = on.map(([k, v]) => `<button type="button" data-off="${k}" value="${esc(v)}" aria-label="${esc(L.off(label(k, v)))}">${esc(label(k, v))}<span aria-hidden="true">×</span></button>`).join('') +
+			(st.q && total > n ? `<button type="button" class="link-btn" data-wide>${L.wide(total)}</button>` : '');
+		if (sum) sum.textContent = SUM + (on.length ? ` (${on.length})` : '');
+	};
 	const relBtn = $('[data-sort="rel"]', cat), TITLE = title.textContent;
 	const st = { q: '', sort: 'new', page: 1, f: { a: new Set(), k: new Set(), b: new Set() } };
 	const fromUrl = () => {
@@ -216,6 +234,17 @@
 		const url = location.pathname + (u.toString() ? '?' + u : '');
 		history[push ? 'pushState' : 'replaceState'](history.state, '', url);
 	};
+	// przełącznik PL/EN zachowuje wyszukiwanie, filtry i sortowanie (nazwy parametrów różnią się między językami)
+	const langA = $('.nav .lang'), langUrl = langA && langA.getAttribute('href');
+	const syncLang = () => {
+		if (!langA) return;
+		const NAMES = { a: ['tworca', 'creator'], k: ['kategoria', 'category'], b: ['marka', 'brand'] }, u = new URLSearchParams();
+		if (st.q) u.set('q', st.q);
+		for (const k in NAMES) if (st.f[k].size) u.set(NAMES[k][PL ? 1 : 0], [...st.f[k]].join(','));
+		if (st.sort !== (st.q ? 'rel' : 'new')) u.set('sort', st.sort);
+		if (st.page > 1) u.set('page', st.page);
+		langA.setAttribute('href', langUrl + (u.toString() ? '?' + u : ''));
+	};
 	const pager = (n, pages) => {
 		if (pages <= 1) return '';
 		const nums = new Set([1, pages, n - 1, n, n + 1, n - 2, n + 2].filter(x => x >= 1 && x <= pages));
@@ -231,15 +260,18 @@
 		// bez wyszukiwania części zestawów są schowane w modzie głównym; wyszukiwarka znajduje je normalnie
 		let list = st.q ? search(mods, st.q).map(x => x.m) : mods.filter(m => !m.in && inGame(m)), sim = false;
 		if (st.q && !list.length) { list = near(mods, st.q).map(x => x.m); sim = list.length > 0; }
+		const total = list.length;
 		for (const k of ['a', 'k', 'b']) if (st.f[k].size) list = list.filter(m => st.f[k].has(k === 'a' ? m.a : k === 'k' ? m.ck : m.brand?.slug));
 		const by = { new: (a, b) => String(b.date).localeCompare(String(a.date)), old: (a, b) => String(a.date).localeCompare(String(b.date)), top: (a, b) => b.dl - a.dl, rate: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.dl - a.dl, trend: (a, b) => (b.trend || 0) - (a.trend || 0) || b.dl - a.dl };
 		SHOW_TREND = st.sort === 'trend';
 		if (st.sort !== 'rel' && by[st.sort]) list.sort(by[st.sort]);
 		const pages = Math.max(1, Math.ceil(list.length / PER)); if (st.page > pages) st.page = pages;
+		syncLang();
 		const slice = list.slice((st.page - 1) * PER, st.page * PER);
 		grid.className = st.q ? 'km-rows' : 'km-grid';
 		grid.innerHTML = slice.map(st.q ? row : card).join('');
 		empty.hidden = list.length > 0;
+		showChosen(list.length, total);
 		pagesEl.innerHTML = pager(st.page, pages);
 		title.textContent = st.q ? (sim ? L.near : L.searchFor)(st.q) : TITLE;
 		pill.textContent = st.q ? L.results(list.length) : L.page(st.page);
@@ -262,13 +294,16 @@
 		const pg = e.target.closest('[data-page]');
 		if (pg) { e.preventDefault(); st.page = +pg.dataset.page; toUrl(true); render(true); return; }
 		const so = e.target.closest('[data-sort]');
-		if (so) { st.sort = so.dataset.sort; st.page = 1; toUrl(false); render(false); return; }
-		if (e.target.closest('[data-reset]')) { st.q = ''; for (const k in st.f) st.f[k].clear(); st.sort = 'new'; st.page = 1; toUrl(false); render(false); }
+		if (so) { st.sort = so.dataset.sort; st.page = 1; toUrl(true); render(false); return; }
+		const off = e.target.closest('[data-off]');
+		if (off) { st.f[off.dataset.off].delete(off.value); st.page = 1; toUrl(true); render(false); return; }
+		if (e.target.closest('[data-wide]')) { for (const k in st.f) st.f[k].clear(); st.page = 1; toUrl(true); render(false); return; }
+		if (e.target.closest('[data-reset]')) { st.q = ''; for (const k in st.f) st.f[k].clear(); st.sort = 'new'; st.page = 1; toUrl(true); render(false); }
 	});
 	cat.addEventListener('change', e => {
 		const c = e.target.closest('input[data-f]'); if (!c) return;
 		const set = st.f[c.dataset.f]; c.checked ? set.add(c.value) : set.delete(c.value);
-		st.page = 1; toUrl(false); render(false);
+		st.page = 1; toUrl(true); render(false);
 	});
 	form && form.addEventListener('km-query', e => { st.q = e.detail || ''; st.sort = st.q ? 'rel' : 'new'; st.page = 1; toUrl(true); render(true); });
 	addEventListener('popstate', () => { if (/^#mod-/.test(location.hash) || /\/mod-\d+(\.html)?$/.test(location.pathname)) return; fromUrl(); render(false); });
