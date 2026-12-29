@@ -15,7 +15,7 @@
  "rating": 3.6,
  "version": "1.0.8.3",
  "date": "2026-12-29T07:26:08Z",
- "downloads": 8382,
+ "downloads": 8456,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -61,7 +61,7 @@
    }
   ]
  },
- "commentCount": 11,
+ "commentCount": 12,
  "comments": [
   {
    "id": "289434",
@@ -71,7 +71,7 @@
    "text": "ale lecisz z aktualizacjami ja myślałem że pierwsza aktualizacja będzie w nowym roku a tu proszę chyba już 3 niech tak dalej :)",
    "likes": 1,
    "version": null,
-   "replies": 3
+   "replies": 4
   },
   {
    "id": "288600",
@@ -104,5 +104,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-29T17:36:43.478Z"
+ "updated": "2026-12-29T19:38:03.280Z"
 }
