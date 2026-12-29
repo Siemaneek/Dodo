@@ -1,0 +1,21 @@
+# Testy kodu (serwer, panel, boty, budowanie stron). Tylko przy pull requestach zmieniających kod —
+# publikacje z panelu i zapisy bota KingMods ich nie uruchamiają.
+name: Testy
+
+on:
+  pull_request:
+    paths: ['admin/**', 'assets/**', 'cloudflare/**', 'fluxer-bot/**', 'scripts/**', 'tests/**', '.github/workflows/tests.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test "tests/*.test.mjs"

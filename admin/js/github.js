@@ -77,16 +77,28 @@ export class GitHub {
 	}
 
 	/* publikacja: wiele plików w jednym commicie (Git Data API).
-	   files: [{ path, text }] albo [{ path, base64 }]; expectHead: sha, na którym opieraliśmy zmiany */
-	async commitFiles(files, message, { expectHead, onProgress = () => {} } = {}) {
+	   files: [{ path, text }] albo [{ path, base64 }]; expect: { ścieżka: sha pliku }, na którym opieraliśmy zmiany.
+	   Bot KingMods zapisuje swoje pliki co ok. 25 minut — to nie jest konflikt. Pytamy tylko, gdy ktoś zmienił pliki z „expect”.
+	   Zwraca { sha, blobs }: nowy commit i sumy wysłanych plików. */
+	async commitFiles(files, message, opts = {}) {
+		for (let attempt = 1; ; attempt++) {
+			// czubek gałęzi przesunął się w trakcie wysyłania: składamy commit jeszcze raz na nowym (wysłane pliki już są na GitHubie)
+			try { return await this.commitOnce(files, message, opts); }
+			catch (e) { if (e.kind !== 'moved' || attempt >= 4) throw e.kind === 'moved' ? new GitHubError('Strona jest właśnie aktualizowana przez kogoś innego. Spróbuj ponownie za chwilę.', 409, 'other') : e; await new Promise(r => setTimeout(r, 1500 * attempt)); }
+		}
+	}
+	async commitOnce(files, message, { expect = {}, onProgress = () => {} } = {}) {
 		const base = `/repos/${REPO.owner}/${REPO.repo}`;
+		const moved = e => e.status === 409 || (e.status === 422 && /fast.forward/i.test(e.message)) ? new GitHubError('Gałąź się przesunęła.', 409, 'moved') : e;
 		const head = await this.headSha();
-		if (expectHead && head !== expectHead) throw new GitHubError('Ktoś inny opublikował zmiany w międzyczasie.', 409, 'stale');
 		const headCommit = await this.req(`${base}/git/commits/${head}`);
 		// 1) pliki, które już są na GitHubie w tej samej postaci, pomijamy (porównanie sumy SHA-1 jak w gicie) — zwykle zostaje kilka plików zamiast setek
 		onProgress('Sprawdzanie, co się zmieniło…');
 		let remote = new Map();
 		try { const t = await this.req(`${base}/git/trees/${headCommit.tree.sha}?recursive=1`); if (!t.truncated) remote = new Map(t.tree.filter(x => x.type === 'blob').map(x => [x.path, x.sha])); } catch (_) { /* bez porównania — wyślemy wszystko */ }
+		for (const [path, sha] of Object.entries(expect)) {
+			if (sha && (remote.get(path) || (await this.readText(path, head)).sha) !== sha) throw new GitHubError('Ktoś inny opublikował zmiany w międzyczasie.', 409, 'stale');
+		}
 		const prepared = await Promise.all(files.map(async f => { const bytes = f.base64 != null ? b64bytes(f.base64) : new TextEncoder().encode(f.text); return { path: f.path, bytes, sha: await gitSha(bytes) }; }));
 		const changed = prepared.filter(f => remote.get(f.path) !== f.sha);
 		// 2) pliki wysłane przy poprzedniej, przerwanej próbie już są na GitHubie — nie wysyłamy ich drugi raz
@@ -112,18 +124,20 @@ export class GitHub {
 		const worker = async () => { while (next < todo.length) { const f = todo[next++]; await send(f); onProgress(`Wysyłanie plików… (${++done}/${todo.length})${changed.length < files.length ? ` · bez zmian: ${files.length - changed.length}` : ''}`); } };
 		await Promise.all(Array.from({ length: Math.min(3, todo.length) }, worker));
 		const tree = changed.map(f => ({ path: f.path, mode: '100644', type: 'blob', sha: f.sha }));
-		if (!tree.length) return head; // nic się nie zmieniło
+		const blobs = Object.fromEntries(prepared.map(f => [f.path, f.sha]));
+		if (!tree.length) return { sha: head, blobs }; // nic się nie zmieniło
 		onProgress('Zapisywanie zmian…');
 		let newTree;
 		try { newTree = await this.req(`${base}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: headCommit.tree.sha, tree }) }); }
-		catch (e) { if (e.status === 422) { localStorage.removeItem(SENT_KEY); throw new GitHubError('Część wcześniej wysłanych plików wygasła na GitHubie. Kliknij „Spróbuj ponownie” — wyślą się jeszcze raz.', 422, 'other'); } throw e; }
-		const commit = await this.req(`${base}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
+		catch (e) { if (e.status === 409) throw moved(e); if (e.status === 422) { localStorage.removeItem(SENT_KEY); throw new GitHubError('Część wcześniej wysłanych plików wygasła na GitHubie. Kliknij „Spróbuj ponownie” — wyślą się jeszcze raz.', 422, 'other'); } throw e; }
+		let commit;
+		try { commit = await this.req(`${base}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) }); }
+		catch (e) { throw moved(e); }
 		try {
 			await this.req(`${base}/git/refs/heads/${REPO.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
 		} catch (e) {
-			if (e.kind === 'conflict') throw new GitHubError('Ktoś inny opublikował zmiany w tej samej chwili.', 409, 'stale');
-			throw e;
+			throw moved(e);
 		}
-		return commit.sha;
+		return { sha: commit.sha, blobs };
 	}
 }

@@ -1,6 +1,7 @@
 # Dodos Company — strona dodoscompany.com
 
-Strona jest hostowana na GitHub Pages z tego repozytorium.
+Strona działa na Cloudflare Workers (Worker `dodoscompany`, katalog `cloudflare/`). Każda zmiana na gałęzi `main`
+trafia na dodoscompany.com sama po 1–2 minutach, także zapisy bota i publikacje z panelu. Szczegóły: [cloudflare/README.md](cloudflare/README.md).
 
 ## Edycja treści — panel dla zespołu
 
@@ -10,8 +11,9 @@ W panelu można dodawać, edytować, usuwać i układać: mody FS25, najnowsze p
 teksty strony głównej, oferty i detailingu oraz dane kontaktowe. Przycisk **Opublikuj** zapisuje zmiany
 i po 1–2 minutach są one na stronie. Pełna instrukcja jest w zakładce **Pomoc** w panelu.
 
-Dostęp: konto GitHub dodane jako współpracownik repozytorium (Settings → Collaborators) + klucz dostępu
-(instrukcja na ekranie logowania panelu).
+Dostęp: e‑mail i hasło jednorazowe od właściciela strony albo konto GitHub dodane jako współpracownik repozytorium
+(Settings → Collaborators) + klucz dostępu (instrukcja na ekranie logowania panelu).
+Zapis bota w trakcie publikowania nie jest konfliktem. Panel pyta o połączenie wersji tylko wtedy, gdy ktoś inny zmienił treść strony.
 
 ## Jak to działa (dla programistów)
 
@@ -19,18 +21,37 @@ Dostęp: konto GitHub dodane jako współpracownik repozytorium (Settings → Co
 - `content/images.json` — rejestr zdjęć (rozmiary i wersje WebP), uzupełniany automatycznie przy wgrywaniu.
 - `admin/engine/render.js` — generator: z treści tworzy wszystkie strony HTML. Ten sam kod działa w panelu i w Node.
 - `node admin/engine/build.mjs` — ręczne przebudowanie stron po edycji `content/*.json` w edytorze.
+- `cloudflare/` — serwer strony: czat, konta panelu, ceny w Konfiguratorze PC, licznik ruchu.
 - `assets/` — wygląd (CSS), animacje i efekt Liquid Glass.
 - Wygenerowane pliki (`*.html`, `en/*.html`, `sitemap.xml`) nie powinny być edytowane ręcznie — zostaną nadpisane przy następnej publikacji.
+
+- Zmiana pliku w `assets/` wymaga podniesienia `ASSET_V` w `admin/engine/render.js`, inaczej przeglądarki użyją starej wersji.
+
+### Testy
+
+`node --test "tests/*.test.mjs"` (Node 22, bez instalowania czegokolwiek i bez internetu). GitHub uruchamia je przy pull requestach zmieniających kod.
+
+### Zmiany w kodzie
+
+W pull requeście nie trzeba umieszczać wygenerowanych stron: po zmianie w `admin/engine/` bot przebuduje je sam (jedna runda „Aktualizacja z KingMods”).
+
+### Polityka prywatności
+
+Tekst jest w `admin/engine/render.js` (`PRIV`), strony: `polityka-prywatnosci.html` i `en/privacy-policy.html`.
+Po zmianie w czacie, formularzu, liczniku lub Konfiguratorze trzeba poprawić też ten tekst i datę `PRIV_DATE`.
 
 Adresy: PL `/`, `/oferta.html`, `/modding-fs25.html`, `/detailing.html`; EN `/en/…`; krótki link do modów `/fs25/` (EN) i `/fs25/pl/` (PL).
 
 ## Automatyczne dane z KingMods
 
-`.github/workflows/kingmods.yml` uruchamia co ~30 minut `scripts/kingmods-sync.mjs`, który pobiera z KingMods
+`.github/workflows/kingmods.yml` uruchamia co ~25 minut `scripts/kingmods-sync.mjs`, który pobiera z KingMods
 liczby pobrań, oceny, wersje i daty modów Siemanka, liczbę subskrybentów oraz wykrywa nowe mody z profilu.
 Wynik trafia do `content/kingmods.json` (nie edytuj ręcznie), po czym strony są przebudowywane i publikowane.
 Treść z panelu (nazwy, opisy, kolejność) ma pierwszeństwo; nowe mody pojawiają się na stronie same,
 a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie: Actions → „Aktualizacja z KingMods” → Run workflow.
+
+Mod znika ze strony dopiero, gdy KingMods nie pokazuje go w co najmniej 3 odczytach z rzędu przez co najmniej 12 godzin.
+Liczby pobrań na listach odświeżają się co rundę, a na osobnych stronach modów raz na dobę (`scripts/kingmods-trim.mjs`).
 
 ### Podgląd moda i galeria
 - Kliknięcie moda na stronie „Modding FS25” otwiera podgląd (`assets/mod-sheet.js`) z danymi z `content/mods/<id>.json`
@@ -59,6 +80,6 @@ a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie
 
 Serwer „Dodos Company Modding Team” na Fluxer konfiguruje bot z folderu `fluxer-bot/`.
 - `fluxer-bot/server.json` — role, kategorie, kanały, uprawnienia (główny język: angielski, `#polski-czat` po polsku). Po zmianie i wypchnięciu bot sam ustawia serwer.
-- Twórcy z panelu („Współpraca”) dostają automatycznie rolę i prywatny kanał. Ukrycie twórcy przełącznikiem odbiera mu dostęp do kanału (historia zostaje).
+- Twórcy z panelu („Współpraca”) dostają automatycznie rolę i prywatny kanał. Bot pomija twórcę, którego nazwa lub profil pokrywa się z rolą albo kanałem serwera (ostrzeżenie w logu). Ukrycie twórcy przełącznikiem odbiera mu dostęp do kanału (historia zostaje).
 - Moderacja: GitHub → Actions → „Dodos Company Modding BOT” → Run workflow → akcja (kick, ban, timeout, purge, role-add…).
 - Token bota jest tylko w sekrecie `FLUXER_BOT_TOKEN` (Settings → Secrets and variables → Actions). Nigdy nie wpisuj go do plików.

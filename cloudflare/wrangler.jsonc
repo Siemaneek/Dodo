@@ -1,4 +1,4 @@
-// Dodos Modding na Cloudflare Workers — gotowe na przeprowadzkę, nieużywane przez GitHub Pages.
+// Serwer strony dodoscompany.com (Cloudflare Workers). Publikuje się sam po każdej zmianie na main.
 // Instrukcja krok po kroku: cloudflare/README.md
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",

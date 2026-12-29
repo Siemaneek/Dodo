@@ -56,6 +56,37 @@ export async function rateOk(db, key, max, windowSec = 60) {
 	return (row?.n || 1) <= max;
 }
 
+// adres odwiedzającego jako „sieć”: przy IPv6 jedna osoba ma do dyspozycji całe pule adresów, więc liczymy początek adresu, nie cały
+export function ipNet(ip, bits = 64) {
+	let s = String(ip || '').trim().toLowerCase();
+	const v4 = /^(?:::ffff:)?(\d{1,3}(?:\.\d{1,3}){3})$/.exec(s);
+	if (v4) return v4[1];
+	if (!s.includes(':')) return s || '?';
+	s = s.replace(/%.*$/, '');
+	const [a, b] = s.split('::'), left = a ? a.split(':') : [], right = b ? b.split(':') : [];
+	const all = b === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+	return all.slice(0, bits / 16).map(x => (parseInt(x, 16) || 0).toString(16)).join(':') + '::/' + bits;
+}
+
+// sól do skrótów adresów: sekret IP_SALT, a gdy go nie ma — losowa wartość założona raz w bazie (nigdzie indziej jej nie widać)
+const salts = new WeakMap();
+async function ipSalt(env) {
+	if (env.IP_SALT) return env.IP_SALT;
+	if (salts.has(env.DB)) return salts.get(env.DB);
+	await env.DB.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)').run();
+	const read = async () => (await env.DB.prepare("SELECT v FROM kv WHERE k = 'ip_salt'").first())?.v;
+	let v = await read();
+	if (!v) {
+		// dwa równoczesne pierwsze zapytania: wygrywa jeden zapis, a oba czytają tę samą wartość
+		await env.DB.prepare("INSERT OR IGNORE INTO kv (k, v) VALUES ('ip_salt', ?1)").bind(randomId(32)).run();
+		v = await read();
+	}
+	if (v) salts.set(env.DB, v);
+	return v || randomId(32);
+}
+// skrót adresu do limitów tempa — samego adresu nigdzie nie zapisujemy
+export const ipHash = async (req, env, scope, bits) => (await sha256(`${scope}|${ipNet(req.headers.get('cf-connecting-ip'), bits)}|${await ipSalt(env)}`)).slice(0, 24);
+
 export const modId = s => /^\d{3,9}$/.test(String(s)) ? String(s) : null;
 export const slug = s => /^[a-z0-9][a-z0-9-]{0,60}$/.test(String(s)) ? String(s) : null;
 export const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);

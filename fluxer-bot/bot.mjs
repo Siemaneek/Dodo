@@ -19,6 +19,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { norm, slug, checkPartners } from './partners.mjs';
 
 const DIR = dirname(fileURLToPath(import.meta.url)), ROOT = join(DIR, '..');
 const API = (process.env.FLUXER_API || 'https://api.fluxer.app/v1').replace(/\/$/, '');
@@ -32,8 +33,6 @@ const G = CFG.guild;
 const PERM = { CREATE_INSTANT_INVITE: 1n, KICK_MEMBERS: 2n, BAN_MEMBERS: 4n, ADMINISTRATOR: 8n, MANAGE_CHANNELS: 16n, VIEW_CHANNEL: 1n << 10n, SEND_MESSAGES: 1n << 11n, MANAGE_MESSAGES: 1n << 13n, MANAGE_ROLES: 1n << 28n, MODERATE_MEMBERS: 1n << 40n };
 const TYPE = { text: 0, voice: 2, category: 4, announcement: 5, forum: 15 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, ' ').trim();
-const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const hex = c => typeof c === 'number' ? c : parseInt(String(c || '0').replace('#', ''), 16) || 0;
 const bits = list => (list || []).reduce((a, k) => a | (PERM[k] ?? 0n), 0n).toString();
 const log = (...a) => console.log(...a);
@@ -69,7 +68,9 @@ function websitePartners() {
 }
 
 async function sync() {
-	const partners = websitePartners();
+	// lista twórców pochodzi z panelu strony, więc nie może zmieniać ról i kanałów, które należą do serwera
+	const { ok: partners, rejected } = checkPartners(websitePartners(), CFG);
+	for (const r of rejected) log(`::warning::Pomijam twórcę „${r.name}”: ${r.why}. Zmień nazwę lub profil w panelu strony.`);
 	let roles = await api('GET', `/guilds/${G}/roles`);
 	const everyone = roles.find(r => r.id === G) || roles.find(r => r.name === '@everyone');
 	const roleCfg = [...CFG.roles, ...partners.map(p => ({ name: p.name, color: p.color || '#64d2ff', partner: true }))];
@@ -113,6 +114,13 @@ async function sync() {
 		for (const c of list) {
 			const type = TYPE[c.type || 'text'];
 			let ch = find(chs, c.name, c.aliases, x => x.type === type || (type === TYPE.text && x.type === TYPE.announcement));
+			if (ch && c.partner && cat.id !== 'dry' && ch.parent_id !== cat.id) {
+				// kanał o tej nazwie leży poza kategorią współprac, więc nie jest prywatnym kanałem twórcy: nie przenosimy go i nie dajemy do niego dostępu (możemy go tylko odebrać)
+				log(`::warning::#${ch.name} jest poza kategorią „${cc.name}” — nie zmieniam go dla twórcy „${c.partner.name}”.`);
+				const rid = roleId[c.partner.name];
+				if (!c.partner.visible && rid && !String(rid).startsWith('dry') && (ch.permission_overwrites || []).some(o => o.id === rid)) await overwrite(ch, rid, 0n, V, `${c.partner.name} — dostęp wyłączony (ukryty w panelu)`);
+				continue;
+			}
 			if (!ch) {
 				log(`  + #${c.name}`);
 				ch = await api('POST', `/guilds/${G}/channels`, { type, name: c.name, parent_id: cat.id === 'dry' ? undefined : cat.id, ...(c.topic && type !== TYPE.voice ? { topic: c.topic } : {}) }) || { id: 'dry', name: c.name };

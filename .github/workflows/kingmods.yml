@@ -1,7 +1,7 @@
 # Automatyczna aktualizacja statystyk modów z KingMods (pobrania, oceny, wersje, nowe mody).
 # GitHub uruchamia zaplanowane zadania nieregularnie (w praktyce co 4–6 godzin zamiast co 30 minut),
 # dlatego zaplanowane uruchomienie pracuje ~5,5 godziny i samo odświeża dane co ~25 minut.
-# Zmiana treści z panelu i uruchomienie ręczne (GitHub → Actions → „Aktualizacja z KingMods” → Run workflow)
+# Zmiana treści z panelu, zmiana generatora stron i uruchomienie ręczne (GitHub → Actions → „Aktualizacja z KingMods” → Run workflow)
 # robią jedną rundę od razu, osobnym torem — nie czekają w kolejce za pętlą.
 name: Aktualizacja z KingMods
 
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['content/site.json']
+    paths: ['content/site.json', 'admin/engine/**']
 
 permissions:
   contents: write

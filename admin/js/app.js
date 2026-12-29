@@ -166,7 +166,7 @@ let saveT;
 function saveDraft() {
 	clearTimeout(saveT);
 	saveT = setTimeout(() => {
-		try { localStorage.setItem(LS.draft, JSON.stringify({ head: S.base.head, site: S.draft.site, images: S.draft.images, at: Date.now(), by: S.user.login })); } catch (_) { /* pełna pamięć - nic */ }
+		try { localStorage.setItem(LS.draft, JSON.stringify({ base: S.base.shas['content/site.json'], site: S.draft.site, images: S.draft.images, at: Date.now(), by: S.user.login })); } catch (_) { /* pełna pamięć - nic */ }
 	}, 250);
 	refreshChrome();
 }
@@ -216,7 +216,7 @@ function loginView(errMsg = '') {
 		try { await start(t, remember.checked); }
 		catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Zaloguj się kluczem'; }
 	} },
-		h('div', { class: 'field' }, h('label', { for: 'tok', text: 'Klucz dostępu GitHub' }), tokenIn, h('span', { class: 'hint', text: 'Klucz zostaje tylko w tej przeglądarce. Nikomu go nie wysyłaj.' })),
+		h('div', { class: 'field' }, h('label', { for: 'tok', text: 'Klucz dostępu GitHub' }), tokenIn, h('span', { class: 'hint', text: 'Klucz zapisuje się w tej przeglądarce. Panel używa go do rozmowy z GitHubem i z serwerem tej strony (czat, statystyki, konta panelu), który sprawdza nim Twoje uprawnienia i go nie zapisuje. Nikomu go nie wysyłaj.' })),
 		h('div', { class: 'acts' }, btn));
 	const tokenUrl = 'https://github.com/settings/tokens/new?scopes=public_repo&description=Panel%20Dodos%20Company';
 	$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' },
@@ -295,8 +295,8 @@ function liveBanner(c, draw) {
 
 async function loadContent() {
 	$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' }, h('div', { class: 'progress' }, h('div', { class: 'act', text: 'Wczytywanie treści strony…' })))));
-	const [site, images, head] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json'), S.gh.headSha()]);
-	S.base = { site: JSON.parse(site.text), images: JSON.parse(images.text), head };
+	const [site, images] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json')]);
+	S.base = { site: JSON.parse(site.text), images: JSON.parse(images.text), shas: { 'content/site.json': site.sha, 'content/images.json': images.sha } };
 	// motyw startowy strony (Ustawienia → motyw części modderskiej) obowiązuje też w panelu, dopóki ktoś nie wybierze własnego w okienku „Wygląd”
 	try { document.documentElement.dataset.look = S.base.site.settings?.modsTheme || ''; window.dodoLook?.apply(window.dodoLook.read()); } catch (_) { /* */ }
 	S.live = await loadLive();
@@ -311,7 +311,7 @@ async function loadContent() {
 		const ok = await confirmBox('Masz niedokończone zmiany', `Na tym komputerze są zmiany z ${when}, które nie zostały opublikowane. Przywrócić je, żeby dokończyć pracę?`, { ok: 'Przywróć moje zmiany', cancel: 'Odrzuć je' });
 		if (ok) {
 			S.draft = { site: saved.site, images: saved.images || clone(S.base.images) };
-			if (saved.head !== S.base.head) toast('Uwaga: od tamtej pory ktoś opublikował inne zmiany. Przy publikacji panel spróbuje połączyć obie wersje.', 'warn');
+			if (saved.base !== S.base.shas['content/site.json']) toast('Uwaga: od tamtej pory treść strony mogła się zmienić. Zanim opublikujesz, sprawdź listę zmienionych sekcji — w nich zostanie Twoja wersja.', 'warn');
 		} else { localStorage.removeItem(LS.draft); await idb.clear(); S.uploads = new Map(); }
 		appView();
 	} else if (saved) { localStorage.removeItem(LS.draft); }
@@ -1503,7 +1503,7 @@ async function publish() {
 	const go2 = h('button', { class: 'btn ok', onclick: () => run() }, svgEl('rocket'), 'Opublikuj teraz');
 	acts.replaceChildren(h('button', { class: 'btn', onclick: () => m.close() }, 'Anuluj'), h('button', { class: 'btn', onclick: () => { m.close(); preview(); } }, svgEl('eye'), 'Najpierw podgląd'), go2);
 	const step = (t, state = 'act') => { const d = h('div', { class: state, text: t }); prog.append(d); return d; };
-	async function run(force = false) {
+	async function run() {
 		acts.replaceChildren(); prog.replaceChildren();
 		let s1 = step('Budowanie stron…');
 		try {
@@ -1525,9 +1525,9 @@ async function publish() {
 			s1.className = 'done';
 			s1 = step('Wysyłanie na GitHub…');
 			const desc = msg.value.trim() || ch.map(c => c.label).join(', ');
-			const sha = await S.gh.commitFiles(files, `Panel: ${desc} (${S.user.login})`, { expectHead: force ? null : S.base.head, onProgress: t => (s1.textContent = t) });
+			const done = await S.gh.commitFiles(files, `Panel: ${desc} (${S.user.login})`, { expect: S.base.shas, onProgress: t => (s1.textContent = t) });
 			s1.className = 'done'; s1.textContent = 'Zmiany zapisane.';
-			S.base = { site: clone(site), images: clone(images), head: sha };
+			S.base = { site: clone(site), images: clone(images), shas: { 'content/site.json': done.blobs['content/site.json'], 'content/images.json': done.blobs['content/images.json'] } };
 			S.draft = { site: clone(site), images: clone(images) };
 			localStorage.removeItem(LS.draft); await idb.clear(); S.uploads = new Map();
 			go(S.section);
@@ -1558,7 +1558,7 @@ async function waitLive(version) {
 }
 /* ktoś inny opublikował w międzyczasie: łączymy na poziomie sekcji */
 async function mergeRemote() {
-	const [site, images, head] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json'), S.gh.headSha()]);
+	const [site, images] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json')]);
 	const remote = { site: JSON.parse(site.text), images: JSON.parse(images.text) };
 	const merged = clone(remote.site);
 	const conflicts = [];
@@ -1572,7 +1572,7 @@ async function mergeRemote() {
 		return false;
 	}
 	const imgs = clone(remote.images); imgs.images = { ...(remote.images.images || {}), ...(S.draft.images.images || {}) };
-	S.base = { site: remote.site, images: remote.images, head: head };
+	S.base = { site: remote.site, images: remote.images, shas: { 'content/site.json': site.sha, 'content/images.json': images.sha } };
 	S.draft = { site: merged, images: imgs };
 	saveDraft();
 	return true;
@@ -1631,17 +1631,15 @@ async function trafficBox() {
 		let err = null;
 		for (let i = 0; i < 3 && !D; i++) {
 			if (i) await new Promise(r => setTimeout(r, 900 * i));
-			// najpierw adres własny strony (/api/m/s), potem licznik bezpośrednio — u części osób *.workers.dev się nie otwiera
-			for (const to of [`${location.origin}/api/m/s`, `${url}/summary`]) {
-				try { const r = await fetch(`${to}?days=${range}`, { headers: { authorization: `Bearer ${S.gh.token}` }, cache: 'no-store' }); if (!r.ok) { if (r.status !== 404 && r.status !== 405) err = { http: r.status }; continue; } D = await r.json(); break; }
-				catch (e) { err ||= { net: e.message }; }
-			}
+			// tylko adres własny strony: zapytanie niesie klucz z panelu, więc nie może iść pod adres wpisany w ustawieniach
+			try { const r = await fetch(`${location.origin}/api/m/s?days=${range}`, { headers: { authorization: `Bearer ${S.gh.token}` }, cache: 'no-store' }); if (r.ok) D = await r.json(); else err = { http: r.status }; }
+			catch (e) { err ||= { net: e.message }; }
 			if (err?.http && err.http < 500) break;
 		}
 		if (!D) {
 			const why = err?.http === 401 ? 'licznik nie rozpoznał Twojego klucza GitHub (kod 401) — wyloguj się i zaloguj ponownie kluczem z prawem zapisu do repozytorium'
 				: err?.http ? `licznik odpowiedział błędem ${err.http} — spróbuj za chwilę`
-				: 'przeglądarka nie połączyła się z licznikiem. Najczęściej to chwilowy brak sieci albo bloker reklam/śledzenia (uBlock, Brave Shields, AdGuard) — adres licznika zawiera słowo „stats”. Wyłącz blokowanie dla dodoscompany.com i spróbuj ponownie';
+				: 'przeglądarka nie połączyła się z licznikiem. Najczęściej to chwilowy brak sieci albo bloker reklam/śledzenia (uBlock, Brave Shields, AdGuard). Wyłącz blokowanie dla dodoscompany.com i spróbuj ponownie';
 			box.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: `Nie udało się pobrać ruchu z licznika: ${why}.` }), h('button', { class: 'btn small', onclick: () => draw() }, 'Spróbuj ponownie')));
 			return;
 		}

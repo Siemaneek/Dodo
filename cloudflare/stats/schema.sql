@@ -22,6 +22,14 @@ CREATE TABLE IF NOT EXISTS uniq (
 	PRIMARY KEY (day, h)
 );
 
+-- ile zgłoszeń przyszło danego dnia z jednego łącza (skrót z solą dnia) — ochrona przed zaśmiecaniem licznika; kasowane po 2 dniach
+CREATE TABLE IF NOT EXISTS cap (
+	day TEXT NOT NULL,
+	h TEXT NOT NULL,
+	n INTEGER NOT NULL DEFAULT 0,
+	PRIMARY KEY (day, h)
+);
+
 -- sól na dany dzień (losowa); po dwóch dniach znika, więc wczorajszych skrótów nie da się już powiązać z nikim
 CREATE TABLE IF NOT EXISTS salt (
 	day TEXT PRIMARY KEY,
