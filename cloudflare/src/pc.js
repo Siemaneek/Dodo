@@ -4,7 +4,7 @@
 // Zasady: tylko sklepy z listy, jedno pobranie na kliknięcie gościa, wynik trzymany 30 minut, przedstawiamy się prawdziwą nazwą.
 // Gdy sklep nie chce wpuścić automatu, nie obchodzimy tego: gość dostaje informację i wpisuje cenę sam (albo używa aplikacji).
 import { wyciagnij, czyBlokada } from '../../assets/pc-parse.js';
-import { sha256, json, err, body, rateOk, sameOrigin } from './util.js';
+import { sha256, json, err, body, rateOk, sameOrigin, ipHash } from './util.js';
 
 const SKLEPY = ['x-kom.pl', 'morele.net', 'komputronik.pl', 'ceneo.pl', 'olx.pl', 'allegrolokalnie.pl', 'allegro.pl', 'amazon.pl', 'amazon.de',
 	'mediaexpert.pl', 'euro.com.pl', 'proline.pl', 'sferis.pl', 'pcprojekt.pl', 'oleole.pl', 'neonet.pl', 'mediamarkt.pl', 'al.to', 'senetic.pl', 'zadowolenie.pl', 'vobis.pl', 'empik.com', 'erli.pl'];
@@ -49,6 +49,10 @@ async function bajty(r, max) {
 	return w;
 }
 
+// limity prawdziwych pobrań: najpierw na osobę (przy IPv6 na całą pulę /48), dopiero potem wspólny na dobę —
+// jedna osoba nie może wyczerpać wspólnego limitu, a błędne adresy i wyniki z pamięci w ogóle go nie ruszają
+const wolnoPobrac = async (req, env) => await rateOk(env.DB, 'pc_day:' + await ipHash(req, env, 'pc_day', 48), 300, 86400) && await rateOk(env.DB, 'pc_all', 4000, 86400);
+
 async function cena(req, env, ctx, url) {
 	const u = adres(String((await body(req)).url || '').slice(0, 1500), SKLEPY);
 	if (!u) return json({ blad: 'sklep' });
@@ -56,6 +60,7 @@ async function cena(req, env, ctx, url) {
 	const klucz = new Request(url.origin + '/api/pc/_cache/' + await sha256(u.href)), pamiec = caches.default;
 	const juz = await pamiec.match(klucz);
 	if (juz) return json(await juz.json());
+	if (!(await wolnoPobrac(req, env))) return json({ blad: 'limit' }, 429);
 
 	let w;
 	try {
@@ -74,9 +79,10 @@ async function cena(req, env, ctx, url) {
 	return json(w);
 }
 
-async function arkusz(req) {
+async function arkusz(req, env) {
 	const id = String((await body(req)).id || '');
 	if (!/^[\w-]{20,120}$/.test(id)) return json({ blad: 'arkusz' });
+	if (!(await wolnoPobrac(req, env))) return json({ blad: 'limit' }, 429);
 	const G = ['docs.google.com', 'googleusercontent.com'];
 	try {
 		const r = await pobierz(new URL('https://docs.google.com/spreadsheets/d/' + id + '/export?format=xlsx'), G, '*/*');
@@ -90,10 +96,8 @@ async function arkusz(req) {
 export async function handlePc(req, env, ctx, url) {
 	if (req.method !== 'POST') return err(405, 'metoda');
 	if (!sameOrigin(req, url)) return err(403, 'obce_zrodlo');
-	const ip = (await sha256('pc:' + (req.headers.get('cf-connecting-ip') || ''))).slice(0, 24);
-	const db = env.DB;
-	if (!(await rateOk(db, 'pc_ip:' + ip, 60, 600)) || !(await rateOk(db, 'pc_all', 4000, 86400))) return json({ blad: 'limit' }, 429);
-	if (url.pathname === '/api/pc/cena') return cena(req, env, ctx, url);
-	if (url.pathname === '/api/pc/arkusz') return arkusz(req);
-	return err(404, 'nie_ma');
+	const akcja = { '/api/pc/cena': cena, '/api/pc/arkusz': arkusz }[url.pathname];
+	if (!akcja) return err(404, 'nie_ma');
+	if (!(await rateOk(env.DB, 'pc_ip:' + await ipHash(req, env, 'pc'), 60, 600))) return json({ blad: 'limit' }, 429);
+	return akcja(req, env, ctx, url);
 }

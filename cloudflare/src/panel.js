@@ -7,7 +7,7 @@
 // a panel rozmawia z GitHubem przez ten serwer (/api/panel/gh/…), który używa klucza z sekretu PANEL_GH_TOKEN.
 // Pośrednik przepuszcza tylko to, czego panel potrzebuje, i pozwala zmieniać wyłącznie treść strony (dane, zdjęcia, strony HTML) —
 // nie da się przez niego ruszyć kodu serwera, panelu, skryptów ani automatyzacji, a więc także dobrać się do sekretów.
-import { now, randomId, sha256, json, err, body, rateOk, clean, sameOrigin } from './util.js';
+import { now, randomId, sha256, json, err, body, rateOk, clean, sameOrigin, ipHash } from './util.js';
 
 const SESSION_DAYS = 90, CODE_DAYS = 7, ITER = 100000, MIN_PASS = 10, MAX_PASS = 200;
 const REPO = env => env.ADMIN_REPO || 'Siemaneek/Dodo';
@@ -30,13 +30,15 @@ const SCHEMA = [
 	`CREATE TABLE IF NOT EXISTS panel_sessions (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
 	`CREATE INDEX IF NOT EXISTS panel_sessions_user ON panel_sessions(user_id)`,
 	// drzewa i commity, które pośrednik sam sprawdził — tylko takie wolno potem podpiąć pod gałąź
-	`CREATE TABLE IF NOT EXISTS panel_ok (sha TEXT PRIMARY KEY, exp INTEGER NOT NULL)`,
+	`CREATE TABLE IF NOT EXISTS panel_ok (sha TEXT PRIMARY KEY, exp INTEGER NOT NULL, base TEXT NOT NULL DEFAULT '')`,
 ];
 let ready = null;
 const ensure = db => (ready ||= (async () => {
 	await db.batch(SCHEMA.map(s => db.prepare(s)));
 	// hasło jednorazowe: do kiedy można go użyć (0 = brak ważnego hasła)
 	if (!(await db.prepare("SELECT 1 AS x FROM pragma_table_info('panel_users') WHERE name = 'code_exp'").first())) await db.prepare('ALTER TABLE panel_users ADD COLUMN code_exp INTEGER NOT NULL DEFAULT 0').run().catch(() => { });
+	// na jakim stanie gałęzi powstało sprawdzone drzewo lub commit
+	if (!(await db.prepare("SELECT 1 AS x FROM pragma_table_info('panel_ok') WHERE name = 'base'").first())) await db.prepare("ALTER TABLE panel_ok ADD COLUMN base TEXT NOT NULL DEFAULT ''").run().catch(() => { });
 })().catch(e => { ready = null; throw e; }));
 
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
@@ -90,7 +92,7 @@ async function login(req, env, url) {
 	const db = env.DB, b = await body(req), email = emailOf(b.email), pass = typeof b.password === 'string' ? b.password : '';
 	if (!email || !pass || pass.length > MAX_PASS) return err(400, 'zle_dane');
 	// limity PRZED liczeniem skrótu hasła: zgadywanie ma być wolne i tanie dla serwera
-	const ip = (await sha256('panel|' + (req.headers.get('cf-connecting-ip') || '?') + '|' + (env.SITE_URL || ''))).slice(0, 24);
+	const ip = await ipHash(req, env, 'panel');
 	if (!(await rateOk(db, 'pl_ip:' + ip, 12, 900)) || !(await rateOk(db, 'pl_em:' + (await sha256(email)).slice(0, 24), 6, 900))) return err(429, 'za_duzo_prob');
 	const u = await db.prepare('SELECT * FROM panel_users WHERE email = ?1').bind(email).first();
 	const live = u && u.active && u.hash && u.code_exp > now();
@@ -184,9 +186,10 @@ async function proxy(req, env, url, me) {
 		const c = ref?.object?.sha ? await up(`${base}/git/commits/${ref.object.sha}`).then(r => r.ok ? r.json() : null).catch(() => null) : null;
 		return c?.tree?.sha ? { sha: ref.object.sha, tree: c.tree.sha } : null;
 	};
-	const allow = sha => db.batch([db.prepare('INSERT OR REPLACE INTO panel_ok (sha, exp) VALUES (?1, ?2)').bind(sha, now() + 3600), db.prepare('DELETE FROM panel_ok WHERE exp < ?1').bind(now())]);
-	const allowed = async sha => SHA.test(sha || '') && !!(await db.prepare('SELECT 1 AS x FROM panel_ok WHERE sha = ?1 AND exp > ?2').bind(sha, now()).first());
-	const send = async (path, method, payload, mark) => { const r = await up(path, { method, body: JSON.stringify(payload) }); const txt = await r.text(); if (r.ok && mark) { try { const j = JSON.parse(txt); if (SHA.test(j.sha || '')) await allow(j.sha); } catch (_) { /* */ } } return new Response(txt, { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...(r.headers.get('retry-after') ? { 'retry-after': r.headers.get('retry-after') } : {}), ...(r.headers.get('x-ratelimit-remaining') ? { 'x-ratelimit-remaining': r.headers.get('x-ratelimit-remaining') } : {}) } }); };
+	// drzewo i commit są ważne tylko dla tego czubka gałęzi, na którym powstały — inaczej cofnęłyby zmiany opublikowane w międzyczasie
+	const allow = (sha, base) => db.batch([db.prepare('INSERT OR REPLACE INTO panel_ok (sha, exp, base) VALUES (?1, ?2, ?3)').bind(sha, now() + 3600, base), db.prepare('DELETE FROM panel_ok WHERE exp < ?1').bind(now())]);
+	const baseOf = async sha => SHA.test(sha || '') ? (await db.prepare('SELECT base FROM panel_ok WHERE sha = ?1 AND exp > ?2').bind(sha, now()).first())?.base ?? null : null; // null = tego nie sprawdzaliśmy
+	const send = async (path, method, payload, base) => { const r = await up(path, { method, body: JSON.stringify(payload) }); const txt = await r.text(); if (r.ok && base) { try { const j = JSON.parse(txt); if (SHA.test(j.sha || '')) await allow(j.sha, base); } catch (_) { /* */ } } return new Response(txt, { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...(r.headers.get('retry-after') ? { 'retry-after': r.headers.get('retry-after') } : {}), ...(r.headers.get('x-ratelimit-remaining') ? { 'x-ratelimit-remaining': r.headers.get('x-ratelimit-remaining') } : {}) } }); };
 	if (req.method === 'POST' && sub === '/git/blobs') {
 		if (typeof b.content !== 'string' || b.encoding !== 'base64' || b.content.length > 45e6) return err(400, 'zly_plik');
 		return send(p, 'POST', { content: b.content, encoding: 'base64' });
@@ -196,16 +199,21 @@ async function proxy(req, env, url, me) {
 		if (b.base_tree !== h.tree) return err(409, 'stara_wersja');
 		if (!Array.isArray(b.tree) || !b.tree.length || b.tree.length > 4000) return err(400, 'zle_drzewo');
 		for (const e of b.tree) if (!e || e.type !== 'blob' || e.mode !== '100644' || !SHA.test(e.sha || '') || !okPath(e.path)) return err(403, 'niedozwolony_plik', { path: clean(e?.path, 200) });
-		return send(p, 'POST', { base_tree: h.tree, tree: b.tree.map(e => ({ path: e.path, mode: '100644', type: 'blob', sha: e.sha })) }, true);
+		return send(p, 'POST', { base_tree: h.tree, tree: b.tree.map(e => ({ path: e.path, mode: '100644', type: 'blob', sha: e.sha })) }, h.sha);
 	}
 	if (req.method === 'POST' && sub === '/git/commits') {
 		const h = await head(); if (!h) return err(502, 'github_niedostepny');
 		if (!Array.isArray(b.parents) || b.parents.length !== 1 || b.parents[0] !== h.sha) return err(409, 'stara_wersja');
-		if (!(await allowed(b.tree))) return err(403, 'niedozwolone_drzewo');
-		return send(p, 'POST', { message: `${clean(b.message, 300) || 'Panel: zmiany'}\n\nKonto panelu: ${me.email}`, tree: b.tree, parents: [h.sha] }, true);
+		const base = await baseOf(b.tree);
+		if (base === null) return err(403, 'niedozwolone_drzewo');
+		if (base !== h.sha) return err(409, 'stara_wersja');
+		return send(p, 'POST', { message: `${clean(b.message, 300) || 'Panel: zmiany'}\n\nKonto panelu: ${me.email}`, tree: b.tree, parents: [h.sha] }, h.sha);
 	}
 	if (req.method === 'PATCH' && sub === `/git/refs/heads/${branch}`) {
-		if (!(await allowed(b.sha))) return err(403, 'niedozwolony_commit');
+		const base = await baseOf(b.sha);
+		if (base === null) return err(403, 'niedozwolony_commit');
+		const h = await head(); if (!h) return err(502, 'github_niedostepny');
+		if (base !== h.sha) return err(409, 'stara_wersja');
 		return send(p, 'PATCH', { sha: b.sha, force: false });
 	}
 	return err(403, 'niedozwolone');

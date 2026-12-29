@@ -7,6 +7,7 @@ import { loadDict, trDetail, trDir } from './tlumacz.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseMod, parseProfile, parseProfileMeta, profileSlug, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
+import { countMiss, dataSig, checkedStale, CHECK_EVERY } from './kingmods-rules.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'content/kingmods.json');
@@ -92,15 +93,24 @@ async function saveDetail(id, url, p, en) {
 	if (strip(detail) !== strip(old)) { detail.updated = new Date().toISOString(); writeFileSync(dPath, JSON.stringify(detail, null, 1) + '\n'); detailsChanged++; }
 }
 
-const mods = {};
+const mods = {}, missing = {};
 let ok = 0, failed = 0;
 for (const [id, url] of ids) {
 	await sleep(700);
 	try {
 		const html = await get(url);
-		if (!html) { console.log(`  ${id}: nie istnieje (usunięty z KingMods?)`); continue; }
-		const p = parseMod(html);
-		if (!p.mine) { notMine.add(id); console.log(`  ${id}: ${p.title} — autor ${p.author}, pomijam`); continue; }
+		const p = html ? parseMod(html) : null;
+		if (p && !p.author) throw new Error('strona bez autora (przerwa techniczna albo zmienił się wygląd KingMods?)');
+		if (!p || !p.mine) {
+			const why = p ? `autor ${p.author}` : 'nie istnieje';
+			if (prev.mods?.[id]) { // mamy ten mod: jeden taki odczyt to za mało, żeby zniknął ze strony
+				const { gone, miss } = countMiss(prev.missing?.[id]);
+				if (!gone) { mods[id] = prev.mods[id]; missing[id] = miss; console.log(`  ${id}: ${why} — zostawiam poprzednie dane (odczyt ${miss.n}, od ${miss.since})`); continue; }
+			}
+			if (p) notMine.add(id);
+			console.log(`  ${id}: ${why}, pomijam`); continue;
+		}
+		notMine.delete(id);
 		if (p.downloads == null) throw new Error('nie znaleziono liczby pobrań (zmienił się wygląd KingMods?)');
 		const en = parseModDetail(html);
 		mods[id] = { id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
@@ -121,6 +131,7 @@ for (const pt of site.modding?.partners || []) {
 	const slug = profileSlug(pt.profile); if (!slug) continue;
 	const before = prev.partners?.[slug] || {};
 	const out = { profile: pt.profile, subscribers: before.subscribers ?? null, modsCount: before.modsCount ?? null, avatar: before.avatar ?? null, youtube: before.youtube ?? null, mods: {} };
+	const lost = {}; // mody, których tym razem nie udało się potwierdzić
 	console.log('Współpraca:', pt.name || slug);
 	try { await sleep(700); const m = parseProfileMeta(await get(pt.profile.replace(/\/[a-z]{2}\/[a-z]+\//i, '/en/profile/'))); for (const k of ['subscribers', 'modsCount', 'avatar', 'youtube']) if (m[k] != null) out[k] = m[k]; }
 	catch (e) { console.warn('  profil: ' + e.message); }
@@ -141,14 +152,21 @@ for (const pt of site.modding?.partners || []) {
 		const isAuto = !listed.has(id);
 		// starsze mody (bez zmian od ponad 30 dni) odświeżamy co 6 godzin, nowsze co przebieg
 		const prevM = before.mods?.[id];
-		if (prevM?.checked && Date.now() - Date.parse(prevM.checked) < 6 * 36e5 && Date.now() - Date.parse(prevM.date || 0) > 30 * 864e5) { out.mods[id] = prevM; continue; }
+		if (prevM?.checked && Date.now() - Date.parse(prevM.checked) < CHECK_EVERY && Date.now() - Date.parse(prevM.date || 0) > 30 * 864e5) { out.mods[id] = prevM; continue; }
 		await sleep(700);
 		try {
 			const html = await get(url);
-			if (!html) { console.log(`  ${id}: nie istnieje`); continue; }
-			const p = parseMod(html);
+			const p = html ? parseMod(html) : null;
+			if (p && !p.author) throw new Error('strona bez autora');
+			if (!p || (isAuto && p.author !== slug)) {
+				const why = p ? `${p.title} — na profilu, ale wrzucił ${p.author}` : 'nie istnieje';
+				if (prevM) {
+					const { gone, miss } = countMiss(before.missing?.[id]);
+					if (!gone) { out.mods[id] = prevM; lost[id] = miss; console.log(`  ${id}: ${why} — zostawiam poprzednie dane (odczyt ${miss.n})`); continue; }
+				}
+				console.log(`  ${id}: ${why}, pomijam`); continue;
+			}
 			if (p.downloads == null) throw new Error('brak liczby pobrań');
-			if (isAuto && p.author !== slug) { console.log(`  ${id}: ${p.title} — na profilu, ale wrzucił ${p.author}, pomijam`); continue; }
 			const en = parseModDetail(html);
 			out.mods[id] = { ...(isAuto ? { auto: true } : {}), checked: new Date().toISOString(), id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, author: p.author, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
 			// opis PL i komentarze (2 dodatkowe zapytania) tylko gdy coś się zmieniło — przy ponad 100 modach współtwórców oszczędzamy KingMods
@@ -158,6 +176,7 @@ for (const pt of site.modding?.partners || []) {
 			console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}${isAuto ? ' (nowy z profilu)' : ''}${p.author !== slug ? ` (wrzucił: ${p.author})` : ''}`);
 		} catch (e) { console.warn(`  ${id}: BŁĄD ${e.message}`); if (before.mods?.[id]) out.mods[id] = before.mods[id]; }
 	}
+	if (Object.keys(lost).length) out.missing = lost;
 	partners[slug] = out;
 }
 
@@ -178,6 +197,7 @@ const next = {
 	partners,
 	clicks,
 	notMine: [...notMine].sort(),
+	...(Object.keys(missing).length ? { missing } : {}),
 };
 // historia pobrań: jedna wartość dziennie dla każdego moda (ostatni odczyt danego dnia), do wykresów w panelu
 {
@@ -195,8 +215,7 @@ const next = {
 }
 detailsChanged += trDir(DETAIL_DIR, TLUM); // także mody, których w tej rundzie nie pobieraliśmy
 // zapis tylko przy realnej zmianie danych (bez pustych commitów co 30 min)
-const sig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, w: o.partners || {}, c: o.clicks || {} });
-if (sig(next) === sig(prev)) { console.log(detailsChanged ? `Zaktualizowano szczegóły ${detailsChanged} modów.` : 'Bez zmian.'); process.exit(0); }
+if (dataSig(next) === dataSig(prev) && !checkedStale(prev, next)) { console.log(detailsChanged ? `Zaktualizowano szczegóły ${detailsChanged} modów.` : 'Bez zmian.'); process.exit(0); }
 next.updated = new Date().toISOString();
 writeFileSync(OUT, JSON.stringify(next, null, 1) + '\n');
 const added = Object.keys(mods).filter(id => !prev.mods?.[id]);

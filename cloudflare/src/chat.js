@@ -7,7 +7,7 @@
 // Bez tokenu bota (sekrety FLUXER_BOT_TOKEN / DISCORD_BOT_TOKEN w Cloudflare) dany most po prostu śpi — czat działa przez panel.
 //
 // Prywatność: nie zapisujemy adresów IP (do limitów tempa służy ich skrót z solą), rozmowy starsze niż 180 dni są kasowane.
-import { now, randomId, sha256, json, err, body, rateOk, clean, sameOrigin } from './util.js';
+import { now, randomId, sha256, json, err, body, rateOk, clean, sameOrigin, ipHash } from './util.js';
 import { sessionUser, isSessionToken } from './panel.js';
 
 const MAX_TEXT = 1500, MAX_NAME = 40, KEEP_DAYS = 180;
@@ -51,7 +51,6 @@ const ensure = db => (ready ||= (async () => {
 
 const kvGet = async (db, k) => (await db.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first())?.v ?? null;
 const kvSet = (db, k, v) => db.prepare('INSERT INTO kv (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = ?2').bind(k, String(v)).run();
-const ipKey = async (req, env) => (await sha256('chat|' + (req.headers.get('cf-connecting-ip') || '?') + '|' + (env.SITE_URL || ''))).slice(0, 24);
 const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // bez 0/O i 1/I — kod rozmowy da się przepisać z ekranu
 const newCode = () => [...crypto.getRandomValues(new Uint8Array(5))].map(b => CODE_ABC[b % CODE_ABC.length]).join('');
 const pubMsg = m => ({ id: m.id, s: m.sender, a: m.sender === 's' ? (m.author || '') : '', b: m.body, t: m.created_at });
@@ -114,43 +113,55 @@ export async function netSync(env, force = false) {
 	// najwyżej raz na 4 s; licznik w pamięci, nie w bazie — odpytywanie czatu nie może zużywać dziennego limitu zapisów D1
 	if (!force && Date.now() - lastSync < 4000) return;
 	lastSync = Date.now();
-	const db = env.DB;
-	for (const n of on) {
-		const N = NETS[n], ch = await netChannel(env, n); if (!ch) continue;
-		const key = N.kv + '_after', after = await kvGet(db, key);
-		const list = await net(env, n, 'GET', `/channels/${ch}/messages?limit=50${after && after !== '0' ? '&after=' + after : ''}`);
-		if (!Array.isArray(list)) continue;
-		list.sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
-		// pierwsze uruchomienie: startujemy od teraz, starych wiadomości nie wciągamy (pusty kanał = od zera)
-		if (!after) { await kvSet(db, key, list.length ? list[list.length - 1].id : '0'); continue; }
-		if (!list.length) continue;
-		// najpierw przesuwamy znacznik (warunkowo): gdy dwa wywołania trafią na tę samą paczkę, obsłuży ją tylko jedno — bez dubli na drugim kanale
-		const claim = await db.prepare('UPDATE kv SET v = ?1 WHERE k = ?2 AND v = ?3').bind(String(list[list.length - 1].id), key, after).run();
-		if (!claim.meta?.changes) continue;
-		for (const m of list) {
-			if (m.author?.bot || m.webhook_id || (m.type != null && ![0, 19].includes(m.type))) continue; // tylko zwykłe wiadomości i odpowiedzi ludzi
-			const author = clean(m.member?.nick || m.author?.global_name || m.author?.username || 'Zespół', MAX_NAME);
-			let t = null, text = String(m.content || '');
-			const ref = m.message_reference?.message_id || m.referenced_message?.id;
-			if (ref) t = await db.prepare(`SELECT t.* FROM chat_msgs m JOIN chat_threads t ON t.id = m.thread_id WHERE m.${N.col} = ?1`).bind(String(ref)).first();
-			if (!t) { const c = /^#([A-Z2-9]{5})\b[\s:,-]*/i.exec(text); if (c) { const th = await db.prepare('SELECT * FROM chat_threads WHERE code = ?1').bind(c[1].toUpperCase()).first(); if (th) { t = th; text = text.slice(c[0].length); } } }
-			if (t) { // odpowiedź do gościa
-				text = clean(text, MAX_TEXT);
-				if (!text) continue;
-				const ins = await db.prepare(`INSERT OR IGNORE INTO chat_msgs (thread_id, sender, author, via, body, ${N.col}, created_at) VALUES (?1, 's', ?2, ?3, ?4, ?5, ?6) RETURNING id`).bind(t.id, author, n, text, String(m.id), now()).first();
-				if (!ins?.id) continue;
+	// błąd jednej sieci nie zatrzymuje drugiej
+	for (const n of on) await netPull(env, n, on.length > 1).catch(e => console.error(n, e));
+}
+async function netPull(env, n, bridge) {
+	const db = env.DB, N = NETS[n], ch = await netChannel(env, n); if (!ch) return;
+	const key = N.kv + '_after', after = await kvGet(db, key);
+	const list = await net(env, n, 'GET', `/channels/${ch}/messages?limit=50${after && after !== '0' ? '&after=' + after : ''}`);
+	if (!Array.isArray(list)) return;
+	list.sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
+	// pierwsze uruchomienie: startujemy od teraz, starych wiadomości nie wciągamy (pusty kanał = od zera)
+	if (!after) { await kvSet(db, key, list.length ? list[list.length - 1].id : '0'); return; }
+	// znacznik przesuwamy po każdej wiadomości, a nie z góry za całą paczkę: gdy coś przerwie pracę w połowie, reszta przyjdzie następnym razem.
+	// Przesunięcie jest warunkowe — gdy to samo robi równolegle drugie wywołanie, tylko jedno z nich „bierze” daną wiadomość.
+	let at = after;
+	const advance = async id => {
+		const r = await db.prepare('UPDATE kv SET v = ?1 WHERE k = ?2 AND v = ?3').bind(String(id), key, at).run();
+		if (!r.meta?.changes) return false;
+		at = String(id); return true;
+	};
+	let seen = null; // pominięte wiadomości (boty, systemowe) — jeden zapis na końcu zamiast wielu
+	for (const m of list) {
+		seen = m.id;
+		if (m.author?.bot || m.webhook_id || (m.type != null && ![0, 19].includes(m.type))) continue; // tylko zwykłe wiadomości i odpowiedzi ludzi
+		const author = clean(m.member?.nick || m.author?.global_name || m.author?.username || 'Zespół', MAX_NAME);
+		let t = null, text = String(m.content || '');
+		const ref = m.message_reference?.message_id || m.referenced_message?.id;
+		if (ref) t = await db.prepare(`SELECT t.* FROM chat_msgs m JOIN chat_threads t ON t.id = m.thread_id WHERE m.${N.col} = ?1`).bind(String(ref)).first();
+		if (!t) { const c = /^#([A-Z2-9]{5})\b[\s:,-]*/i.exec(text); if (c) { const th = await db.prepare('SELECT * FROM chat_threads WHERE code = ?1').bind(c[1].toUpperCase()).first(); if (th) { t = th; text = text.slice(c[0].length); } } }
+		if (t) { // odpowiedź do gościa: najpierw zapis (powtórka nic nie zdubluje — id wiadomości jest unikalne), dopiero potem znacznik
+			text = clean(text, MAX_TEXT);
+			if (!text) continue;
+			const ins = await db.prepare(`INSERT OR IGNORE INTO chat_msgs (thread_id, sender, author, via, body, ${N.col}, created_at) VALUES (?1, 's', ?2, ?3, ?4, ?5, ?6) RETURNING id`).bind(t.id, author, n, text, String(m.id), now()).first();
+			const mine = await advance(m.id);
+			if (ins?.id) {
 				await db.prepare('UPDATE chat_threads SET updated_at = ?1, last_from = \'s\', staff_read_at = ?1, status = CASE WHEN status = \'closed\' THEN \'open\' ELSE status END WHERE id = ?2').bind(now(), t.id).run();
 				await net(env, n, 'PUT', `/channels/${ch}/messages/${m.id}/reactions/${encodeURIComponent('✅')}/@me`); // znak dla zespołu: odpowiedź doszła na stronę
 				await relay(env, `↩️ ${who(t)} — odpowiedź ${N.from} (${plainName(author)})\n${quote(text)}`, ins.id, n);
-				continue;
 			}
-			// zwykła wiadomość zespołu → drugi kanał
-			const files = (m.attachments || []).map(a => a?.url).filter(u => /^https:\/\/\S+$/.test(u || '')).slice(0, 6);
-			const bodyText = [text.trim(), ...files].filter(Boolean).join('\n');
-			if (!bodyText || on.length < 2) continue;
-			await relay(env, `**${plainName(author) || 'Zespół'}** · ${N.label}\n${bodyText}`, null, n);
+			if (!mine) return;
+			continue;
 		}
+		// zwykła wiadomość zespołu → drugi kanał; tu znacznik idzie pierwszy, żeby nikt nie zobaczył jej dwa razy
+		const files = (m.attachments || []).map(a => a?.url).filter(u => /^https:\/\/\S+$/.test(u || '')).slice(0, 6);
+		const bodyText = [text.trim(), ...files].filter(Boolean).join('\n');
+		if (!bodyText || !bridge) continue;
+		if (!(await advance(m.id))) return;
+		await relay(env, `**${plainName(author) || 'Zespół'}** · ${N.label}\n${bodyText}`, null, n);
 	}
+	if (seen && String(seen) !== at) await advance(seen);
 }
 
 /* ------------------------------------------------------------------ gość */
@@ -166,11 +177,12 @@ async function send(req, env, ctx, url) {
 	if (b.hp) return json({ ok: true }); // pułapka na automaty
 	const text = clean(b.text, MAX_TEXT);
 	if (!text) return err(400, 'pusta_wiadomosc');
-	const ip = await ipKey(req, env);
+	const ip = await ipHash(req, env, 'chat');
 	if (!(await rateOk(db, 'chat_ip:' + ip, 30, 600))) return err(429, 'za_szybko');
 	let t = await threadOf(db, b.id, b.token), token = null;
 	if (!t) {
-		if (!(await rateOk(db, 'chat_new:' + ip, 5, 3600))) return err(429, 'za_duzo_rozmow');
+		const siec = await ipHash(req, env, 'chat_new', 48);
+		if (!(await rateOk(db, 'chat_new:' + siec, 5, 3600)) || !(await rateOk(db, 'chat_day:' + siec, 20, 86400))) return err(429, 'za_duzo_rozmow');
 		token = randomId(24);
 		t = { id: randomId(12), code: newCode(), name: clean(b.name, MAX_NAME), lang: b.lang === 'en' ? 'en' : 'pl', origin: b.origin === 'modding' ? 'modding' : 'firma', status: 'open' };
 		await db.prepare('INSERT INTO chat_threads (id, code, token_hash, name, lang, origin, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)').bind(t.id, t.code, await sha256(token), t.name, t.lang, t.origin, now()).run();

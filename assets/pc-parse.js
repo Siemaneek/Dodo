@@ -23,8 +23,12 @@ export function nazwaSklepu(url) {
   return host;
 }
 
-/** "1 234,56 zł" / "1.234,56" / "1,234.56" / 1234.56 -> 1234.56 */
-export function naLiczbe(v) {
+// jedna kropka lub przecinek i dokładnie trzy cyfry po nich ("1.299", "12,499") to w cenach separator tysięcy, nie grosze
+const TYSIACE = /^[1-9]\d{0,2}[.,]\d{3}$/;
+
+/** "1 234,56 zł" / "1.234,56" / "1,234.56" / "1.299 zł" / 1234.56 -> liczba w złotych.
+ *  zKodu = wartość z danych strony (JSON-LD, meta), gdzie kropka z reguły oddziela grosze: "99.000" to 99, ale "1.299" to nadal 1299. */
+export function naLiczbe(v, zKodu = false) {
   if (v == null) return null;
   if (typeof v === 'number') return Number.isFinite(v) ? v : null;
   let s = String(v).replace(/[^\d.,]/g, '');
@@ -33,19 +37,22 @@ export function naLiczbe(v) {
   if (kropka !== -1 && przecinek !== -1) {
     s = przecinek > kropka ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
   } else if (przecinek !== -1) {
-    s = /,\d{3}$/.test(s) && s.indexOf(',') === przecinek ? s.replace(',', '') : s.replace(/,/g, '.');
-  } else if (kropka !== -1 && s.indexOf('.') !== kropka) {
+    s = s.indexOf(',') !== przecinek || TYSIACE.test(s) ? s.replace(/,/g, '') : s.replace(',', '.');
+  } else if (kropka !== -1 && (s.indexOf('.') !== kropka || (TYSIACE.test(s) && !(zKodu && /^\d{2,}\..*0$/.test(s))))) {
     s = s.replace(/\./g, '');
   }
   const n = parseFloat(s);
   return Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
 }
 
+// kod znaku spoza Unicode (uszkodzona strona sklepu) pomijamy, zamiast przerywać odczyt całej strony
+const znak = kod => { try { return String.fromCodePoint(kod); } catch { return ''; } };
+
 function odkodujHtml(s) {
   return String(s).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)));
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => znak(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => znak(Number(d)));
 }
 
 function pierwszyObraz(v) {
@@ -67,7 +74,7 @@ function szukajWJsonLd(wezel, zebrane, glebokosc) {
   if (/Offer/i.test(typ)) {
     const spec = wezel.priceSpecification && [].concat(wezel.priceSpecification)[0];
     const surowa = wezel.price != null ? wezel.price : wezel.lowPrice != null ? wezel.lowPrice : spec && spec.price;
-    const c = naLiczbe(surowa);
+    const c = naLiczbe(surowa, true);
     if (c != null && c > 0) zebrane.ceny.push(c);
   }
   for (const k in wezel) {
@@ -123,21 +130,21 @@ export function wyciagnij(html, url) {
     if (host.includes('ceneo.pl')) reguly.push(/"lowPrice"\s*:\s*"?([\d.,]+)/i);
     for (const r of reguly) {
       m = html.match(r);
-      if (m) { cena = naLiczbe(m[1]); if (cena != null) break; }
+      if (m) { cena = naLiczbe(m[1], !/offscreen/.test(r.source)); if (cena != null) break; }
     }
   }
 
   // 3) meta / microdata
-  if (cena == null) cena = naLiczbe(meta(html, ['product:price:amount', 'og:price:amount', 'price']));
+  if (cena == null) cena = naLiczbe(meta(html, ['product:price:amount', 'og:price:amount', 'price']), true);
   if (cena == null) {
     m = html.match(/itemprop=["']price["'][^>]*content=["']([^"']+)["']/i);
-    if (m) cena = naLiczbe(m[1]);
+    if (m) cena = naLiczbe(m[1], true);
   }
 
   // 4) ostatnia deska ratunku
   if (cena == null) {
     m = html.match(/"price"\s*:\s*"?(\d[\d.,]*)"?/i);
-    if (m) cena = naLiczbe(m[1]);
+    if (m) cena = naLiczbe(m[1], true);
   }
   if (cena != null && !(cena > 0)) cena = null;
 

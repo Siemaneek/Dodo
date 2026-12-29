@@ -1,10 +1,12 @@
-# Dodos Modding na Cloudflare — gotowe do przeprowadzki
+# Serwer strony dodoscompany.com (Cloudflare Workers)
 
-Ten folder jest **uśpiony**. GitHub Pages go nie używa i nic z niego nie widać na obecnej stronie.
-Skrypt i styl kont (`assets/account.js`, `assets/account.css`) leżą w repo, ale żadna strona ich nie dołącza.
-Dokleja je w locie dopiero serwer Cloudflare (`src/index.js`), więc na GitHub Pages fizycznie nie istnieją.
+Worker `dodoscompany` serwuje całą stronę i jej API. Każda zmiana na `main` publikuje się sama (Cloudflare Workers Builds).
+Działają: strona, czat (`src/chat.js`), panel (`src/panel.js`), Konfigurator PC (`src/pc.js`) i osobny Worker licznika ruchu (`stats/`).
+**Konta odwiedzających są wyłączone** (`ACCOUNTS = off`). Ich skrypt i styl (`assets/account.js`, `assets/account.css`) dokleja dopiero serwer, gdy konta są włączone.
 
-## Co jest gotowe
+Limity tempa liczą się na skrócie adresu IP z tajną solą. Sól powstaje sama w bazie D1 (`kv` → `ip_salt`); można ją zastąpić sekretem `IP_SALT`.
+
+## Konta odwiedzających: co jest gotowe
 
 | Element | Plik | Stan |
 |---|---|---|
@@ -17,7 +19,7 @@ Dokleja je w locie dopiero serwer Cloudflare (`src/index.js`), więc na GitHub P
 | Wiadomości do moderacji (czat): użytkownik pisze ze swojego konta, odpowiada „Moderacja”, skrzynkę widzą wszyscy admini (otwarte/zamknięte, kto odpisał) | `src/api.js`, `../assets/account.js` | przetestowane lokalnie |
 | RODO: pobranie wszystkich danych, usunięcie konta jednym przyciskiem | `src/api.js` | przetestowane lokalnie |
 | Interfejs: przycisk konta w nagłówku, panel, serduszko w podglądzie moda, ocena, komentarze | `../assets/account.js`, `../assets/account.css` | przetestowany (komputer i telefon) |
-| Automatyczna publikacja z GitHuba | `../.github/workflows/cloudflare.yml` | uśpiona (zmienna `CF_DEPLOY`) |
+| Automatyczna publikacja z GitHuba | `../.github/workflows/cloudflare.yml` | nieużywana: publikuje Cloudflare Workers Builds (zmienna `CF_DEPLOY` zostaje wyłączona) |
 
 Obroty 3D i obrazy zostają zwykłymi plikami strony: Workers serwuje pliki statyczne bez limitu transferu,
 więc osobny magazyn R2 nie jest na start potrzebny. Serwer włącza się tylko dla stron HTML i `/api`
@@ -25,10 +27,10 @@ więc osobny magazyn R2 nie jest na start potrzebny. Serwer włącza się tylko 
 
 ## Przełącznik kont (`ACCOUNTS` w `wrangler.jsonc`)
 
-- `off` — zwykła strona, dokładnie jak na GitHub Pages.
-- `admin` — **ustawienie startowe**. Konta działają tylko dla osób z listy `ADMINS`; reszta odwiedzających nic nie widzi.
+- `off` — **ustawienie obecne**. Zwykła strona bez kont.
+- `admin` — tryb testów. Konta działają tylko dla osób z listy `ADMINS`; reszta odwiedzających nic nie widzi.
   Admin wchodzi na `/konto` i się loguje.
-- `on` — publikacja kont dla wszystkich (po polityce prywatności i regulaminie).
+- `on` — publikacja kont dla wszystkich (po regulaminie i uzupełnieniu polityki prywatności o konta).
 
 ## Stan przeprowadzki (18.12.2026)
 
@@ -44,7 +46,7 @@ więc osobny magazyn R2 nie jest na start potrzebny. Serwer włącza się tylko 
 - [x] Własne domeny `dodoscompany.com` i `www` podpięte pod Worker (stare rekordy GitHub Pages w strefie Cloudflare usunięte: A 185.199.108–111.153, www CNAME siemaneek.github.io)
 - [ ] GitHub Pages zostaje jako zapas do czasu sprawdzenia
 
-## Kroki przeprowadzki
+## Kroki przeprowadzki (zapis historyczny; strona jest już przeniesiona)
 
 1. **Konto Cloudflare** i dodanie domeny `dodoscompany.com` (DNS — patrz dokument „hosting i konta”: import rekordów, porównanie, potem serwery nazw).
 2. **Baza w UE:** `cd cloudflare && npx wrangler d1 create dodos-modding --jurisdiction eu` → wkleić `database_id` do `wrangler.jsonc`.
@@ -84,11 +86,10 @@ npx wrangler dev
 
 ## Licznik ruchu
 > **Stan (18.12.2026):** licznik działa na koncie Cloudflare Dominika (logowanie Google): Worker `dodos-stats` → https://dodos-stats.kto-niosl-serwer.workers.dev, baza D1 `dodos-stats`, cron `17 3 * * *`. Założony ręcznie w panelu Cloudflare, więc kroki z tokenem i `CF_STATS` poniżej nie są potrzebne. Po zmianie `cloudflare/stats/src/index.js` wklej nowy kod w Cloudflare → Workers → dodos-stats → Edit code → Deploy.
- (można włączyć od razu, bez przeprowadzki)
 
-Mały osobny Worker `cloudflare/stats` na adresie `…workers.dev`. Strona zostaje na GitHub Pages, DNS bez zmian.
-Zlicza wyświetlenia stron i kliknięcia „Pobierz” u nas — bez ciasteczek i bez zapisywania adresów IP
-(unikalnych liczy po skrócie z dzienną solą, którą po 2 dniach kasujemy).
+Mały osobny Worker `cloudflare/stats` na adresie `…workers.dev`. Zlicza wyświetlenia stron i kliknięcia „Pobierz” u nas — bez ciasteczek i bez zapisywania adresów IP
+(unikalnych liczy po skrócie z dzienną solą, którą po 2 dniach kasujemy). Z jednego łącza przyjmuje do 1500 zgłoszeń na dobę i tylko adresy w takiej postaci, jaką mają strony serwisu.
+Podział „Ty / obsługa / odwiedzający” podaje przeglądarka, więc jest orientacyjny.
 Podział: **Ty** (urządzenia, na których logowałeś się do panelu jako właściciel repo), **obsługa** (inne konta z dostępem do panelu),
 **odwiedzający**, **boty** (osobno, rozpoznawane po przeglądarce).
 
@@ -116,7 +117,7 @@ Gość pisze bez konta, anonimowo albo pod nazwą; rozmowa jest zapamiętana w j
 
 - Osoba zalogowana kluczem GitHub z prawem publikacji w repozytorium (nigdy konto e‑mail) zakłada konta w panelu → „Konta panelu”, podając e‑mail i **hasło jednorazowe** (skrót PBKDF2‑SHA256, 100 000 rund, osobna sól, w `panel_users`). Hasło działa raz i najpóźniej przez 7 dni: przy udanym logowaniu serwer je kasuje, a osoba dostaje sesję (`panel_sessions`), która odnawia się przy używaniu i wygasa po 90 dniach bezczynności. „Nowe hasło” wydaje kolejne jednorazowe (np. na drugie urządzenie, bez wylogowania), „Wyloguj” kończy wszystkie sesje.
 - Konto loguje się na ekranie logowania panelu („Mam e‑mail i hasło”). Panel rozmawia wtedy z GitHubem przez `/api/panel/gh/…`, a serwer używa klucza z sekretu `PANEL_GH_TOKEN` (GitHub → Settings → Developer settings → Fine-grained tokens: tylko repozytorium `Siemaneek/Dodo`, uprawnienie **Contents: Read and write**). Bez sekretu konta się logują, ale nie czytają ani nie publikują treści.
-- Pośrednik przepuszcza tylko zapytania, których potrzebuje panel, i pozwala zapisywać wyłącznie: `content/**.json`, zdjęcia w `images/**`, strony `*.html` w katalogu głównym i `/en`, `sitemap.xml`, `feed.xml`. Każda zmiana musi być dołożona na czubek gałęzi `main` (bez `force`). Kodu serwera, panelu, skryptów i automatyzacji nie da się przez niego zmienić.
+- Pośrednik przepuszcza tylko zapytania, których potrzebuje panel, i pozwala zapisywać wyłącznie: `content/**.json`, zdjęcia w `images/**`, strony `*.html` w katalogu głównym i `/en`, `sitemap.xml`, `feed.xml`. Każda zmiana musi powstać na aktualnym czubku gałęzi `main` i na niego trafić (bez `force`); gdy gałąź się przesunie, panel składa zmianę od nowa. Kodu serwera, panelu, skryptów i automatyzacji nie da się przez niego zmienić.
 - Strony HTML dostają nagłówek `Content-Security-Policy` z serwera (te same zasady co w `<meta>`), więc nawet podmieniona strona nie uruchomi obcego ani wpisanego skryptu.
 - Limity logowania: 12 prób na 15 minut z jednego adresu i 6 na jeden e‑mail. Konto panelu ma dostęp do czatu i statystyk, nie do zarządzania kontami.
 

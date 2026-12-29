@@ -21,7 +21,7 @@ const ext = (url, inner, cls = '') => `<a href="${esc(url)}"${cls ? ` class="${c
 const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/i.test(u || '') && !/^\s*javascript:/i.test(u || '') ? u : '#';
 
 /* ------------------------------------------------------------------ adresy */
-const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'kontakt.html': 'en/contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html', 'konfigurator-pc.html': 'en/pc-configurator.html' };
+const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'polityka-prywatnosci.html': 'en/privacy-policy.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'kontakt.html': 'en/contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html', 'konfigurator-pc.html': 'en/pc-configurator.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
 const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : f.replace(/\.html$/, '')); // adresy bez .html: dodoscompany.com/modding-fs25
 // Pliki dalej nazywają się *.html, ale odnośniki na stronie są bez końcówki (serwer: cloudflare/src/index.js). Zmienia tylko adresy u nas:
@@ -35,15 +35,15 @@ function rel(from, to) {
 	return (up + to2) || './';
 }
 const PAGES = {
-	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', contact: 'kontakt.html', tools: 'narzedzia-fs25.html', wip: 'w-budowie.html', pc: 'konfigurator-pc.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt', 'Konfigurator PC'] },
-	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', contact: 'contact.html', tools: 'fs25-tools.html', wip: 'work-in-progress.html', pc: 'pc-configurator.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact', 'PC Configurator'] },
+	pl: { home: 'index.html', plan: 'oferta.html', mod: 'modding-fs25.html', det: 'detailing.html', gal: 'galeria-fs25.html', law: 'prawa-autorskie.html', priv: 'polityka-prywatnosci.html', collab: 'wspolpraca-fs25.html', mods: 'mody-fs25.html', mcontact: 'kontakt-modding.html', contact: 'kontakt.html', tools: 'narzedzia-fs25.html', wip: 'w-budowie.html', pc: 'konfigurator-pc.html', nav: ['Start', 'Oferta', 'Modding FS25', 'Kontakt', 'Konfigurator PC'] },
+	en: { home: 'index.html', plan: 'services.html', mod: 'fs25-modding.html', det: 'detailing.html', gal: 'fs25-gallery.html', law: 'copyright.html', priv: 'privacy-policy.html', collab: 'fs25-collabs.html', mods: 'fs25-mods.html', mcontact: 'modding-contact.html', contact: 'contact.html', tools: 'fs25-tools.html', wip: 'work-in-progress.html', pc: 'pc-configurator.html', nav: ['Home', 'Services', 'FS25 Modding', 'Contact', 'PC Configurator'] },
 };
 const UI = {
 	pl: { menu: 'Menu', contactH: 'Zacznijmy od jednej rzeczy.', contactP: 'Nie musisz od razu podpisywać dużego kontraktu. Opowiedz nam, co chcesz osiągnąć — odpiszemy najszybciej, jak się da.', addr: 'Adres', phone: 'Telefon', email: 'E-mail', fName: 'Imię lub nazwa firmy', fMail: 'Adres e-mail', fMsg: 'Opisz, czego potrzebujesz', fSubj: 'Temat (opcjonalnie)', fSend: 'Wyślij wiadomość', fNote: 'Wiadomość trafia bezpiecznie przez szyfrowane połączenie HTTPS.', fSending: 'Wysyłanie…', fOk: 'Dzięki! Wiadomość dotarła — odezwiemy się wkrótce.', fErr: 'Nie udało się wysłać. Spróbuj ponownie albo napisz na ', rights: 'Wszelkie prawa zastrzeżone.', close: 'Zamknij' },
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261229-q';
+export const ASSET_V = '20261229-r';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -154,7 +154,7 @@ ${modsSite || active === 3 ? '' : contact(C, lang, fname.endsWith(p.det) ? DET_F
 			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
 			<nav>${modsSite
 				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.wip}">${lang === 'pl' ? 'W budowie' : 'In progress'}</a><a href="${p.tools}">${lang === 'pl' ? 'Narzędzia' : 'Tools'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="${p.home}">Dodos Company</a>`
-				: [0, 1, 2, 4].map(i => `<a href="${hrefs[i]}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a></nav>
+				: [0, 1, 2, 4].map(i => `<a href="${hrefs[i]}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a><a href="${p.priv}">${lang === 'pl' ? 'Prywatność' : 'Privacy'}</a></nav>
 			<div class="social">
 				${S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${I.insta}</a>` : ''}
 				${S.github ? `<a href="${esc(S.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${I.github}</a>` : ''}
@@ -186,12 +186,14 @@ function contactForm(C, lang, over = {}) {
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
 					<p class="form-status" role="status" aria-live="polite"></p>
-					<p class="form-note">🔒 ${u.fNote}</p>
+					<p class="form-note">🔒 ${u.fNote} ${privNote(lang, 'form')}</p>
 				</form>`;
 }
 
 /* okienko czatu z zespołem (strona „Kontakt” firmy i kontakt Dodos Modding — ta sama skrzynka).
    Działa w assets/chat.js; zaplecze: cloudflare/src/chat.js. Gość pisze bez konta: podaje nazwę albo zostaje anonimowy. */
+// zdanie z odnośnikiem do polityki prywatności (pod formularzami i czatem)
+const privNote = (lang, kind) => `${kind === 'form' ? (lang === 'pl' ? 'Wysyłkę obsługuje Formspree.' : 'Delivery is handled by Formspree.') + ' ' : ''}<a class="law-mail" href="${PAGES[lang].priv}">${lang === 'pl' ? 'Jak dbamy o Twoje dane' : 'How we handle your data'}</a>`;
 function chatCard(lang, origin) {
 	const pl = lang === 'pl';
 	return `<div class="glass chat reveal" id="czat" data-chat data-origin="${origin}" data-lang="${lang}">
@@ -212,7 +214,7 @@ function chatCard(lang, origin) {
 						</div>
 						<div class="hp" aria-hidden="true"><input type="text" name="hp" tabindex="-1" autocomplete="off"></div>
 						<p class="chat-status" role="status" aria-live="polite"></p>
-						<p class="form-note">${pl ? 'Wiadomość trafia prosto do naszego zespołu, bez pośredników. Rozmowa zostaje w tej przeglądarce — możesz zamknąć stronę i wrócić po odpowiedź. Nie podawaj haseł ani danych kart.' : 'Your message goes straight to our team, no middlemen. The conversation stays in this browser — you can close the page and come back for the reply. Never share passwords or card details.'}</p>
+						<p class="form-note">${pl ? 'Wiadomość trafia do naszego zespołu: do panelu strony i na nasze prywatne kanały na Discordzie i Fluxerze. Rozmowę zobaczysz w tej przeglądarce także po powrocie na stronę. Nie podawaj haseł ani danych kart.' : 'Your message goes to our team: to the site panel and to our private channels on Discord and Fluxer. You can close the page and come back to this conversation in the same browser. Never share passwords or card details.'} ${privNote(lang)}</p>
 					</form>
 					<noscript><p class="form-note">${pl ? 'Czat wymaga włączonego JavaScript — skorzystaj z formularza.' : 'The chat needs JavaScript — please use the form.'}</p></noscript>
 				</div>`;
@@ -244,7 +246,7 @@ ${contactForm(C, lang)}
 				</div>
 			</div>
 		</section>`;
-	return [fname, shell(C, lang, fname, 3, pl ? 'Kontakt — Dodos Company' : 'Contact — Dodos Company', pl ? 'Napisz do Dodos Company: czat z zespołem bez pośredników albo formularz mailowy. Adres, telefon i e-mail.' : 'Contact Dodos Company: chat with the team directly or send an email form. Address, phone and email.', body, undefined, CHAT_JS())];
+	return [fname, shell(C, lang, fname, 3, pl ? 'Kontakt — Dodos Company' : 'Contact — Dodos Company', pl ? 'Napisz do Dodos Company: czat z zespołem albo formularz mailowy. Adres, telefon i e-mail.' : 'Contact Dodos Company: chat with the team or send an email form. Address, phone and email.', body, undefined, CHAT_JS())];
 }
 
 // Detailing jeszcze nie ruszył: własny tekst przy formularzu i gotowy temat zamiast ogólnego tekstu dla firm
@@ -1382,6 +1384,110 @@ const LAW = {
 		contact: 'Ask for permission', note: 'This page describes our terms of use for our work. It is not legal advice.',
 	},
 };
+/* polityka prywatności: opisuje to, co strona naprawdę robi. Po zmianie w czacie, formularzu, liczniku lub Konfiguratorze popraw też ten tekst i datę. */
+const PRIV_DATE = '2026-12-29';
+const PRIV = {
+	pl: {
+		h1: 'Polityka <span class="grad">prywatności</span>',
+		lead: 'Piszemy prosto, jakie dane trafiają do nas przez tę stronę, po co, gdzie i na jak długo. Nie sprzedajemy danych, nie pokazujemy reklam i nie śledzimy Cię między stronami.',
+		sections: [
+			['Kto odpowiada za dane', S => [
+				`Administratorem danych jest Dominik „Dodo” Kapała, ${S.address}. Dodos Company to projekt trzech osób, a nie zarejestrowana firma. W sprawach danych napisz na adres e-mail poniżej albo zadzwoń: ${S.phone}.`], 'mail'],
+			['Czat z zespołem', () => [
+				'Zapisujemy treść rozmowy, nazwę lub nick (jeśli je podasz), język, stronę, z której piszesz, i datę. Możesz pisać anonimowo.',
+				'Rozmowę widzi nasz zespół w panelu strony. Wiadomości trafiają też na nasze prywatne kanały na Discordzie i Fluxerze, żebyśmy mogli szybciej odpisać.',
+				'Rozmowy bez nowych wiadomości przez 180 dni usuwamy z bazy strony. Kopie na kanałach zespołu nie znikają same. Jeśli chcesz, żebyśmy usunęli je wcześniej, napisz do nas i podaj kod rozmowy.']],
+			['Formularz i e-mail', () => [
+				'Z formularza dostajemy imię lub nick, adres e-mail, temat i treść wiadomości. Wysyłkę obsługuje Formspree, a wiadomość trafia na naszą skrzynkę pocztową.',
+				'Przechowujemy ją tak długo, jak to potrzebne, żeby załatwić Twoją sprawę i mieć ślad ustaleń.']],
+			['Licznik odwiedzin', () => [
+				'Liczymy wyświetlenia stron i kliknięcia „Pobierz”: adres strony, domenę, z której ktoś przyszedł, i kraj. Robimy to bez ciasteczek.',
+				'Adresu IP nie zapisujemy. Żeby policzyć unikalne osoby, tworzymy z niego skrót z losowym dodatkiem, który zmienia się codziennie i jest kasowany po 2 dniach. Po tym czasie skrótu nie da się z nikim powiązać. Statystyki trzymamy do 400 dni.']],
+			['Konfigurator PC', () => [
+				'Zestaw zapisuje się tylko w Twojej przeglądarce. Gdy pobierasz cenę lub arkusz Google, link trafia na nasz serwer, który pobiera stronę sklepu albo arkusz zamiast Ciebie.',
+				'Odczytaną cenę pamiętamy 30 minut, bez informacji, kto o nią pytał.']],
+			['Co zapisuje się w Twojej przeglądarce', () => [
+				'W pamięci przeglądarki trzymamy tylko to, co potrzebne do działania strony: wybrany wygląd, dostęp do Twojej rozmowy na czacie, zestaw z Konfiguratora i datę ostatniej wizyty na liście modów.',
+				'Usuniesz to w ustawieniach przeglądarki, czyszcząc dane tej strony. Nie używamy ciasteczek reklamowych ani śledzących.']],
+			['Zabezpieczenia', () => [
+				'Żeby chronić czat, Konfigurator i licznik pobrań przed automatami, liczymy, ile zapytań przychodzi z jednego łącza. Używamy do tego skrótu adresu IP z tajnym dodatkiem, a nie samego adresu. Te liczniki kasujemy po kilku dniach.']],
+			['Kto nam w tym pomaga', () => [
+				'• Cloudflare: serwer strony i baza danych (baza czatu jest w Unii Europejskiej),',
+				'• Formspree: wysyłka formularza,',
+				'• Google: skrzynka e-mail,',
+				'• Discord i Fluxer: prywatne kanały naszego zespołu.',
+				'Część tych firm działa także poza Unią Europejską, między innymi w USA.']],
+			['Treści z innych stron', () => [
+				'Część zdjęć modów wczytuje się z KingMods, więc KingMods widzi wtedy Twój adres IP, tak jak przy zwykłej wizycie. Film z YouTube wczytuje się dopiero, gdy go klikniesz.',
+				'Po przejściu do innego serwisu, na przykład KingMods, ModsFire czy PayPal, obowiązują jego zasady.']],
+			['Podstawa i Twoje prawa', () => [
+				'Dane z czatu i formularza przetwarzamy, żeby odpowiedzieć na Twoją wiadomość i przygotować ewentualną współpracę lub umowę (art. 6 ust. 1 lit. b i f RODO). Licznik i zabezpieczenia opieramy na prawnie uzasadnionym interesie: chcemy wiedzieć, co jest przydatne, i chronić stronę (art. 6 ust. 1 lit. f RODO). Podanie danych jest dobrowolne.',
+				'Możesz poprosić o dostęp do swoich danych, ich kopię, poprawienie, usunięcie lub ograniczenie przetwarzania, a także wnieść sprzeciw. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych. Nie podejmujemy decyzji automatycznie i nie tworzymy profili.'], 'mail'],
+		],
+		updated: 'Stan na',
+	},
+	en: {
+		h1: 'Privacy <span class="grad">policy</span>',
+		lead: 'In plain words: what data reaches us through this site, why, where it goes and how long we keep it. We do not sell data, show ads or track you across websites.',
+		sections: [
+			['Who is responsible', S => [
+				`The data controller is Dominik “Dodo” Kapała, ${S.address}. Dodos Company is a project run by three people, not a registered company. For anything about your data, write to the email address below or call ${S.phone}.`], 'mail'],
+			['Chat with the team', () => [
+				'We store the conversation, your name or nickname (if you give one), the language, the page you write from and the date. You can write anonymously.',
+				'Our team sees the conversation in the site panel. Messages are also copied to our private channels on Discord and Fluxer so that we can reply faster.',
+				'Conversations with no new messages for 180 days are deleted from the site database. Copies in the team channels do not disappear on their own. If you want them removed earlier, write to us and give the conversation code.']],
+			['Form and email', () => [
+				'The form sends us your name or nickname, email address, subject and message. Delivery is handled by Formspree and the message arrives in our mailbox.',
+				'We keep it for as long as needed to deal with your request and keep a record of what was agreed.']],
+			['Visit counter', () => [
+				'We count page views and clicks on “Download”: the page address, the domain a visitor came from and the country. We do this without cookies.',
+				'We do not store IP addresses. To count unique visitors we turn the address into a hash with a random value that changes daily and is deleted after 2 days. After that the hash cannot be linked to anyone. Statistics are kept for up to 400 days.']],
+			['PC Configurator', () => [
+				'Your build is saved only in your browser. When you fetch a price or a Google sheet, the link goes to our server, which downloads the shop page or the sheet for you.',
+				'We remember the price for 30 minutes, without any information about who asked for it.']],
+			['What is saved in your browser', () => [
+				'The browser storage holds only what the site needs to work: the chosen look, access to your chat conversation, your Configurator build and the date of your last visit to the mod list.',
+				'You can remove it in your browser settings by clearing the data of this site. We do not use advertising or tracking cookies.']],
+			['Protection against abuse', () => [
+				'To protect the chat, the Configurator and the download counter from bots, we count how many requests come from one connection. We use a hash of the IP address with a secret value, not the address itself. These counters are deleted after a few days.']],
+			['Who helps us', () => [
+				'• Cloudflare: site server and database (the chat database is in the European Union),',
+				'• Formspree: form delivery,',
+				'• Google: mailbox,',
+				'• Discord and Fluxer: private channels of our team.',
+				'Some of these companies also operate outside the European Union, including in the USA.']],
+			['Content from other sites', () => [
+				'Some mod images load from KingMods, so KingMods sees your IP address, just as it would on a normal visit. A YouTube video loads only after you click it.',
+				'Once you go to another service, such as KingMods, ModsFire or PayPal, its own rules apply.']],
+			['Legal basis and your rights', () => [
+				'We process chat and form data to answer your message and prepare possible cooperation or a contract (Article 6(1)(b) and (f) GDPR). The counter and the protection against abuse rely on our legitimate interest in knowing what is useful and keeping the site safe (Article 6(1)(f) GDPR). Giving us data is voluntary.',
+				'You can ask for access to your data, a copy, correction, deletion or restriction, and you can object to processing. You can also lodge a complaint with the Polish supervisory authority (Prezes Urzędu Ochrony Danych Osobowych). We make no automated decisions and build no profiles.'], 'mail'],
+		],
+		updated: 'Last updated',
+	},
+};
+function privacyPage(C, lang) {
+	const p = PAGES[lang], L = PRIV[lang], pl = lang === 'pl', S = C.settings;
+	const icons = ['mail', 'shield', 'checkC', 'flag'], cols = ['blue', 'violet', 'green', 'pink', 'orange', 'teal'];
+	const mail = `<p><a class="law-mail" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>`;
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>Dodos Company</span>
+				<h1 data-split>${L.h1}</h1>
+				<p class="lead reveal">${esc(L.lead)}</p>
+			</div>
+		</section>
+		<section class="tight">
+			<div class="wrap law">
+${L.sections.map(([t, ps, m], i) => `				<article class="glass card law-card reveal">${ic(icons[i % icons.length], cols[i % cols.length])}<h2>${esc(t)}</h2>${ps(S).map(x => `<p>${esc(x)}</p>`).join('')}${m ? mail : ''}</article>`).join('\n')}
+				<p class="form-note center">${L.updated} ${dateFmt(PRIV_DATE)}.</p>
+			</div>
+		</section>
+`;
+	const fname = (pl ? '' : 'en/') + p.priv;
+	return [fname, shell(C, lang, fname, -1, (pl ? 'Polityka prywatności' : 'Privacy policy') + ' — Dodos Company', pl ? 'Jakie dane zbiera strona dodoscompany.com, po co, gdzie trafiają i jak długo je przechowujemy.' : 'What data dodoscompany.com collects, why, where it goes and how long we keep it.', body)];
+}
+
 function lawPage(C, lang) {
 	const p = PAGES[lang], L = LAW[lang], pl = lang === 'pl', S = C.settings;
 	const icons = ['copyright', 'shield', 'checkC', 'ban', 'mail', 'flag'], cols = ['blue', 'violet', 'green', 'pink', 'orange', 'teal'];
@@ -1595,7 +1701,7 @@ ${modTop(lang)}
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
 					<p class="form-status" role="status" aria-live="polite"></p>
-					<p class="form-note">🔒 ${u.fNote}</p>
+					<p class="form-note">🔒 ${u.fNote} ${privNote(lang, 'form')}</p>
 				</form>
 			</div>
 		</section>`;
@@ -1860,7 +1966,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	MODS_THEME = ['farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern'].includes(C.settings?.modsTheme) ? C.settings.modsTheme : '';
 	STATS_URL = /^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(C.settings?.statsUrl || '') ? C.settings.statsUrl.replace(/\/$/, '') : '';
 	for (const lang of ['pl', 'en']) {
-		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), ...GAMES.filter(x => x.g !== 'fs25').map(x => modsPage(C, lang, IMG, x.g)), collabPage(C, lang, IMG), modsContactPage(C, lang), contactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), detailing(C, lang), pcPage(C, lang)]) out[f] = fixPaths(f, h);
+		for (const [f, h] of [home(C, lang, IMG), offer(C, lang), modding(C, lang, IMG), modsPage(C, lang, IMG), ...GAMES.filter(x => x.g !== 'fs25').map(x => modsPage(C, lang, IMG, x.g)), collabPage(C, lang, IMG), modsContactPage(C, lang), contactPage(C, lang), toolsPage(C, lang), galleryPage(C, lang, IMG), lawPage(C, lang), privacyPage(C, lang), detailing(C, lang), pcPage(C, lang)]) out[f] = fixPaths(f, h);
 	}
 	out['404.html'] = notFound(C);
 	out['content/vehicles.json'] = JSON.stringify(vehiclesData(C)) + '\n';
@@ -1889,7 +1995,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	// strony projektów „Work in progress”
 	for (const w of wipList(C)) for (const lang of ['pl', 'en']) { const [f, h] = wipPage(C, lang, w); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const lang of ['pl', 'en']) { const [f, h] = wipIndexPage(C, lang); out[f] = fixPaths(f, h); }
-	const pages = ['', 'oferta.html', 'konfigurator-pc.html', 'en/pc-configurator.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'kontakt.html', 'en/contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html', ...GAMES.filter(x => x.g !== 'fs25').flatMap(x => [gamePage(x.g, 'pl'), 'en/' + gamePage(x.g, 'en')])];
+	const pages = ['', 'oferta.html', 'konfigurator-pc.html', 'en/pc-configurator.html', 'modding-fs25.html', 'galeria-fs25.html', 'detailing.html', 'en/', 'en/services.html', 'en/fs25-modding.html', 'en/fs25-gallery.html', 'en/detailing.html', 'prawa-autorskie.html', 'en/copyright.html', 'polityka-prywatnosci.html', 'en/privacy-policy.html', 'wspolpraca-fs25.html', 'en/fs25-collabs.html', 'mody-fs25.html', 'en/fs25-mods.html', 'kontakt-modding.html', 'en/modding-contact.html', 'kontakt.html', 'en/contact.html', 'narzedzia-fs25.html', 'en/fs25-tools.html', 'w-budowie.html', 'en/work-in-progress.html', ...GAMES.filter(x => x.g !== 'fs25').flatMap(x => [gamePage(x.g, 'pl'), 'en/' + gamePage(x.g, 'en')])];
 
 	// kanał Atom z nowymi i zaktualizowanymi modami (czytniki RSS, Discord/Fluxer, Feedly)
 	const xe = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

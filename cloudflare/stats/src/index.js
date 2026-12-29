@@ -15,6 +15,26 @@ async function sha(text) {
 	return [...new Uint8Array(d)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// adres jako „sieć”: przy IPv6 liczy się początek adresu (/64), bo resztę każdy może zmieniać dowolnie
+function ipNet(ip) {
+	const s = String(ip || '').toLowerCase().replace(/^::ffff:(?=\d+\.)/, '');
+	if (!s.includes(':')) return s;
+	const [a, b] = s.split('::'), left = a ? a.split(':') : [], right = b ? b.split(':') : [];
+	const all = b === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+	return all.slice(0, 4).map(x => (parseInt(x, 16) || 0).toString(16)).join(':');
+}
+// najwyżej tyle zgłoszeń na dobę z jednego łącza (rodzina czy biuro za jednym adresem spokojnie się mieszczą)
+const DAY_CAP = 1500;
+let capReady = false;
+async function underCap(db, d, h) {
+	if (!capReady) { await db.prepare('CREATE TABLE IF NOT EXISTS cap (day TEXT NOT NULL, h TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, h))').run(); capReady = true; }
+	const r = await db.prepare('INSERT INTO cap (day, h, n) VALUES (?, ?, 1) ON CONFLICT(day, h) DO UPDATE SET n = n + 1 RETURNING n').bind(d, h).first();
+	return (r?.n || 1) <= DAY_CAP;
+}
+// adresy, jakie naprawdę ma strona: /, /en/, /fs25/pl/, /mod-85030.html, /en/fs25-mods (z .html albo bez)
+const PAGE = /^\/(?:[a-z0-9]{2,5}\/){0,2}(?:[a-z0-9][a-z0-9-]{0,80}(?:\.html)?)?$/i;
+const HOST = /^[a-z0-9.-]{1,80}(?::\d+)?$/;
+
 async function saltFor(db, d) {
 	const row = await db.prepare('SELECT v FROM salt WHERE day = ?').bind(d).first();
 	if (row) return row.v;
@@ -54,14 +74,16 @@ async function hit(req, env) {
 	if (b.k === 'bot' || !ua || BOT.test(ua)) kind = 'bot';
 	const type = b.t === 'dl' ? 'dl' : 'pv';
 	const path = clip(b.p, 160).replace(/[?#].*$/, '') || '/';
-	const ref = clip(b.r, 80).toLowerCase().replace(/^www\./, '');
+	if (!PAGE.test(path)) return new Response(null, { status: 204, headers: h });
+	const host = s => { const v = clip(s, 80).toLowerCase().replace(/^www\./, ''); return HOST.test(v) ? v : ''; };
+	const ref = host(b.r);
 	const country = clip(req.cf?.country || '', 2);
-	const d = day(), db = env.DB;
+	const d = day(), db = env.DB, salt = await saltFor(db, d), ip = req.headers.get('cf-connecting-ip') || '';
+	if (!(await underCap(db, d, await sha(`cap|${salt}|${ipNet(ip)}`)))) return new Response(null, { status: 204, headers: h });
 	const ops = [db.prepare(`INSERT INTO hits (day, kind, type, path, ref, country, n) VALUES (?, ?, ?, ?, ?, ?, 1)
-		ON CONFLICT(day, kind, type, path, ref, country) DO UPDATE SET n = n + 1`).bind(d, kind, type, type === 'dl' ? clip(b.m ? `/mod-${String(b.m).replace(/\D/g, '')}.html` : path, 160) : path, type === 'dl' ? clip(b.h, 40) : ref, country)];
+		ON CONFLICT(day, kind, type, path, ref, country) DO UPDATE SET n = n + 1`).bind(d, kind, type, type === 'dl' ? clip(b.m ? `/mod-${String(b.m).replace(/\D/g, '')}.html` : path, 160) : path, type === 'dl' ? host(b.h) : ref, country)];
 	if (type === 'pv') {
-		const ip = req.headers.get('cf-connecting-ip') || '';
-		const hh = await sha(`${await saltFor(db, d)}|${ip}|${ua}`);
+		const hh = await sha(`${salt}|${ip}|${ua}`);
 		ops.push(db.prepare('INSERT OR IGNORE INTO uniq (day, h, kind) VALUES (?, ?, ?)').bind(d, hh, kind));
 	}
 	await db.batch(ops);
@@ -99,6 +121,7 @@ export default {
 	async scheduled(ev, env) {
 		const keep = [day(), day(Date.now() - 864e5)];
 		await env.DB.prepare('DELETE FROM salt WHERE day NOT IN (?, ?)').bind(...keep).run();
+		await env.DB.prepare('DELETE FROM cap WHERE day NOT IN (?, ?)').bind(...keep).run().catch(() => { }); // tabela powstaje przy pierwszym zgłoszeniu
 		await env.DB.prepare('DELETE FROM uniq WHERE day < ?').bind(day(Date.now() - 400 * 864e5)).run();
 		await env.DB.prepare('DELETE FROM hits WHERE day < ?').bind(day(Date.now() - 400 * 864e5)).run();
 	}

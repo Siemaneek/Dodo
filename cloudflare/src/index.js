@@ -1,4 +1,4 @@
-// Dodos Modding na Cloudflare Workers — serwuje te same pliki co GitHub Pages + API kont.
+// dodoscompany.com na Cloudflare Workers: pliki strony z repozytorium + API (czat, panel, Konfigurator PC, konta).
 // ACCOUNTS (zmienna w wrangler.jsonc): off  — zwykła strona, nic się nie zmienia
 //                                      admin — konta działają tylko dla adminów z listy ADMINS (testy)
 //                                      on    — konta dla wszystkich (publikacja)
@@ -9,7 +9,7 @@ import { handlePc } from './pc.js';
 import { countClick, clickCounts } from './clicks.js';
 import { cookies } from './util.js';
 
-const ACCOUNT_V = '20261229a';
+const ACCOUNT_V = '20261229b';
 
 // skrypt i styl kont dokleja dopiero ten serwer — w plikach na GitHub Pages ich nie ma
 class Inject {
@@ -22,7 +22,7 @@ class Inject {
 
 // te same zasady co w <meta> stron (admin/engine/render.js → CSP) i panelu (admin/index.html); tu nieco szersze connect-src, bo adres licznika jest w ustawieniach strony
 const CSP_SITE = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests";
-const CSP_ADMIN = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://*.workers.dev; frame-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'";
+const CSP_ADMIN = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'";
 
 export default {
 	async fetch(req, env, ctx) {

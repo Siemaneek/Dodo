@@ -1,6 +1,6 @@
 // logowanie: Discord, Google, GitHub (OAuth 2), Steam (OpenID 2.0) i link e-mail (Resend)
 // Własna, krótka implementacja zamiast biblioteki: zero zależności, łatwo sprawdzić, co robi.
-import { now, randomId, sha256, json, err, cookies, setCookie, isSecure, safeNext, sameOrigin, body, rateOk, clean } from './util.js';
+import { now, randomId, sha256, json, err, cookies, setCookie, isSecure, safeNext, sameOrigin, body, rateOk, clean, ipHash } from './util.js';
 
 const SESSION_COOKIE = 'dodo_s';
 const SESSION_DAYS = 60;
@@ -195,8 +195,7 @@ export async function handleAuth(req, env, url, parts) {
 			const b = await body(req);
 			const email = clean(b.email, 120).toLowerCase();
 			if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return err(400, 'zly_email');
-			const ip = req.headers.get('cf-connecting-ip') || 'x';
-			if (!(await rateOk(env.DB, 'mail:' + email, 3, 3600)) || !(await rateOk(env.DB, 'mailip:' + ip, 10, 3600))) return err(429, 'za_czesto');
+			if (!(await rateOk(env.DB, 'mail:' + email, 3, 3600)) || !(await rateOk(env.DB, 'mailip:' + await ipHash(req, env, 'mail'), 10, 3600))) return err(429, 'za_czesto');
 			const linkUser = b.link ? (await currentUser(req, env))?.id || null : null;
 			const token = randomId(32);
 			await env.DB.prepare('INSERT INTO email_tokens (token_hash, email, link_user_id, next, expires_at) VALUES (?, ?, ?, ?, ?)').bind(await sha256(token), email, linkUser, safeNext(b.next), now() + 900).run();
@@ -214,6 +213,8 @@ export async function handleAuth(req, env, url, parts) {
 			const row = await env.DB.prepare('SELECT * FROM email_tokens WHERE token_hash = ?').bind(h).first();
 			await env.DB.prepare('DELETE FROM email_tokens WHERE token_hash = ? OR expires_at < ?').bind(h, now()).run();
 			if (!row || row.expires_at < now()) return back(url, '/', 'link_wygasl');
+			// link „dodaj e‑mail do konta” działa tylko w przeglądarce zalogowanej na to samo konto, które o niego poprosiło
+			if (row.link_user_id && (await currentUser(req, env))?.id !== row.link_user_id) return back(url, row.next, 'inne_konto');
 			const st = { next: row.next, link: !!row.link_user_id };
 			return finishLogin(req, env, url, 'email', { subject: row.email, name: row.email.split('@')[0], label: row.email, avatar: null, email: row.email }, st);
 		}
@@ -231,8 +232,9 @@ export async function handleAuth(req, env, url, parts) {
 
 // odłączenie metody logowania (zostaje co najmniej jedna)
 export async function unlink(env, user, provider) {
-	const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM identities WHERE user_id = ?').bind(user.id).first();
-	if ((n?.n || 0) <= 1) return err(400, 'ostatnia_metoda');
-	await env.DB.prepare('DELETE FROM identities WHERE user_id = ? AND provider = ?').bind(user.id, provider).run();
+	// musi zostać metoda INNEGO dostawcy (jedno konto może mieć np. dwa adresy e‑mail, a odłączamy wszystkie naraz)
+	const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM identities WHERE user_id = ? AND provider <> ?').bind(user.id, provider).first();
+	if (!n?.n) return err(400, 'ostatnia_metoda');
+	await env.DB.prepare('DELETE FROM identities WHERE user_id = ?1 AND provider = ?2 AND EXISTS (SELECT 1 FROM identities WHERE user_id = ?1 AND provider <> ?2)').bind(user.id, provider).run();
 	return json({ ok: true });
 }

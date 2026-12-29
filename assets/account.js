@@ -42,6 +42,7 @@
 		zamkniete: t('Konta są jeszcze w testach — logować mogą się tylko administratorzy.', 'Accounts are still being tested — only administrators can sign in.'),
 		konto_zajete: t('Ta metoda logowania należy już do innego konta.', 'This sign-in method already belongs to another account.'),
 		anulowano: t('Logowanie przerwane.', 'Sign-in cancelled.'),
+		inne_konto: t('Ten link dodaje e‑mail do innego konta. Zaloguj się na konto, z którego go zamówiono, i wyślij link jeszcze raz.', 'This link adds an email to a different account. Sign in to the account that requested it and send the link again.'),
 		link_wygasl: t('Link logowania wygasł albo został już użyty.', 'The sign-in link has expired or was already used.'),
 		zablokowane: t('To konto jest zablokowane.', 'This account is blocked.'),
 		blad: t('Nie udało się zalogować. Spróbuj ponownie.', 'Sign-in failed. Please try again.'),
