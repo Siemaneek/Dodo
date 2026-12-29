@@ -12,13 +12,13 @@
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
 		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
-		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', share: 'Udostępnij', copied: 'Skopiowano link', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
+		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', zoom: 'Powiększ zdjęcie', share: 'Udostępnij', copied: 'Skopiowano link', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
 		dl: 'Download', km: 'View on KingMods', videos: 'Videos', play: 'Play video', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
 		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
-		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', photos: 'Photos', share: 'Share', copied: 'Link copied', fullscreen: 'Full screen', tapFull: 'Click to open full screen', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
+		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', photos: 'Photos', zoom: 'Enlarge photo', share: 'Share', copied: 'Link copied', fullscreen: 'Full screen', tapFull: 'Click to open full screen', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
 	};
 	const fmtNum = n => Number(n || 0).toLocaleString(PL ? 'pl-PL' : 'en-GB');
 	const fmtDate = d => d ? new Date(d).toLocaleDateString(PL ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -77,6 +77,9 @@
 	};
 	const icon = k => { const t = document.createElement('template'); t.innerHTML = ICON[k]; return t.content.firstChild; }; // stałe ikony, nie dane z zewnątrz
 
+	/* ---------- zdjęcia na pełnym ekranie (okno z assets/site.js) ---------- */
+	const bigPhotos = (list, title, i, done) => window.__dodoLightbox?.(list.map(u => ({ full: u, cap: title })), i, done);
+
 	/* ---------- karuzela zdjęć ---------- */
 	function carousel(images, title) {
 		// pas zdjęć przesuwany myszką lub palcem (jak na KingMods): przeciągnij, puść — dociąga do najbliższego zdjęcia
@@ -107,7 +110,11 @@
 		const stage = h('div', { class: 'sheet-stage' + (n > 1 ? ' draggable' : '') }, track,
 			n > 1 ? h('button', { class: 'lb-nav prev', 'aria-label': L.prev, onclick: () => go(i - 1, 'wrap') }, icon('chevL')) : null,
 			n > 1 ? h('button', { class: 'lb-nav next', 'aria-label': L.next, onclick: () => go(i + 1, 'wrap') }, icon('chevR')) : null,
-			n > 1 ? counter : null);
+			n > 1 ? counter : null,
+			images.some(x => !x.yt) ? h('button', { type: 'button', class: 'sheet-zoom', 'aria-label': L.zoom, title: L.zoom, onclick: () => zoom() }, icon('full')) : null);
+		// klik w zdjęcie (bez przeciągania) albo przycisk w rogu = pełny ekran; po zamknięciu karuzela stoi na ostatnio oglądanym zdjęciu
+		const photos = images.filter(x => !x.yt), zoom = () => { if (photos[i]) bigPhotos(photos, title, i, k => go(k, false)); };
+		stage.addEventListener('click', e => { if (!moved && !e.target.closest('button, a, iframe, .sheet-inline')) zoom(); });
 		if (n > 1) {
 			stage.addEventListener('pointerdown', e => {
 				if (e.button !== 0 || e.target.closest('button, .sheet-inline')) return;
@@ -600,6 +607,13 @@
 	const m0 = /^#mod-(\d+)$/.exec(location.hash);
 	if (PAGE_ID) {
 		if (history.state?.mod) history.replaceState(null, '');
+		// zdjęcia na zwykłej stronie moda: klik (albo Enter) powiększa
+		const pics = [...document.querySelectorAll('.mod-top .mod-hero, .mod-page .mod-thumbs img')], name = document.querySelector('.mod-page h1')?.textContent || '';
+		pics.forEach((im, k) => {
+			const go = () => bigPhotos(pics.map(x => x.src), name, k, j => pics[j].focus({ preventScroll: true }));
+			im.classList.add('can-zoom'); im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', `${L.zoom} ${k + 1} / ${pics.length}`);
+			im.addEventListener('click', go); im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+		});
 		document.querySelector('.mod-top .actions')?.append(shareBtn({ id: PAGE_ID }, document.querySelector('.mod-page h1')?.textContent || ''));
 	} else if (m0) open(m0[1], document.querySelector(`[data-mod="${m0[1]}"]`), false);
 })();

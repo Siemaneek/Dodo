@@ -2053,3 +2053,12 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	.sheet-bar .btn { flex: 1 1 auto; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .sheet-bar, .sheet-bar.on { transition: none; } }
+
+/* zdjęcia modów na pełnym ekranie */
+.can-zoom, .sheet-stage:not(.has-inline) .sheet-slide:not(.is-video) { cursor: zoom-in; }
+.can-zoom:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+.sheet-zoom { position: absolute; left: 14px; bottom: 14px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(8, 10, 16, .62); color: #fff; cursor: pointer; }
+.sheet-zoom:hover { background: rgba(8, 10, 16, .85); }
+.sheet-zoom svg { width: 19px; height: 19px; }
+.sheet-stage.has-inline > .sheet-zoom { display: none; }
+@media (max-width: 760px) { .sheet-zoom { left: 10px; bottom: 10px; } }
