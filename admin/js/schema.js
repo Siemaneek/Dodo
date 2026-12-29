@@ -60,7 +60,7 @@ export const SECTIONS = [
 			{ k: 'game', t: 'select', label: 'Wersja gry', options: [['', 'Sama z linku (KingMods) / FS25'], ['fs25', 'Farming Simulator 25'], ['fs22', 'Farming Simulator 22'], ['fs19', 'Farming Simulator 19'], ['fs17', 'Farming Simulator 17'], ['fs15', 'Farming Simulator 15'], ['fs13', 'Farming Simulator 13']], hint: 'Każda odsłona ma na stronie własną listę modów. Lista pojawia się sama, gdy dodasz do niej pierwszy mod.' },
 			{ k: '_cat', t: 'modCategory', label: 'Kategoria', hint: 'Decyduje też, pod którym filtrem mod się pokaże.' },
 			{ k: 'date', t: 'date', label: 'Data dodania / aktualizacji', required: true },
-			{ k: 'downloads', t: 'number', label: 'Liczba pobrań', min: 0, hint: 'Dla modów z KingMods uzupełnia się automatycznie (co ok. 30 min) — tak samo ocena, wersja i data. Ręcznie wpisuj tylko dla linków spoza KingMods.' },
+			{ k: 'downloads', t: 'number', label: 'Liczba pobrań', min: 0, hint: 'Dla modów z KingMods uzupełnia się automatycznie (co ok. 30 min) — tak samo ocena, wersja i data. Dla linków spoza KingMods wpisz liczbę startową: kliknięcia „Pobierz” z naszej strony doliczą się same.' },
 			{ k: 'badge', t: 'select', label: 'Oznaczenie na miniaturce', options: BADGES },
 			{ k: 'description', t: 'i18nArea', label: 'Krótki opis (1–2 zdania)', required: 'pl', hint: 'Wersja angielska jest opcjonalna — jeśli ją pominiesz, na angielskiej stronie pokaże się polski opis.' },
 			{ k: 'visible', t: 'check', label: 'Widoczny na stronie', hint: 'Odznacz, żeby ukryć mod bez usuwania.' },

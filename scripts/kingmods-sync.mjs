@@ -161,11 +161,20 @@ for (const pt of site.modding?.partners || []) {
 
 if (!ok && ids.size) { console.error('Nie udało się pobrać żadnego moda — KingMods niedostępny albo blokuje. Nic nie zmieniam.'); process.exit(1); }
 
+// kliknięcia „Pobierz” przy modach spoza KingMods (cloudflare/src/clicks.js); gdy serwer nie odpowie, zostają poprzednie
+let clicks = prev.clicks || {};
+try {
+	const r = await fetch('https://dodoscompany.com/api/m/d', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) });
+	if (!r.ok) throw new Error('HTTP ' + r.status);
+	clicks = { ...clicks, ...Object.fromEntries(Object.entries((await r.json()).mods || {}).filter(([id, n]) => /^\d{8,9}$/.test(id) && Number.isSafeInteger(n) && n > 0)) };
+} catch (e) { console.warn(`Kliknięcia „Pobierz”: ${e.message} — zostają poprzednie.`); }
+
 const next = {
 	_info: 'Dane pobierane automatycznie z KingMods (GitHub Actions co 30 min). Nie edytuj ręcznie.',
 	profile: { url: PROFILE, subscribers: profile.subscribers ?? prev.profile?.subscribers ?? null, avatar: profile.avatar ?? prev.profile?.avatar ?? null },
 	mods,
 	partners,
+	clicks,
 	notMine: [...notMine].sort(),
 };
 // historia pobrań: jedna wartość dziennie dla każdego moda (ostatni odczyt danego dnia), do wykresów w panelu
@@ -183,7 +192,7 @@ const next = {
 	writeFileSync(HP, JSON.stringify(H) + '\n');
 }
 // zapis tylko przy realnej zmianie danych (bez pustych commitów co 30 min)
-const sig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, w: o.partners || {} });
+const sig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, w: o.partners || {}, c: o.clicks || {} });
 if (sig(next) === sig(prev)) { console.log(detailsChanged ? `Zaktualizowano szczegóły ${detailsChanged} modów.` : 'Bez zmian.'); process.exit(0); }
 next.updated = new Date().toISOString();
 writeFileSync(OUT, JSON.stringify(next, null, 1) + '\n');
