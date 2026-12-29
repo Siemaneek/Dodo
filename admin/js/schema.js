@@ -186,7 +186,7 @@ export const SECTIONS = [
 				{ k: 'title', t: 'i18n', label: 'Tytuł', required: 'pl' }, { k: 'text', t: 'i18nArea', label: 'Opis' },
 				{ k: 'image', t: 'image', label: 'Zdjęcie', hint: 'Bez zdjęcia pokaże się ikona.' }, { k: 'icon', t: 'icon', label: 'Ikona (gdy brak zdjęcia)' }, { k: 'color', t: 'color', label: 'Kolor ikony' },
 				{ k: 'tag', t: 'select', label: 'Oznaczenie', options: [['', 'Brak'], ['new', 'Nowość'], ['soon', 'Wkrótce']] },
-				{ k: 'link', t: 'select', label: 'Po kliknięciu prowadzi do', options: [['', 'Nigdzie'], ['oferta', 'Oferty'], ['modding', 'Moddingu FS25'], ['detailing', 'Detailingu']] }] },
+				{ k: 'link', t: 'select', label: 'Po kliknięciu prowadzi do', options: [['', 'Nigdzie'], ['oferta', 'Oferty'], ['modding', 'Moddingu FS25'], ['detailing', 'Detailingu'], ['fotografia', 'Fotografii']] }] },
 			{ k: 'team', t: 'group', label: 'Sekcja „Kto za tym stoi”', fields: [
 				{ k: 'eyebrow', t: 'i18n', label: 'Mały napis' }, { k: 'name', t: 'i18n', label: 'Imię i nazwisko', hint: 'Puste = sekcja znika ze strony głównej i z kontaktu.' },
 				{ k: 'text', t: 'i18nArea', label: 'Tekst' }, { k: 'image', t: 'image', label: 'Zdjęcie', hint: 'Bez zdjęcia pokaże się logo.' }] },
@@ -194,6 +194,17 @@ export const SECTIONS = [
 				{ k: 'title', t: 'i18nTitle', label: 'Nagłówek' }, { k: 'text', t: 'i18nArea', label: 'Tekst' }, { k: 'button', t: 'i18n', label: 'Przycisk' }] },
 			{ k: 'seoTitle', t: 'i18n', label: 'Tytuł w Google / na karcie przeglądarki' },
 			{ k: 'seoDescription', t: 'i18nArea', label: 'Opis dla Google i podglądu linku' },
+		],
+	},
+	{
+		id: 'photos', icon: 'camera', group: 'Strony', label: 'Fotografia', path: 'photos', kind: 'list', grid: true,
+		desc: 'Zdjęcia na podstronie „Fotografia”, w tej kolejności. Przy wgrywaniu panel sam nakłada znak „© Dodos Company”.',
+		page: 'fotografia.html', addLabel: 'Dodaj zdjęcie', multiUpload: true,
+		itemTitle: g => g.caption?.pl || '(bez podpisu)', itemThumb: g => g.image, itemMeta: () => [],
+		newItem: () => ({ image: '', caption: T() }),
+		fields: [
+			{ k: 'image', t: 'image', label: 'Zdjęcie', required: true },
+			{ k: 'caption', t: 'i18n', label: 'Podpis', hint: 'Pokazuje się w powiększeniu.' },
 		],
 	},
 	{

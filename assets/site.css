@@ -313,6 +313,13 @@ h3 { font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
 .gallery img { width: 100%; height: 100% !important; object-fit: cover; transition: transform .6s var(--ease); }
 .gallery a:hover img { transform: scale(1.05); }
 .gallery + .actions { margin-top: 34px; }
+/* Fotografia: zdjęcia w całości (pionowe i poziome), układane w kolumnach */
+.photo-wall { columns: 3 300px; column-gap: 18px; }
+.photo-wall a { display: block; break-inside: avoid; margin-bottom: 18px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; }
+.photo-wall img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
+.photo-wall a:hover img { transform: scale(1.03); }
+@media (max-width: 760px) { .photo-wall { columns: 2; column-gap: 8px; } .photo-wall a { margin-bottom: 8px; border-radius: 14px; } }
+#studio-grid a[href*="foto"] .media img { object-position: 50% 32%; }
 .actions.center { justify-content: center; }
 
 /* Lightbox: przeglądarka zdjęć ze strzałkami */

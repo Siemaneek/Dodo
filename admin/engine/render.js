@@ -43,7 +43,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261229-r';
+export const ASSET_V = '20261229-s';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -51,6 +51,8 @@ const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 's
 
 // podstrona „Aplikacje na zamówienie” (dopisana osobno, żeby nie zmieniać długich list wyżej)
 PAGES.pl.apps = 'aplikacje.html'; PAGES.en.apps = 'apps.html';
+PAGES.pl.photo = 'fotografia.html'; PAGES.en.photo = 'photography.html';
+PAIR['fotografia.html'] = 'en/photography.html'; PAIR['en/photography.html'] = 'fotografia.html';
 PAIR['aplikacje.html'] = 'en/apps.html'; PAIR['en/apps.html'] = 'aplikacje.html';
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
@@ -451,9 +453,9 @@ function home(C, lang, IMG) {
 	const services = (H.services || []).map(s => card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), s.link === 'aplikacje' ? { href: p.apps, more: pl ? 'Zobacz aplikacje na zamówienie' : 'See custom apps' } : { href: p.plan, more: s.size === 'large' ? (pl ? 'Dowiedz się więcej' : 'Learn more') : (pl ? 'Więcej' : 'More') })).join('');
 	const studio = (H.studio || []).map(s => {
 		const tag = s.tag && TAGS[s.tag] ? `<span class="tag ${TAGS[s.tag][0]}">${T(TAGS[s.tag][1])}</span>` : '';
-		const href = s.link === 'detailing' ? p.det : s.link === 'modding' ? p.mod : s.link === 'oferta' ? p.plan : (s.link ? safeUrl(s.link) : '');
+		const href = s.link === 'fotografia' ? p.photo : s.link === 'detailing' ? p.det : s.link === 'modding' ? p.mod : s.link === 'oferta' ? p.plan : (s.link ? safeUrl(s.link) : '');
 		if (s.image) {
-			const inner = `<div class="media">${imgTag(s.image, plain(T(s.title)), { IMG })}</div><div class="body">${tag}<h3>${fmt(T(s.title))}</h3><p>${fmt(T(s.text))}</p></div>`;
+			const inner = `<div class="media">${imgTag(s.image, plain(T(s.title)), { IMG })}</div><div class="body">${tag}<h3>${fmt(T(s.title))}</h3><p>${fmt(T(s.text))}</p>${href ? `<span class="more">${s.link === 'fotografia' ? (pl ? 'Zobacz zdjęcia' : 'See the photos') : pl ? 'Więcej' : 'More'} ${I.arrow}</span>` : ''}</div>`;
 			return href ? `<a class="glass card media-card reveal" href="${esc(href)}">${inner}</a>` : `<div class="glass card media-card reveal">${inner}</div>`;
 		}
 		const inner = `${ic(s.icon || 'spark', s.color || 'blue')}${tag}<h3>${fmt(T(s.title))}</h3><p>${fmt(T(s.text))}</p>${href ? `<span class="more">${pl ? 'Więcej' : 'More'} ${I.arrow}</span>` : ''}`;
@@ -874,6 +876,35 @@ ${rows}
 `;
 	const fname = (lang === 'pl' ? '' : 'en/') + p.apps;
 	return [fname, shell(C, lang, fname, 1, `${L.eyebrow} — Dodos Company`, L.desc, body, 'images/apps/menedzer-magazyn.webp', APPS_CSS)];
+}
+
+/* ------------------------------------------------------------------ fotografia: zdjęcia z panelu (C.photos), każde ze znakiem „© Dodos Company” */
+function photoPage(C, lang, IMG) {
+	const p = PAGES[lang], pl = lang === 'pl', T = v => tr(v, lang);
+	const all = (C.photos || []).filter(g => g.image);
+	const items = all.map((g, i) => {
+		const cap = T(g.caption) || (pl ? 'Zdjęcie Dodos Company' : 'Photo by Dodos Company');
+		const big = IMG[g.image]?.variants?.slice(-1)[0]?.[1] || g.image;
+		return `<a href="${esc(big)}" data-lightbox="${esc(cap)}">${imgTag(g.image, cap, { lazy: i > 2, high: i === 0, IMG, sizes: '(max-width: 760px) 46vw, (max-width: 1180px) 46vw, 400px' })}</a>`;
+	}).join('\n\t\t\t\t\t');
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>Dodos Company</span>
+				<h1 data-split>${pl ? '<span class="grad">Fotografia</span>' : '<span class="grad">Photography</span>'}</h1>
+				<p class="lead reveal">${pl ? 'Nasze własne zdjęcia: miasto, architektura i przyroda. Kliknij zdjęcie, żeby je powiększyć.' : 'Our own photos: the city, architecture and nature. Click a photo to enlarge it.'}</p>
+			</div>
+		</section>
+		<section class="tight">
+			<div class="wrap">
+				<div class="photo-wall protected" data-group data-own>
+					${items}
+				</div>
+				<p class="form-note center copy-note">${pl ? '© Dodos Company. Zdjęcia są chronione prawem autorskim i mają znak wodny. Chcesz użyć któregoś albo zamówić własne? <a href="#kontakt">Napisz do nas</a>.' : '© Dodos Company. The photos are protected by copyright and carry a watermark. Want to use one or order your own? <a href="#kontakt">Write to us</a>.'}</p>
+			</div>
+		</section>
+`;
+	const fname = (pl ? '' : 'en/') + p.photo;
+	return [fname, shell(C, lang, fname, -1, pl ? 'Fotografia — Dodos Company' : 'Photography — Dodos Company', pl ? 'Zdjęcia Dodos Company: miasto, architektura i przyroda.' : 'Photos by Dodos Company: the city, architecture and nature.', body, all[0]?.image || 'images/collab/siemanek-x-dodos.jpg', '\n\t<meta name="robots" content="index, follow, noai, noimageai">')];
 }
 
 /* ------------------------------------------------------------------ modding */
@@ -2022,7 +2053,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL.map(m => ({ ...m, ...(FEAT.has(String(m.id)) ? { feat: true } : {}), ...(VEHW[m.id] ? { veh: VEHW[m.id] } : {}) })), pages: PAGES_IDX }) + '\n';
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
-	for (const lang of ['pl', 'en']) { const [f, h] = appsPage(C, lang); out[f] = fixPaths(f, h); modPages.push([f, '']); }
+	for (const lang of ['pl', 'en']) for (const [f, h] of [appsPage(C, lang), ...((C.photos || []).length ? [photoPage(C, lang, IMG)] : [])]) { out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
 	// połączone mody: stary adres duplikatu prowadzi do moda, który został
 	{ const have = new Set(ALL.map(m => String(m.id)));
