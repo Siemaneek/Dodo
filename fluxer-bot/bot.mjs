@@ -63,7 +63,7 @@ function websitePartners() {
 		const site = JSON.parse(readFileSync(join(ROOT, 'content/site.json'), 'utf8'));
 		return (site.modding?.partners || []).filter(p => p.name).map(p => {
 			const key = slug(((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exec(p.profile || '') || [])[1]) || p.name);
-			return { name: p.name, key, visible: p.visible !== false, url: `https://dodoscompany.com/en/fs25-collabs#${key}` };
+			return { name: p.name, key, visible: p.visible !== false, url: `https://dodoscompany.com/en/fs25-collabs.html#${key}` };
 		});
 	} catch (_) { return []; }
 }
