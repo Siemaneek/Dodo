@@ -234,6 +234,17 @@
 		const url = location.pathname + (u.toString() ? '?' + u : '');
 		history[push ? 'pushState' : 'replaceState'](history.state, '', url);
 	};
+	// przełącznik PL/EN zachowuje wyszukiwanie, filtry i sortowanie (nazwy parametrów różnią się między językami)
+	const langA = $('.nav .lang'), langUrl = langA && langA.getAttribute('href');
+	const syncLang = () => {
+		if (!langA) return;
+		const NAMES = { a: ['tworca', 'creator'], k: ['kategoria', 'category'], b: ['marka', 'brand'] }, u = new URLSearchParams();
+		if (st.q) u.set('q', st.q);
+		for (const k in NAMES) if (st.f[k].size) u.set(NAMES[k][PL ? 1 : 0], [...st.f[k]].join(','));
+		if (st.sort !== (st.q ? 'rel' : 'new')) u.set('sort', st.sort);
+		if (st.page > 1) u.set('page', st.page);
+		langA.setAttribute('href', langUrl + (u.toString() ? '?' + u : ''));
+	};
 	const pager = (n, pages) => {
 		if (pages <= 1) return '';
 		const nums = new Set([1, pages, n - 1, n, n + 1, n - 2, n + 2].filter(x => x >= 1 && x <= pages));
@@ -255,6 +266,7 @@
 		SHOW_TREND = st.sort === 'trend';
 		if (st.sort !== 'rel' && by[st.sort]) list.sort(by[st.sort]);
 		const pages = Math.max(1, Math.ceil(list.length / PER)); if (st.page > pages) st.page = pages;
+		syncLang();
 		const slice = list.slice((st.page - 1) * PER, st.page * PER);
 		grid.className = st.q ? 'km-rows' : 'km-grid';
 		grid.innerHTML = slice.map(st.q ? row : card).join('');
@@ -282,16 +294,16 @@
 		const pg = e.target.closest('[data-page]');
 		if (pg) { e.preventDefault(); st.page = +pg.dataset.page; toUrl(true); render(true); return; }
 		const so = e.target.closest('[data-sort]');
-		if (so) { st.sort = so.dataset.sort; st.page = 1; toUrl(false); render(false); return; }
+		if (so) { st.sort = so.dataset.sort; st.page = 1; toUrl(true); render(false); return; }
 		const off = e.target.closest('[data-off]');
-		if (off) { st.f[off.dataset.off].delete(off.value); st.page = 1; toUrl(false); render(false); return; }
-		if (e.target.closest('[data-wide]')) { for (const k in st.f) st.f[k].clear(); st.page = 1; toUrl(false); render(false); return; }
-		if (e.target.closest('[data-reset]')) { st.q = ''; for (const k in st.f) st.f[k].clear(); st.sort = 'new'; st.page = 1; toUrl(false); render(false); }
+		if (off) { st.f[off.dataset.off].delete(off.value); st.page = 1; toUrl(true); render(false); return; }
+		if (e.target.closest('[data-wide]')) { for (const k in st.f) st.f[k].clear(); st.page = 1; toUrl(true); render(false); return; }
+		if (e.target.closest('[data-reset]')) { st.q = ''; for (const k in st.f) st.f[k].clear(); st.sort = 'new'; st.page = 1; toUrl(true); render(false); }
 	});
 	cat.addEventListener('change', e => {
 		const c = e.target.closest('input[data-f]'); if (!c) return;
 		const set = st.f[c.dataset.f]; c.checked ? set.add(c.value) : set.delete(c.value);
-		st.page = 1; toUrl(false); render(false);
+		st.page = 1; toUrl(true); render(false);
 	});
 	form && form.addEventListener('km-query', e => { st.q = e.detail || ''; st.sort = st.q ? 'rel' : 'new'; st.page = 1; toUrl(true); render(true); });
 	addEventListener('popstate', () => { if (/^#mod-/.test(location.hash) || /\/mod-\d+(\.html)?$/.test(location.pathname)) return; fromUrl(); render(false); });
