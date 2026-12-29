@@ -2062,6 +2062,10 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 .sheet-zoom svg { width: 19px; height: 19px; }
 .sheet-stage.has-inline > .sheet-zoom { display: none; }
 @media (max-width: 760px) { .sheet-zoom { left: 10px; bottom: 10px; } }
+/* zdjęcie zawsze mieści się w oknie, a strzałki (klasa „nav”) nie dziedziczą położenia po górnym pasku strony */
+.wip-lightbox { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.wip-lightbox .nav { padding: 0; transform: none; }
+.wip-lightbox .prev { right: auto; } .wip-lightbox .next { left: auto; }
 
 /* telefon i tablet: przyciski na tyle duże, żeby trafić palcem (ok. 44 px); w pasku na wąskim ekranie rośnie wysokość, a szerokość tyle, ile się mieści */
 @media (max-width: 760px), (pointer: coarse) {
@@ -2084,6 +2088,7 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	html[data-site="mods"] .nav .nav-contact, html[data-site="mods"] .nav .look-btn { width: 40px; height: 44px; }
 	html[data-site="mods"] .nav .lang { min-width: 38px; padding-inline: 4px; }
 }
+@media (max-width: 620px) { .nav .nav-contact { padding: 4px 2px; background-clip: content-box; } } /* pole dotyku 44 px, kółko mniejsze */
 @media (max-width: 345px) {
 	.nav { padding-left: 9px; gap: 3px; }
 	.nav .brand { gap: 5px; font-size: 13px; letter-spacing: -.02em; }
