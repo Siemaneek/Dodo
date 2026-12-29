@@ -146,7 +146,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/og
 
 	<main id="tresc"${modsSite ? ' class="mods-site"' : ''}>
 ${body}
-${modsSite || active === 3 ? '' : contact(C, lang)}
+${modsSite || active === 3 ? '' : contact(C, lang, fname.endsWith(p.det) ? DET_FORM[lang] : {})}
 	</main>
 
 	<footer class="site">
@@ -175,12 +175,12 @@ ${modsSite || active === 3 ? '' : contact(C, lang)}
 }
 
 // formularz mailowy strony firmowej (na dole każdej podstrony i na stronie „Kontakt”)
-function contactForm(C, lang) {
-	const u = UI[lang], S = C.settings;
+function contactForm(C, lang, over = {}) {
+	const u = { ...UI[lang], ...over }, S = C.settings;
 	return `				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(u.fOk)}" data-err="${esc(u.fErr + S.email + '.')}">
 					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="name"><label for="f-name">${u.fName}</label></div>
 					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
-					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">${u.fSubj}</label></div>
+					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"${u.subject ? ` value="${esc(u.subject)}"` : ''}><label for="f-subj">${u.fSubj}</label></div>
 					<input type="hidden" name="_subject" value="">
 					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${u.fMsg}</label></div>
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
@@ -247,8 +247,13 @@ ${contactForm(C, lang)}
 	return [fname, shell(C, lang, fname, 3, pl ? 'Kontakt — Dodos Company' : 'Contact — Dodos Company', pl ? 'Napisz do Dodos Company: czat z zespołem bez pośredników albo formularz mailowy. Adres, telefon i e-mail.' : 'Contact Dodos Company: chat with the team directly or send an email form. Address, phone and email.', body, undefined, CHAT_JS())];
 }
 
-function contact(C, lang) {
-	const u = UI[lang], S = C.settings, p = PAGES[lang];
+// Detailing jeszcze nie ruszył: własny tekst przy formularzu i gotowy temat zamiast ogólnego tekstu dla firm
+const DET_FORM = {
+	pl: { contactH: 'Damy znać, gdy ruszymy.', contactP: 'Detailing dopiero przygotowujemy, więc nie umawiamy jeszcze terminów. Zostaw kontakt i napisz, jakie masz auto i co chcesz przy nim zrobić. Odezwiemy się, gdy zaczniemy przyjmować zlecenia.', fName: 'Imię', fMsg: 'Jakie auto i co trzeba zrobić?', subject: 'Detailing: daj znać, gdy ruszycie' },
+	en: { contactH: "We'll let you know when we start.", contactP: "We're still preparing our detailing service, so we can't book appointments yet. Leave your contact details and tell us about your car and what it needs. We'll get back to you once we start taking jobs.", fName: 'Name', fMsg: 'Which car, and what needs doing?', subject: 'Detailing: let me know when you start' },
+};
+function contact(C, lang, over = {}) {
+	const u = { ...UI[lang], ...over }, S = C.settings, p = PAGES[lang];
 	return `		<section id="kontakt">
 			<div class="wrap contact">
 				<div class="glass contact-info reveal">
@@ -259,7 +264,7 @@ function contact(C, lang) {
 					<div class="info-row">${ic('phone', 'green')}<div><small>${u.phone}</small><a href="tel:${esc(S.phone.replace(/[^+\d]/g, ''))}">${esc(S.phone)}</a></div></div>
 					<div class="info-row">${ic('mail', 'violet')}<div><small>${u.email}</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>
 				</div>
-${contactForm(C, lang)}
+${contactForm(C, lang, over)}
 			</div>
 		</section>`;
 }
