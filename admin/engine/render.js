@@ -420,7 +420,7 @@ function home(C, lang, IMG) {
 	const p = PAGES[lang], H = C.home, T = v => tr(v, lang), pl = lang === 'pl';
 	const mq = (H.marquee || []).map(w => `<span><b>${esc(T(w))}</b> ·</span>`).join('');
 	const sizes = { large: 'span-3', small: 'span-2' };
-	const services = (H.services || []).map(s => card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), { href: p.plan, more: s.size === 'large' ? (pl ? 'Dowiedz się więcej' : 'Learn more') : (pl ? 'Więcej' : 'More') })).join('');
+	const services = (H.services || []).map(s => card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), s.link === 'aplikacje' ? { href: p.apps, more: pl ? 'Zobacz aplikacje na zamówienie' : 'See custom apps' } : { href: p.plan, more: s.size === 'large' ? (pl ? 'Dowiedz się więcej' : 'Learn more') : (pl ? 'Więcej' : 'More') })).join('');
 	const studio = (H.studio || []).map(s => {
 		const tag = s.tag && TAGS[s.tag] ? `<span class="tag ${TAGS[s.tag][0]}">${T(TAGS[s.tag][1])}</span>` : '';
 		const href = s.link === 'detailing' ? p.det : s.link === 'modding' ? p.mod : s.link === 'oferta' ? p.plan : (s.link ? safeUrl(s.link) : '');

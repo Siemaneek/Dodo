@@ -136,6 +136,7 @@
    {
     "icon": "code",
     "color": "violet",
+    "link": "aplikacje",
     "size": "small",
     "title": {
      "pl": "Rozwiązania szyte na miarę",
