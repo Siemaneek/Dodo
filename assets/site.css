@@ -2018,3 +2018,82 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 .km-chosen[hidden] { display: none; }
 .km-chosen [data-off] { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid rgba(var(--fg), .16); border-radius: 999px; background: rgba(var(--fg), .08); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .km-chosen [data-off]:hover { background: rgba(var(--fg), .14); }
+
+/* strona moda: na komputerze zdjęcie obok tytułu i „Pobierz”, żeby przycisk był od razu na ekranie; pod spodem pas wszystkich zdjęć */
+.mod-top-info { padding: 24px 28px 0; }
+.mod-top-info h1 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); margin: 4px 0 14px; overflow-wrap: anywhere; }
+.mod-top-info .actions { margin-top: 18px; }
+.mod-static-body > h2:first-child { margin-top: 0; }
+.mod-thumbs { display: flex; gap: 8px; margin: 0; padding: 18px 28px 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(var(--fg), .25) transparent; }
+.mod-thumbs img { flex: 0 0 auto; width: 150px; margin-bottom: 6px; }
+@media (min-width: 900px) {
+	.mod-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+	.mod-top .mod-hero { border-radius: 0 0 18px 0; }
+	.mod-top-info h1 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+	.mod-top-info .actions > .btn { flex: 1 1 auto; justify-content: center; }
+	.mod-top-info .actions > .btn.primary { flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+	.mod-top-info { padding: 14px 14px 0; }
+	.mod-top-info h1 { font-size: 21px; margin: 4px 0 8px; }
+	.mod-page .mod-top-info .actions .btn.primary { grid-column: 1 / -1; }
+	.mod-thumbs { padding: 14px 14px 0; }
+	.mod-thumbs img { width: 118px; }
+}
+/* okno moda: pasek z „Pobierz”, gdy przycisk przy tytule jest poza ekranem */
+.sheet-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: rgb(var(--sf)); border-top: 1px solid rgba(var(--fg), .12); border-radius: 0 0 29px 29px; transform: translateY(105%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
+.sheet-bar.on { transform: none; visibility: visible; transition: transform .3s var(--ease); }
+.sheet-bar b { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.sheet-bar .btn { flex: none; }
+.sheet-bar .btn svg { width: 17px; height: 17px; }
+.sheet-panel.has-bar .sheet-sec:last-child { padding-bottom: 96px; }
+@media (max-width: 760px) {
+	.sheet-bar { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-radius: 0; }
+	.sheet-bar b { display: none; }
+	.sheet-bar .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet-bar, .sheet-bar.on { transition: none; } }
+
+/* zdjęcia modów na pełnym ekranie */
+.can-zoom, .sheet-stage:not(.has-inline) .sheet-slide:not(.is-video) { cursor: zoom-in; }
+.can-zoom:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+.sheet-zoom { position: absolute; left: 14px; bottom: 14px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(8, 10, 16, .62); color: #fff; cursor: pointer; }
+.sheet-zoom:hover { background: rgba(8, 10, 16, .85); }
+.sheet-zoom svg { width: 19px; height: 19px; }
+.sheet-stage.has-inline > .sheet-zoom { display: none; }
+@media (max-width: 760px) { .sheet-zoom { left: 10px; bottom: 10px; } }
+/* zdjęcie zawsze mieści się w oknie, a strzałki (klasa „nav”) nie dziedziczą położenia po górnym pasku strony */
+.wip-lightbox { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.wip-lightbox .nav { padding: 0; transform: none; }
+.wip-lightbox .prev { right: auto; } .wip-lightbox .next { left: auto; }
+
+/* telefon i tablet: przyciski na tyle duże, żeby trafić palcem (ok. 44 px); w pasku na wąskim ekranie rośnie wysokość, a szerokość tyle, ile się mieści */
+@media (max-width: 760px), (pointer: coarse) {
+	.nav .look-btn, .nav .menu-btn, .nav .nav-contact { width: 44px; height: 44px; }
+	.nav .lang { min-width: 44px; height: 44px; }
+	.nav .menu-btn { margin-left: 0; }
+	.nav-links + .nav-actions { gap: 0; }
+	.look-x, .sheet-close { width: 44px; height: 44px; }
+	.km-cat { min-height: 44px; }
+	.km-chosen [data-off] { min-height: 44px; }
+}
+@media (min-width: 621px) and (pointer: coarse) { .nav .nav-contact { width: auto; } }
+@media (max-width: 760px) {
+	.nav { padding-top: 5px; padding-bottom: 5px; padding-right: 6px; }
+	html[data-site="mods"] .nav-actions { gap: 0; }
+}
+@media (max-width: 400px) {
+	html[data-site="mods"] .nav { padding-left: 10px; gap: 4px; }
+	html[data-site="mods"] .brand { gap: 6px; font-size: 14px; }
+	html[data-site="mods"] .nav .nav-contact, html[data-site="mods"] .nav .look-btn { width: 40px; height: 44px; }
+	html[data-site="mods"] .nav .lang { min-width: 38px; padding-inline: 4px; }
+}
+@media (max-width: 620px) { .nav .nav-contact { padding: 4px 2px; background-clip: content-box; } } /* pole dotyku 44 px, kółko mniejsze */
+@media (max-width: 345px) {
+	.nav { padding-left: 9px; gap: 3px; }
+	.nav .brand { gap: 5px; font-size: 13px; letter-spacing: -.02em; }
+	.nav .brand img { width: 24px; height: 24px; }
+	html[data-site="mods"] .nav .brand { font-size: 12.5px; }
+	html[data-site="mods"] .nav .nav-contact, html[data-site="mods"] .nav .look-btn { width: 36px; }
+	html[data-site="mods"] .nav .lang { min-width: 32px; }
+}

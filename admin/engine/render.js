@@ -43,7 +43,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261229-p';
+export const ASSET_V = '20261229-q';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -146,7 +146,7 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/og
 
 	<main id="tresc"${modsSite ? ' class="mods-site"' : ''}>
 ${body}
-${modsSite || active === 3 ? '' : contact(C, lang)}
+${modsSite || active === 3 ? '' : contact(C, lang, fname.endsWith(p.det) ? DET_FORM[lang] : {})}
 	</main>
 
 	<footer class="site">
@@ -175,12 +175,12 @@ ${modsSite || active === 3 ? '' : contact(C, lang)}
 }
 
 // formularz mailowy strony firmowej (na dole każdej podstrony i na stronie „Kontakt”)
-function contactForm(C, lang) {
-	const u = UI[lang], S = C.settings;
+function contactForm(C, lang, over = {}) {
+	const u = { ...UI[lang], ...over }, S = C.settings;
 	return `				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(u.fOk)}" data-err="${esc(u.fErr + S.email + '.')}">
 					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="name"><label for="f-name">${u.fName}</label></div>
 					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
-					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">${u.fSubj}</label></div>
+					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"${u.subject ? ` value="${esc(u.subject)}"` : ''}><label for="f-subj">${u.fSubj}</label></div>
 					<input type="hidden" name="_subject" value="">
 					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${u.fMsg}</label></div>
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
@@ -247,8 +247,13 @@ ${contactForm(C, lang)}
 	return [fname, shell(C, lang, fname, 3, pl ? 'Kontakt — Dodos Company' : 'Contact — Dodos Company', pl ? 'Napisz do Dodos Company: czat z zespołem bez pośredników albo formularz mailowy. Adres, telefon i e-mail.' : 'Contact Dodos Company: chat with the team directly or send an email form. Address, phone and email.', body, undefined, CHAT_JS())];
 }
 
-function contact(C, lang) {
-	const u = UI[lang], S = C.settings, p = PAGES[lang];
+// Detailing jeszcze nie ruszył: własny tekst przy formularzu i gotowy temat zamiast ogólnego tekstu dla firm
+const DET_FORM = {
+	pl: { contactH: 'Damy znać, gdy ruszymy.', contactP: 'Detailing dopiero przygotowujemy, więc nie umawiamy jeszcze terminów. Zostaw kontakt i napisz, jakie masz auto i co chcesz przy nim zrobić. Odezwiemy się, gdy zaczniemy przyjmować zlecenia.', fName: 'Imię', fMsg: 'Jakie auto i co trzeba zrobić?', subject: 'Detailing: daj znać, gdy ruszycie' },
+	en: { contactH: "We'll let you know when we start.", contactP: "We're still preparing our detailing service, so we can't book appointments yet. Leave your contact details and tell us about your car and what it needs. We'll get back to you once we start taking jobs.", fName: 'Name', fMsg: 'Which car, and what needs doing?', subject: 'Detailing: let me know when you start' },
+};
+function contact(C, lang, over = {}) {
+	const u = { ...UI[lang], ...over }, S = C.settings, p = PAGES[lang];
 	return `		<section id="kontakt">
 			<div class="wrap contact">
 				<div class="glass contact-info reveal">
@@ -259,7 +264,7 @@ function contact(C, lang) {
 					<div class="info-row">${ic('phone', 'green')}<div><small>${u.phone}</small><a href="tel:${esc(S.phone.replace(/[^+\d]/g, ''))}">${esc(S.phone)}</a></div></div>
 					<div class="info-row">${ic('mail', 'violet')}<div><small>${u.email}</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>
 				</div>
-${contactForm(C, lang)}
+${contactForm(C, lang, over)}
 			</div>
 		</section>`;
 }
@@ -420,7 +425,7 @@ function home(C, lang, IMG) {
 	const p = PAGES[lang], H = C.home, T = v => tr(v, lang), pl = lang === 'pl';
 	const mq = (H.marquee || []).map(w => `<span><b>${esc(T(w))}</b> ·</span>`).join('');
 	const sizes = { large: 'span-3', small: 'span-2' };
-	const services = (H.services || []).map(s => card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), { href: p.plan, more: s.size === 'large' ? (pl ? 'Dowiedz się więcej' : 'Learn more') : (pl ? 'Więcej' : 'More') })).join('');
+	const services = (H.services || []).map(s => card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), s.link === 'aplikacje' ? { href: p.apps, more: pl ? 'Zobacz aplikacje na zamówienie' : 'See custom apps' } : { href: p.plan, more: s.size === 'large' ? (pl ? 'Dowiedz się więcej' : 'Learn more') : (pl ? 'Więcej' : 'More') })).join('');
 	const studio = (H.studio || []).map(s => {
 		const tag = s.tag && TAGS[s.tag] ? `<span class="tag ${TAGS[s.tag][0]}">${T(TAGS[s.tag][1])}</span>` : '';
 		const href = s.link === 'detailing' ? p.det : s.link === 'modding' ? p.mod : s.link === 'oferta' ? p.plan : (s.link ? safeUrl(s.link) : '');
@@ -1511,23 +1516,27 @@ function modDetailPage(C, lang, m, all) {
 ${modTop(lang)}
 				<nav class="crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span aria-hidden="true">›</span><a href="${p.mods}">${pl ? 'Wszystkie mody' : 'All mods'}</a><span aria-hidden="true">›</span><span aria-current="page">${esc(m.title)}</span></nav>
 				<article class="glass card mod-static">
-					${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
-					<div class="mod-static-body">
+					<div class="mod-top">
+						${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
+						<div class="mod-top-info">
 						<div class="sheet-tags">${m.ck ? chip('k', m.ck, m.ci, catName, 'cat') : ''}${m.brand?.slug ? chip('b', m.brand.slug, m.brand.logo, m.brand.name, 'brand') : ''}${m.a ? chip('a', m.a, m.avatar, m.author, 'who') : ''}</div>
 						<h1>${esc(m.title)}</h1>
 						${(() => { const mainM = m.in && all.find(x => String(x.id) === String(m.in)); return mainM ? `<p class="mod-partof">${pl ? 'Część zestawu' : 'Part of the bundle'} <a href="mod-${esc(mainM.id)}.html">${esc(mainM.title)}</a></p>` : ''; })()}
 						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small></span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
 						<div class="actions">
-							<button class="btn primary" type="button" data-mod="${esc(m.id)}">${(vehiclesData(C)[m.id] || []).some(v => v.spin || v.configs?.length) ? (pl ? 'Podgląd, zdjęcia i 3D' : 'Preview, photos and 3D') : (pl ? 'Podgląd i zdjęcia' : 'Preview and photos')}</button>
-							${/^https:\/\//.test(D.download || '') ? `<a class="btn" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
+							${/^https:\/\//.test(D.download || '') ? `<a class="btn primary" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
+							${(() => { const v3 = (vehiclesData(C)[m.id] || []).some(v => v.spin || v.configs?.length), km = !!kmId(m.url); return v3 || km ? `<button class="btn" type="button" data-mod="${esc(m.id)}">${v3 ? (km ? (pl ? 'Podgląd 3D i komentarze' : '3D view and comments') : (pl ? 'Podgląd 3D' : '3D view')) : (pl ? 'Komentarze' : 'Comments')}</button>` : ''; })()}
 							${kmId(m.url) ? `<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>` : ''}
 							${(() => { const yt = authorYt(C, m); return yt ? `<a class="btn yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} ${pl ? `YouTube: ${esc(m.author || 'Siemanek')}` : `${esc(m.author || 'Siemanek')} on YouTube`}</a>` : ''; })()}
 						</div>
+						</div>
+					</div>
+					${imgs.length > 1 ? `<div class="mod-thumbs">${imgs.slice(1).map((u, i) => `<img src="${esc(u)}" alt="${esc(m.title)} (${i + 2})" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
+					<div class="mod-static-body">
 						${(D.videos || []).filter(v => YTID.test(v)).length ? `<h2>${pl ? 'Filmy' : 'Videos'}</h2>
 						<div class="yt-list">${(D.videos || []).filter(v => YTID.test(v)).map((v, i) => ytLite(v, `${m.title} — ${pl ? 'film' : 'video'} ${i + 1}`, pl)).join('')}</div>` : ''}
 						${desc ? `<h2>${pl ? 'Opis' : 'Description'}</h2>
 						<div class="mod-desc">${richHtml(desc)}</div>` : ''}
-						${imgs.length > 1 ? `<div class="mod-thumbs">${imgs.slice(1, 9).map((u, i) => `<img src="${esc(u)}" alt="${esc(m.title)} (${i + 2})" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
 						${changes.length ? `<h2>${pl ? 'Historia zmian' : 'Changelog'}</h2>
 						<ul class="mod-changes">${changes.map(c => `<li><b>v${esc(c.version)}</b> <time datetime="${esc(c.date)}">${day(c.date)}</time>${c.text ? `<div>${richHtml(c.text)}</div>` : ''}</li>`).join('')}</ul>` : ''}
 					</div>

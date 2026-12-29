@@ -176,7 +176,8 @@ export const SECTIONS = [
 			{ k: 'services', t: 'list', label: 'Kafelki usług', addLabel: 'Dodaj kafelek', itemTitle: s => s.title?.pl, newItem: () => ({ icon: 'spark', color: 'blue', size: 'small', title: T(), text: T() }), fields: [
 				{ k: 'title', t: 'i18n', label: 'Tytuł', required: 'pl' }, { k: 'text', t: 'i18nArea', label: 'Opis' },
 				{ k: 'icon', t: 'icon', label: 'Ikona' }, { k: 'color', t: 'color', label: 'Kolor ikony' },
-				{ k: 'size', t: 'select', label: 'Rozmiar', options: [['large', 'Duży (2 w rzędzie)'], ['small', 'Mały (3 w rzędzie)']] }] },
+				{ k: 'size', t: 'select', label: 'Rozmiar', options: [['large', 'Duży (2 w rzędzie)'], ['small', 'Mały (3 w rzędzie)']] },
+				{ k: 'link', t: 'select', label: 'Po kliknięciu prowadzi do', options: [['', 'Oferty'], ['aplikacje', 'Aplikacji na zamówienie']] }] },
 			{ k: 'studioTitle', t: 'i18nTitle', label: 'Studio — nagłówek' },
 			{ k: 'moddingCard', t: 'group', label: 'Duży kafelek „Modding FS25”', fields: [
 				{ k: 'tag', t: 'i18n', label: 'Oznaczenie (np. data aktualizacji)' }, { k: 'title', t: 'i18n', label: 'Tytuł' },

@@ -12,13 +12,13 @@
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
 		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
-		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', share: 'Udostępnij', copied: 'Skopiowano link', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
+		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', zoom: 'Powiększ zdjęcie', share: 'Udostępnij', copied: 'Skopiowano link', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
 		dl: 'Download', km: 'View on KingMods', videos: 'Videos', play: 'Play video', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
 		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
-		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', photos: 'Photos', share: 'Share', copied: 'Link copied', fullscreen: 'Full screen', tapFull: 'Click to open full screen', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
+		vehicles: n => n === 1 ? 'Vehicle in this mod' : `Vehicles in this mod (${n})`, hp: 'hp', speed: 'km/h', models: 'Versions', open3d: 'Open 3D view', configs: n => `${n} 3D versions`, standard: 'Standard', drag: 'Drag to rotate', loading3d: (a, b) => `Loading 3D ${a}/${b}`, back: 'Back to the mod', photos: 'Photos', zoom: 'Enlarge photo', share: 'Share', copied: 'Link copied', fullscreen: 'Full screen', tapFull: 'Click to open full screen', maxSpeed: 'Top speed', autoplay: 'Rotate', stop: 'Stop', err: 'Could not load the details.', prev: 'Previous photo', next: 'Next photo', likes: 'likes',
 	};
 	const fmtNum = n => Number(n || 0).toLocaleString(PL ? 'pl-PL' : 'en-GB');
 	const fmtDate = d => d ? new Date(d).toLocaleDateString(PL ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -77,6 +77,9 @@
 	};
 	const icon = k => { const t = document.createElement('template'); t.innerHTML = ICON[k]; return t.content.firstChild; }; // stałe ikony, nie dane z zewnątrz
 
+	/* ---------- zdjęcia na pełnym ekranie (okno z assets/site.js) ---------- */
+	const bigPhotos = (list, title, i, done) => window.__dodoLightbox?.(list.map(u => ({ full: u, cap: title })), i, done);
+
 	/* ---------- karuzela zdjęć ---------- */
 	function carousel(images, title) {
 		// pas zdjęć przesuwany myszką lub palcem (jak na KingMods): przeciągnij, puść — dociąga do najbliższego zdjęcia
@@ -107,7 +110,11 @@
 		const stage = h('div', { class: 'sheet-stage' + (n > 1 ? ' draggable' : '') }, track,
 			n > 1 ? h('button', { class: 'lb-nav prev', 'aria-label': L.prev, onclick: () => go(i - 1, 'wrap') }, icon('chevL')) : null,
 			n > 1 ? h('button', { class: 'lb-nav next', 'aria-label': L.next, onclick: () => go(i + 1, 'wrap') }, icon('chevR')) : null,
-			n > 1 ? counter : null);
+			n > 1 ? counter : null,
+			images.some(x => !x.yt) ? h('button', { type: 'button', class: 'sheet-zoom', 'aria-label': L.zoom, title: L.zoom, onclick: () => zoom() }, icon('full')) : null);
+		// klik w zdjęcie (bez przeciągania) albo przycisk w rogu = pełny ekran; po zamknięciu karuzela stoi na ostatnio oglądanym zdjęciu
+		const photos = images.filter(x => !x.yt), zoom = () => { if (photos[i]) bigPhotos(photos, title, i, k => go(k, false)); };
+		stage.addEventListener('click', e => { if (!moved && !e.target.closest('button, a, iframe, .sheet-inline')) zoom(); });
 		if (n > 1) {
 			stage.addEventListener('pointerdown', e => {
 				if (e.button !== 0 || e.target.closest('button, .sheet-inline')) return;
@@ -444,6 +451,21 @@
 
 	/* ---------- treść ---------- */
 	let car = null;
+	// pasek z „Pobierz” na dole okna: widać go tylko wtedy, gdy przycisk przy tytule jest poza ekranem (niskie ekrany, długi opis)
+	const panel = sheet.querySelector('.sheet-panel');
+	const dlBtn = d => h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl, h('small', { class: 'dl-host', text: ` (${(() => { try { return new URL(d.download).hostname.replace(/^www\./, ''); } catch { return ''; } })()})` }));
+	let bar = null, barIO = null;
+	function dropBar() { barIO?.disconnect(); barIO = null; bar?.remove(); bar = null; panel.classList.remove('has-bar'); }
+	function dlBar(d, title) {
+		dropBar();
+		const main = body.querySelector('.sheet-head .btn.primary');
+		if (!main || !('IntersectionObserver' in window)) return;
+		bar = h('div', { class: 'sheet-bar', inert: true }, h('b', { text: title }), dlBtn(d));
+		panel.append(bar); panel.classList.add('has-bar');
+		const b = bar;
+		barIO = new IntersectionObserver(([e]) => { const on = e.intersectionRatio < .9; b.classList.toggle('on', on); b.inert = !on; }, { root: body, threshold: [0, .5, .9, 1] });
+		barIO.observe(main);
+	}
 	// zestawy (np. Bjornholm: mapa + budynki + drzewa): w podglądzie lista części albo „Część zestawu …”
 	async function setSection(id) {
 		const map = await loadIndex(), m = map.get(id);
@@ -501,7 +523,7 @@
 					d.date ? h('span', { class: 'fact' }, h('small', { text: L.updated }), h('b', { text: fmtDate(d.date) })) : null),
 				d.credits?.length ? h('p', { class: 'sheet-credits' }, h('small', { text: L.authors + ': ' }), d.credits.join(', ')) : null,
 				h('div', { class: 'actions' },
-					safe(d.download) ? h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl, h('small', { class: 'dl-host', text: ` (${(() => { try { return new URL(d.download).hostname.replace(/^www\./, ''); } catch { return ''; } })()})` })) : null,
+					safe(d.download) ? dlBtn(d) : null,
 					onKm ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
 					shareBtn(d, title))),
 			desc ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.desc }), descBox, moreBtn) : null,
@@ -518,6 +540,7 @@
 		// po wyrenderowaniu: przycisk „Pokaż więcej” tylko gdy opis jest naprawdę obcięty
 		requestAnimationFrame(() => { if (descBox.scrollHeight <= descBox.clientHeight + 4) { descBox.classList.remove('clamp'); moreBtn.remove(); } });
 		setSection(String(d.id || openId));
+		dlBar(d, title);
 	}
 
 	/* ---------- otwieranie / zamykanie ---------- */
@@ -531,10 +554,10 @@
 	async function open(id, card, push = true) {
 		openId = id; opener = card || null;
 		sheet.inert = false; sheet.classList.add('on'); document.documentElement.classList.add('sheet-open');
-		body.scrollTop = 0;
+		body.scrollTop = 0; dropBar();
 		body.replaceChildren(h('div', { class: 'sheet-loading', text: L.loading }));
 		sheet.querySelector('.sheet-close').focus({ preventScroll: true });
-		if (push && idFromUrl() !== String(id)) history.pushState({ mod: id }, '', modUrl(id));
+		if (push && (idFromUrl() !== String(id) || !history.state?.mod)) history.pushState({ mod: id }, '', modUrl(id));
 		try {
 			if (!cache.has(id)) {
 				const r = await fetch(`${ROOT}content/mods/${id}.json`, { cache: 'no-cache' });
@@ -554,7 +577,7 @@
 		if (!sheet.classList.contains('on')) return;
 		closeVehicle();
 		sheet.classList.remove('on'); sheet.inert = true; document.documentElement.classList.remove('sheet-open');
-		openId = null; car = null; if (inline) { inline.viewer?.stop(); inline = null; }
+		openId = null; car = null; dropBar(); if (inline) { inline.viewer?.stop(); inline = null; }
 		if (back && history.state && history.state.mod) history.back();
 		else if (location.hash.startsWith('#mod-')) history.replaceState(null, '', location.pathname + location.search);
 		else if (!PAGE_ID && idFromUrl()) history.replaceState(null, '', HOME_URL);
@@ -574,12 +597,23 @@
 	const HOME_URL = location.pathname.replace(/\/mod-\d+(\.html)?$/, '/') + location.search;
 	addEventListener('popstate', () => {
 		const id = idFromUrl();
-		if (id) { if (String(openId) !== id) open(id, document.querySelector(`[data-mod="${id}"]`), false); }
+		if (id && id === PAGE_ID && !history.state?.mod) close(false); // „Wstecz” z okna otwartego na stronie moda: zostaje sama strona
+		else if (id) { if (String(openId) !== id) open(id, document.querySelector(`[data-mod="${id}"]`), false); }
 		else if (PAGE_ID) location.reload(); // powrót z odświeżonej strony moda: adres jest już inny, więc wczytaj właściwą stronę
 		else close(false);
 	});
-	// strona moda (mod-<id>.html): pełny podgląd od razu; stary link …/modding-fs25.html#mod-86029 też działa
+	// strona moda (mod-<id>.html, wejście z linku, z Google albo po odświeżeniu): zwykła strona, okno dopiero po kliknięciu.
+	// Stary link …/modding-fs25.html#mod-86029 dalej otwiera okno.
 	const m0 = /^#mod-(\d+)$/.exec(location.hash);
-	if (PAGE_ID) open(PAGE_ID, null, false);
-	else if (m0) open(m0[1], document.querySelector(`[data-mod="${m0[1]}"]`), false);
+	if (PAGE_ID) {
+		if (history.state?.mod) history.replaceState(null, '');
+		// zdjęcia na zwykłej stronie moda: klik (albo Enter) powiększa
+		const pics = [...document.querySelectorAll('.mod-top .mod-hero, .mod-page .mod-thumbs img')], name = document.querySelector('.mod-page h1')?.textContent || '';
+		pics.forEach((im, k) => {
+			const go = () => bigPhotos(pics.map(x => x.src), name, k, j => pics[j].focus({ preventScroll: true }));
+			im.classList.add('can-zoom'); im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', `${L.zoom} ${k + 1} / ${pics.length}`);
+			im.addEventListener('click', go); im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+		});
+		document.querySelector('.mod-top .actions')?.append(shareBtn({ id: PAGE_ID }, document.querySelector('.mod-page h1')?.textContent || ''));
+	} else if (m0) open(m0[1], document.querySelector(`[data-mod="${m0[1]}"]`), false);
 })();

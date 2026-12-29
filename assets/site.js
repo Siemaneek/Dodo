@@ -220,7 +220,7 @@
 	}
 
 	/* Ochrona zdjęć: bez menu „Zapisz obraz”, przeciągania i długiego przytrzymania (znak wodny jest i tak wtopiony) */
-	const PROT = '.protected img, .lightbox img, .lightbox .lb-frame, .sheet-stage, .sheet-thumbs img, .spin-canvas, .veh-img img, .veh-big';
+	const PROT = '.protected img, .lightbox img, .lightbox .lb-frame, .sheet-stage, .sheet-thumbs img, .mod-hero, .mod-thumbs img, .wip-lightbox img, .spin-canvas, .veh-img img, .veh-big';
 	let noteT = 0;
 	const note = () => {
 		let t = $('.copy-toast');
@@ -318,6 +318,7 @@
 
 /* Work in progress: karuzela zdjęć (palec, mysz, strzałki, miniatury); klik w zdjęcie → artykuł albo pełny ekran */
 (() => {
+	window.__dodoLightbox = lightbox; // też dla zdjęć modów (assets/mod-sheet.js)
 	const all = [...document.querySelectorAll('[data-wip-carousel]')];
 	if (!all.length) return;
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off'; // także „Animacje: wyłączone” w ustawieniach części modderskiej
@@ -354,10 +355,11 @@
 		const box = document.createElement('div');
 		box.className = 'wip-lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', pl ? 'Zdjęcie na pełnym ekranie' : 'Full-screen photo');
 		box.innerHTML = `<img alt=""><p></p><button type="button" class="x" aria-label="${pl ? 'Zamknij' : 'Close'}">×</button>${list.length > 1 ? `<button type="button" class="nav prev" aria-label="${pl ? 'Poprzednie' : 'Previous'}">‹</button><button type="button" class="nav next" aria-label="${pl ? 'Następne' : 'Next'}">›</button>` : ''}`;
-		const img = box.querySelector('img'), cap = box.querySelector('p'), back = document.activeElement;
-		const show = j => { i = (j + list.length) % list.length; img.src = list[i].full; img.alt = list[i].cap; cap.textContent = `${list[i].cap}  ·  ${i + 1} / ${list.length}`; };
+		const img = box.querySelector('img'); img.referrerPolicy = 'no-referrer'; img.draggable = false;
+		const cap = box.querySelector('p'), back = document.activeElement;
+		const show = j => { i = (j + list.length) % list.length; img.src = list[i].full; img.alt = list[i].cap; cap.textContent = [list[i].cap, list.length > 1 ? `${i + 1} / ${list.length}` : ''].filter(Boolean).join('  ·  '); };
 		const close = () => { box.remove(); document.removeEventListener('keydown', key); document.documentElement.classList.remove('lb-open'); done?.(i); back?.focus?.(); window.__dodoPhoto?.closed(); };
-		const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); };
+		const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); };
 		box.addEventListener('click', e => { if (e.target.closest('.x') || e.target === box) close(); else if (e.target.closest('.prev')) show(i - 1); else if (e.target.closest('.next')) show(i + 1); });
 		let sx = null; box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true }); box.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); sx = null; });
 		document.addEventListener('keydown', key); document.documentElement.classList.add('lb-open');
