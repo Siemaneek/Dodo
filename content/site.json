@@ -136,6 +136,7 @@
    {
     "icon": "code",
     "color": "violet",
+    "link": "aplikacje",
     "size": "small",
     "title": {
      "pl": "Rozwiązania szyte na miarę",
@@ -650,7 +651,7 @@
     },
     "filter": "script",
     "date": "2026-12-28",
-    "downloads": 0,
+    "downloads": 15,
     "version": "1.0.0.0",
     "url": "https://modsfire.com/hCldk1KPoV6NvHy",
     "image": "images/mods/fs15-first-person-camera.jpg",
@@ -7376,8 +7377,8 @@
    "en": "Coming soon: professional detailing, paint polishing and small repairs to bring back your car’s shine and fresh look."
   },
   "button": {
-   "pl": "Zapytaj o termin",
-   "en": "Ask about availability"
+   "pl": "Daj znać, gdy ruszycie",
+   "en": "Let me know when you start"
   },
   "services": [
    {
@@ -7485,5 +7486,5 @@
    "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as an app for Windows, Linux and Android."
   }
  },
- "_version": "2026-12-22T09:50:48.760Z Siemaneek"
+ "_version": "2026-12-29T19:51:46.402Z Siemaneek"
 }

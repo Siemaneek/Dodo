@@ -3,29 +3,59 @@
   <title>Dodos Modding — nowe mody FS25</title>
   <subtitle>Nowe i zaktualizowane mody Farming Simulator 25 od Siemanka i współpracujących twórców.</subtitle>
   <link rel="self" href="https://dodoscompany.com/feed.xml"/>
-  <link rel="alternate" type="text/html" href="https://dodoscompany.com/mody-fs25.html"/>
+  <link rel="alternate" type="text/html" href="https://dodoscompany.com/mody-fs25"/>
   <id>https://dodoscompany.com/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-28T13:26:31.000Z</updated>
+  <updated>2026-12-29T07:26:08.000Z</updated>
   <entry>
-    <title>Bjornholm FS15 Remake 1.0.7.5</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86085"/>
-    <id>https://dodoscompany.com/mod-86085#1.0.7.5</id>
-    <updated>2026-12-28T13:26:31.000Z</updated>
+    <title>Bjornholm FS15 Remake RCS 1.0.8.3</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86086"/>
+    <id>https://dodoscompany.com/mod-86086#1.0.8.3</id>
+    <updated>2026-12-29T07:26:08.000Z</updated>
     <author><name>Siemanek</name></author>
     <category term="Mapy europejskie"/>
-    <summary>Bjornholm powraca. Klasyczna skandynawska mapa z gry Farming Simulator 15 została odtworzona na potrzeby Farming Simulator 25 – zachowuje wygląd oryginału, spełniając jednocześnie współczesne standardy. WERSJA BETA – PRACE W TOKU To wersja beta. Mapa jest grywalna, ale wciąż zawiera błędy i niedokończone elementy; często pojawiają się do niej aktualizacje. Prosimy o zgłaszanie wszelkich napotkanyc</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-flR3n.jpg"/>
+    <summary>Bjornholm wraca w wersji z Row Crop System. Klasyczna skandynawska mapa z Farming Simulator 15, odbudowana dla Farming Simulator 25: wygląd oryginału, dzisiejsze standardy. BETA - PRACE TRWAJĄ To jest beta. Na mapie da się grać, ale są jeszcze błędy i niedokończone miejsca, a aktualizacje pojawiają się często. Zgłaszaj w komentarzach to, co znajdziesz - każde zgłoszenie sprawdzamy i poprawiamy w j</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-YbVPo.jpg"/>
   </entry>
   <entry>
-    <title>Bjornholm FS15 Remake RCS 1.0.7.5</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86086"/>
-    <id>https://dodoscompany.com/mod-86086#1.0.7.5</id>
-    <updated>2026-12-28T13:26:23.000Z</updated>
+    <title>Bjornholm FS15 Remake 1.0.8.3</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86085"/>
+    <id>https://dodoscompany.com/mod-86085#1.0.8.3</id>
+    <updated>2026-12-29T07:25:45.000Z</updated>
     <author><name>Siemanek</name></author>
     <category term="Mapy europejskie"/>
-    <summary>Bjornholm powraca – w wersji z systemem upraw rzędowych (Row Crop System). Klasyczna skandynawska mapa z gry Farming Simulator 15 została przebudowana na potrzeby Farming Simulator 25, zachowując wygląd oryginału przy jednoczesnym dostosowaniu do współczesnych standardów. WERSJA BETA – PRACE W TOKU To wersja beta. Mapa jest grywalna, jednak mogą występować w niej błędy lub niedokończone elementy; </summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-hv1VT.jpg"/>
+    <summary>Bjornholm wraca. Klasyczna skandynawska mapa z Farming Simulator 15, odbudowana dla Farming Simulator 25: wygląd oryginału, dzisiejsze standardy. BETA - PRACE TRWAJĄ To jest beta. Na mapie da się grać, ale są jeszcze błędy i niedokończone miejsca, a aktualizacje pojawiają się często. Zgłaszaj w komentarzach to, co znajdziesz - każde zgłoszenie sprawdzamy i poprawiamy w jednej z kolejnych aktualiza</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-3pbu7.jpg"/>
+  </entry>
+  <entry>
+    <title>FS15 Classics Pack 1.0.0.6</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86084"/>
+    <id>https://dodoscompany.com/mod-86084#1.0.0.6</id>
+    <updated>2026-12-29T07:22:44.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Małe ciągniki"/>
+    <summary>Maszyny z Farming Simulator 15, których nie ma w Farming Simulator 25, zebrane w jednym pakiecie. Pakiet zawiera kompletny początkowy park maszynowy Bjornholm i jest domyślnym zestawem maszyn na mapach Bjornholm FS15 Remake oraz Bjornholm FS15 Remake RCS. Wkrótce pojawią się kolejne maszyny z FS15. Zawarte maszyny: - Sampo Rosenlew Comia C6 z hederem o szerokości 14 stóp - Hürlimann H 488 - Deutz-</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-9Je2Q.jpg"/>
+  </entry>
+  <entry>
+    <title>Bjornholm Farmhouse 1.0.2.3</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86083"/>
+    <id>https://dodoscompany.com/mod-86083#1.0.2.3</id>
+    <updated>2026-12-29T07:20:27.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Budynki"/>
+    <summary>Gospodarstwo z mapy Bjornholm z Farming Simulator 15, przebudowane dla Farming Simulator 25 jako w pełni umeblowany, piętrowy dom z bali. Kup go w menu budowy i umieść na dowolnej mapie. NA ZEWNĄTRZ - Kształt gospodarstwa z Farming Simulator 15: szczyty z rzeźbionymi głowami koni, lukarny, kamienny komin, zadaszone wejście i taras - Ściany z okrągłych bali, prawdziwy trójwymiarowy dach z drewniany</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-ec8Rt.jpg"/>
+  </entry>
+  <entry>
+    <title>FS15 Buildings 1.0.1.5</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86029"/>
+    <id>https://dodoscompany.com/mod-86029#1.0.1.5</id>
+    <updated>2026-12-29T07:20:05.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Budynki"/>
+    <summary>Budynki z map Farming Simulator 15, przeniesione do Farming Simulator 25 jako obiekty do postawienia, których można używać na dowolnej mapie. 27 budynków do kupienia w menu budowy. PRZEBUDOWANE DLA FS25 - Z WNĘTRZAMI - Hala na maszyny, z poddaszem lub bez - bramy przesuwne otwierane pieszo lub z siedzenia pojazdu - Stodoła na siano - również jako magazyn siana i słomy oraz magazyn bel i palet - Sz</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg"/>
   </entry>
   <entry>
     <title>First Person Camera and FOV (FS15) 1.0.0.0</title>
@@ -36,36 +66,6 @@
     <category term="Skrypty"/>
     <summary>First Person Camera and FOV przenosi widok z pierwszej osoby z nowszych części Farming Simulator do Farming Simulator 15, w kabinie i pieszo. Mod nie wymaga żadnych zmian w pojazdach. Pole widzenia - osobne ustawienie dla chodzenia pieszo - osobne ustawienie dla widoku zza pojazdu - osobne ustawienie dla kabin ciągników - osobne ustawienie dla kabin kombajnów - od 40 do 110 stopni albo oryginalna </summary>
     <link rel="enclosure" type="image/jpeg" href="images/mods/fs15-first-person-camera.jpg"/>
-  </entry>
-  <entry>
-    <title>FS15 Classics Pack 1.0.0.5</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86084"/>
-    <id>https://dodoscompany.com/mod-86084#1.0.0.5</id>
-    <updated>2026-12-28T07:23:07.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="Małe ciągniki"/>
-    <summary>Maszyny z Farming Simulator 15, których nie ma w Farming Simulator 25, zebrane w jednym pakiecie. Pakiet zawiera kompletny początkowy park maszynowy Bjornholm i jest domyślnym zestawem maszyn na mapach Bjornholm FS15 Remake oraz Bjornholm FS15 Remake RCS. Wkrótce pojawią się kolejne maszyny z FS15. Zawarte maszyny: - Sampo Rosenlew Comia C6 z hederem o szerokości 14 stóp - Hürlimann H 488 - Deutz-</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-xCmXW.jpg"/>
-  </entry>
-  <entry>
-    <title>Bjornholm Farmhouse 1.0.1.8</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86083"/>
-    <id>https://dodoscompany.com/mod-86083#1.0.1.8</id>
-    <updated>2026-12-27T17:58:34.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="Budynki"/>
-    <summary>Gospodarstwo z mapy Bjornholm z Farming Simulator 15, przebudowane na potrzeby Farming Simulator 25 jako w pełni umeblowany, dwukondygnacyjny dom z bali. Kup go w menu budowy i umieść na dowolnej mapie. NA ZEWNĄTRZ - Kształt gospodarstwa z Farming Simulator 15: szczyty z rzeźbionymi głowami koni, lukarny, kamienny komin, zadaszone wejście i taras - Ściany z okrągłych bali, prawdziwy trójwymiarowy </summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-3JXLX.jpg"/>
-  </entry>
-  <entry>
-    <title>FS15 Buildings 1.0.1.1</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86029"/>
-    <id>https://dodoscompany.com/mod-86029#1.0.1.1</id>
-    <updated>2026-12-27T17:58:03.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="Budynki"/>
-    <summary>Budynki z map Farming Simulator 15, przeniesione do Farming Simulator 25 jako obiekty do postawienia, których można używać na każdej mapie. 27 budynków do kupienia w menu budowy. PRZEBUDOWANE DLA FS25 – Z WNĘTRZAMI - Hala na maszyny, z poddaszem lub bez – bramy przesuwne otwierane pieszo lub z siedzenia pojazdu - Strych na siano – może również służyć jako magazyn siana i słomy oraz magazyn bel i p</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/fs15-buildings-fs25-DQkkY.jpg"/>
   </entry>
   <entry>
     <title>FS15 Trees 1.0.0.9</title>

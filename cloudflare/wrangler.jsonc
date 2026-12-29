@@ -13,7 +13,7 @@
 	"assets": {
 		"directory": "..",
 		"binding": "ASSETS",
-		"html_handling": "none",            // adresy jak dziś: /mod-85030.html (bez przekierowań na /mod-85030)
+		"html_handling": "none",            // adresy bez .html i przekierowania ze starych obsługuje src/index.js
 		"not_found_handling": "404-page",
 		// serwer włącza się tylko dla stron HTML i /api — obrazy, skrypty i obroty 3D idą prosto z CDN (nie zużywają limitu zapytań)
 		"run_worker_first": ["/*", "!/images/*", "!/assets/*", "!/content/*", "!/fs25/*", "!/en/images/*", "!/favicon.ico", "!/*.xml", "!/robots.txt", "!/site.webmanifest"]

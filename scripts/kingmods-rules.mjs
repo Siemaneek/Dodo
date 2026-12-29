@@ -11,7 +11,7 @@ export function countMiss(was, now = Date.now()) {
 }
 
 /* Podpis danych: czy jest co zapisywać. Czas sprawdzenia („checked”) to nie zmiana danych. */
-export const dataSig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, x: o.missing || {}, w: o.partners || {} }, (k, v) => k === 'checked' ? undefined : v);
+export const dataSig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, x: o.missing || {}, w: o.partners || {}, c: o.clicks || {} }, (k, v) => k === 'checked' ? undefined : v);
 
 /* Starsze mody sprawdzamy co 6 godzin. Czas sprawdzenia trzeba czasem zapisać także bez zmian w danych,
    inaczej po 6 godzinach bot pytałby o nie w każdej rundzie. */

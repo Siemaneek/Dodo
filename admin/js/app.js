@@ -547,8 +547,8 @@ function partnerInfoEl(pt, st) {
 		h('div', { class: 'mi-facts' }, fact('Subskrybenci', L.subscribers != null ? fmtNum(L.subscribers) : null), fact('Modów na KingMods', L.modsCount ?? null), fact('Modów u nas', st ? st.n : (pt.mods || []).length), fact('Pobrania modów u nas', st ? fmtNum(st.downloads) : null),
 			fact('Nowe z KingMods', autoN || null), fact('Wyróżnione', (pt.mods || []).filter(m => m.pinned).length || null), fact('YouTube', (pt.youtube || L.youtube) ? (pt.youtube && pt.youtube !== L.youtube ? 'własny link' : 'z KingMods') : 'brak'), fact('Wsparcie', pt.support ? 'jest' : 'brak'), fact('Reflinki', (pt.links || []).length || null)),
 		since ? h('div', { class: 'mi-merge', text: `Próg dat: pokazujemy mody od „${sinceT}”${pt.sinceUpdated ? ` oraz starsze, które dostały nową wersję po ${fmtDate(pt.sinceUpdated)}` : ' oraz starsze, które od tego czasu dostały nową wersję'}.` }) : null,
-		h('div', { class: 'mi-links' }, /^https:\/\//.test(pt.profile || '') ? h('a', { href: pt.profile, target: '_blank', rel: 'noopener noreferrer', text: 'Profil KingMods ↗' }) : null, h('a', { href: '../wspolpraca-fs25.html', target: '_blank', rel: 'noopener', text: 'Karta twórcy u nas ↗' }),
-			profSlug(pt.profile) ? h('a', { href: `../mody-fs25.html?tworca=${encodeURIComponent(profSlug(pt.profile))}`, target: '_blank', rel: 'noopener', text: 'Jego mody w katalogu ↗' }) : null));
+		h('div', { class: 'mi-links' }, /^https:\/\//.test(pt.profile || '') ? h('a', { href: pt.profile, target: '_blank', rel: 'noopener noreferrer', text: 'Profil KingMods ↗' }) : null, h('a', { href: '../wspolpraca-fs25', target: '_blank', rel: 'noopener', text: 'Karta twórcy u nas ↗' }),
+			profSlug(pt.profile) ? h('a', { href: `../mody-fs25?tworca=${encodeURIComponent(profSlug(pt.profile))}`, target: '_blank', rel: 'noopener', text: 'Jego mody w katalogu ↗' }) : null));
 }
 function partnersView(c, sec) {
 	const arr = () => (S.draft.site.modding.partners ||= []);
@@ -1057,7 +1057,7 @@ function modInfoEl({ id, title, image, author, L, D }) {
 			h('div', { class: 'mi-facts' }, fact('Autor', author), fact('Kategoria na KingMods', L?.categoryEn), fact('Wersja', L?.version ? 'v' + L.version : null), fact('Pobrania', L?.downloads != null ? fmtNum(L.downloads) : null), fact('Ocena', L?.rating != null ? '★ ' + L.rating : null),
 				fact('Aktualizacja', L?.date ? fmtDate(L.date.slice(0, 10)) : null), fact('Komentarze', D?.commentCount ?? null), fact('Pojazdy u nas', vehCount(id) || null)),
 			mg.dups.length ? h('div', { class: 'mi-merge', text: `🔗 Połączony z duplikatem: ${mg.dups.map(x => `„${liveAny(x.from)?.title || 'mod ' + x.from}”${x.sum ? ` (+${fmtNum(liveAny(x.from)?.downloads || 0)} pobrań)` : ''}`).join(', ')}` }) : null,
-			h('div', { class: 'mi-links' }, id ? h('a', { href: `../mod-${id}.html`, target: '_blank', rel: 'noopener', text: 'Strona moda u nas ↗' }) : null, L?.url ? h('a', { href: L.url, target: '_blank', rel: 'noopener noreferrer', text: 'KingMods ↗' }) : null)));
+			h('div', { class: 'mi-links' }, id ? h('a', { href: `../mod-${id}`, target: '_blank', rel: 'noopener', text: 'Strona moda u nas ↗' }) : null, L?.url ? h('a', { href: L.url, target: '_blank', rel: 'noopener noreferrer', text: 'KingMods ↗' }) : null)));
 }
 /* własny mod z KingMods: pola z listy + faktyczna zawartość strony moda */
 async function editOwnMod(sec, item) {

@@ -3,6 +3,7 @@
    Zapisuje tylko content/kingmods.json (nie dotyka treści edytowanej w panelu → brak konfliktów).
    Ręcznie: node scripts/kingmods-sync.mjs */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { loadDict, trDetail, trDir } from './tlumacz.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseMod, parseProfile, parseProfileMeta, profileSlug, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
@@ -67,6 +68,7 @@ async function fetchComments(detail) {
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (_) { return null; } };
 mkdirSync(DETAIL_DIR, { recursive: true });
 let detailsChanged = 0;
+const TLUM = loadDict(join(dirname(OUT), 'tlumaczenia.json')); // polskie wersje linii, których autor nie przetłumaczył na KingMods
 
 // szczegóły do podglądu moda na stronie: opis PL/EN, zdjęcia, historia zmian, komentarze
 // filmy z KingMods dopisujemy do zapisanych szczegółów bez pobierania opisu PL i komentarzy od nowa
@@ -80,13 +82,13 @@ async function saveDetail(id, url, p, en) {
 	let pl = null, comments = old.comments || [];
 	try { await sleep(700); pl = parseModDetail(await get(`https://www.kingmods.net/pl/${(/\/(fs\d{2})\/mods\//.exec(url || '') || [])[1] || 'fs25'}/mods/${id}/x`)); } catch (e) { console.warn(`  ${id}: opis PL — ${e.message}`); }
 	try { await sleep(700); comments = (await fetchComments(en)) ?? comments; } catch (e) { console.warn(`  ${id}: ${e.message} — zostawiam poprzednie komentarze`); }
-	const detail = {
+	const detail = trDetail({
 		id, title: p.title, url: p.url || url, download: en.download, images: en.images.length ? en.images : [p.image].filter(Boolean), videos: en.videos || [],
 		rating: p.rating, version: p.version, date: p.date, downloads: p.downloads, categoryEn: p.categoryEn, credits: en.credits,
 		description: { en: en.description, pl: pl?.description || old.description?.pl || '' },
 		changelog: { en: en.changelog, pl: pl?.changelog?.length ? pl.changelog : (old.changelog?.pl || []) },
 		commentCount: en.commentCount, comments,
-	};
+	}, TLUM);
 	const strip = o => JSON.stringify({ ...o, updated: undefined });
 	if (strip(detail) !== strip(old)) { detail.updated = new Date().toISOString(); writeFileSync(dPath, JSON.stringify(detail, null, 1) + '\n'); detailsChanged++; }
 }
@@ -180,11 +182,20 @@ for (const pt of site.modding?.partners || []) {
 
 if (!ok && ids.size) { console.error('Nie udało się pobrać żadnego moda — KingMods niedostępny albo blokuje. Nic nie zmieniam.'); process.exit(1); }
 
+// kliknięcia „Pobierz” przy modach spoza KingMods (cloudflare/src/clicks.js); gdy serwer nie odpowie, zostają poprzednie
+let clicks = prev.clicks || {};
+try {
+	const r = await fetch('https://dodoscompany.com/api/m/d', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) });
+	if (!r.ok) throw new Error('HTTP ' + r.status);
+	clicks = { ...clicks, ...Object.fromEntries(Object.entries((await r.json()).mods || {}).filter(([id, n]) => /^\d{8,9}$/.test(id) && Number.isSafeInteger(n) && n > 0)) };
+} catch (e) { console.warn(`Kliknięcia „Pobierz”: ${e.message} — zostają poprzednie.`); }
+
 const next = {
 	_info: 'Dane pobierane automatycznie z KingMods (GitHub Actions co 30 min). Nie edytuj ręcznie.',
 	profile: { url: PROFILE, subscribers: profile.subscribers ?? prev.profile?.subscribers ?? null, avatar: profile.avatar ?? prev.profile?.avatar ?? null },
 	mods,
 	partners,
+	clicks,
 	notMine: [...notMine].sort(),
 	...(Object.keys(missing).length ? { missing } : {}),
 };
@@ -202,6 +213,7 @@ const next = {
 	if (H.days.length > KEEP) { const cut = H.days.length - KEEP; H.days = H.days.slice(cut); for (const k of Object.keys(H.mods)) H.mods[k] = H.mods[k].slice(cut); }
 	writeFileSync(HP, JSON.stringify(H) + '\n');
 }
+detailsChanged += trDir(DETAIL_DIR, TLUM); // także mody, których w tej rundzie nie pobieraliśmy
 // zapis tylko przy realnej zmianie danych (bez pustych commitów co 30 min)
 if (dataSig(next) === dataSig(prev) && !checkedStale(prev, next)) { console.log(detailsChanged ? `Zaktualizowano szczegóły ${detailsChanged} modów.` : 'Bez zmian.'); process.exit(0); }
 next.updated = new Date().toISOString();

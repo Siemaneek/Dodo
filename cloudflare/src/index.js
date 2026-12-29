@@ -6,9 +6,10 @@ import { handleApi, scanForNotifications } from './api.js';
 import { handleChat, chatCron, chatTick } from './chat.js';
 import { handlePanel, statsAuth } from './panel.js';
 import { handlePc } from './pc.js';
+import { countClick, clickCounts } from './clicks.js';
 import { cookies } from './util.js';
 
-const ACCOUNT_V = '20261218b';
+const ACCOUNT_V = '20261229b';
 
 // skrypt i styl kont dokleja dopiero ten serwer — w plikach na GitHub Pages ich nie ma
 class Inject {
@@ -32,7 +33,16 @@ export default {
 
 		// licznik ruchu pod własnym adresem strony: przeglądarka nie musi łączyć się z *.workers.dev (u części osób ten adres się nie otwiera —
 		// zawodny DNS albo bloker), a zapytanie jest „swoje”, więc nie potrzebuje CORS. Idzie wewnętrznym połączeniem do Workera dodos-stats.
+		if (url.pathname === '/api/m/d' && req.method === 'GET') {
+			try { return await clickCounts(env); }
+			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
+		}
 		if (url.pathname === '/api/m/v' || url.pathname === '/api/m/s') {
+			// kliknięcie „Pobierz” przy modzie spoza KingMods liczymy też u siebie (w tle, nie opóźnia ani nie psuje licznika ruchu)
+			if (url.pathname.endsWith('/v') && req.method === 'POST') {
+				const text = await req.clone().text(); // kopia: oryginał (z krajem w req.cf) idzie dalej do licznika ruchu
+				ctx.waitUntil(countClick(req, env, text).catch(e => console.error(e)));
+			}
 			if (!env.STATS) return new Response(JSON.stringify({ error: 'nie_ma' }), { status: 404, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 			const to = new URL(req.url); to.pathname = url.pathname.endsWith('/v') ? '/hit' : '/summary';
 			try { return await env.STATS.fetch(new Request(to, url.pathname.endsWith('/s') ? await statsAuth(req, env) : req)); }
@@ -67,11 +77,16 @@ export default {
 
 		// strona kont: /konto → strona główna modów z otwartym panelem konta
 		if (url.pathname === '/konto' || url.pathname === '/account') {
-			return Response.redirect(new URL((url.pathname === '/account' ? '/en/fs25-modding.html' : '/modding-fs25.html') + '?konto=1#konto', url.origin).toString(), 302);
+			return Response.redirect(new URL((url.pathname === '/account' ? '/en/fs25-modding' : '/modding-fs25') + '?konto=1#konto', url.origin).toString(), 302);
 		}
 
 		// adresy folderów jak na GitHub Pages: / → /index.html, /en/ → /en/index.html
 		const res = url.pathname.endsWith('/') ? await env.ASSETS.fetch(new Request(new URL(url.pathname + 'index.html' + url.search, url.origin), req)) : await env.ASSETS.fetch(req);
+		// stary adres z „.html” → ten sam bez końcówki (301), index.html → folder; parametry zostają. Tylko istniejące strony (304 = przeglądarka ma ją
+		// w pamięci); panel, 404.html i przekierowania z _redirects bez zmian
+		if ((res.ok || res.status === 304) && (req.method === 'GET' || req.method === 'HEAD') && url.pathname.endsWith('.html') && url.pathname !== '/404.html' && !url.pathname.startsWith('/admin/')) {
+			return Response.redirect(new URL(url.pathname.replace(/(\/index)?\.html$/, (_, i) => i ? '/' : '') + url.search, url.origin).toString(), 301);
+		}
 		// adresy bez „.html” (tak wyglądają adresy kanoniczne i mapa strony): /mod-85030 → plik mod-85030.html, jak na GitHub Pages
 		if (res.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
 			const page = await env.ASSETS.fetch(new Request(new URL(url.pathname + '.html' + url.search, url.origin), req));

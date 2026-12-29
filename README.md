@@ -40,7 +40,7 @@ W pull requeście nie trzeba umieszczać wygenerowanych stron: po zmianie w `adm
 Tekst jest w `admin/engine/render.js` (`PRIV`), strony: `polityka-prywatnosci.html` i `en/privacy-policy.html`.
 Po zmianie w czacie, formularzu, liczniku lub Konfiguratorze trzeba poprawić też ten tekst i datę `PRIV_DATE`.
 
-Adresy: PL `/`, `/oferta.html`, `/modding-fs25.html`, `/detailing.html`; EN `/en/…`; krótki link do modów `/fs25/` (EN) i `/fs25/pl/` (PL).
+Adresy: PL `/`, `/oferta`, `/modding-fs25`, `/detailing` (pliki mają końcówkę `.html`, adresy nie; stare adresy z `.html` przekierowuje serwer); EN `/en/…`; krótki link do modów `/fs25/` (EN) i `/fs25/pl/` (PL).
 
 ## Automatyczne dane z KingMods
 

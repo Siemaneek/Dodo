@@ -1,0 +1,18 @@
+/* Podstrona „Aplikacje na zamówienie” i jej zapowiedź w ofercie */
+.app-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(56px, 8vw, 104px); }
+.app-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.app-text h3 { font-size: clamp(24px, 2.6vw, 32px); margin: 0 0 12px; }
+.app-text p { margin: 0; color: var(--muted); }
+.app-frame { display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 70px -30px rgba(var(--shd), .7); }
+.app-frame img { display: block; width: 100%; height: auto; }
+a.app-frame { cursor: zoom-in; transition: border-color .3s; }
+a.app-frame:hover, a.app-frame:focus-visible { border-color: var(--accent-ink); }
+html:not([data-mode="light"]) .app-frame.only-light, html:not([data-mode="light"]) .app-frame .only-light,
+html[data-mode="light"] .app-frame.only-dark, html[data-mode="light"] .app-frame .only-dark { display: none; }
+.app-note { margin: 40px auto 0; max-width: 70ch; text-align: center; font-size: 14px; }
+.app-ask { margin: 44px 0 8px; font-size: clamp(20px, 2.2vw, 26px); }
+.card.app-teaser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: clamp(24px, 4vw, 48px); padding: clamp(24px, 3vw, 40px); }
+.app-teaser .body { display: grid; gap: 12px; justify-items: start; }
+@media (max-width: 860px) {
+	.app-row, .card.app-teaser { grid-template-columns: minmax(0, 1fr); }
+}

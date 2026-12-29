@@ -8,7 +8,7 @@ import { sha256, json, err, body, rateOk, sameOrigin, ipHash } from './util.js';
 
 const SKLEPY = ['x-kom.pl', 'morele.net', 'komputronik.pl', 'ceneo.pl', 'olx.pl', 'allegrolokalnie.pl', 'allegro.pl', 'amazon.pl', 'amazon.de',
 	'mediaexpert.pl', 'euro.com.pl', 'proline.pl', 'sferis.pl', 'pcprojekt.pl', 'oleole.pl', 'neonet.pl', 'mediamarkt.pl', 'al.to', 'senetic.pl', 'zadowolenie.pl', 'vobis.pl', 'empik.com', 'erli.pl'];
-const UA = 'DodosKonfiguratorPC/1.0 (+https://dodoscompany.com/konfigurator-pc.html)';
+const UA = 'DodosKonfiguratorPC/1.0 (+https://dodoscompany.com/konfigurator-pc)';
 const MAX_HTML = 2_500_000, MAX_XLSX = 6_000_000;
 
 const naLiscie = (host, lista) => lista.some(d => host === d || host.endsWith('.' + d));

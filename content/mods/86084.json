@@ -2,18 +2,18 @@
  "id": "86084",
  "title": "FS15 Classics Pack",
  "url": "https://www.kingmods.net/en/fs25/mods/86084/fs15-classics-pack",
- "download": "https://modsfire.com/t6woML650x6d6uo",
+ "download": "https://modsfire.com/fX0W8M8xzQn5jWP",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-xCmXW.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-mDqup.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-L4OxQ.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-A70aG.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-9Je2Q.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-RMF45.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-EDuZ9.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-mygNQ.jpg"
  ],
  "videos": [],
  "rating": 4.1,
- "version": "1.0.0.5",
- "date": "2026-12-28T07:23:07Z",
- "downloads": 7498,
+ "version": "1.0.0.6",
+ "date": "2026-12-29T07:22:44Z",
+ "downloads": 8134,
  "categoryEn": "Small Tractors",
  "credits": [
   "Siemanek",
@@ -29,6 +29,11 @@
  },
  "changelog": {
   "en": [
+   {
+    "version": "1.0.0.6",
+    "date": "2026-12-29T07:22:44Z",
+    "text": "- Sampo Rosenlew Comia C6: grain tank roof closed from the inside, the sky is no longer visible through the tank when looking back from the cab"
+   },
    {
     "version": "1.0.0.5",
     "date": "2026-12-28T07:23:07Z",
@@ -46,6 +51,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "1.0.0.6",
+    "date": "2026-12-29T07:22:44Z",
+    "text": "- Sampo Rosenlew Comia C6: dach zbiornika na ziarno zamknięty od wewnątrz, podczas patrzenia do tyłu z kabiny nie widać już nieba przez zbiornik"
+   },
    {
     "version": "1.0.0.5",
     "date": "2026-12-28T07:23:07Z",
@@ -72,7 +82,7 @@
    "date": "2026-12-28T21:28:30Z",
    "text": "if you look back in the sampo rosenlew comia c6 you will see the sky throught the tank",
    "likes": 1,
-   "version": null,
+   "version": "1.0.0.5",
    "replies": 1
   },
   {
@@ -82,7 +92,7 @@
    "date": "2026-12-28T08:46:39Z",
    "text": "Witam. Bardzo ciekawy projekt i sam pomysł, ponieważ FS15 pod względem tekstur i modeli mocno wyróżniał się na tle FS13. Maszyny z FS15 były świetne w czasach swojej premiery – to miłe wspomnienie tego, co było, a dzięki twojemu projektowi możemy zobaczyć część z nich ponownie w FS25. Chciałbym podziękować za twoją pracę i wesprzeć cię w dalszym działaniu. Zapytam tylko, czy planujesz jeszcze coś ciekawego wyciągnąć z FS15? Naprawdę świetna robota. Życzę wszystkiego dobrego i powodzenia! 😉",
    "likes": 1,
-   "version": null,
+   "version": "1.0.0.5",
    "replies": 2
   },
   {
@@ -126,5 +136,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-29T00:32:06.184Z"
+ "updated": "2026-12-29T21:51:16.666Z"
 }

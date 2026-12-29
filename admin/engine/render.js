@@ -23,7 +23,11 @@ const safeUrl = u => /^(https?:\/\/|mailto:|tel:|#|\/|[a-z0-9._-]+(\.html|\/)?)/
 /* ------------------------------------------------------------------ adresy */
 const PAIR = { 'index.html': 'en/index.html', 'oferta.html': 'en/services.html', 'modding-fs25.html': 'en/fs25-modding.html', 'detailing.html': 'en/detailing.html', 'galeria-fs25.html': 'en/fs25-gallery.html', 'prawa-autorskie.html': 'en/copyright.html', 'polityka-prywatnosci.html': 'en/privacy-policy.html', 'wspolpraca-fs25.html': 'en/fs25-collabs.html', 'mody-fs25.html': 'en/fs25-mods.html', 'kontakt-modding.html': 'en/modding-contact.html', 'kontakt.html': 'en/contact.html', 'narzedzia-fs25.html': 'en/fs25-tools.html', 'w-budowie.html': 'en/work-in-progress.html', 'konfigurator-pc.html': 'en/pc-configurator.html' };
 for (const [a, b] of Object.entries({ ...PAIR })) PAIR[b] = a;
-const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : /(^|\/)mod-\d+\.html$/.test(f) ? f.slice(0, -5) : f); // strony modów bez .html: dodoscompany.com/mod-85411
+const urlOf = f => SITE + (f.endsWith('index.html') ? f.slice(0, -10) : f.replace(/\.html$/, '')); // adresy bez .html: dodoscompany.com/modding-fs25
+// Pliki dalej nazywają się *.html, ale odnośniki na stronie są bez końcówki (serwer: cloudflare/src/index.js). Zmienia tylko adresy u nas:
+// względne, od „/” i pełne z naszą domeną; index.html → sam folder.
+const cleanLinks = html => html.replace(/((?:\shref|\saction|\scontent)="(?:0; url=)?)(https:\/\/dodoscompany\.com\/|\/)?((?:\.{1,2}\/|[\w-]+\/)*)([\w-]+)\.html(?=["?#])/g,
+	(_, attr, root = '', dir, name) => attr + (name === 'index' ? root + dir || './' : root + dir + name));
 function rel(from, to) {
 	const up = from.includes('/') ? '../' : '';
 	const to2 = to.endsWith('index.html') ? to.slice(0, -10) : to;
@@ -39,11 +43,15 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261229-a';
+export const ASSET_V = '20261229-r';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests";
+
+// podstrona „Aplikacje na zamówienie” (dopisana osobno, żeby nie zmieniać długich list wyżej)
+PAGES.pl.apps = 'aplikacje.html'; PAGES.en.apps = 'apps.html';
+PAIR['aplikacje.html'] = 'en/apps.html'; PAIR['en/apps.html'] = 'aplikacje.html';
 
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
 function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-width: 1180px) 50vw, 640px', lazy = false, extra = '', high = false, IMG = {} } = {}) {
@@ -65,7 +73,7 @@ function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-wid
 }
 
 /* ------------------------------------------------------------------ szkielet strony */
-function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mods/bjornholm-1.jpg', extraHead = '') {
+function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/og/dodos-company.jpg', extraHead = '') {
 	const p = PAGES[lang], u = UI[lang], S = C.settings;
 	const pre = fname.includes('/') ? 'en/' : '';
 	const hrefs = [p.home, p.plan, p.mod, p.contact, p.pc]; // „Kontakt” otwiera osobną stronę: formularz + czat z zespołem
@@ -114,8 +122,8 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<script src="assets/boot.js?v=${ASSET_V}"></script>
 	<link rel="stylesheet" href="assets/site.css?v=${ASSET_V}">
 	<script src="assets/site.js?v=${ASSET_V}" defer></script>
-	<script src="assets/glass.js?v=${ASSET_V}" defer></script>${modsSite ? `
-	<script src="assets/mods-look.js?v=${ASSET_V}" defer></script>` : ''}
+	<script src="assets/glass.js?v=${ASSET_V}" defer></script>
+	<script src="assets/mods-look.js?v=${ASSET_V}" defer></script>
 </head>
 <body>
 	<a class="skip-link" href="#tresc">${lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
@@ -130,16 +138,15 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 		${modsSite ? '' : `<nav class="nav-links" aria-label="Menu"><span class="nav-pill" aria-hidden="true"></span>${links}</nav>`}
 		<div class="nav-actions">
 			${modsSite ? `<a class="nav-contact nav-home" href="${p.home}" aria-label="${lang === 'pl' ? 'Strona główna Dodos Company' : 'Dodos Company home page'}" title="dodoscompany.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg><span>Dodos Company</span></a><a class="nav-contact" href="${p.mcontact}"${fname.endsWith(p.mcontact) ? ' aria-current="page"' : ''} aria-label="${lang === 'pl' ? 'Kontakt i czat z zespołem' : 'Contact and chat with the team'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>${lang === 'pl' ? 'Kontakt' : 'Contact'}</span></a>` : ''}
-			<button class="mode-sw" type="button" role="switch" aria-checked="false" data-mode-switch aria-label="${lang === 'pl' ? 'Jasny tryb' : 'Light mode'}" title="${lang === 'pl' ? 'Tryb jasny / ciemny' : 'Light / dark mode'}"><span class="mode-sw-knob" aria-hidden="true"><svg class="i-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 14.5A8.5 8.5 0 0 1 9.5 3.6a.7.7 0 0 0-.9-.8A9.6 9.6 0 1 0 21.2 15.4a.7.7 0 0 0-.8-.9z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span></button>
-			${modsSite ? `<button class="look-btn" type="button" aria-label="${lang === 'pl' ? 'Wygląd strony' : 'Appearance'}" aria-haspopup="dialog" aria-expanded="false" aria-controls="look-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 10.8C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button>` : ''}
-			<a class="lang" href="${other}" hreflang="${lang === 'pl' ? 'en' : 'pl'}">${lang === 'pl' ? 'EN' : 'PL'}</a>
+			<button class="look-btn" type="button" aria-label="${lang === 'pl' ? 'Wygląd strony' : 'Appearance'}" title="${lang === 'pl' ? 'Motyw i tryb jasny / ciemny' : 'Theme and light / dark mode'}" aria-haspopup="dialog" aria-expanded="false" aria-controls="look-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 10.8C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button>
+			<a class="lang" href="${other}" title="${lang === 'pl' ? 'English version' : 'Wersja polska'}" hreflang="${lang === 'pl' ? 'en' : 'pl'}">${lang === 'pl' ? 'EN' : 'PL'}</a>
 			${modsSite ? '' : `<button class="menu-btn" aria-label="${u.menu}" aria-expanded="false"><span></span><span></span><span></span></button>`}
 		</div>
 	</header>
 
 	<main id="tresc"${modsSite ? ' class="mods-site"' : ''}>
 ${body}
-${modsSite || active === 3 ? '' : contact(C, lang)}
+${modsSite || active === 3 ? '' : contact(C, lang, fname.endsWith(p.det) ? DET_FORM[lang] : {})}
 	</main>
 
 	<footer class="site">
@@ -168,12 +175,12 @@ ${modsSite || active === 3 ? '' : contact(C, lang)}
 }
 
 // formularz mailowy strony firmowej (na dole każdej podstrony i na stronie „Kontakt”)
-function contactForm(C, lang) {
-	const u = UI[lang], S = C.settings;
+function contactForm(C, lang, over = {}) {
+	const u = { ...UI[lang], ...over }, S = C.settings;
 	return `				<form class="glass reveal" action="${esc(S.formspree)}" method="POST" data-ajax data-sending="${u.fSending}" data-ok="${esc(u.fOk)}" data-err="${esc(u.fErr + S.email + '.')}">
 					<div class="field"><input id="f-name" name="name" type="text" placeholder=" " required maxlength="120" autocomplete="name"><label for="f-name">${u.fName}</label></div>
 					<div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email"><label for="f-mail">${u.fMail}</label></div>
-					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">${u.fSubj}</label></div>
+					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"${u.subject ? ` value="${esc(u.subject)}"` : ''}><label for="f-subj">${u.fSubj}</label></div>
 					<input type="hidden" name="_subject" value="">
 					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${u.fMsg}</label></div>
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
@@ -242,8 +249,13 @@ ${contactForm(C, lang)}
 	return [fname, shell(C, lang, fname, 3, pl ? 'Kontakt — Dodos Company' : 'Contact — Dodos Company', pl ? 'Napisz do Dodos Company: czat z zespołem albo formularz mailowy. Adres, telefon i e-mail.' : 'Contact Dodos Company: chat with the team or send an email form. Address, phone and email.', body, undefined, CHAT_JS())];
 }
 
-function contact(C, lang) {
-	const u = UI[lang], S = C.settings, p = PAGES[lang];
+// Detailing jeszcze nie ruszył: własny tekst przy formularzu i gotowy temat zamiast ogólnego tekstu dla firm
+const DET_FORM = {
+	pl: { contactH: 'Damy znać, gdy ruszymy.', contactP: 'Detailing dopiero przygotowujemy, więc nie umawiamy jeszcze terminów. Zostaw kontakt i napisz, jakie masz auto i co chcesz przy nim zrobić. Odezwiemy się, gdy zaczniemy przyjmować zlecenia.', fName: 'Imię', fMsg: 'Jakie auto i co trzeba zrobić?', subject: 'Detailing: daj znać, gdy ruszycie' },
+	en: { contactH: "We'll let you know when we start.", contactP: "We're still preparing our detailing service, so we can't book appointments yet. Leave your contact details and tell us about your car and what it needs. We'll get back to you once we start taking jobs.", fName: 'Name', fMsg: 'Which car, and what needs doing?', subject: 'Detailing: let me know when you start' },
+};
+function contact(C, lang, over = {}) {
+	const u = { ...UI[lang], ...over }, S = C.settings, p = PAGES[lang];
 	return `		<section id="kontakt">
 			<div class="wrap contact">
 				<div class="glass contact-info reveal">
@@ -254,7 +266,7 @@ function contact(C, lang) {
 					<div class="info-row">${ic('phone', 'green')}<div><small>${u.phone}</small><a href="tel:${esc(S.phone.replace(/[^+\d]/g, ''))}">${esc(S.phone)}</a></div></div>
 					<div class="info-row">${ic('mail', 'violet')}<div><small>${u.email}</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>
 				</div>
-${contactForm(C, lang)}
+${contactForm(C, lang, over)}
 			</div>
 		</section>`;
 }
@@ -309,6 +321,8 @@ export function applyLive(C, K) {
 	const seen = new Set();
 	for (const m of M.mods || []) {
 		const id = kmId(m.url), live = id && K.mods[id];
+		// mod spoza KingMods: liczba z panelu + kliknięcia „Pobierz” na naszej stronie
+		if (!id) { const c = Number(K.clicks?.[modIdOf(m)]) || 0; if (c) m.downloads = (Number(m.downloads) || 0) + c; }
 		if (!live) continue;
 		seen.add(id);
 		if (live.downloads != null) m.downloads = live.downloads;
@@ -413,7 +427,7 @@ function home(C, lang, IMG) {
 	const p = PAGES[lang], H = C.home, T = v => tr(v, lang), pl = lang === 'pl';
 	const mq = (H.marquee || []).map(w => `<span><b>${esc(T(w))}</b> ·</span>`).join('');
 	const sizes = { large: 'span-3', small: 'span-2' };
-	const services = (H.services || []).map(s => card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), { href: p.plan, more: s.size === 'large' ? (pl ? 'Dowiedz się więcej' : 'Learn more') : (pl ? 'Więcej' : 'More') })).join('');
+	const services = (H.services || []).map(s => card(sizes[s.size] || 'span-2', s.icon, s.color, T(s.title), T(s.text), s.link === 'aplikacje' ? { href: p.apps, more: pl ? 'Zobacz aplikacje na zamówienie' : 'See custom apps' } : { href: p.plan, more: s.size === 'large' ? (pl ? 'Dowiedz się więcej' : 'Learn more') : (pl ? 'Więcej' : 'More') })).join('');
 	const studio = (H.studio || []).map(s => {
 		const tag = s.tag && TAGS[s.tag] ? `<span class="tag ${TAGS[s.tag][0]}">${T(TAGS[s.tag][1])}</span>` : '';
 		const href = s.link === 'detailing' ? p.det : s.link === 'modding' ? p.mod : s.link === 'oferta' ? p.plan : (s.link ? safeUrl(s.link) : '');
@@ -605,7 +619,7 @@ function pcPage(C, lang) {
 	const head = `
 	<link rel="stylesheet" href="assets/konfigurator.css?v=${ASSET_V}">
 	<script src="assets/konfigurator.js?v=${ASSET_V}" type="module"></script>`;
-	return [fname, shell(C, lang, fname, 4, t('Konfigurator PC online i aplikacja — Dodos Company', 'PC Configurator online and app — Dodos Company'), T(A.seoDescription), body, 'images/brand/icon-512.png', head)];
+	return [fname, shell(C, lang, fname, 4, t('Konfigurator PC online i aplikacja — Dodos Company', 'PC Configurator online and app — Dodos Company'), T(A.seoDescription), body, `images/og/konfigurator-${lang}.jpg`, head)];
 }
 // kafelek na stronie głównej
 function pcTeaser(C, lang) {
@@ -656,7 +670,7 @@ ${services}				</div>
 			</div>
 		</section>
 
-		<section>
+${appsTeaser(lang)}		<section>
 			<div class="wrap">
 				<div class="section-head reveal">
 					<span class="eyebrow glass"><i></i>${pl ? 'Proces' : 'Process'}</span>
@@ -690,7 +704,138 @@ ${services}				</div>
 		</section>
 `;
 	const fname = (pl ? '' : 'en/') + p.plan;
-	return [fname, shell(C, lang, fname, 1, pl ? 'Oferta — Dodos Company' : 'Services — Dodos Company', T(O.seoDescription), body)];
+	return [fname, shell(C, lang, fname, 1, pl ? 'Oferta — Dodos Company' : 'Services — Dodos Company', T(O.seoDescription), body, undefined, APPS_CSS)];
+}
+
+/* ------------------------------------------------------------------ aplikacje na zamówienie (podstrona oferty) */
+const APPS_CSS = `\n\t<link rel="stylesheet" href="assets/apps.css?v=${ASSET_V}">`;
+const APPS = {
+	pl: {
+		eyebrow: 'Aplikacje na zamówienie', h1: 'Budujemy programy *pod Twoją firmę.*',
+		lead: 'Gdy gotowe narzędzie nie pasuje do tego, jak pracujesz, robimy własne. Niżej jeden z naszych programów: Menedżer Ofert dla sprzedawców na Allegro.',
+		ask: 'Opisz swój pomysł', see: 'Zobacz program', whatH: 'Co możemy dla Ciebie zbudować',
+		what: [
+			['code', 'violet', 'Programy na komputer', 'Jedno okno zamiast kilku arkuszy i otwartych kart. Z kontami dla pracowników i historią zmian.'],
+			['globe', 'teal', 'Narzędzia w przeglądarce', 'Konfiguratory, kalkulatory i panele, które działają bez instalacji. Przykład: nasz **Konfigurator PC**.', 'Otwórz konfigurator'],
+			['bolt', 'blue', 'Połączenia i automatyzacje', 'Łączymy sklep, magazyn, arkusze i serwisy sprzedażowe, żeby nikt nie przepisywał danych ręcznie.'],
+		],
+		ours: 'Nasz program', name: 'Menedżer Ofert',
+		text: 'Program na Windows do prowadzenia sprzedaży na Allegro. Łączysz go ze swoim kontem i sklepem, a potem pracujesz na własnych produktach, cenach i zasadach.',
+		zoom: 'Powiększ',
+		rows: [
+			['magazyn', 1290, 'Magazyn', 'Produkty ze sklepu ze stanem, ceną i liczbą ofert. Od razu widać, czego jeszcze nie wystawiono.'],
+			['wystawianie', 1290, 'Wystawianie', 'Zaznaczasz produkty, a program przygotowuje cenę, zdjęcia i opis. Przed wysłaniem pokazuje braki i podgląd.'],
+			['oferty', 1290, 'Oferty z kilku kont', 'Jedna lista dla wszystkich kont. Szukasz, edytujesz, kończysz i wznawiasz oferty bez przelogowywania.'],
+			['kalkulator', 870, 'Kalkulator marży', 'Liczy, co zostaje po prowizji, dostawie i VAT. Działa też w drugą stronę: podajesz marżę, dostajesz cenę.'],
+			['zamowienia', 1290, 'Zamówienia', 'Zamówienia ze wszystkich kont w jednym miejscu, ze statusem i listą rzeczy do spakowania.'],
+		],
+		demo: 'Produkty, marki, ceny i klienci na zrzutach są zmyślone.',
+		fitH: 'Co dopasowujemy do Ciebie', fitP: 'Podstawa jest gotowa, a resztę ustawiamy pod Twoją firmę. Zakres i koszt poznajesz przed startem prac.',
+		chips: ['Twoje konta Allegro', 'Twój sklep i magazyn', 'zasady liczenia cen', 'wzory opisów', 'role pracowników', 'logo i kolory'],
+		askH: 'Chcesz taki program albo zupełnie inny?', askP: 'Napisz, co dziś robicie ręcznie. Sprawdzimy, czy da się to zamknąć w jednym narzędziu.',
+		write: 'Napisz do nas', how: 'Jak pracujemy',
+		legal: 'Menedżer Ofert to niezależny program. Nie jesteśmy powiązani z Allegro. Allegro jest znakiem towarowym swojego właściciela.',
+		desc: 'Aplikacje i programy na zamówienie dla firm. Zobacz Menedżera Ofert do sprzedaży na Allegro i opisz, czego potrzebujesz.',
+		teaserP: 'Robimy programy pod konkretną firmę. Zobacz przykład: Menedżer Ofert do sprzedaży na Allegro.', teaserMore: 'Zobacz aplikacje',
+	},
+	en: {
+		eyebrow: 'Custom apps', h1: 'We build software *around your business.*',
+		lead: 'When an off-the-shelf tool does not fit the way you work, we make one that does. Below is one of our programs: Offer Manager (Menedżer Ofert) for sellers on Allegro, the Polish marketplace.',
+		ask: 'Describe your idea', see: 'See the program', whatH: 'What we can build for you',
+		what: [
+			['code', 'violet', 'Desktop programs', 'One window instead of several spreadsheets and open tabs. With staff accounts and a change history.'],
+			['globe', 'teal', 'Browser tools', 'Configurators, calculators and dashboards that work without installing anything. Example: our **PC Configurator**.', 'Open the configurator'],
+			['bolt', 'blue', 'Integrations and automation', 'We connect your shop, warehouse, spreadsheets and sales platforms so that nobody retypes data by hand.'],
+		],
+		ours: 'Our program', name: 'Offer Manager',
+		text: 'A Windows program for running your sales on Allegro. You connect it to your account and shop, then work with your own products, prices and rules.',
+		zoom: 'Enlarge',
+		rows: [
+			['magazyn', 1290, 'Warehouse', 'Products from your shop with stock, price and number of offers. You can see at once what has not been listed yet.'],
+			['wystawianie', 1290, 'Listing', 'You select products and the program prepares the price, photos and description. Before sending, it shows what is missing and a preview.'],
+			['oferty', 1290, 'Offers from several accounts', 'One list for all accounts. Search, edit, end and resume offers without switching logins.'],
+			['kalkulator', 870, 'Margin calculator', 'Works out what is left after commission, delivery and VAT. It also works the other way: enter a margin, get a price.'],
+			['zamowienia', 1290, 'Orders', 'Orders from all accounts in one place, with their status and a list of items to pack.'],
+		],
+		demo: 'The products, brands, prices and customers in the screenshots are made up. The screenshots show the Polish interface.',
+		fitH: 'What we adapt to you', fitP: 'The core is ready and we set up the rest for your business. You know the scope and cost before work starts.',
+		chips: ['your Allegro accounts', 'your shop and warehouse', 'pricing rules', 'description templates', 'staff roles', 'logo and colours'],
+		askH: 'Want a program like this, or something completely different?', askP: 'Tell us what you do by hand today. We will check whether one tool can handle it.',
+		write: 'Write to us', how: 'How we work',
+		legal: 'Offer Manager is an independent program. We are not affiliated with Allegro. Allegro is a trademark of its owner.',
+		desc: 'Custom apps and software for businesses. See Offer Manager for selling on Allegro and tell us what you need.',
+		teaserP: 'We make programs for a specific business. See an example: Offer Manager for selling on Allegro.', teaserMore: 'See the apps',
+	},
+};
+// zrzut w wersji ciemnej i jasnej (assets/apps.css pokazuje tę, która pasuje do trybu strony); lazy = ukryta wersja się nie pobiera
+const appShot = (id, h, alt, sizes, wrap) => ['', '-light'].map(m => {
+	const src = `images/apps/menedzer-${id}${m}`;
+	return wrap(m ? 'only-light' : 'only-dark', `${src}.webp`, `src="${src}-1080.webp" srcset="${src}-1080.webp 1080w, ${src}.webp 2160w" sizes="${sizes}" width="2160" height="${h}" decoding="async" loading="lazy" alt="${esc(alt)}"`);
+}).join('');
+function appsTeaser(lang) {
+	const L = APPS[lang];
+	return `		<section>
+			<div class="wrap">
+				<a class="glass card app-teaser reveal" href="${PAGES[lang].apps}">
+					<div class="body"><h2>${L.eyebrow}</h2><p>${esc(L.teaserP)}</p><span class="more">${L.teaserMore} ${I.arrow}</span></div>
+					<div class="app-frame">${appShot('magazyn', 1290, `${L.name}: ${L.rows[0][2]}`, '(max-width: 860px) 88vw, 620px', (c, full, a) => `<img class="${c}" ${a}>`)}</div>
+				</a>
+			</div>
+		</section>
+
+`;
+}
+function appsPage(C, lang) {
+	const p = PAGES[lang], L = APPS[lang];
+	const what = L.what.map(([icon, color, t, text, more]) => card('span-2', icon, color, t, text, more ? { href: p.pc, more } : {})).join('');
+	const rows = L.rows.map(([id, h, t, text]) => `					<li class="app-row reveal"><div class="app-text"><h3>${esc(t)}</h3><p>${esc(text)}</p></div>${appShot(id, h, `${L.name}: ${t}`, '(max-width: 860px) 92vw, 780px', (c, full, a) => `<a class="app-frame ${c}" href="${full}" data-lightbox="${esc(`${L.name}: ${t}`)}" aria-label="${esc(`${L.zoom}: ${t}`)}"><img ${a}></a>`)}</li>`).join('\n');
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>${L.eyebrow}</span>
+				<h1 data-split>${title(L.h1)}</h1>
+				<p class="lead reveal">${esc(L.lead)}</p>
+				<div class="actions center reveal"><a class="btn primary" href="#kontakt">${L.ask} ${I.arrow}</a><a class="btn" href="#menedzer">${L.see}</a></div>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="section-head reveal"><h2>${L.whatH}</h2></div>
+				<div class="bento">
+${what}				</div>
+			</div>
+		</section>
+
+		<section id="menedzer">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${L.ours}</span>
+					<h2>${L.name}</h2>
+					<p class="lead">${esc(L.text)}</p>
+				</div>
+				<ul class="app-rows">
+${rows}
+				</ul>
+				<p class="muted app-note">${esc(L.demo)}</p>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="glass cta reveal">
+					<h2>${L.fitH}</h2>
+					<p class="lead">${esc(L.fitP)}</p>
+					<div class="chips center-chips">${L.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>
+					<h3 class="app-ask">${esc(L.askH)}</h3>
+					<p class="muted">${esc(L.askP)}</p>
+					<div class="actions"><a class="btn primary" href="#kontakt">${L.write} ${I.arrow}</a><a class="btn" href="${p.plan}">${L.how}</a></div>
+				</div>
+				<p class="muted app-note">${esc(L.legal)}</p>
+			</div>
+		</section>
+`;
+	const fname = (lang === 'pl' ? '' : 'en/') + p.apps;
+	return [fname, shell(C, lang, fname, 1, `${L.eyebrow} — Dodos Company`, L.desc, body, 'images/apps/menedzer-magazyn.webp', APPS_CSS)];
 }
 
 /* ------------------------------------------------------------------ modding */
@@ -1247,7 +1392,7 @@ const PRIV = {
 		lead: 'Piszemy prosto, jakie dane trafiają do nas przez tę stronę, po co, gdzie i na jak długo. Nie sprzedajemy danych, nie pokazujemy reklam i nie śledzimy Cię między stronami.',
 		sections: [
 			['Kto odpowiada za dane', S => [
-				`Administratorem danych jest Dodos Company, ${S.address}. W sprawach danych napisz na adres e-mail poniżej albo zadzwoń: ${S.phone}.`], 'mail'],
+				`Administratorem danych jest Dominik „Dodo” Kapała, ${S.address}. Dodos Company to projekt trzech osób, a nie zarejestrowana firma. W sprawach danych napisz na adres e-mail poniżej albo zadzwoń: ${S.phone}.`], 'mail'],
 			['Czat z zespołem', () => [
 				'Zapisujemy treść rozmowy, nazwę lub nick (jeśli je podasz), język, stronę, z której piszesz, i datę. Możesz pisać anonimowo.',
 				'Rozmowę widzi nasz zespół w panelu strony. Wiadomości trafiają też na nasze prywatne kanały na Discordzie i Fluxerze, żebyśmy mogli szybciej odpisać.',
@@ -1265,7 +1410,7 @@ const PRIV = {
 				'W pamięci przeglądarki trzymamy tylko to, co potrzebne do działania strony: wybrany wygląd, dostęp do Twojej rozmowy na czacie, zestaw z Konfiguratora i datę ostatniej wizyty na liście modów.',
 				'Usuniesz to w ustawieniach przeglądarki, czyszcząc dane tej strony. Nie używamy ciasteczek reklamowych ani śledzących.']],
 			['Zabezpieczenia', () => [
-				'Żeby chronić czat i Konfigurator przed automatami, liczymy, ile zapytań przychodzi z jednego łącza. Używamy do tego skrótu adresu IP z tajnym dodatkiem, a nie samego adresu. Te liczniki kasujemy po kilku dniach.']],
+				'Żeby chronić czat, Konfigurator i licznik pobrań przed automatami, liczymy, ile zapytań przychodzi z jednego łącza. Używamy do tego skrótu adresu IP z tajnym dodatkiem, a nie samego adresu. Te liczniki kasujemy po kilku dniach.']],
 			['Kto nam w tym pomaga', () => [
 				'• Cloudflare: serwer strony i baza danych (baza czatu jest w Unii Europejskiej),',
 				'• Formspree: wysyłka formularza,',
@@ -1286,7 +1431,7 @@ const PRIV = {
 		lead: 'In plain words: what data reaches us through this site, why, where it goes and how long we keep it. We do not sell data, show ads or track you across websites.',
 		sections: [
 			['Who is responsible', S => [
-				`The data controller is Dodos Company, ${S.address}. For anything about your data, write to the email address below or call ${S.phone}.`], 'mail'],
+				`The data controller is Dominik “Dodo” Kapała, ${S.address}. Dodos Company is a project run by three people, not a registered company. For anything about your data, write to the email address below or call ${S.phone}.`], 'mail'],
 			['Chat with the team', () => [
 				'We store the conversation, your name or nickname (if you give one), the language, the page you write from and the date. You can write anonymously.',
 				'Our team sees the conversation in the site panel. Messages are also copied to our private channels on Discord and Fluxer so that we can reply faster.',
@@ -1304,7 +1449,7 @@ const PRIV = {
 				'The browser storage holds only what the site needs to work: the chosen look, access to your chat conversation, your Configurator build and the date of your last visit to the mod list.',
 				'You can remove it in your browser settings by clearing the data of this site. We do not use advertising or tracking cookies.']],
 			['Protection against abuse', () => [
-				'To protect the chat and the Configurator from bots, we count how many requests come from one connection. We use a hash of the IP address with a secret value, not the address itself. These counters are deleted after a few days.']],
+				'To protect the chat, the Configurator and the download counter from bots, we count how many requests come from one connection. We use a hash of the IP address with a secret value, not the address itself. These counters are deleted after a few days.']],
 			['Who helps us', () => [
 				'• Cloudflare: site server and database (the chat database is in the European Union),',
 				'• Formspree: form delivery,',
@@ -1386,7 +1531,7 @@ ${(D.services || []).map(s => card('span-2', s.icon, s.color, T(s.title), T(s.te
 		</section>
 `;
 	const fname = (pl ? '' : 'en/') + p.det;
-	return [fname, shell(C, lang, fname, -1, pl ? 'Detailing samochodowy — Dodos Company' : 'Car detailing — Dodos Company', plain(T(D.seoDescription || D.lead)).slice(0, 200), body)];
+	return [fname, shell(C, lang, fname, -1, pl ? 'Detailing samochodowy — Dodos Company' : 'Car detailing — Dodos Company', plain(T(D.seoDescription || D.lead)).slice(0, 200), body, `images/og/detailing-${lang}.jpg`)];
 }
 
 function notFound(C) {
@@ -1477,23 +1622,27 @@ function modDetailPage(C, lang, m, all) {
 ${modTop(lang)}
 				<nav class="crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span aria-hidden="true">›</span><a href="${p.mods}">${pl ? 'Wszystkie mody' : 'All mods'}</a><span aria-hidden="true">›</span><span aria-current="page">${esc(m.title)}</span></nav>
 				<article class="glass card mod-static">
-					${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
-					<div class="mod-static-body">
+					<div class="mod-top">
+						${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
+						<div class="mod-top-info">
 						<div class="sheet-tags">${m.ck ? chip('k', m.ck, m.ci, catName, 'cat') : ''}${m.brand?.slug ? chip('b', m.brand.slug, m.brand.logo, m.brand.name, 'brand') : ''}${m.a ? chip('a', m.a, m.avatar, m.author, 'who') : ''}</div>
 						<h1>${esc(m.title)}</h1>
 						${(() => { const mainM = m.in && all.find(x => String(x.id) === String(m.in)); return mainM ? `<p class="mod-partof">${pl ? 'Część zestawu' : 'Part of the bundle'} <a href="mod-${esc(mainM.id)}.html">${esc(mainM.title)}</a></p>` : ''; })()}
 						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small></span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
 						<div class="actions">
-							<button class="btn primary" type="button" data-mod="${esc(m.id)}">${pl ? 'Podgląd, zdjęcia i 3D' : 'Preview, photos and 3D'}</button>
-							${/^https:\/\//.test(D.download || '') ? `<a class="btn" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
+							${/^https:\/\//.test(D.download || '') ? `<a class="btn primary" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
+							${(() => { const v3 = (vehiclesData(C)[m.id] || []).some(v => v.spin || v.configs?.length), km = !!kmId(m.url); return v3 || km ? `<button class="btn" type="button" data-mod="${esc(m.id)}">${v3 ? (km ? (pl ? 'Podgląd 3D i komentarze' : '3D view and comments') : (pl ? 'Podgląd 3D' : '3D view')) : (pl ? 'Komentarze' : 'Comments')}</button>` : ''; })()}
 							${kmId(m.url) ? `<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>` : ''}
 							${(() => { const yt = authorYt(C, m); return yt ? `<a class="btn yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} ${pl ? `YouTube: ${esc(m.author || 'Siemanek')}` : `${esc(m.author || 'Siemanek')} on YouTube`}</a>` : ''; })()}
 						</div>
+						</div>
+					</div>
+					${imgs.length > 1 ? `<div class="mod-thumbs">${imgs.slice(1).map((u, i) => `<img src="${esc(u)}" alt="${esc(m.title)} (${i + 2})" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
+					<div class="mod-static-body">
 						${(D.videos || []).filter(v => YTID.test(v)).length ? `<h2>${pl ? 'Filmy' : 'Videos'}</h2>
 						<div class="yt-list">${(D.videos || []).filter(v => YTID.test(v)).map((v, i) => ytLite(v, `${m.title} — ${pl ? 'film' : 'video'} ${i + 1}`, pl)).join('')}</div>` : ''}
 						${desc ? `<h2>${pl ? 'Opis' : 'Description'}</h2>
 						<div class="mod-desc">${richHtml(desc)}</div>` : ''}
-						${imgs.length > 1 ? `<div class="mod-thumbs">${imgs.slice(1, 9).map((u, i) => `<img src="${esc(u)}" alt="${esc(m.title)} (${i + 2})" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
 						${changes.length ? `<h2>${pl ? 'Historia zmian' : 'Changelog'}</h2>
 						<ul class="mod-changes">${changes.map(c => `<li><b>v${esc(c.version)}</b> <time datetime="${esc(c.date)}">${day(c.date)}</time>${c.text ? `<div>${richHtml(c.text)}</div>` : ''}</li>`).join('')}</ul>` : ''}
 					</div>
@@ -1825,9 +1974,9 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	const ALL = allMods(C, DETAILS);
 	// strony do podpowiedzi w wyszukiwarce: projekty w budowie i narzędzia
 	const PAGES_IDX = [
-		...wipList(C).map(w => ({ t: w.name, k: [w.pl?.tag, w.en?.tag, w.logo?.main, w.id].filter(Boolean).join(' '), href: { pl: wipFile('pl', w), en: wipFile('en', w).replace(/^en\//, '') }, kind: { pl: 'Projekt w budowie', en: 'Work in progress' } })),
-		...((C.modding?.tools || []).length ? [{ t: { pl: 'Narzędzia do modyfikacji', en: 'Modding tools' }, k: 'narzedzia tools perf profiler icon generator modding', href: { pl: PAGES.pl.tools, en: PAGES.en.tools }, kind: { pl: 'Strona', en: 'Page' } }] : []),
-		{ t: 'Work in progress', k: 'w budowie projekty wip work in progress', href: { pl: PAGES.pl.wip, en: PAGES.en.wip }, kind: { pl: 'Strona', en: 'Page' } },
+		...wipList(C).map(w => ({ t: w.name, k: [w.pl?.tag, w.en?.tag, w.logo?.main, w.id].filter(Boolean).join(' '), href: { pl: wipFile('pl', w).replace(/\.html$/, ''), en: wipFile('en', w).replace(/^en\/|\.html$/g, '') }, kind: { pl: 'Projekt w budowie', en: 'Work in progress' } })),
+		...((C.modding?.tools || []).length ? [{ t: { pl: 'Narzędzia do modyfikacji', en: 'Modding tools' }, k: 'narzedzia tools perf profiler icon generator modding', href: { pl: PAGES.pl.tools.replace(/\.html$/, ''), en: PAGES.en.tools.replace(/\.html$/, '') }, kind: { pl: 'Strona', en: 'Page' } }] : []),
+		{ t: 'Work in progress', k: 'w budowie projekty wip work in progress', href: { pl: PAGES.pl.wip.replace(/\.html$/, ''), en: PAGES.en.wip.replace(/\.html$/, '') }, kind: { pl: 'Strona', en: 'Page' } },
 	];
 	const FEAT = featuredIds(C);
 	// nazwy pojazdów z paczek (np. „1224” w Ursus 6 Pack) — żeby wyszukiwarka znajdowała je po modelu
@@ -1835,6 +1984,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL.map(m => ({ ...m, ...(FEAT.has(String(m.id)) ? { feat: true } : {}), ...(VEHW[m.id] ? { veh: VEHW[m.id] } : {}) })), pages: PAGES_IDX }) + '\n';
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
+	for (const lang of ['pl', 'en']) { const [f, h] = appsPage(C, lang); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
 	// połączone mody: stary adres duplikatu prowadzi do moda, który został
 	{ const have = new Set(ALL.map(m => String(m.id)));
@@ -1881,8 +2031,9 @@ ${recent.map(m => {
 `;
 	}
 	const today = new Date().toISOString().slice(0, 10);
+	for (const f of Object.keys(out)) if (f.endsWith('.html')) out[f] = cleanLinks(out[f]);
 	out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-		pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') +
-		modPages.map(([f, d]) => `  <url><loc>${SITE}${f.replace(/\.html$/, '')}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<priority>0.6</priority></url>\n`).join('') + '</urlset>\n';
+		pages.map(p => `  <url><loc>${urlOf(p)}</loc><lastmod>${today}</lastmod><priority>${p === '' || p === 'modding-fs25.html' ? '1.0' : '0.7'}</priority></url>\n`).join('') +
+		modPages.map(([f, d]) => `  <url><loc>${urlOf(f)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<priority>0.6</priority></url>\n`).join('') + '</urlset>\n';
 	return out;
 }

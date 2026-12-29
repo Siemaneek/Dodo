@@ -69,11 +69,12 @@ test('strony: polityka prywatności istnieje w obu językach i prowadzą do niej
 	const out = renderSite(read('site.json'), read('images.json'), read('kingmods.json'));
 	for (const [page, priv] of [['kontakt.html', 'polityka-prywatnosci'], ['kontakt-modding.html', 'polityka-prywatnosci'], ['en/contact.html', 'privacy-policy'], ['en/modding-contact.html', 'privacy-policy']]) {
 		const main = out[page].split('<footer')[0];
-		assert.equal(main.split(`${priv}.html"`).length - 1, 2, page);
+		assert.equal(main.split(`${priv}"`).length - 1, 2, page);
 		assert.doesNotMatch(main, /bez pośredników|no middlemen/);
 	}
 	assert.match(out['polityka-prywatnosci.html'], /hreflang="en"/);
-	assert.match(out['en/privacy-policy.html'], /Privacy/);
+	assert.match(out['polityka-prywatnosci.html'], /Administratorem danych jest Dominik/);
+	assert.match(out['en/privacy-policy.html'], /data controller is Dominik/);
 	assert.match(out['sitemap.xml'], /polityka-prywatnosci/);
 	for (const [f, html] of Object.entries(out)) if (f.endsWith('.html')) assert.doesNotMatch(html, /\bundefined\b|\[object Object\]/, f);
 });

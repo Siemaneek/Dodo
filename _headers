@@ -9,6 +9,8 @@
 /images/mods/*
   Cache-Control: public, max-age=2592000
 # Logo i grafiki, które czasem podmieniamy pod tą samą nazwą — 1 dzień.
+/images/apps/*
+  Cache-Control: public, max-age=86400
 /images/brand/*
   Cache-Control: public, max-age=86400
 /images/collab/*

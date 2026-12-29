@@ -184,3 +184,6 @@ CREATE TABLE IF NOT EXISTS chat_msgs (
 CREATE INDEX IF NOT EXISTS chat_msgs_thread ON chat_msgs(thread_id, id);
 CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_fx ON chat_msgs(fx_id) WHERE fx_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_dc ON chat_msgs(dc_id) WHERE dc_id IS NOT NULL;
+
+-- kliknięcia „Pobierz” dla modów spoza KingMods (src/clicks.js)
+CREATE TABLE IF NOT EXISTS mod_clicks (mod TEXT PRIMARY KEY, n INTEGER NOT NULL);
