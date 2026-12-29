@@ -1781,7 +1781,7 @@ html[data-mode="light"] .only-dark, html:not([data-mode="light"]) .only-light { 
 .contact-hero .lead { max-width: 640px; margin-left: auto; margin-right: auto; font-size: clamp(16px, 1.5vw, 19px); }
 .contact-hero + .contact-page { padding-top: 30px; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
-.contact-strip { margin-top: 18px; padding: 22px 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.contact-strip { margin-top: 18px; padding: 22px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
 .contact.with-chat { grid-template-areas: "info chat" "form chat"; align-items: start; }
 .contact.with-chat > .contact-info { grid-area: info; }
 .contact.with-chat > form { grid-area: form; }
@@ -2097,3 +2097,13 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	html[data-site="mods"] .nav .nav-contact, html[data-site="mods"] .nav .look-btn { width: 36px; }
 	html[data-site="mods"] .nav .lang { min-width: 32px; }
 }
+
+/* „Kto za tym stoi” na stronie głównej */
+.card.team { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 48px); padding: clamp(24px, 3vw, 40px); min-height: 0; }
+.team-pic { width: clamp(96px, 15vw, 168px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: rgba(var(--fg), .07); }
+.team-pic img { width: 100%; height: 100%; object-fit: cover; }
+.team-pic img[src*="dodo-logo"] { width: 66%; height: 66%; object-fit: contain; }
+.team .body { display: grid; gap: 12px; justify-items: start; }
+.team h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); }
+.team p { margin: 0; }
+@media (max-width: 600px) { .card.team { grid-template-columns: minmax(0, 1fr); } }

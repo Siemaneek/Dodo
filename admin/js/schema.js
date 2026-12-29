@@ -187,6 +187,9 @@ export const SECTIONS = [
 				{ k: 'image', t: 'image', label: 'Zdjęcie', hint: 'Bez zdjęcia pokaże się ikona.' }, { k: 'icon', t: 'icon', label: 'Ikona (gdy brak zdjęcia)' }, { k: 'color', t: 'color', label: 'Kolor ikony' },
 				{ k: 'tag', t: 'select', label: 'Oznaczenie', options: [['', 'Brak'], ['new', 'Nowość'], ['soon', 'Wkrótce']] },
 				{ k: 'link', t: 'select', label: 'Po kliknięciu prowadzi do', options: [['', 'Nigdzie'], ['oferta', 'Oferty'], ['modding', 'Moddingu FS25'], ['detailing', 'Detailingu']] }] },
+			{ k: 'team', t: 'group', label: 'Sekcja „Kto za tym stoi”', fields: [
+				{ k: 'eyebrow', t: 'i18n', label: 'Mały napis' }, { k: 'name', t: 'i18n', label: 'Imię i nazwisko', hint: 'Puste = sekcja znika ze strony głównej i z kontaktu.' },
+				{ k: 'text', t: 'i18nArea', label: 'Tekst' }, { k: 'image', t: 'image', label: 'Zdjęcie', hint: 'Bez zdjęcia pokaże się logo.' }] },
 			{ k: 'cta', t: 'group', label: 'Sekcja „Nie wiesz, czego potrzebujesz?”', fields: [
 				{ k: 'title', t: 'i18nTitle', label: 'Nagłówek' }, { k: 'text', t: 'i18nArea', label: 'Tekst' }, { k: 'button', t: 'i18n', label: 'Przycisk' }] },
 			{ k: 'seoTitle', t: 'i18n', label: 'Tytuł w Google / na karcie przeglądarki' },

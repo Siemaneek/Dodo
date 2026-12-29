@@ -224,6 +224,21 @@
     "link": "detailing"
    }
   ],
+  "team": {
+   "eyebrow": {
+    "pl": "Kto za tym stoi",
+    "en": "Who is behind this"
+   },
+   "name": {
+    "pl": "Dominik „Dodo” Kapała",
+    "en": "Dominik “Dodo” Kapała"
+   },
+   "text": {
+    "pl": "Dodos Company to projekt trzech osób. Prowadzi go Dominik.",
+    "en": "Dodos Company is a three-person project led by Dominik."
+   },
+   "image": ""
+  },
   "cta": {
    "title": {
     "pl": "Nie wiesz jeszcze,\nczego potrzebujesz?",

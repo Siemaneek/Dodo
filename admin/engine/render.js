@@ -240,6 +240,7 @@ function contactPage(C, lang) {
 ${contactForm(C, lang)}
 				</div>
 				<div class="glass contact-strip reveal">
+					${C.home.team && tr(C.home.team.name, lang) ? `<div class="info-row">${ic('person', 'orange')}<div><small>${pl ? 'Prowadzi' : 'Run by'}</small>${esc(tr(C.home.team.name, lang))}</div></div>` : ''}
 					<div class="info-row">${ic('pin', 'blue')}<div><small>${u.addr}</small>${esc(S.address)}</div></div>
 					<div class="info-row">${ic('phone', 'green')}<div><small>${u.phone}</small><a href="tel:${esc(S.phone.replace(/[^+\d]/g, ''))}">${esc(S.phone)}</a></div></div>
 					<div class="info-row">${ic('mail', 'violet')}<div><small>${u.email}</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>
@@ -422,6 +423,26 @@ export function modStats(C) {
 }
 const fill = (s, C, lang) => { const st = modStats(C); return String(s).replace(/\{mody\}/g, st.count).replace(/\{pobrania\}/g, num(st.downloads, lang)); };
 
+/* „Kto za tym stoi” (Strona główna w panelu); puste imię = sekcji nie ma */
+function teamSection(C, lang, IMG) {
+	const M = C.home.team, T = v => tr(v, lang), pl = lang === 'pl';
+	if (!M || !T(M.name)) return '';
+	return `
+		<section id="kto">
+			<div class="wrap">
+				<div class="glass card team reveal">
+					<div class="team-pic">${imgTag(M.image || 'images/brand/dodo-logo.png', M.image ? plain(T(M.name)) : '', { IMG })}</div>
+					<div class="body">
+						<span class="eyebrow glass"><i></i>${esc(T(M.eyebrow))}</span>
+						<h2>${esc(T(M.name))}</h2>
+						<p>${fmt(T(M.text))}</p>
+						<a class="more" href="${PAGES[lang].contact}">${pl ? 'Napisz do nas' : 'Get in touch'} ${I.arrow}</a>
+					</div>
+				</div>
+			</div>
+		</section>
+`;
+}
 /* ------------------------------------------------------------------ strona główna */
 function home(C, lang, IMG) {
 	const p = PAGES[lang], H = C.home, T = v => tr(v, lang), pl = lang === 'pl';
@@ -472,7 +493,7 @@ ${services}				</div>
 			</div>
 		</section>
 
-${pcTeaser(C, lang)}
+${appsWork(lang)}${pcTeaser(C, lang)}
 		<section id="studio">
 			<div class="wrap">
 				<div class="section-head reveal">
@@ -497,6 +518,7 @@ ${pcTeaser(C, lang)}
 			</div>
 		</section>
 
+${teamSection(C, lang, IMG)}
 		<section>
 			<div class="wrap">
 				<div class="glass cta reveal">
@@ -508,7 +530,7 @@ ${pcTeaser(C, lang)}
 		</section>
 `;
 	const fname = (pl ? '' : 'en/') + p.home;
-	return [fname, shell(C, lang, fname, 0, T(H.seoTitle), T(H.seoDescription), body, MC.image)];
+	return [fname, shell(C, lang, fname, 0, T(H.seoTitle), T(H.seoDescription), body, MC.image, APPS_CSS)];
 }
 
 /* ------------------------------------------------------------------ Konfigurator PC: wersja online + pobieranie aplikacji */
@@ -737,6 +759,7 @@ const APPS = {
 		legal: 'Menedżer Ofert to niezależny program. Nie jesteśmy powiązani z Allegro. Allegro jest znakiem towarowym swojego właściciela.',
 		desc: 'Aplikacje i programy na zamówienie dla firm. Zobacz Menedżera Ofert do sprzedaży na Allegro i opisz, czego potrzebujesz.',
 		teaserP: 'Robimy programy pod konkretną firmę. Zobacz przykład: Menedżer Ofert do sprzedaży na Allegro.', teaserMore: 'Zobacz aplikacje',
+		work: 'Nasza praca', workP: 'Program na Windows, który zbudowaliśmy do sprzedaży na Allegro. Magazyn, wystawianie, oferty z kilku kont, kalkulator marży i zamówienia są w jednym miejscu.', workNote: 'Dane na zrzucie są zmyślone. Program jest niezależny od Allegro.',
 	},
 	en: {
 		eyebrow: 'Custom apps', h1: 'We build software *around your business.*',
@@ -765,6 +788,7 @@ const APPS = {
 		legal: 'Offer Manager is an independent program. We are not affiliated with Allegro. Allegro is a trademark of its owner.',
 		desc: 'Custom apps and software for businesses. See Offer Manager for selling on Allegro and tell us what you need.',
 		teaserP: 'We make programs for a specific business. See an example: Offer Manager for selling on Allegro.', teaserMore: 'See the apps',
+		work: 'Our work', workP: 'A Windows program we built for selling on Allegro. Stock, listing, offers from several accounts, a margin calculator and orders are all in one place.', workNote: 'The data in the screenshot is made up. The program is independent of Allegro.',
 	},
 };
 // zrzut w wersji ciemnej i jasnej (assets/apps.css pokazuje tę, która pasuje do trybu strony); lazy = ukryta wersja się nie pobiera
@@ -778,6 +802,20 @@ function appsTeaser(lang) {
 			<div class="wrap">
 				<a class="glass card app-teaser reveal" href="${PAGES[lang].apps}">
 					<div class="body"><h2>${L.eyebrow}</h2><p>${esc(L.teaserP)}</p><span class="more">${L.teaserMore} ${I.arrow}</span></div>
+					<div class="app-frame">${appShot('magazyn', 1290, `${L.name}: ${L.rows[0][2]}`, '(max-width: 860px) 88vw, 620px', (c, full, a) => `<img class="${c}" ${a}>`)}</div>
+				</a>
+			</div>
+		</section>
+
+`;
+}
+// prawdziwa realizacja na stronie głównej (te same zrzuty i teksty co na podstronie aplikacji)
+function appsWork(lang) {
+	const L = APPS[lang];
+	return `		<section id="realizacja">
+			<div class="wrap">
+				<a class="glass card app-teaser reveal" href="${PAGES[lang].apps}#menedzer">
+					<div class="body"><span class="eyebrow glass"><i></i>${L.work}</span><h2>${L.name}</h2><p>${esc(L.workP)}</p><span class="more">${L.see} ${I.arrow}</span><small class="muted">${esc(L.workNote)}</small></div>
 					<div class="app-frame">${appShot('magazyn', 1290, `${L.name}: ${L.rows[0][2]}`, '(max-width: 860px) 88vw, 620px', (c, full, a) => `<img class="${c}" ${a}>`)}</div>
 				</a>
 			</div>
