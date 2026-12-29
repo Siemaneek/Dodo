@@ -45,6 +45,10 @@ let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests";
 
+// podstrona „Aplikacje na zamówienie” (dopisana osobno, żeby nie zmieniać długich list wyżej)
+PAGES.pl.apps = 'aplikacje.html'; PAGES.en.apps = 'apps.html';
+PAIR['aplikacje.html'] = 'en/apps.html'; PAIR['en/apps.html'] = 'aplikacje.html';
+
 /* ------------------------------------------------------------------ obrazy (srcset z rejestru) */
 function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-width: 1180px) 50vw, 640px', lazy = false, extra = '', high = false, IMG = {} } = {}) {
 	const a = [`src="${esc(src)}"`];
@@ -653,7 +657,7 @@ ${services}				</div>
 			</div>
 		</section>
 
-		<section>
+${appsTeaser(lang)}		<section>
 			<div class="wrap">
 				<div class="section-head reveal">
 					<span class="eyebrow glass"><i></i>${pl ? 'Proces' : 'Process'}</span>
@@ -687,7 +691,138 @@ ${services}				</div>
 		</section>
 `;
 	const fname = (pl ? '' : 'en/') + p.plan;
-	return [fname, shell(C, lang, fname, 1, pl ? 'Oferta — Dodos Company' : 'Services — Dodos Company', T(O.seoDescription), body)];
+	return [fname, shell(C, lang, fname, 1, pl ? 'Oferta — Dodos Company' : 'Services — Dodos Company', T(O.seoDescription), body, undefined, APPS_CSS)];
+}
+
+/* ------------------------------------------------------------------ aplikacje na zamówienie (podstrona oferty) */
+const APPS_CSS = `\n\t<link rel="stylesheet" href="assets/apps.css?v=${ASSET_V}">`;
+const APPS = {
+	pl: {
+		eyebrow: 'Aplikacje na zamówienie', h1: 'Budujemy programy *pod Twoją firmę.*',
+		lead: 'Gdy gotowe narzędzie nie pasuje do tego, jak pracujesz, robimy własne. Niżej jeden z naszych programów: Menedżer Ofert dla sprzedawców na Allegro.',
+		ask: 'Opisz swój pomysł', see: 'Zobacz program', whatH: 'Co możemy dla Ciebie zbudować',
+		what: [
+			['code', 'violet', 'Programy na komputer', 'Jedno okno zamiast kilku arkuszy i otwartych kart. Z kontami dla pracowników i historią zmian.'],
+			['globe', 'teal', 'Narzędzia w przeglądarce', 'Konfiguratory, kalkulatory i panele, które działają bez instalacji. Przykład: nasz **Konfigurator PC**.', 'Otwórz konfigurator'],
+			['bolt', 'blue', 'Połączenia i automatyzacje', 'Łączymy sklep, magazyn, arkusze i serwisy sprzedażowe, żeby nikt nie przepisywał danych ręcznie.'],
+		],
+		ours: 'Nasz program', name: 'Menedżer Ofert',
+		text: 'Program na Windows do prowadzenia sprzedaży na Allegro. Łączysz go ze swoim kontem i sklepem, a potem pracujesz na własnych produktach, cenach i zasadach.',
+		zoom: 'Powiększ',
+		rows: [
+			['magazyn', 1290, 'Magazyn', 'Produkty ze sklepu ze stanem, ceną i liczbą ofert. Od razu widać, czego jeszcze nie wystawiono.'],
+			['wystawianie', 1290, 'Wystawianie', 'Zaznaczasz produkty, a program przygotowuje cenę, zdjęcia i opis. Przed wysłaniem pokazuje braki i podgląd.'],
+			['oferty', 1290, 'Oferty z kilku kont', 'Jedna lista dla wszystkich kont. Szukasz, edytujesz, kończysz i wznawiasz oferty bez przelogowywania.'],
+			['kalkulator', 870, 'Kalkulator marży', 'Liczy, co zostaje po prowizji, dostawie i VAT. Działa też w drugą stronę: podajesz marżę, dostajesz cenę.'],
+			['zamowienia', 1290, 'Zamówienia', 'Zamówienia ze wszystkich kont w jednym miejscu, ze statusem i listą rzeczy do spakowania.'],
+		],
+		demo: 'Produkty, marki, ceny i klienci na zrzutach są zmyślone.',
+		fitH: 'Co dopasowujemy do Ciebie', fitP: 'Podstawa jest gotowa, a resztę ustawiamy pod Twoją firmę. Zakres i koszt poznajesz przed startem prac.',
+		chips: ['Twoje konta Allegro', 'Twój sklep i magazyn', 'zasady liczenia cen', 'wzory opisów', 'role pracowników', 'logo i kolory'],
+		askH: 'Chcesz taki program albo zupełnie inny?', askP: 'Napisz, co dziś robicie ręcznie. Sprawdzimy, czy da się to zamknąć w jednym narzędziu.',
+		write: 'Napisz do nas', how: 'Jak pracujemy',
+		legal: 'Menedżer Ofert to niezależny program. Nie jesteśmy powiązani z Allegro. Allegro jest znakiem towarowym swojego właściciela.',
+		desc: 'Aplikacje i programy na zamówienie dla firm. Zobacz Menedżera Ofert do sprzedaży na Allegro i opisz, czego potrzebujesz.',
+		teaserP: 'Robimy programy pod konkretną firmę. Zobacz przykład: Menedżer Ofert do sprzedaży na Allegro.', teaserMore: 'Zobacz aplikacje',
+	},
+	en: {
+		eyebrow: 'Custom apps', h1: 'We build software *around your business.*',
+		lead: 'When an off-the-shelf tool does not fit the way you work, we make one that does. Below is one of our programs: Offer Manager (Menedżer Ofert) for sellers on Allegro, the Polish marketplace.',
+		ask: 'Describe your idea', see: 'See the program', whatH: 'What we can build for you',
+		what: [
+			['code', 'violet', 'Desktop programs', 'One window instead of several spreadsheets and open tabs. With staff accounts and a change history.'],
+			['globe', 'teal', 'Browser tools', 'Configurators, calculators and dashboards that work without installing anything. Example: our **PC Configurator**.', 'Open the configurator'],
+			['bolt', 'blue', 'Integrations and automation', 'We connect your shop, warehouse, spreadsheets and sales platforms so that nobody retypes data by hand.'],
+		],
+		ours: 'Our program', name: 'Offer Manager',
+		text: 'A Windows program for running your sales on Allegro. You connect it to your account and shop, then work with your own products, prices and rules.',
+		zoom: 'Enlarge',
+		rows: [
+			['magazyn', 1290, 'Warehouse', 'Products from your shop with stock, price and number of offers. You can see at once what has not been listed yet.'],
+			['wystawianie', 1290, 'Listing', 'You select products and the program prepares the price, photos and description. Before sending, it shows what is missing and a preview.'],
+			['oferty', 1290, 'Offers from several accounts', 'One list for all accounts. Search, edit, end and resume offers without switching logins.'],
+			['kalkulator', 870, 'Margin calculator', 'Works out what is left after commission, delivery and VAT. It also works the other way: enter a margin, get a price.'],
+			['zamowienia', 1290, 'Orders', 'Orders from all accounts in one place, with their status and a list of items to pack.'],
+		],
+		demo: 'The products, brands, prices and customers in the screenshots are made up. The screenshots show the Polish interface.',
+		fitH: 'What we adapt to you', fitP: 'The core is ready and we set up the rest for your business. You know the scope and cost before work starts.',
+		chips: ['your Allegro accounts', 'your shop and warehouse', 'pricing rules', 'description templates', 'staff roles', 'logo and colours'],
+		askH: 'Want a program like this, or something completely different?', askP: 'Tell us what you do by hand today. We will check whether one tool can handle it.',
+		write: 'Write to us', how: 'How we work',
+		legal: 'Offer Manager is an independent program. We are not affiliated with Allegro. Allegro is a trademark of its owner.',
+		desc: 'Custom apps and software for businesses. See Offer Manager for selling on Allegro and tell us what you need.',
+		teaserP: 'We make programs for a specific business. See an example: Offer Manager for selling on Allegro.', teaserMore: 'See the apps',
+	},
+};
+// zrzut w wersji ciemnej i jasnej (assets/apps.css pokazuje tę, która pasuje do trybu strony); lazy = ukryta wersja się nie pobiera
+const appShot = (id, h, alt, sizes, wrap) => ['', '-light'].map(m => {
+	const src = `images/apps/menedzer-${id}${m}`;
+	return wrap(m ? 'only-light' : 'only-dark', `${src}.webp`, `src="${src}-1080.webp" srcset="${src}-1080.webp 1080w, ${src}.webp 2160w" sizes="${sizes}" width="2160" height="${h}" decoding="async" loading="lazy" alt="${esc(alt)}"`);
+}).join('');
+function appsTeaser(lang) {
+	const L = APPS[lang];
+	return `		<section>
+			<div class="wrap">
+				<a class="glass card app-teaser reveal" href="${PAGES[lang].apps}">
+					<div class="body"><h2>${L.eyebrow}</h2><p>${esc(L.teaserP)}</p><span class="more">${L.teaserMore} ${I.arrow}</span></div>
+					<div class="app-frame">${appShot('magazyn', 1290, `${L.name}: ${L.rows[0][2]}`, '(max-width: 860px) 88vw, 620px', (c, full, a) => `<img class="${c}" ${a}>`)}</div>
+				</a>
+			</div>
+		</section>
+
+`;
+}
+function appsPage(C, lang) {
+	const p = PAGES[lang], L = APPS[lang];
+	const what = L.what.map(([icon, color, t, text, more]) => card('span-2', icon, color, t, text, more ? { href: p.pc, more } : {})).join('');
+	const rows = L.rows.map(([id, h, t, text]) => `					<li class="app-row reveal"><div class="app-text"><h3>${esc(t)}</h3><p>${esc(text)}</p></div>${appShot(id, h, `${L.name}: ${t}`, '(max-width: 860px) 92vw, 780px', (c, full, a) => `<a class="app-frame ${c}" href="${full}" data-lightbox="${esc(`${L.name}: ${t}`)}" aria-label="${esc(`${L.zoom}: ${t}`)}"><img ${a}></a>`)}</li>`).join('\n');
+	const body = `		<section class="page-hero">
+			<div class="wrap center">
+				<span class="eyebrow glass reveal"><i></i>${L.eyebrow}</span>
+				<h1 data-split>${title(L.h1)}</h1>
+				<p class="lead reveal">${esc(L.lead)}</p>
+				<div class="actions center reveal"><a class="btn primary" href="#kontakt">${L.ask} ${I.arrow}</a><a class="btn" href="#menedzer">${L.see}</a></div>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="section-head reveal"><h2>${L.whatH}</h2></div>
+				<div class="bento">
+${what}				</div>
+			</div>
+		</section>
+
+		<section id="menedzer">
+			<div class="wrap">
+				<div class="section-head reveal">
+					<span class="eyebrow glass"><i></i>${L.ours}</span>
+					<h2>${L.name}</h2>
+					<p class="lead">${esc(L.text)}</p>
+				</div>
+				<ul class="app-rows">
+${rows}
+				</ul>
+				<p class="muted app-note">${esc(L.demo)}</p>
+			</div>
+		</section>
+
+		<section>
+			<div class="wrap">
+				<div class="glass cta reveal">
+					<h2>${L.fitH}</h2>
+					<p class="lead">${esc(L.fitP)}</p>
+					<div class="chips center-chips">${L.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>
+					<h3 class="app-ask">${esc(L.askH)}</h3>
+					<p class="muted">${esc(L.askP)}</p>
+					<div class="actions"><a class="btn primary" href="#kontakt">${L.write} ${I.arrow}</a><a class="btn" href="${p.plan}">${L.how}</a></div>
+				</div>
+				<p class="muted app-note">${esc(L.legal)}</p>
+			</div>
+		</section>
+`;
+	const fname = (lang === 'pl' ? '' : 'en/') + p.apps;
+	return [fname, shell(C, lang, fname, 1, `${L.eyebrow} — Dodos Company`, L.desc, body, 'images/apps/menedzer-magazyn.webp', APPS_CSS)];
 }
 
 /* ------------------------------------------------------------------ modding */
@@ -1728,6 +1863,7 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	out['content/mods-index.json'] = JSON.stringify({ updated: live?.updated || null, mods: ALL.map(m => ({ ...m, ...(FEAT.has(String(m.id)) ? { feat: true } : {}), ...(VEHW[m.id] ? { veh: VEHW[m.id] } : {}) })), pages: PAGES_IDX }) + '\n';
 	// osobne strony modów (tylko mody z KingMods, z numerem)
 	const modPages = [];
+	for (const lang of ['pl', 'en']) { const [f, h] = appsPage(C, lang); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const m of ALL) if (m.id) for (const lang of ['pl', 'en']) { const [f, h] = modDetailPage(C, lang, m, ALL); out[f] = fixPaths(f, h); modPages.push([f, (m.date || '').slice(0, 10)]); }
 	// połączone mody: stary adres duplikatu prowadzi do moda, który został
 	{ const have = new Set(ALL.map(m => String(m.id)));
