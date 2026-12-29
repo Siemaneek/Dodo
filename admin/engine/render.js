@@ -39,7 +39,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261228-h';
+export const ASSET_V = '20261229-m';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -118,8 +118,8 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 	<script src="assets/boot.js?v=${ASSET_V}"></script>
 	<link rel="stylesheet" href="assets/site.css?v=${ASSET_V}">
 	<script src="assets/site.js?v=${ASSET_V}" defer></script>
-	<script src="assets/glass.js?v=${ASSET_V}" defer></script>${modsSite ? `
-	<script src="assets/mods-look.js?v=${ASSET_V}" defer></script>` : ''}
+	<script src="assets/glass.js?v=${ASSET_V}" defer></script>
+	<script src="assets/mods-look.js?v=${ASSET_V}" defer></script>
 </head>
 <body>
 	<a class="skip-link" href="#tresc">${lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
@@ -134,9 +134,8 @@ function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mo
 		${modsSite ? '' : `<nav class="nav-links" aria-label="Menu"><span class="nav-pill" aria-hidden="true"></span>${links}</nav>`}
 		<div class="nav-actions">
 			${modsSite ? `<a class="nav-contact nav-home" href="${p.home}" aria-label="${lang === 'pl' ? 'Strona główna Dodos Company' : 'Dodos Company home page'}" title="dodoscompany.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg><span>Dodos Company</span></a><a class="nav-contact" href="${p.mcontact}"${fname.endsWith(p.mcontact) ? ' aria-current="page"' : ''} aria-label="${lang === 'pl' ? 'Kontakt i czat z zespołem' : 'Contact and chat with the team'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>${lang === 'pl' ? 'Kontakt' : 'Contact'}</span></a>` : ''}
-			<button class="mode-sw" type="button" role="switch" aria-checked="false" data-mode-switch aria-label="${lang === 'pl' ? 'Jasny tryb' : 'Light mode'}" title="${lang === 'pl' ? 'Tryb jasny / ciemny' : 'Light / dark mode'}"><span class="mode-sw-knob" aria-hidden="true"><svg class="i-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 14.5A8.5 8.5 0 0 1 9.5 3.6a.7.7 0 0 0-.9-.8A9.6 9.6 0 1 0 21.2 15.4a.7.7 0 0 0-.8-.9z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span></button>
-			${modsSite ? `<button class="look-btn" type="button" aria-label="${lang === 'pl' ? 'Wygląd strony' : 'Appearance'}" aria-haspopup="dialog" aria-expanded="false" aria-controls="look-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 10.8C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button>` : ''}
-			<a class="lang" href="${other}" hreflang="${lang === 'pl' ? 'en' : 'pl'}">${lang === 'pl' ? 'EN' : 'PL'}</a>
+			<button class="look-btn" type="button" aria-label="${lang === 'pl' ? 'Wygląd strony' : 'Appearance'}" title="${lang === 'pl' ? 'Motyw i tryb jasny / ciemny' : 'Theme and light / dark mode'}" aria-haspopup="dialog" aria-expanded="false" aria-controls="look-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 10.8C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button>
+			<a class="lang" href="${other}" title="${lang === 'pl' ? 'English version' : 'Wersja polska'}" hreflang="${lang === 'pl' ? 'en' : 'pl'}">${lang === 'pl' ? 'EN' : 'PL'}</a>
 			${modsSite ? '' : `<button class="menu-btn" aria-label="${u.menu}" aria-expanded="false"><span></span><span></span><span></span></button>`}
 		</div>
 	</header>
