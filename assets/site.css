@@ -2041,7 +2041,7 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	.mod-thumbs img { width: 118px; }
 }
 /* okno moda: pasek z „Pobierz”, gdy przycisk przy tytule jest poza ekranem */
-.sheet-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: rgba(var(--sf), .97); border-top: 1px solid rgba(var(--fg), .12); border-radius: 0 0 29px 29px; transform: translateY(105%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
+.sheet-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: rgb(var(--sf)); border-top: 1px solid rgba(var(--fg), .12); border-radius: 0 0 29px 29px; transform: translateY(105%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
 .sheet-bar.on { transform: none; visibility: visible; transition: transform .3s var(--ease); }
 .sheet-bar b { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
 .sheet-bar .btn { flex: none; }
@@ -2081,6 +2081,14 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 @media (max-width: 400px) {
 	html[data-site="mods"] .nav { padding-left: 10px; gap: 4px; }
 	html[data-site="mods"] .brand { gap: 6px; font-size: 14px; }
-	html[data-site="mods"] .nav .nav-contact, html[data-site="mods"] .nav .look-btn { width: 40px; }
+	html[data-site="mods"] .nav .nav-contact, html[data-site="mods"] .nav .look-btn { width: 40px; height: 44px; }
 	html[data-site="mods"] .nav .lang { min-width: 38px; padding-inline: 4px; }
+}
+@media (max-width: 345px) {
+	.nav { padding-left: 9px; gap: 3px; }
+	.nav .brand { gap: 5px; font-size: 13px; letter-spacing: -.02em; }
+	.nav .brand img { width: 24px; height: 24px; }
+	html[data-site="mods"] .nav .brand { font-size: 12.5px; }
+	html[data-site="mods"] .nav .nav-contact, html[data-site="mods"] .nav .look-btn { width: 36px; }
+	html[data-site="mods"] .nav .lang { min-width: 32px; }
 }
