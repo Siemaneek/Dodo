@@ -73,7 +73,7 @@ function imgTag(src, alt, { cls = '', sizes = '(max-width: 760px) 92vw, (max-wid
 }
 
 /* ------------------------------------------------------------------ szkielet strony */
-function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/mods/bjornholm-1.jpg', extraHead = '') {
+function shell(C, lang, fname, active, pageTitle, desc, body, ogImg = 'images/og/dodos-company.jpg', extraHead = '') {
 	const p = PAGES[lang], u = UI[lang], S = C.settings;
 	const pre = fname.includes('/') ? 'en/' : '';
 	const hrefs = [p.home, p.plan, p.mod, p.contact, p.pc]; // „Kontakt” otwiera osobną stronę: formularz + czat z zespołem
@@ -612,7 +612,7 @@ function pcPage(C, lang) {
 	const head = `
 	<link rel="stylesheet" href="assets/konfigurator.css?v=${ASSET_V}">
 	<script src="assets/konfigurator.js?v=${ASSET_V}" type="module"></script>`;
-	return [fname, shell(C, lang, fname, 4, t('Konfigurator PC online i aplikacja — Dodos Company', 'PC Configurator online and app — Dodos Company'), T(A.seoDescription), body, 'images/brand/icon-512.png', head)];
+	return [fname, shell(C, lang, fname, 4, t('Konfigurator PC online i aplikacja — Dodos Company', 'PC Configurator online and app — Dodos Company'), T(A.seoDescription), body, `images/og/konfigurator-${lang}.jpg`, head)];
 }
 // kafelek na stronie głównej
 function pcTeaser(C, lang) {
@@ -1420,7 +1420,7 @@ ${(D.services || []).map(s => card('span-2', s.icon, s.color, T(s.title), T(s.te
 		</section>
 `;
 	const fname = (pl ? '' : 'en/') + p.det;
-	return [fname, shell(C, lang, fname, -1, pl ? 'Detailing samochodowy — Dodos Company' : 'Car detailing — Dodos Company', plain(T(D.seoDescription || D.lead)).slice(0, 200), body)];
+	return [fname, shell(C, lang, fname, -1, pl ? 'Detailing samochodowy — Dodos Company' : 'Car detailing — Dodos Company', plain(T(D.seoDescription || D.lead)).slice(0, 200), body, `images/og/detailing-${lang}.jpg`)];
 }
 
 function notFound(C) {
