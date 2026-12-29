@@ -347,7 +347,7 @@
 	}
 })();
 
-/* Przełącznik trybu jasny / ciemny w pasku (stan trzyma assets/boot.js — window.dodoMode) */
+/* Dawny przełącznik trybu w pasku — teraz tryb jest w okienku „Wygląd”. Zostaje dla stron, których bot jeszcze nie przebudował (stan trzyma assets/boot.js — window.dodoMode) */
 (() => {
 	const M = window.dodoMode, sws = document.querySelectorAll('[data-mode-switch]');
 	if (!M || !sws.length) return;

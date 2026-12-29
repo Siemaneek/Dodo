@@ -29,11 +29,10 @@ document.documentElement.classList.add('js');
 	hair(); window.addEventListener('resize', hair);
 })();
 
-/* Wygląd części modderskiej (motyw, własne kolory, poświata, animacje) — wybór gościa zapisany w jego przeglądarce.
-   Wczytywany tutaj, przed stylami, żeby strona nie mignęła domyślnymi kolorami. Strona firmowa tego nie używa. */
+/* Wygląd strony (motyw, własne kolory, poświata, animacje) — wybór gościa zapisany w jego przeglądarce, wspólny dla strony firmowej i modderskiej.
+   Wczytywany tutaj, przed stylami, żeby strona nie mignęła domyślnymi kolorami. Motyw startowy z panelu (data-look) ma tylko część modderska. */
 (function () {
 	var root = document.documentElement;
-	if (root.dataset.site !== 'mods') return;
 	var KEY = 'dodo-mods-look', THEMES = ['aurora', 'farma', 'zachod', 'ocean', 'karmazyn', 'korupcja', 'czern', 'custom'];
 	// motyw startowy ustawiony w panelu strony (html[data-look]); czytany na bieżąco, bo panel administratora poznaje go dopiero po wczytaniu ustawień
 	function def() { return THEMES.indexOf(root.dataset.look) > 0 && root.dataset.look !== 'custom' ? root.dataset.look : 'aurora'; }
