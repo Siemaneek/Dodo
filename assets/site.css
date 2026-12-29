@@ -2100,7 +2100,7 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 
 /* „Kto za tym stoi” na stronie głównej */
 .card.team { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 48px); padding: clamp(24px, 3vw, 40px); min-height: 0; }
-.team-pic { width: clamp(96px, 15vw, 168px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: rgba(var(--fg), .07); }
+.team-pic { width: clamp(96px, 15vw, 168px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #14161e; }
 .team-pic img { width: 100%; height: 100%; object-fit: cover; }
 .team-pic img[src*="dodo-logo"] { width: 66%; height: 66%; object-fit: contain; }
 .team .body { display: grid; gap: 12px; justify-items: start; }
