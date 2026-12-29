@@ -15,7 +15,7 @@
  "rating": 2.4,
  "version": "1.0.8.3",
  "date": "2026-12-29T07:25:45Z",
- "downloads": 5250,
+ "downloads": 5262,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -61,8 +61,18 @@
    }
   ]
  },
- "commentCount": 13,
+ "commentCount": 14,
  "comments": [
+  {
+   "id": "289456",
+   "author": "Maskio",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2026-12-29T12:52:59Z",
+   "text": "does the  map has the moose easter egg from fs15?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "289009",
    "author": "Maskio",
@@ -114,5 +124,5 @@
    "replies": 4
   }
  ],
- "updated": "2026-12-29T12:25:29.397Z"
+ "updated": "2026-12-29T12:56:18.181Z"
 }
