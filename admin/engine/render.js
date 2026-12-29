@@ -1392,7 +1392,7 @@ const PRIV = {
 		lead: 'Piszemy prosto, jakie dane trafiają do nas przez tę stronę, po co, gdzie i na jak długo. Nie sprzedajemy danych, nie pokazujemy reklam i nie śledzimy Cię między stronami.',
 		sections: [
 			['Kto odpowiada za dane', S => [
-				`Administratorem danych jest Dominik „Dodo” Kapała, ${S.address}. Dodos Company to projekt trzech osób, a nie zarejestrowana firma. W sprawach danych napisz na adres e-mail poniżej albo zadzwoń: ${S.phone}.`], 'mail'],
+				`Administratorem danych jest Dominik „Dodo” Kapała, ${S.address}. Dodos Company to projekt siedmiu osób, a nie zarejestrowana firma. W sprawach danych napisz na adres e-mail poniżej albo zadzwoń: ${S.phone}.`], 'mail'],
 			['Czat z zespołem', () => [
 				'Zapisujemy treść rozmowy, nazwę lub nick (jeśli je podasz), język, stronę, z której piszesz, i datę. Możesz pisać anonimowo.',
 				'Rozmowę widzi nasz zespół w panelu strony. Wiadomości trafiają też na nasze prywatne kanały na Discordzie i Fluxerze, żebyśmy mogli szybciej odpisać.',
@@ -1431,7 +1431,7 @@ const PRIV = {
 		lead: 'In plain words: what data reaches us through this site, why, where it goes and how long we keep it. We do not sell data, show ads or track you across websites.',
 		sections: [
 			['Who is responsible', S => [
-				`The data controller is Dominik “Dodo” Kapała, ${S.address}. Dodos Company is a project run by three people, not a registered company. For anything about your data, write to the email address below or call ${S.phone}.`], 'mail'],
+				`The data controller is Dominik “Dodo” Kapała, ${S.address}. Dodos Company is a project run by seven people, not a registered company. For anything about your data, write to the email address below or call ${S.phone}.`], 'mail'],
 			['Chat with the team', () => [
 				'We store the conversation, your name or nickname (if you give one), the language, the page you write from and the date. You can write anonymously.',
 				'Our team sees the conversation in the site panel. Messages are also copied to our private channels on Discord and Fluxer so that we can reply faster.',
