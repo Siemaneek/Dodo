@@ -1497,7 +1497,7 @@ img.km-fs.img-failed, .brand img.img-failed { display: none; }
 .skip-link:focus { transform: none; outline: 2px solid var(--accent); outline-offset: 2px; }
 main:focus { outline: none; }
 
-/* ================= Wygląd części modderskiej: motywy i ustawienia gościa (assets/boot.js + assets/mods-look.js) ================= */
+/* ================= Wygląd strony: motywy i ustawienia gościa (assets/boot.js + assets/mods-look.js) ================= */
 html[data-theme] { --accent-soft: color-mix(in srgb, var(--accent) 62%, var(--tone)); --g1: color-mix(in srgb, var(--accent) 26%, var(--tone)); --g2: color-mix(in srgb, var(--accent) 52%, var(--tone)); --g3: color-mix(in srgb, var(--accent-2) 44%, var(--tone)); }
 html[data-theme="farma"] { --accent: #4ade80; --acc: 74, 222, 128; --accent-2: #facc15; --acc2: 250, 204, 21; --au1: 21, 128, 61; --au2: 77, 124, 15; --au3: 202, 138, 4; }
 html:not([data-mode="light"])[data-theme="farma"] { --bg: #050a06; --bgc: 5, 10, 6; }
@@ -1533,6 +1533,16 @@ html[data-motion="off"]::view-transition-old(root), html[data-motion="off"]::vie
 .look-btn svg { width: 18px; height: 18px; }
 html:not(.js) .look-btn { display: none; }
 
+/* pasek: przycisk wyglądu i język to jedna para, na stronie firmowej oddzielona od menu cienką kreską */
+.nav .lang { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; }
+.nav-links + .nav-actions { gap: 2px; padding-left: 9px; position: relative; }
+.nav-links + .nav-actions::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 18px; margin-top: -9px; background: rgba(var(--fg), .16); }
+@media (max-width: 760px) { .nav-links + .nav-actions::before { display: none; } .nav .menu-btn { margin-left: 4px; } }
+
+/* mały tablet: menu w jednym wierszu */
+.nav-links a { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 860px) { .nav-links a { padding-inline: 9px; } }
+
 /* okienko ustawień */
 .look-panel { position: fixed; z-index: 60; top: 74px; right: max(12px, calc(50% - 490px)); width: min(368px, calc(100vw - 24px)); max-height: calc(100dvh - 90px); overflow: auto; padding: 18px; border-radius: 24px; background: rgba(var(--sf), .94); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(var(--fg), .14), 0 30px 70px -20px rgba(var(--shd), .9); transform-origin: top right; animation: look-in .22s var(--liquid); }
 .look-panel[hidden] { display: none; }
@@ -1542,6 +1552,11 @@ html:not(.js) .look-btn { display: none; }
 .look-x { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(var(--fg), .08); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; }
 .look-x:hover { background: rgba(var(--fg), .16); }
 .look-label { margin: 14px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.look-head + .look-label { margin-top: 0; }
+.look-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: rgba(var(--fg), .07); }
+.look-mode { padding: 8px 6px; border: 0; border-radius: 10px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.look-mode:hover { color: var(--text); }
+.look-mode[aria-pressed="true"] { background: rgba(var(--fg), .16); color: var(--text); }
 .look-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .look-theme { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 14px; background: rgba(var(--fg), .06); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(var(--fg), .08); transition: background .2s, box-shadow .2s; }
 .look-theme:hover { background: rgba(var(--fg), .1); }
@@ -1721,7 +1736,7 @@ html.lg-glass .sheet-panel.lg-on .btn.primary { text-shadow: none; }
 .sheet:not(.on) .lg-on, .lightbox:not(.on) .lg-on { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 /* =====================================================================
-   Przełącznik trybu jasny / ciemny (pasek nawigacji) + poprawki trybu jasnego
+   Dawny przełącznik trybu w pasku (tylko strony, których bot jeszcze nie przebudował) + poprawki trybu jasnego
    ===================================================================== */
 .mode-sw { flex: none; position: relative; width: 46px; height: 26px; margin: 0 2px; padding: 0; border: 0; border-radius: 999px; background: rgba(var(--fg), .16); cursor: pointer; transition: background .25s; }
 .mode-sw:hover { background: rgba(var(--fg), .26); }
@@ -1990,5 +2005,5 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	html[data-site="mods"] .nav-actions { gap: 3px; }
 	html[data-site="mods"] .nav-contact { width: 32px; height: 32px; }
 	html[data-site="mods"] .nav .look-btn { width: 30px; }
-	html[data-site="mods"] .nav .lang { padding-inline: 6px; }
+	html[data-site="mods"] .nav .lang { min-width: 0; padding-inline: 6px; }
 }
