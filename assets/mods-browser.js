@@ -13,12 +13,12 @@
 		results: n => `${n} ${n === 1 ? 'wynik' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'wyniki' : 'wyników'}`,
 		searchFor: q => `Wyniki wyszukiwania dla „${q}”`, near: q => `Podobne do „${q}”`, didYou: 'Może chodziło o:', title: 'Nowe mody FS25', page: n => `Strona ${n}`, all: n => `Zobacz wszystkie wyniki (${n})`,
 		brand: n => `${n} ${pf(n, 'mod', 'mody', 'modów')} na stronie`, creator: n => `Twórca · ${n} ${pf(n, 'mod', 'mody', 'modów')}`, none: 'Brak wyników', updated: 'Zaktualizowano', fresh: 'Nowość',
-		by: 'Autor', clear: 'Wyczyść filtry', creatorOf: n => `Mody: ${n}`, next: 'Następna strona', prev: 'Poprzednia strona', more: 'Więcej — pokaż wszystkie mody',
+		by: 'Autor', clear: 'Wyczyść filtry', off: t => `Usuń filtr: ${t}`, wide: n => `Szukaj bez filtrów (${n})`, creatorOf: n => `Mody: ${n}`, next: 'Następna strona', prev: 'Poprzednia strona', more: 'Więcej — pokaż wszystkie mody',
 		profile: 'Profil na KingMods', about: 'O współpracy',
 	} : {
 		results: n => `${n} result${n === 1 ? '' : 's'}`, searchFor: q => `Search results for “${q}”`, near: q => `Similar to “${q}”`, didYou: 'Did you mean:', title: 'New FS25 Mods', page: n => `Page ${n}`, all: n => `See all ${n} results`,
 		brand: n => `${n} mod${n === 1 ? '' : 's'} on our site`, creator: n => `Creator · ${n} mod${n === 1 ? '' : 's'}`, none: 'No results', updated: 'Updated', fresh: 'New',
-		by: 'By', clear: 'Clear filters', creatorOf: n => `Mods: ${n}`, next: 'Next page', prev: 'Previous page', more: 'More — show all mods',
+		by: 'By', clear: 'Clear filters', off: t => `Remove filter: ${t}`, wide: n => `Search without filters (${n})`, creatorOf: n => `Mods: ${n}`, next: 'Next page', prev: 'Previous page', more: 'More — show all mods',
 		profile: 'KingMods profile', about: 'About the collab',
 	};
 	const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -206,6 +206,17 @@
 	const grid = $('[data-grid]', cat), pagesEl = $('[data-pages]', cat), title = $('[data-title]', cat), pill = $('[data-pill]', cat), empty = $('[data-empty]', cat), active = $('[data-active]', cat);
 	const form = $('[data-ms]', cat), input = form && $('input', form);
 	if (form) form.dataset.live = '1';
+	// włączone filtry nad listą (każdy można zdjąć), ich liczba na przycisku i podpowiedź, gdy szukanie zawęża filtr
+	const chosen = document.createElement('div'); chosen.className = 'km-chosen'; chosen.hidden = true; active.before(chosen);
+	const sum = fd && $('summary', fd), SUM = sum ? sum.textContent : '';
+	const label = (k, v) => $(`input[data-f="${k}"][value="${CSS.escape(v)}"]`, cat)?.closest('label')?.querySelector('span')?.textContent || v;
+	const showChosen = (n, total) => {
+		const on = ['a', 'k', 'b'].flatMap(k => [...st.f[k]].map(v => [k, v]));
+		chosen.hidden = !on.length;
+		chosen.innerHTML = on.map(([k, v]) => `<button type="button" data-off="${k}" value="${esc(v)}" aria-label="${esc(L.off(label(k, v)))}">${esc(label(k, v))}<span aria-hidden="true">×</span></button>`).join('') +
+			(st.q && total > n ? `<button type="button" class="link-btn" data-wide>${L.wide(total)}</button>` : '');
+		if (sum) sum.textContent = SUM + (on.length ? ` (${on.length})` : '');
+	};
 	const relBtn = $('[data-sort="rel"]', cat), TITLE = title.textContent;
 	const st = { q: '', sort: 'new', page: 1, f: { a: new Set(), k: new Set(), b: new Set() } };
 	const fromUrl = () => {
@@ -238,6 +249,7 @@
 		// bez wyszukiwania części zestawów są schowane w modzie głównym; wyszukiwarka znajduje je normalnie
 		let list = st.q ? search(mods, st.q).map(x => x.m) : mods.filter(m => !m.in && inGame(m)), sim = false;
 		if (st.q && !list.length) { list = near(mods, st.q).map(x => x.m); sim = list.length > 0; }
+		const total = list.length;
 		for (const k of ['a', 'k', 'b']) if (st.f[k].size) list = list.filter(m => st.f[k].has(k === 'a' ? m.a : k === 'k' ? m.ck : m.brand?.slug));
 		const by = { new: (a, b) => String(b.date).localeCompare(String(a.date)), old: (a, b) => String(a.date).localeCompare(String(b.date)), top: (a, b) => b.dl - a.dl, rate: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.dl - a.dl, trend: (a, b) => (b.trend || 0) - (a.trend || 0) || b.dl - a.dl };
 		SHOW_TREND = st.sort === 'trend';
@@ -247,6 +259,7 @@
 		grid.className = st.q ? 'km-rows' : 'km-grid';
 		grid.innerHTML = slice.map(st.q ? row : card).join('');
 		empty.hidden = list.length > 0;
+		showChosen(list.length, total);
 		pagesEl.innerHTML = pager(st.page, pages);
 		title.textContent = st.q ? (sim ? L.near : L.searchFor)(st.q) : TITLE;
 		pill.textContent = st.q ? L.results(list.length) : L.page(st.page);
@@ -270,6 +283,9 @@
 		if (pg) { e.preventDefault(); st.page = +pg.dataset.page; toUrl(true); render(true); return; }
 		const so = e.target.closest('[data-sort]');
 		if (so) { st.sort = so.dataset.sort; st.page = 1; toUrl(false); render(false); return; }
+		const off = e.target.closest('[data-off]');
+		if (off) { st.f[off.dataset.off].delete(off.value); st.page = 1; toUrl(false); render(false); return; }
+		if (e.target.closest('[data-wide]')) { for (const k in st.f) st.f[k].clear(); st.page = 1; toUrl(false); render(false); return; }
 		if (e.target.closest('[data-reset]')) { st.q = ''; for (const k in st.f) st.f[k].clear(); st.sort = 'new'; st.page = 1; toUrl(false); render(false); }
 	});
 	cat.addEventListener('change', e => {

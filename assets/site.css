@@ -2007,3 +2007,9 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	html[data-site="mods"] .nav .look-btn { width: 30px; }
 	html[data-site="mods"] .nav .lang { min-width: 0; padding-inline: 6px; }
 }
+
+/* włączone filtry nad listą modów */
+.km-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.km-chosen[hidden] { display: none; }
+.km-chosen [data-off] { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid rgba(var(--fg), .16); border-radius: 999px; background: rgba(var(--fg), .08); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.km-chosen [data-off]:hover { background: rgba(var(--fg), .14); }
