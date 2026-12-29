@@ -1511,23 +1511,27 @@ function modDetailPage(C, lang, m, all) {
 ${modTop(lang)}
 				<nav class="crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span aria-hidden="true">›</span><a href="${p.mods}">${pl ? 'Wszystkie mody' : 'All mods'}</a><span aria-hidden="true">›</span><span aria-current="page">${esc(m.title)}</span></nav>
 				<article class="glass card mod-static">
-					${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
-					<div class="mod-static-body">
+					<div class="mod-top">
+						${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
+						<div class="mod-top-info">
 						<div class="sheet-tags">${m.ck ? chip('k', m.ck, m.ci, catName, 'cat') : ''}${m.brand?.slug ? chip('b', m.brand.slug, m.brand.logo, m.brand.name, 'brand') : ''}${m.a ? chip('a', m.a, m.avatar, m.author, 'who') : ''}</div>
 						<h1>${esc(m.title)}</h1>
 						${(() => { const mainM = m.in && all.find(x => String(x.id) === String(m.in)); return mainM ? `<p class="mod-partof">${pl ? 'Część zestawu' : 'Part of the bundle'} <a href="mod-${esc(mainM.id)}.html">${esc(mainM.title)}</a></p>` : ''; })()}
 						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small></span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
 						<div class="actions">
-							<button class="btn primary" type="button" data-mod="${esc(m.id)}">${(vehiclesData(C)[m.id] || []).some(v => v.spin || v.configs?.length) ? (pl ? 'Podgląd, zdjęcia i 3D' : 'Preview, photos and 3D') : (pl ? 'Podgląd i zdjęcia' : 'Preview and photos')}</button>
-							${/^https:\/\//.test(D.download || '') ? `<a class="btn" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
+							${/^https:\/\//.test(D.download || '') ? `<a class="btn primary" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
+							${(() => { const v3 = (vehiclesData(C)[m.id] || []).some(v => v.spin || v.configs?.length), km = !!kmId(m.url); return v3 || km ? `<button class="btn" type="button" data-mod="${esc(m.id)}">${v3 ? (km ? (pl ? 'Podgląd 3D i komentarze' : '3D view and comments') : (pl ? 'Podgląd 3D' : '3D view')) : (pl ? 'Komentarze' : 'Comments')}</button>` : ''; })()}
 							${kmId(m.url) ? `<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>` : ''}
 							${(() => { const yt = authorYt(C, m); return yt ? `<a class="btn yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} ${pl ? `YouTube: ${esc(m.author || 'Siemanek')}` : `${esc(m.author || 'Siemanek')} on YouTube`}</a>` : ''; })()}
 						</div>
+						</div>
+					</div>
+					${imgs.length > 1 ? `<div class="mod-thumbs">${imgs.slice(1).map((u, i) => `<img src="${esc(u)}" alt="${esc(m.title)} (${i + 2})" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
+					<div class="mod-static-body">
 						${(D.videos || []).filter(v => YTID.test(v)).length ? `<h2>${pl ? 'Filmy' : 'Videos'}</h2>
 						<div class="yt-list">${(D.videos || []).filter(v => YTID.test(v)).map((v, i) => ytLite(v, `${m.title} — ${pl ? 'film' : 'video'} ${i + 1}`, pl)).join('')}</div>` : ''}
 						${desc ? `<h2>${pl ? 'Opis' : 'Description'}</h2>
 						<div class="mod-desc">${richHtml(desc)}</div>` : ''}
-						${imgs.length > 1 ? `<div class="mod-thumbs">${imgs.slice(1, 9).map((u, i) => `<img src="${esc(u)}" alt="${esc(m.title)} (${i + 2})" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
 						${changes.length ? `<h2>${pl ? 'Historia zmian' : 'Changelog'}</h2>
 						<ul class="mod-changes">${changes.map(c => `<li><b>v${esc(c.version)}</b> <time datetime="${esc(c.date)}">${day(c.date)}</time>${c.text ? `<div>${richHtml(c.text)}</div>` : ''}</li>`).join('')}</ul>` : ''}
 					</div>

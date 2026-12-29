@@ -444,6 +444,21 @@
 
 	/* ---------- treść ---------- */
 	let car = null;
+	// pasek z „Pobierz” na dole okna: widać go tylko wtedy, gdy przycisk przy tytule jest poza ekranem (niskie ekrany, długi opis)
+	const panel = sheet.querySelector('.sheet-panel');
+	const dlBtn = d => h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl, h('small', { class: 'dl-host', text: ` (${(() => { try { return new URL(d.download).hostname.replace(/^www\./, ''); } catch { return ''; } })()})` }));
+	let bar = null, barIO = null;
+	function dropBar() { barIO?.disconnect(); barIO = null; bar?.remove(); bar = null; panel.classList.remove('has-bar'); }
+	function dlBar(d, title) {
+		dropBar();
+		const main = body.querySelector('.sheet-head .btn.primary');
+		if (!main || !('IntersectionObserver' in window)) return;
+		bar = h('div', { class: 'sheet-bar', inert: true }, h('b', { text: title }), dlBtn(d));
+		panel.append(bar); panel.classList.add('has-bar');
+		const b = bar;
+		barIO = new IntersectionObserver(([e]) => { const on = e.intersectionRatio < .9; b.classList.toggle('on', on); b.inert = !on; }, { root: body, threshold: [0, .5, .9, 1] });
+		barIO.observe(main);
+	}
 	// zestawy (np. Bjornholm: mapa + budynki + drzewa): w podglądzie lista części albo „Część zestawu …”
 	async function setSection(id) {
 		const map = await loadIndex(), m = map.get(id);
@@ -501,7 +516,7 @@
 					d.date ? h('span', { class: 'fact' }, h('small', { text: L.updated }), h('b', { text: fmtDate(d.date) })) : null),
 				d.credits?.length ? h('p', { class: 'sheet-credits' }, h('small', { text: L.authors + ': ' }), d.credits.join(', ')) : null,
 				h('div', { class: 'actions' },
-					safe(d.download) ? h('a', { class: 'btn primary', href: d.download, target: '_blank', rel: 'noopener noreferrer' }, icon('dl'), L.dl, h('small', { class: 'dl-host', text: ` (${(() => { try { return new URL(d.download).hostname.replace(/^www\./, ''); } catch { return ''; } })()})` })) : null,
+					safe(d.download) ? dlBtn(d) : null,
 					onKm ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
 					shareBtn(d, title))),
 			desc ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.desc }), descBox, moreBtn) : null,
@@ -518,6 +533,7 @@
 		// po wyrenderowaniu: przycisk „Pokaż więcej” tylko gdy opis jest naprawdę obcięty
 		requestAnimationFrame(() => { if (descBox.scrollHeight <= descBox.clientHeight + 4) { descBox.classList.remove('clamp'); moreBtn.remove(); } });
 		setSection(String(d.id || openId));
+		dlBar(d, title);
 	}
 
 	/* ---------- otwieranie / zamykanie ---------- */
@@ -531,10 +547,10 @@
 	async function open(id, card, push = true) {
 		openId = id; opener = card || null;
 		sheet.inert = false; sheet.classList.add('on'); document.documentElement.classList.add('sheet-open');
-		body.scrollTop = 0;
+		body.scrollTop = 0; dropBar();
 		body.replaceChildren(h('div', { class: 'sheet-loading', text: L.loading }));
 		sheet.querySelector('.sheet-close').focus({ preventScroll: true });
-		if (push && idFromUrl() !== String(id)) history.pushState({ mod: id }, '', modUrl(id));
+		if (push && (idFromUrl() !== String(id) || !history.state?.mod)) history.pushState({ mod: id }, '', modUrl(id));
 		try {
 			if (!cache.has(id)) {
 				const r = await fetch(`${ROOT}content/mods/${id}.json`, { cache: 'no-cache' });
@@ -554,7 +570,7 @@
 		if (!sheet.classList.contains('on')) return;
 		closeVehicle();
 		sheet.classList.remove('on'); sheet.inert = true; document.documentElement.classList.remove('sheet-open');
-		openId = null; car = null; if (inline) { inline.viewer?.stop(); inline = null; }
+		openId = null; car = null; dropBar(); if (inline) { inline.viewer?.stop(); inline = null; }
 		if (back && history.state && history.state.mod) history.back();
 		else if (location.hash.startsWith('#mod-')) history.replaceState(null, '', location.pathname + location.search);
 		else if (!PAGE_ID && idFromUrl()) history.replaceState(null, '', HOME_URL);
@@ -574,12 +590,16 @@
 	const HOME_URL = location.pathname.replace(/\/mod-\d+(\.html)?$/, '/') + location.search;
 	addEventListener('popstate', () => {
 		const id = idFromUrl();
-		if (id) { if (String(openId) !== id) open(id, document.querySelector(`[data-mod="${id}"]`), false); }
+		if (id && id === PAGE_ID && !history.state?.mod) close(false); // „Wstecz” z okna otwartego na stronie moda: zostaje sama strona
+		else if (id) { if (String(openId) !== id) open(id, document.querySelector(`[data-mod="${id}"]`), false); }
 		else if (PAGE_ID) location.reload(); // powrót z odświeżonej strony moda: adres jest już inny, więc wczytaj właściwą stronę
 		else close(false);
 	});
-	// strona moda (mod-<id>.html): pełny podgląd od razu; stary link …/modding-fs25.html#mod-86029 też działa
+	// strona moda (mod-<id>.html, wejście z linku, z Google albo po odświeżeniu): zwykła strona, okno dopiero po kliknięciu.
+	// Stary link …/modding-fs25.html#mod-86029 dalej otwiera okno.
 	const m0 = /^#mod-(\d+)$/.exec(location.hash);
-	if (PAGE_ID) open(PAGE_ID, null, false);
-	else if (m0) open(m0[1], document.querySelector(`[data-mod="${m0[1]}"]`), false);
+	if (PAGE_ID) {
+		if (history.state?.mod) history.replaceState(null, '');
+		document.querySelector('.mod-top .actions')?.append(shareBtn({ id: PAGE_ID }, document.querySelector('.mod-page h1')?.textContent || ''));
+	} else if (m0) open(m0[1], document.querySelector(`[data-mod="${m0[1]}"]`), false);
 })();
