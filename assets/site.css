@@ -1700,7 +1700,7 @@ html:not(.js) .look-btn { display: none; }
 
 /* małe szkło na zdjęciach: etykiety, strzałki, zamykanie — równa tafla; z soczewką (lg-on) prawie przezroczyste */
 .chip { background: var(--g-over), linear-gradient(rgba(var(--fg), .09), rgba(var(--fg), .09)), var(--g-solid), rgba(var(--sf), calc(.5 * var(--gt, 1))); box-shadow: inset 0 1px 0 rgba(var(--fg), .26), inset 0 0 10px -3px rgba(var(--fg), .12), 0 4px 16px -4px rgba(var(--shd), .45); }
-.chip.lens { background: var(--g-over), linear-gradient(rgba(var(--fg), .06), rgba(var(--fg), .06)), var(--g-solid), rgba(var(--sf), calc(.16 * var(--gt, 1))); -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(calc(.85 * var(--gbf, 1))); backdrop-filter: blur(10px) saturate(180%) brightness(calc(.85 * var(--gbf, 1))); }
+.chip.lens { background: var(--g-over), linear-gradient(rgba(8, 10, 16, .62), rgba(8, 10, 16, .62)), linear-gradient(rgba(var(--fg), .06), rgba(var(--fg), .06)), var(--g-solid), rgba(var(--sf), calc(.16 * var(--gt, 1))); -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(calc(.85 * var(--gbf, 1))); backdrop-filter: blur(10px) saturate(180%) brightness(calc(.85 * var(--gbf, 1))); }
 .lb-nav, .lb-close, .sheet-close, .sheet-nav {
 	border-color: rgba(var(--fg), .14); border-top-color: rgba(var(--fg), .14);
 	background: var(--g-over), linear-gradient(rgba(var(--fg), .08), rgba(var(--fg), .08)), var(--g-solid), rgba(var(--sf), calc(.46 * var(--gt, 1)));
@@ -1731,7 +1731,7 @@ html.lg-glass .sheet-panel.lg-on::after { background: rgba(var(--fg), .16); } /*
 html.lg-glass .look-panel.lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(var(--sf), calc(.2 * var(--gt, 1))); box-shadow: inset 0 0 0 var(--hair, 1px) rgba(var(--fg), .15), 0 1px 2px rgba(var(--shd), .3), 0 30px 70px -22px rgba(var(--shd), .85); }
 html.lg-glass .nav.lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(var(--sf), calc(.12 * var(--gt, 1))); box-shadow: 0 1px 2px rgba(var(--shd), .25), 0 16px 40px -16px rgba(var(--shd), .55); }
 html.lg-glass .nav.lg-on::after, html.lg-glass .chip.lens.lg-on::after { background: rgba(var(--fg), .15); } /* równa, cienka linia; kierunkowe światło krawędzi rysuje filtr */
-html.lg-glass .chip.lens.lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(var(--fg), .05); box-shadow: 0 4px 16px -4px rgba(var(--shd), .45); }
+html.lg-glass .chip.lens.lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), linear-gradient(rgba(8, 10, 16, .62), rgba(8, 10, 16, .62)), var(--g-solid), rgba(var(--fg), .05); box-shadow: 0 4px 16px -4px rgba(var(--shd), .45); }
 html.lg-glass :is(.lb-nav, .lb-close, .sheet-close, .sheet-nav, .wip-nav).lg-on { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(var(--fg), .05); border-color: rgba(var(--fg), .14); box-shadow: 0 10px 28px -10px rgba(var(--shd), .6); }
 html.lg-glass :is(.lb-nav, .lb-close, .sheet-close).lg-on:hover { background: var(--lgl, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat border-box, var(--g-over), var(--g-solid), rgba(var(--fg), .14); }
 /* tekst na przejrzystym szkle: cień, żeby dał się czytać także nad jasnym zdjęciem */
