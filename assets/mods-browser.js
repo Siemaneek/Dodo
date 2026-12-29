@@ -67,19 +67,26 @@
 	}).catch(() => []);
 	let PAGES_IDX = [];
 
+	/* odmiana i synonimy: „przyczepa” = „przyczepy”, „traktor” = „ciągnik”. Rdzeń to słowo bez końcówki (PL i angielskie -s), porównywany w całości */
+	const stem = w => w.length < 4 || /\d/.test(w) ? w : w.replace(/(?:ami|ach|ow|om|[yiaeu]|(?<![us])s)$/, '');
+	const SYN = [['traktor', 'ciagnik', 'tractor'], ['przyczepa', 'trailer'], ['mapa', 'map'], ['plug', 'plow', 'plough'], ['kosiarka', 'mower'], ['siewnik', 'seeder'], ['opryskiwacz', 'sprayer'],
+		['kombajn', 'harvester'], ['kultywator', 'cultivator'], ['obciaznik', 'balast', 'weight'], ['auto', 'samochod', 'car'], ['skrypt', 'script'], ['prasa', 'baler'], ['sadzarka', 'planter'],
+		['rozsiewacz', 'spreader'], ['rozrzutnik', 'spreader'], ['zgrabiarka', 'windrower'], ['przetrzasacz', 'tedder'], ['paszowoz', 'mixer'], ['heder', 'header'], ['sieczkarnia', 'forage']].map(g => g.map(stem));
+	const kin = t => { const s = stem(t); return new Set([s, ...SYN.filter(g => g.includes(s)).flat()]); };
+
 	/* ---------- wyszukiwanie: każde słowo musi pasować; tytuł waży najwięcej (jak na KingMods) ---------- */
 	function search(mods, q) {
 		const toks = norm(q).split(' ').filter(Boolean);
 		if (!toks.length) return mods.map(m => ({ m, s: 0 }));
-		const out = [];
+		const kins = toks.map(kin), out = [];
 		for (const m of mods) {
 			let score = 0, ok = true;
-			for (const t of toks) {
+			for (const [i, t] of toks.entries()) {
 				let best = 0;
 				for (const [f, w] of [[m._t, 10], [m._b, 6], [m._a, 5], [m._v, 4], [m._c, 3], [m._d, 1]]) {
 					if (!f) continue;
 					const words = f.split(' ');
-					const v = words.includes(t) ? w * 1.6 : words.some(x => x.startsWith(t)) ? w * 1.2 : f.includes(t) ? w * .7 : 0;
+					const v = words.includes(t) ? w * 1.6 : words.some(x => x.startsWith(t)) ? w * 1.2 : words.some(x => kins[i].has(stem(x))) ? w : f.includes(t) ? w * .7 : 0;
 					if (v > best) best = v;
 				}
 				if (!best) { ok = false; break; }
