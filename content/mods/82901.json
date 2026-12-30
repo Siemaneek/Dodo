@@ -11,10 +11,11 @@
   "https://www.kingmods.net/uploads/fs25/mods/volvo-st-257-fs25-9wnZ4.jpg",
   "https://www.kingmods.net/uploads/fs25/mods/volvo-st-257-fs25-o8Uwb.jpg"
  ],
+ "videos": [],
  "rating": 2.3,
  "version": "1.0.0.0",
  "date": "2026-10-09T06:45:45Z",
- "downloads": 5714,
+ "downloads": 6274,
  "categoryEn": "Combine Harvesters",
  "credits": [
   "Deus_Volt",
@@ -40,8 +41,18 @@
    }
   ]
  },
- "commentCount": 1,
+ "commentCount": 2,
  "comments": [
+  {
+   "id": "289818",
+   "author": "RadekgamesPLYT",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-30T00:17:41Z",
+   "text": "absoloute reskin :D",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "270185",
    "author": "TitanUA",
@@ -53,5 +64,5 @@
    "replies": 0
   }
  ],
- "updated": "2026-12-17T22:50:23.589Z"
+ "updated": "2026-12-30T02:04:59.293Z"
 }
