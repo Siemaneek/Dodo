@@ -43,7 +43,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261230-ls';
+export const ASSET_V = '20261230-zal';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -176,6 +176,15 @@ ${modsSite || active === 3 ? '' : contact(C, lang, fname.endsWith(p.det) ? DET_F
 `;
 }
 
+// załączniki w formularzu: obsługa w assets/site.js, wysyłka przez cloudflare/src/contact.js. Bez JavaScriptu pole jest ukryte, a sam formularz działa jak dotąd.
+// Pole pliku celowo nie ma „name”: Formspree nie przyjmuje plików w darmowym planie.
+const attachField = lang => `<div class="attach" data-attach hidden>
+						<button class="btn small" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11.5-8.8 8.8a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg>${lang === 'pl' ? 'Dodaj załącznik' : 'Attach a file'}</button>
+						<small>${lang === 'pl' ? 'Zdjęcia, PDF, dokumenty lub logi. Do 5 plików, razem maks. 5 MB.' : 'Photos, PDFs, documents or logs. Up to 5 files, 5 MB in total.'}</small>
+						<input type="file" multiple hidden>
+						<ul class="attach-list"></ul>
+					</div>`;
+
 // formularz mailowy strony firmowej (na dole każdej podstrony i na stronie „Kontakt”)
 function contactForm(C, lang, over = {}) {
 	const u = { ...UI[lang], ...over }, S = C.settings;
@@ -185,6 +194,7 @@ function contactForm(C, lang, over = {}) {
 					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"${u.subject ? ` value="${esc(u.subject)}"` : ''}><label for="f-subj">${u.fSubj}</label></div>
 					<input type="hidden" name="_subject" value="">
 					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${u.fMsg}</label></div>
+					${attachField(lang)}
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
 					<p class="form-status" role="status" aria-live="polite"></p>
@@ -195,7 +205,7 @@ function contactForm(C, lang, over = {}) {
 /* okienko czatu z zespołem (strona „Kontakt” firmy i kontakt Dodos Modding — ta sama skrzynka).
    Działa w assets/chat.js; zaplecze: cloudflare/src/chat.js. Gość pisze bez konta: podaje nazwę albo zostaje anonimowy. */
 // zdanie z odnośnikiem do polityki prywatności (pod formularzami i czatem)
-const privNote = (lang, kind) => `${kind === 'form' ? (lang === 'pl' ? 'Wysyłkę obsługuje Formspree.' : 'Delivery is handled by Formspree.') + ' ' : ''}<a class="law-mail" href="${PAGES[lang].priv}">${lang === 'pl' ? 'Jak dbamy o Twoje dane' : 'How we handle your data'}</a>`;
+const privNote = (lang, kind) => `${kind === 'form' ? (lang === 'pl' ? 'Wysyłkę obsługuje Formspree, a wiadomości z załącznikami Cloudflare.' : 'Delivery is handled by Formspree, or by Cloudflare for messages with attachments.') + ' ' : ''}<a class="law-mail" href="${PAGES[lang].priv}">${lang === 'pl' ? 'Jak dbamy o Twoje dane' : 'How we handle your data'}</a>`;
 function chatCard(lang, origin) {
 	const pl = lang === 'pl';
 	return `<div class="glass chat reveal" id="czat" data-chat data-origin="${origin}" data-lang="${lang}">
@@ -1471,7 +1481,7 @@ const LAW = {
 	},
 };
 /* polityka prywatności: opisuje to, co strona naprawdę robi. Po zmianie w czacie, formularzu, liczniku lub Konfiguratorze popraw też ten tekst i datę. */
-const PRIV_DATE = '2026-12-29';
+const PRIV_DATE = '2026-12-30';
 const PRIV = {
 	pl: {
 		h1: 'Polityka <span class="grad">prywatności</span>',
@@ -1484,7 +1494,7 @@ const PRIV = {
 				'Rozmowę widzi nasz zespół w panelu strony. Wiadomości trafiają też na nasze prywatne kanały na Discordzie i Fluxerze, żebyśmy mogli szybciej odpisać.',
 				'Rozmowy bez nowych wiadomości przez 180 dni usuwamy z bazy strony. Kopie na kanałach zespołu nie znikają same. Jeśli chcesz, żebyśmy usunęli je wcześniej, napisz do nas i podaj kod rozmowy.']],
 			['Formularz i e-mail', () => [
-				'Z formularza dostajemy imię lub nick, adres e-mail, temat i treść wiadomości. Wysyłkę obsługuje Formspree, a wiadomość trafia na naszą skrzynkę pocztową.',
+				'Z formularza dostajemy imię lub nick, adres e-mail, temat, treść wiadomości i pliki, jeśli je dołączysz. Wysyłkę obsługuje Formspree, a gdy są załączniki, Cloudflare. Wiadomość trafia na naszą skrzynkę pocztową, a załączników nie zapisujemy na serwerze strony.',
 				'Przechowujemy ją tak długo, jak to potrzebne, żeby załatwić Twoją sprawę i mieć ślad ustaleń.']],
 			['Licznik odwiedzin', () => [
 				'Liczymy wyświetlenia stron i kliknięcia „Pobierz”: adres strony, domenę, z której ktoś przyszedł, i kraj. Robimy to bez ciasteczek.',
@@ -1496,9 +1506,9 @@ const PRIV = {
 				'W pamięci przeglądarki trzymamy tylko to, co potrzebne do działania strony: wybrany wygląd, dostęp do Twojej rozmowy na czacie, zestaw z Konfiguratora i datę ostatniej wizyty na liście modów.',
 				'Usuniesz to w ustawieniach przeglądarki, czyszcząc dane tej strony. Nie używamy ciasteczek reklamowych ani śledzących.']],
 			['Zabezpieczenia', () => [
-				'Żeby chronić czat, Konfigurator i licznik pobrań przed automatami, liczymy, ile zapytań przychodzi z jednego łącza. Używamy do tego skrótu adresu IP z tajnym dodatkiem, a nie samego adresu. Te liczniki kasujemy po kilku dniach.']],
+				'Żeby chronić czat, formularz z załącznikami, Konfigurator i licznik pobrań przed automatami, liczymy, ile zapytań przychodzi z jednego łącza. Używamy do tego skrótu adresu IP z tajnym dodatkiem, a nie samego adresu. Te liczniki kasujemy po kilku dniach.']],
 			['Kto nam w tym pomaga', () => [
-				'• Cloudflare: serwer strony i baza danych (baza czatu jest w Unii Europejskiej),',
+				'• Cloudflare: serwer strony, wysyłka wiadomości z załącznikami i baza danych (baza czatu jest w Unii Europejskiej),',
 				'• Formspree: wysyłka formularza,',
 				'• Google: skrzynka e-mail,',
 				'• Discord i Fluxer: prywatne kanały naszego zespołu.',
@@ -1523,7 +1533,7 @@ const PRIV = {
 				'Our team sees the conversation in the site panel. Messages are also copied to our private channels on Discord and Fluxer so that we can reply faster.',
 				'Conversations with no new messages for 180 days are deleted from the site database. Copies in the team channels do not disappear on their own. If you want them removed earlier, write to us and give the conversation code.']],
 			['Form and email', () => [
-				'The form sends us your name or nickname, email address, subject and message. Delivery is handled by Formspree and the message arrives in our mailbox.',
+				'The form sends us your name or nickname, email address, subject, message and any files you attach. Delivery is handled by Formspree, or by Cloudflare when there are attachments. The message arrives in our mailbox and we do not store attachments on the site server.',
 				'We keep it for as long as needed to deal with your request and keep a record of what was agreed.']],
 			['Visit counter', () => [
 				'We count page views and clicks on “Download”: the page address, the domain a visitor came from and the country. We do this without cookies.',
@@ -1535,9 +1545,9 @@ const PRIV = {
 				'The browser storage holds only what the site needs to work: the chosen look, access to your chat conversation, your Configurator build and the date of your last visit to the mod list.',
 				'You can remove it in your browser settings by clearing the data of this site. We do not use advertising or tracking cookies.']],
 			['Protection against abuse', () => [
-				'To protect the chat, the Configurator and the download counter from bots, we count how many requests come from one connection. We use a hash of the IP address with a secret value, not the address itself. These counters are deleted after a few days.']],
+				'To protect the chat, the form with attachments, the Configurator and the download counter from bots, we count how many requests come from one connection. We use a hash of the IP address with a secret value, not the address itself. These counters are deleted after a few days.']],
 			['Who helps us', () => [
-				'• Cloudflare: site server and database (the chat database is in the European Union),',
+				'• Cloudflare: site server, delivery of messages with attachments and database (the chat database is in the European Union),',
 				'• Formspree: form delivery,',
 				'• Google: mailbox,',
 				'• Discord and Fluxer: private channels of our team.',
@@ -1785,6 +1795,7 @@ ${modTop(lang)}
 					<div class="field"><input id="f-subj" name="subject" type="text" placeholder=" " maxlength="160"><label for="f-subj">${u.fSubj}</label></div>
 					<input type="hidden" name="_subject" value="Dodos Modding — ${pl ? 'wiadomość ze strony' : 'message from the site'}">
 					<div class="field"><textarea id="f-msg" name="message" placeholder=" " required maxlength="5000"></textarea><label for="f-msg">${pl ? 'Wiadomość (np. link do moda, opis błędu)' : 'Message (e.g. mod link, bug description)'}</label></div>
+					${attachField(lang)}
 					<div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 					<button class="btn primary" type="submit">${u.fSend} ${I.arrow}</button>
 					<p class="form-status" role="status" aria-live="polite"></p>

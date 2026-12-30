@@ -100,6 +100,14 @@ Podział: **Ty** (urządzenia, na których logowałeś się do panelu jako wła�
 5. Panel → Ustawienia → Kontakt i linki → „Licznik ruchu” → wkleić ten adres → Opublikuj. Wyniki: panel → Statystyki.
 6. Swój telefon oznaczasz jako „Ty”, logując się na nim raz do panelu.
 
+## Załączniki w formularzu
+
+Wiadomość bez plików idzie przez Formspree. Wiadomość z plikami (do 5, razem 5 MB) przyjmuje `src/contact.js` i wysyła na `CONTACT_TO` przez Cloudflare Email Service. Plików nie zapisujemy.
+W darmowym planie Workers wysyłka działa tylko na potwierdzone adresy, więc raz trzeba w panelu Cloudflare (Compute → Email Service):
+
+1. Email Sending → Onboard Domain → `dodoscompany.com`. Rekordy powstają w `cf-bounce…`; rekordów MX głównej domeny nie zmieniać. Jeśli Cloudflare chce dodać `_dmarc` z `p=reject`, najpierw sprawdzić, czy skrzynka Google ma włączone DKIM.
+2. Email Routing → Destination Addresses → dodać `dodo@dodoscompany.com` i kliknąć link z maila. Samego Email Routing nie włączać (poczta jest w Google).
+
 ## Czat ze strony kontaktowej
 
 Okienko czatu jest na `kontakt.html` / `en/contact.html` (firma) oraz `kontakt-modding.html` / `en/modding-contact.html` — to jedna, wspólna skrzynka.

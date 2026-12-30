@@ -6,6 +6,7 @@ import { handleApi, scanForNotifications } from './api.js';
 import { handleChat, chatCron, chatTick } from './chat.js';
 import { handlePanel, statsAuth } from './panel.js';
 import { handlePc } from './pc.js';
+import { handleContact } from './contact.js';
 import { countClick, clickCounts } from './clicks.js';
 import { cookies } from './util.js';
 
@@ -58,6 +59,12 @@ export default {
 		// czat ze strony kontaktowej działa niezależnie od kont (ma własne tabele i własne zabezpieczenia)
 		if (url.pathname.startsWith('/api/chat/')) {
 			try { return await handleChat(req, env, ctx, url); }
+			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
+		}
+
+		// formularz kontaktowy z załącznikami (bez kont)
+		if (url.pathname === '/api/kontakt') {
+			try { return await handleContact(req, env, url); }
 			catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'blad_serwera' }), { status: 500, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }
 		}
 
