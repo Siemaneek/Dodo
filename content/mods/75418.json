@@ -15,7 +15,7 @@
  "rating": 2.6,
  "version": "2.0.0.0",
  "date": "2026-12-07T07:53:30Z",
- "downloads": 8483,
+ "downloads": 9019,
  "categoryEn": "Small Tractors",
  "credits": [
   "Agro Kamilos"
@@ -70,8 +70,18 @@
    }
   ]
  },
- "commentCount": 13,
+ "commentCount": 14,
  "comments": [
+  {
+   "id": "289830",
+   "author": "JankoSiek17",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-30T00:54:00Z",
+   "text": "Może konfiguracja 685 DT i 690 DT ?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "286620",
    "author": "Cichygracz",
@@ -161,17 +171,7 @@
    "likes": 1,
    "version": "1.0.0.0",
    "replies": 0
-  },
-  {
-   "id": "226842",
-   "author": "zaapamman",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
-   "date": "2026-03-06T20:05:32Z",
-   "text": "ile trojanow? bo nwm czy pobierac czy zawczasu joz se nasrac w plyte glowna",
-   "likes": 0,
-   "version": "1.0.0.0",
-   "replies": 1
   }
  ],
- "updated": "2026-12-21T19:51:01.164Z"
+ "updated": "2026-12-30T01:02:51.005Z"
 }

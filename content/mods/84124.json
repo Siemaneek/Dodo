@@ -15,7 +15,7 @@
  "rating": 4.5,
  "version": "1.0.0.0",
  "date": "2026-11-06T08:35:43Z",
- "downloads": 10614,
+ "downloads": 10616,
  "categoryEn": "Medium Tractors",
  "credits": [
   "Siemanek"
@@ -40,8 +40,18 @@
    }
   ]
  },
- "commentCount": 36,
+ "commentCount": 37,
  "comments": [
+  {
+   "id": "289828",
+   "author": "A LE X",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-14142-XMA41tl5HX.jpg",
+   "date": "2026-12-30T00:46:15Z",
+   "text": "Could you add support for real rain mod? the front glass wipers cant be recognized automatically",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "283073",
    "author": "jjfarms2448",
@@ -131,17 +141,7 @@
    "likes": 1,
    "version": null,
    "replies": 1
-  },
-  {
-   "id": "276533",
-   "author": "A LE X",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-14142-XMA41tl5HX.jpg",
-   "date": "2026-11-07T12:23:34Z",
-   "text": "Great mod! Just one bug I noted. When I change motor hp configuration the sticker stays the same.",
-   "likes": 1,
-   "version": null,
-   "replies": 1
   }
  ],
- "updated": "2026-12-30T00:35:10.573Z"
+ "updated": "2026-12-30T01:02:16.835Z"
 }
