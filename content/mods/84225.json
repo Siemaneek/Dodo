@@ -12,7 +12,7 @@
  "rating": 4.5,
  "version": "1.0.0.1",
  "date": "2026-11-11T08:46:02Z",
- "downloads": 9947,
+ "downloads": 9950,
  "categoryEn": "Medium Tractors",
  "credits": [
   "Siemanek"
@@ -90,16 +90,6 @@
    "replies": 1
   },
   {
-   "id": "277119",
-   "author": "Showgunn84",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
-   "date": "2026-11-09T17:21:37Z",
-   "text": "2026-11-09 11:17:38.413 Warning: Texture was flipped with quality loss Documents/My Games/FarmingSimulator2025/mods/FS25_SdfSeriesM4/deutzFahr/agrotron/textures/deutzAgrotron128_normal dds",
-   "likes": 1,
-   "version": "1.0.0.0",
-   "replies": 0
-  },
-  {
    "id": "277112",
    "author": "djdamianpl",
    "avatar": "https://www.kingmods.net/uploads/members/avatars/user-243413-FUkdkOykax.jpg",
@@ -150,5 +140,5 @@
    "replies": 2
   }
  ],
- "updated": "2026-12-30T08:39:54.431Z"
+ "updated": "2026-12-30T09:10:32.842Z"
 }
