@@ -153,7 +153,7 @@ ${modsSite || active === 3 ? '' : contact(C, lang, fname.endsWith(p.det) ? DET_F
 
 	<footer class="site">
 		<div class="wrap">
-			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}</span>
+			<span>&copy; <span data-year>${new Date().getFullYear()}</span> Dodos Company. ${u.rights}<br>${lang === 'pl' ? 'Strona zbudowana z pomocą AI.' : 'Website built with the help of AI.'}</span>
 			<nav>${modsSite
 				? `<a href="${p.mod}">Dodos Modding</a><a href="${p.mods}">${lang === 'pl' ? 'Wszystkie mody' : 'All mods'}</a><a href="${p.collab}">${lang === 'pl' ? 'Współprace' : 'Collabs'}</a><a href="${p.wip}">${lang === 'pl' ? 'W budowie' : 'In progress'}</a><a href="${p.tools}">${lang === 'pl' ? 'Narzędzia' : 'Tools'}</a><a href="${p.mcontact}">${lang === 'pl' ? 'Kontakt' : 'Contact'}</a><a href="feed.xml" type="application/atom+xml">RSS</a><a href="${p.home}">Dodos Company</a>`
 				: [0, 1, 2, 4].map(i => `<a href="${hrefs[i]}">${p.nav[i]}</a>`).join('')}<a href="${p.law}">${lang === 'pl' ? 'Prawa autorskie' : 'Copyright'}</a><a href="${p.priv}">${lang === 'pl' ? 'Prywatność' : 'Privacy'}</a></nav>
