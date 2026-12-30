@@ -50,3 +50,24 @@ test('serwer: stare adresy z .html przekierowują, nowe działają', async () =>
 	assert.equal((await get('/nie-ma.html')).status, 404); assert.equal((await get('/nie-ma')).status, 404);
 	assert.equal((await get('/admin/index.html')).status, 200); assert.equal((await get('/404.html')).status, 200);
 });
+
+// Cloudflare: każda odpowiedź (także strona 404) ma etag, a zgodny If-None-Match daje 304
+const etagEnv = { ACCOUNTS: 'off', ASSETS: { fetch: async r => {
+	const p = new URL(r.url).pathname, ok = files.has(p), etag = ok ? `"${p}"` : '"404"';
+	if (r.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: { etag } });
+	return new Response('<html></html>', { status: ok ? 200 : 404, headers: { 'content-type': 'text/html', etag } });
+} } };
+
+test('serwer: ponowne wejście na stronę z pamięci przeglądarki nie daje 404', async () => {
+	const ask = (p, etag) => worker.fetch(new Request('https://dodoscompany.com' + p, etag ? { headers: { 'if-none-match': etag } } : {}), etagEnv, {});
+	for (const p of ['/', '/en/', '/modding-fs25', '/en/apps']) {
+		const first = await ask(p);
+		assert.equal(first.status, 200, p);
+		assert.equal((await ask(p, first.headers.get('etag'))).status, 304, p + ' z pamięci');
+		assert.equal((await ask(p, '"stara-wersja"')).status, 200, p + ' po zmianie strony');
+		assert.equal((await ask(p, '"404"')).status, 200, p + ' po zapamiętanym błędzie 404');
+	}
+	assert.equal((await ask('/nie-ma')).status, 404);
+	assert.equal((await ask('/en')).headers.get('location'), 'https://dodoscompany.com/en/');
+	assert.equal((await ask('/admin')).headers.get('location'), 'https://dodoscompany.com/admin/');
+});
