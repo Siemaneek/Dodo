@@ -80,20 +80,23 @@ export default {
 			return Response.redirect(new URL((url.pathname === '/account' ? '/en/fs25-modding' : '/modding-fs25') + '?konto=1#konto', url.origin).toString(), 302);
 		}
 
+		// adresy bez „.html” (tak wyglądają adresy kanoniczne i mapa strony): /mod-85030 → plik mod-85030.html, jak na GitHub Pages.
+		// Plik .html sprawdzamy PRZED samym adresem: przeglądarka, która ma stronę w pamięci, pyta z If-None-Match i dostaje 304 (nie „ok”).
+		// Odwrotna kolejność myliła 304 z brakiem strony, a zapamiętaną stronę 404 potwierdzała jako aktualną.
+		const get = req.method === 'GET' || req.method === 'HEAD', bare = !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/');
+		if (get && bare) {
+			const page = await env.ASSETS.fetch(new Request(new URL(url.pathname + '.html' + url.search, url.origin), req));
+			if (page.ok || page.status === 304) return this.page(page, req, env, url);
+		}
 		// adresy folderów jak na GitHub Pages: / → /index.html, /en/ → /en/index.html
 		const res = url.pathname.endsWith('/') ? await env.ASSETS.fetch(new Request(new URL(url.pathname + 'index.html' + url.search, url.origin), req)) : await env.ASSETS.fetch(req);
 		// stary adres z „.html” → ten sam bez końcówki (301), index.html → folder; parametry zostają. Tylko istniejące strony (304 = przeglądarka ma ją
 		// w pamięci); panel, 404.html i przekierowania z _redirects bez zmian
-		if ((res.ok || res.status === 304) && (req.method === 'GET' || req.method === 'HEAD') && url.pathname.endsWith('.html') && url.pathname !== '/404.html' && !url.pathname.startsWith('/admin/')) {
+		if ((res.ok || res.status === 304) && get && url.pathname.endsWith('.html') && url.pathname !== '/404.html' && !url.pathname.startsWith('/admin/')) {
 			return Response.redirect(new URL(url.pathname.replace(/(\/index)?\.html$/, (_, i) => i ? '/' : '') + url.search, url.origin).toString(), 301);
 		}
-		// adresy bez „.html” (tak wyglądają adresy kanoniczne i mapa strony): /mod-85030 → plik mod-85030.html, jak na GitHub Pages
-		if (res.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
-			const page = await env.ASSETS.fetch(new Request(new URL(url.pathname + '.html' + url.search, url.origin), req));
-			if (page.ok) return this.page(page, req, env, url);
-		}
 		// /en (bez ukośnika) → /en/ — jak na GitHub Pages
-		if (res.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
+		if (res.status === 404 && bare) {
 			const idx = await env.ASSETS.fetch(new Request(new URL(url.pathname + '/index.html', url.origin)));
 			if (idx.ok) { url.pathname += '/'; return Response.redirect(url.toString(), 301); }
 		}
