@@ -15,7 +15,7 @@
  "rating": 4.2,
  "version": "2.0.2.0",
  "date": "2026-12-30T07:21:59Z",
- "downloads": 2786,
+ "downloads": 2802,
  "categoryEn": "i3D",
  "credits": [
   "Siemanek"
@@ -50,7 +50,18 @@
    }
   ]
  },
- "commentCount": 0,
- "comments": [],
- "updated": "2026-12-30T12:23:50.495Z"
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "290036",
+   "author": "ALV JAN",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-280510-lJTrKJMC5F.jpg",
+   "date": "2026-12-30T12:43:15Z",
+   "text": "its a virus",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2026-12-30T12:51:28.116Z"
 }
