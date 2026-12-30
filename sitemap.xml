@@ -34,6 +34,8 @@
   <url><loc>https://dodoscompany.com/fotografia</loc><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/apps</loc><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/photography</loc><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/mod-83877</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dodoscompany.com/en/mod-83877</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-86086</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-86086</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-86085</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
@@ -156,8 +158,6 @@
   <url><loc>https://dodoscompany.com/en/mod-84078</loc><lastmod>2026-11-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-84074</loc><lastmod>2026-11-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-84074</loc><lastmod>2026-11-05</lastmod><priority>0.6</priority></url>
-  <url><loc>https://dodoscompany.com/mod-83877</loc><lastmod>2026-10-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://dodoscompany.com/en/mod-83877</loc><lastmod>2026-10-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-75604</loc><lastmod>2026-10-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/en/mod-75604</loc><lastmod>2026-10-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://dodoscompany.com/mod-78083</loc><lastmod>2026-10-27</lastmod><priority>0.6</priority></url>
