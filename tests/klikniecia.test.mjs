@@ -41,7 +41,7 @@ test('serwer: nie liczy obsługi, botów, odsłon, obcych stron ani nieistnieją
 });
 
 test('karta: liczba z panelu + kliknięcia; mody z KingMods bez zmian', () => {
-	const C = read('site.json'), K = read('kingmods.json');
+	const C = read('site.json'), K = { ...read('kingmods.json'), lsportal: null }; // bez pobrań z LS-Portal, które też się doliczają i rosną
 	const m = C.modding.mods.find(x => x.pageId === ID); m.downloads = 3;
 	const dl = k => applyLive(C, k).modding.mods.map(x => [x.url, x.downloads]);
 	const a = dl({ ...K, clicks: {} }), b = dl({ ...K, clicks: { [ID]: 1234 } });
