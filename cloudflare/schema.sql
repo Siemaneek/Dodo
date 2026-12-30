@@ -179,8 +179,13 @@ CREATE TABLE IF NOT EXISTS chat_msgs (
 	body TEXT NOT NULL,
 	fx_id TEXT,                           -- id wiadomości na Fluxerze (do odpowiedzi przez Reply)
 	dc_id TEXT,                           -- id wiadomości na Discordzie (to samo; w działającej bazie kolumnę dokłada sam serwer)
-	created_at INTEGER NOT NULL
+	created_at INTEGER NOT NULL,
+	files TEXT                            -- załączniki: JSON [{k: klucz, n: nazwa, s: rozmiar}]; w działającej bazie kolumnę dokłada sam serwer
 );
+-- pliki czatu (src/files.js), kasowane po 30 dniach
+CREATE TABLE IF NOT EXISTS chat_files (k TEXT PRIMARY KEY, thread_id TEXT NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL, size INTEGER NOT NULL, created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS chat_files_thread ON chat_files(thread_id);
+CREATE TABLE IF NOT EXISTS chat_chunks (k TEXT NOT NULL, n INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (k, n));
 CREATE INDEX IF NOT EXISTS chat_msgs_thread ON chat_msgs(thread_id, id);
 CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_fx ON chat_msgs(fx_id) WHERE fx_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS chat_msgs_dc ON chat_msgs(dc_id) WHERE dc_id IS NOT NULL;

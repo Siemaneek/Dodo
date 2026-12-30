@@ -28,6 +28,8 @@
 		"FLUXER_GUILD": "1583210470108569601", // serwer „Dodos Company Modding Team”
 		"FLUXER_CHAT_CHANNEL": "site-chat", // prywatny kanał zarządu (zakłada go bot z fluxer-bot/server.json); token bota = sekret FLUXER_BOT_TOKEN w panelu Cloudflare
 		"DISCORD_CHAT_CHANNEL": "1583942458457325601", // Discord „Dodo's Company” → prywatny kanał #integracja-fluxer-strona; token bota = sekret DISCORD_BOT_TOKEN w panelu Cloudflare
+		"CONTACT_TO": "dodo@dodoscompany.com",         // skrzynka na wiadomości z załącznikami; musi być potwierdzona w Cloudflare jako „Destination address”
+		"CONTACT_FROM": "kontakt@formularz.dodoscompany.com", // nadawca tych wiadomości (subdomena włączona w Email Sending 30.12.2026; takiej skrzynki nie ma)
 		"MAIL_FROM": ""                     // np. "Dodos Modding <konto@dodoscompany.com>" (domena potwierdzona w Resend)
 	},
 
@@ -39,6 +41,9 @@
 	// co godzinę: powiadomienia o nowych modach obserwowanych twórców i aktualizacjach ulubionych
 	// licznik ruchu (osobny Worker) dostępny też pod adresem strony: /api/m/v (zgłoszenie) i /api/m/s (podsumowanie dla panelu)
 	"services": [{ "binding": "STATS", "service": "dodos-stats" }],
+
+	// formularz kontaktowy z załącznikami (src/contact.js) → e-mail na CONTACT_TO
+	"send_email": [{ "name": "EMAIL" }],
 
 	// co minutę: most czatu (wiadomości zespołu z Fluxera i Discorda)
 	"triggers": { "crons": ["23 * * * *", "* * * * *"] },

@@ -293,23 +293,66 @@
 		}, true);
 	})();
 
-	/* Contact form — sent in the background */
+	/* Contact form — sent in the background. Bez plików: Formspree. Z plikami: własny serwer (cloudflare/src/contact.js, tam te same limity) */
+	const ATT = { files: 5, total: 5 * 1024 * 1024, ext: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif', 'pdf', 'txt', 'log', 'csv', 'xml', 'doc', 'docx', 'odt', 'xls', 'xlsx', 'ods'] };
+	const attPl = document.documentElement.lang !== 'en', attT = (pl, en) => attPl ? pl : en;
+	const attSize = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1).replace('.', attPl ? ',' : '.') + ' MB';
+	const attErr = {
+		za_duze: attT('Załączniki są za duże. Razem mogą mieć najwyżej 5 MB.', 'The attachments are too large. The limit is 5 MB in total.'),
+		za_duzo_plikow: attT('Możesz dodać najwyżej 5 plików.', 'You can attach up to 5 files.'),
+		zly_typ: attT('Tego typu pliku nie przyjmujemy. Dodaj zdjęcie, PDF, dokument albo plik tekstowy.', 'We cannot accept this file type. Attach a photo, PDF, document or text file.'),
+		za_szybko: attT('Za dużo wiadomości w krótkim czasie. Spróbuj ponownie później.', 'Too many messages in a short time. Please try again later.'),
+	};
+	// wybór plików: przycisk, ukryte pole i lista z usuwaniem; używa go też czat (assets/chat.js). say(tekst, czyBłąd) pokazuje komunikat
+	function attachments(box, say) {
+		if (!box) return null;
+		const input = $('input[type=file]', box), list = $('.attach-list', box), add = $('button', box);
+		let files = [], busy = false;
+		const draw = () => {
+			list.replaceChildren(...files.map(f => {
+				const li = document.createElement('li'), n = document.createElement('span'), s = document.createElement('small'), x = document.createElement('button');
+				n.textContent = f.name; n.title = f.name; s.textContent = attSize(f.size);
+				x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', attT('Usuń załącznik: ', 'Remove attachment: ') + f.name);
+				x.addEventListener('click', () => { if (busy) return; files = files.filter(o => o !== f); say(''); draw(); add.focus(); });
+				li.append(n, s, x); return li;
+			}));
+		};
+		input.accept = ATT.ext.map(e => '.' + e).join(',');
+		add.addEventListener('click', () => { if (!busy) input.click(); });
+		input.addEventListener('change', () => {
+			let bad = '';
+			for (const f of input.files) {
+				if (files.some(o => o.name === f.name && o.size === f.size && o.lastModified === f.lastModified)) continue;
+				if (!f.size) { bad = attT('Ten plik jest pusty: ', 'This file is empty: ') + f.name; continue; }
+				const code = !ATT.ext.includes((/\.([a-z0-9]+)$/i.exec(f.name) || [])[1]?.toLowerCase()) ? 'zly_typ' : files.length >= ATT.files ? 'za_duzo_plikow' : files.reduce((n, o) => n + o.size, f.size) > ATT.total ? 'za_duze' : '';
+				if (code) bad = attErr[code] + ' (' + f.name + ')'; else files.push(f);
+			}
+			input.value = ''; // ten sam plik da się wybrać ponownie po usunięciu
+			say(bad, !!bad);
+			draw();
+		});
+		box.hidden = false;
+		return { get files() { return files; }, set busy(v) { busy = v; }, clear() { files = []; draw(); } };
+	}
+	window.__dodoAttach = { pick: attachments, size: attSize, err: attErr };
 	$$('form[data-ajax]').forEach(form => {
-		const status = $('.form-status', form);
+		const status = $('.form-status', form), att = attachments($('[data-attach]', form), (t, bad) => { status.className = 'form-status' + (bad ? ' err' : ''); status.textContent = t; });
 		form.addEventListener('submit', async e => {
 			e.preventDefault();
 			if ($('.hp input', form).value) return;
 			const btn = $('button[type=submit]', form);
-			btn.disabled = true; status.className = 'form-status'; status.textContent = form.dataset.sending;
+			btn.disabled = true; if (att) att.busy = true; status.className = 'form-status'; status.textContent = form.dataset.sending;
 			const sj = $('input[name="subject"]', form), hs = $('input[name="_subject"]', form);
 			if (hs) hs.value = (sj && sj.value.trim()) || 'Wiadomość ze strony dodoscompany.com';
 			try {
-				const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-				if (!r.ok) throw 0;
-				form.reset(); status.className = 'form-status ok'; status.textContent = form.dataset.ok;
-			} catch (_) {
-				status.className = 'form-status err'; status.textContent = form.dataset.err;
-			} finally { btn.disabled = false; }
+				const data = new FormData(form), files = att ? att.files : [];
+				if (files.length) { files.forEach(f => data.append('files', f, f.name)); data.append('page', location.pathname); }
+				const r = await fetch(files.length ? '/api/kontakt' : form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+				if (!r.ok) throw files.length ? (await r.json().catch(() => ({}))).error : 0;
+				form.reset(); if (att) att.clear(); status.className = 'form-status ok'; status.textContent = form.dataset.ok;
+			} catch (code) {
+				status.className = 'form-status err'; status.textContent = (typeof code === 'string' && attErr[code]) || form.dataset.err;
+			} finally { btn.disabled = false; if (att) att.busy = false; }
 		});
 	});
 
