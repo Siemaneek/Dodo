@@ -11,12 +11,12 @@ export function countMiss(was, now = Date.now()) {
 }
 
 /* Podpis danych: czy jest co zapisywać. Czas sprawdzenia („checked”) to nie zmiana danych. */
-export const dataSig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, x: o.missing || {}, w: o.partners || {}, c: o.clicks || {}, ...(o.lsportal ? { l: o.lsportal } : {}) }, (k, v) => k === 'checked' ? undefined : v);
+export const dataSig = o => JSON.stringify({ p: o.profile, m: o.mods, n: o.notMine, x: o.missing || {}, w: o.partners || {}, c: o.clicks || {}, ...(o.lsportal ? { l: o.lsportal } : {}) }, (k, v) => k === 'checked' || k === 'tried' ? undefined : v);
 
 /* Starsze mody sprawdzamy co 6 godzin. Czas sprawdzenia trzeba czasem zapisać także bez zmian w danych,
    inaczej po 6 godzinach bot pytałby o nie w każdej rundzie. */
 export const CHECK_EVERY = 6 * 36e5;
-const lsStale = (prev, next) => !!next.lsportal?.checked && (!prev.lsportal?.checked || Date.parse(next.lsportal.checked) - Date.parse(prev.lsportal.checked) >= CHECK_EVERY / 2);
+const lsStale = (prev, next) => ['checked', 'tried'].some(k => next.lsportal?.[k] && next.lsportal[k] !== prev.lsportal?.[k]);
 export const checkedStale = (prev, next) => lsStale(prev, next) || Object.entries(next.partners || {}).some(([slug, p]) => Object.entries(p.mods || {}).some(([id, m]) => {
 	const old = prev.partners?.[slug]?.mods?.[id]?.checked;
 	return m.checked && (!old || Date.parse(m.checked) - Date.parse(old) >= CHECK_EVERY);

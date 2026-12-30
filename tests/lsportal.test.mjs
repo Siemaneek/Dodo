@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseLsPage, lsMatch, fetchLs, LS_PROFILE, LS_SAME } from '../scripts/lsportal.mjs';
+import { parseLsPage, lsMatch, fetchLs, lsDue, LS_PROFILE, LS_SAME } from '../scripts/lsportal.mjs';
 import { dataSig, checkedStale, withoutDownloads } from '../scripts/kingmods-rules.mjs';
 import { applyLive, renderSite, modIdOf } from '../admin/engine/render.js';
 
@@ -62,4 +62,18 @@ test('zapis: czas odczytu zapisuje się, ale nie liczy się jako zmiana danych',
 	assert.equal(dataSig(o('2026-01-01T00:00:00Z')), dataSig(o('2026-01-01T03:00:00Z')));
 	assert.ok(checkedStale(o('2026-01-01T00:00:00Z'), o('2026-01-01T03:00:00Z')));
 	assert.ok(!checkedStale(o('2026-01-01T00:00:00Z'), o('2026-01-01T00:00:00Z')));
+});
+
+test('nieudana próba: następna dopiero po 3 godzinach, liczby zostają', () => {
+	const now = Date.parse('2026-01-02T12:00:00Z');
+	assert.ok(lsDue({}, now)); assert.ok(lsDue(null, now));
+	assert.ok(!lsDue({ checked: '2026-01-01T00:00:00Z', tried: '2026-01-02T10:00:00Z' }, now));
+	assert.ok(lsDue({ checked: '2026-01-01T00:00:00Z', tried: '2026-01-02T09:00:00Z' }, now));
+	const o = tried => ({ mods: {}, lsportal: { mods: {}, tried } });
+	assert.equal(dataSig(o('a')), dataSig(o('b'))); assert.ok(checkedStale(o('a'), o('b')));
+});
+
+test('zapisane liczby: każdy mod jest na stronie i ma link', () => {
+	const have = new Set(applyLive(read('site.json'), read('kingmods.json')).modding.mods.map(modIdOf)), S = read('lsportal.json');
+	for (const [id, m] of Object.entries(S.mods)) { assert.ok(have.has(id), id); assert.match(m.url, /^https:\/\/ls-portal\.eu\/pl\//); assert.ok(m.downloads > 0); }
 });
