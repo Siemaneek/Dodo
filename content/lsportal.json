@@ -1,0 +1,71 @@
+{
+ "_info": "Pobrania i linki z profilu LS-Portal odczytane 30.12.2026. Bot używa ich, dopóki sam nie odczyta nowszych (LS-Portal odpowiada mu 403).",
+ "profile": "https://ls-portal.eu/pl/creator/siemanek/",
+ "checked": "2026-12-30T07:30:00Z",
+ "mods": {
+  "75918": {
+   "url": "https://ls-portal.eu/pl/ursus-1x34-series/",
+   "downloads": 8328
+  },
+  "78705": {
+   "url": "https://ls-portal.eu/pl/ursus-6-cylinder-pack/",
+   "downloads": 22188
+  },
+  "83758": {
+   "url": "https://ls-portal.eu/pl/ursus-c-3120-3130/",
+   "downloads": 640
+  },
+  "83764": {
+   "url": "https://ls-portal.eu/pl/fs2011-hud-style-addon-for-zasty-hud/",
+   "downloads": 128
+  },
+  "84124": {
+   "url": "https://ls-portal.eu/pl/sdf-series-6-agrotron-6-fortis-spark-xl-t4i/",
+   "downloads": 649
+  },
+  "84225": {
+   "url": "https://ls-portal.eu/pl/sdf-series-m4-agrotron-iron-r6-xl/",
+   "downloads": 733
+  },
+  "84373": {
+   "url": "https://ls-portal.eu/pl/ursus-1674-forte-2/",
+   "downloads": 1238
+  },
+  "84530": {
+   "url": "https://ls-portal.eu/pl/claas-xerion-terra-trac-prototype/",
+   "downloads": 52
+  },
+  "85095": {
+   "url": "https://ls-portal.eu/pl/sdf-series-7-7-ttv-r6-vrt-mach-vrt-audax/",
+   "downloads": 307
+  },
+  "86029": {
+   "url": "https://ls-portal.eu/pl/fs15-buildings/",
+   "downloads": 241
+  },
+  "86030": {
+   "url": "https://ls-portal.eu/pl/fs15-trees/",
+   "downloads": 297
+  },
+  "86083": {
+   "url": "https://ls-portal.eu/pl/bjornholm-farmhouse/",
+   "downloads": 342
+  },
+  "86084": {
+   "url": "https://ls-portal.eu/pl/fs15-classics-pack/",
+   "downloads": 394
+  },
+  "86085": {
+   "url": "https://ls-portal.eu/pl/bjornholm-fs15-remake/",
+   "downloads": 369
+  },
+  "86086": {
+   "url": "https://ls-portal.eu/pl/bjornholm-fs15-remake-rcs/",
+   "downloads": 339
+  },
+  "15000001": {
+   "url": "https://ls-portal.eu/pl/first-person-camera-and-fov/",
+   "downloads": 4
+  }
+ }
+}

@@ -36,6 +36,9 @@ export function lsMatch(slug, known) {
 	return b.length === 1 ? b[0] : null;
 }
 
+/* Czy pora na odczyt: 3 godziny od ostatniej próby, także nieudanej (nie dobijamy się co rundę, gdy portal odmawia). */
+export const lsDue = (ls, now = Date.now()) => ![ls?.checked, ls?.tried].some(t => t && now - Date.parse(t) < LS_EVERY);
+
 /* get(url) → HTML. Zwraca nowe dane albo rzuca błąd (wtedy zostają poprzednie). */
 export async function fetchLs(get, known, sleep = ms => new Promise(r => setTimeout(r, ms))) {
 	const all = new Map();

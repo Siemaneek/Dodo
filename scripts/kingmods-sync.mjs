@@ -7,7 +7,7 @@ import { loadDict, trDetail, trDir } from './tlumacz.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseMod, parseProfile, parseProfileMeta, profileSlug, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
-import { fetchLs, LS_EVERY } from './lsportal.mjs';
+import { fetchLs, lsDue } from './lsportal.mjs';
 import { countMiss, dataSig, checkedStale, CHECK_EVERY } from './kingmods-rules.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -192,8 +192,10 @@ try {
 } catch (e) { console.warn(`Kliknięcia „Pobierz”: ${e.message} — zostają poprzednie.`); }
 
 // LS-Portal: te same mody na drugim portalu — pobrania i link doliczamy do modów, które już mamy; błąd = zostają poprzednie
-let lsportal = prev.lsportal || null;
-if (!lsportal?.checked || Date.now() - Date.parse(lsportal.checked) >= LS_EVERY) {
+// (na początek: liczby odczytane ręcznie, content/lsportal.json)
+let lsportal = prev.lsportal?.mods ? prev.lsportal : { ...readJson(join(dirname(OUT), 'lsportal.json')), ...prev.lsportal };
+delete lsportal._info;
+if (lsDue(lsportal)) {
 	try {
 		lsportal = await fetchLs(async url => {
 			const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept': 'text/html' }, signal: AbortSignal.timeout(30000) });
@@ -202,7 +204,7 @@ if (!lsportal?.checked || Date.now() - Date.parse(lsportal.checked) >= LS_EVERY)
 		}, new Map(Object.values(mods).map(m => [m.id, m.url])));
 		console.log(`LS-Portal: ${Object.keys(lsportal.mods).length} modów, ⬇ ${Object.values(lsportal.mods).reduce((a, m) => a + m.downloads, 0)}`);
 		if (lsportal.unmatched) console.warn(`  bez odpowiednika na stronie (dopisz do LS_SAME w scripts/lsportal.mjs): ${lsportal.unmatched.join(', ')}`);
-	} catch (e) { console.warn(`LS-Portal: ${e.message} — zostają poprzednie dane.`); }
+	} catch (e) { lsportal = { ...lsportal, tried: new Date().toISOString() }; console.warn(`LS-Portal: ${e.message} — zostają poprzednie dane.`); }
 }
 
 const next = {
@@ -211,7 +213,7 @@ const next = {
 	mods,
 	partners,
 	clicks,
-	...(lsportal ? { lsportal } : {}),
+	lsportal,
 	notMine: [...notMine].sort(),
 	...(Object.keys(missing).length ? { missing } : {}),
 };
