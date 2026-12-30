@@ -43,7 +43,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20261229-s';
+export const ASSET_V = '20261230-ls';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -367,6 +367,13 @@ export function applyLive(C, K) {
 	}
 	// pobrania spoza KingMods doliczone przy łączeniu (np. mod był najpierw u nas z linkiem ModsFire, potem trafił na KingMods)
 	for (const m of M.mods || []) if (m.live && Number(m.extraDownloads) > 0) { m.downloadsOwn = Number(m.downloads) || 0; m.downloads = m.downloadsOwn + Number(m.extraDownloads); }
+	// te same mody na LS-Portal: pobrania się sumują, a mod zostaje jednym wpisem (dopasowuje scripts/lsportal.mjs)
+	for (const m of M.mods || []) {
+		const ls = K.lsportal?.mods?.[modIdOf(m)]; if (!ls || !/^https:\/\/ls-portal\.eu\//.test(ls.url || '')) continue;
+		m.ls = { url: ls.url, dl: Number(ls.downloads) || 0 };
+		m.downloadsOwn ??= Number(m.downloads) || 0;
+		m.downloads = (Number(m.downloads) || 0) + m.ls.dl;
+	}
 	// połączone mody (ten sam mod opublikowany dwa razy): duplikat znika z list, jego pobrania doliczają się do moda, który zostaje
 	const MG = mergesOf(M);
 	if (MG.size) {
@@ -939,7 +946,7 @@ export function allMods(C, details = {}) {
 		return { id, url: m.url, ...(gameOf(m) !== 'fs25' ? { game: gameOf(m) } : {}), title: titleOf(m), image: m.image || '', author: m.author, a: m.authorKey, avatar: m.avatar, partner: !!m.partner,
 			cat, ck: String(m.categoryEn || cat.en || '').toLowerCase().trim(), ci: catIcon(m.categoryEn || cat.en), type: m.filter || (c ? c[1] : catOf(cat.en)[1]),
 			brand: m.brand?.slug ? { slug: m.brand.slug, name: brandName(m.brand), ...(/^https:\/\/www\.kingmods\.net\/uploads\//.test(m.brand.logo || '') ? { logo: m.brand.logo } : {}) } : null,
-			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew, ...trendOf(id, Number(m.downloadsOwn ?? m.downloads) || 0), ...(ed ? { ed } : {}), ...(m.merged?.length ? { merged: m.merged } : {}),
+			dl: Number(m.downloads) || 0, rating: m.rating ?? null, version: m.version || '', date: full, upd: !!upd, isNew: !!isNew, ...trendOf(id, Number(m.downloadsOwn ?? m.downloads) || 0), ...(ed ? { ed } : {}), ...(m.ls ? { ls: m.ls } : {}), ...(m.merged?.length ? { merged: m.merged } : {}),
 			desc: { pl: plain(desc.pl).slice(0, 240), en: plain(desc.en).slice(0, 240) } };
 	}).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 	// zestawy (np. Bjornholm: mapa + budynki + drzewa…): części nie zaśmiecają list, są w środku moda głównego
@@ -1697,11 +1704,12 @@ ${modTop(lang)}
 						<div class="sheet-tags">${m.ck ? chip('k', m.ck, m.ci, catName, 'cat') : ''}${m.brand?.slug ? chip('b', m.brand.slug, m.brand.logo, m.brand.name, 'brand') : ''}${m.a ? chip('a', m.a, m.avatar, m.author, 'who') : ''}</div>
 						<h1>${esc(m.title)}</h1>
 						${(() => { const mainM = m.in && all.find(x => String(x.id) === String(m.in)); return mainM ? `<p class="mod-partof">${pl ? 'Część zestawu' : 'Part of the bundle'} <a href="mod-${esc(mainM.id)}.html">${esc(mainM.title)}</a></p>` : ''; })()}
-						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small></span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
+						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small>${m.ls?.dl ? `<small class="dl-src">${pl ? 'w tym' : 'incl.'} LS-Portal: ${num(m.ls.dl, lang)}</small>` : ''}</span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
 						<div class="actions">
 							${/^https:\/\//.test(D.download || '') ? `<a class="btn primary" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
 							${(() => { const v3 = (vehiclesData(C)[m.id] || []).some(v => v.spin || v.configs?.length), km = !!kmId(m.url); return v3 || km ? `<button class="btn" type="button" data-mod="${esc(m.id)}">${v3 ? (km ? (pl ? 'Podgląd 3D i komentarze' : '3D view and comments') : (pl ? 'Podgląd 3D' : '3D view')) : (pl ? 'Komentarze' : 'Comments')}</button>` : ''; })()}
 							${kmId(m.url) ? `<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>` : ''}
+							${m.ls ? `<a class="btn" href="${esc(safeUrl(m.ls.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na LS-Portal' : 'View on LS-Portal'}</a>` : ''}
 							${(() => { const yt = authorYt(C, m); return yt ? `<a class="btn yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} ${pl ? `YouTube: ${esc(m.author || 'Siemanek')}` : `${esc(m.author || 'Siemanek')} on YouTube`}</a>` : ''; })()}
 						</div>
 						</div>

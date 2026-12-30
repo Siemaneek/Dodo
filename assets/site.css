@@ -2114,3 +2114,6 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 .team h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); }
 .team p { margin: 0; }
 @media (max-width: 600px) { .card.team { grid-template-columns: minmax(0, 1fr); } }
+
+/* mody dostępne także na LS-Portal: ile pobrań pochodzi stamtąd */
+.dl-src { opacity: .75; white-space: nowrap; }

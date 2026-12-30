@@ -8,13 +8,13 @@
 	const ROOT = sheet.dataset.root || '';
 	const PL = document.documentElement.lang === 'pl';
 	const L = PL ? {
-		dl: 'Pobierz', km: 'Strona na KingMods', videos: 'Filmy', play: 'Odtwórz film', desc: 'Opis', more: 'Pokaż więcej', less: 'Pokaż mniej', changes: 'Historia zmian',
+		dl: 'Pobierz', km: 'Strona na KingMods', ls: 'Strona na LS-Portal', incl: 'w tym', videos: 'Filmy', play: 'Odtwórz film', desc: 'Opis', more: 'Pokaż więcej', less: 'Pokaż mniej', changes: 'Historia zmian',
 		comments: 'Komentarze', allComments: n => `Zobacz wszystkie komentarze (${n}) na KingMods`, noComments: 'Nikt jeszcze nie skomentował. Bądź pierwszy na KingMods!',
 		fromKm: 'Komentarze z KingMods', downloads: 'pobrań', rating: 'Ocena', version: 'Wersja', updated: 'Aktualizacja', authors: 'Autorzy',
 		replies: n => n === 1 ? '1 odpowiedź na KingMods' : `${n} odpowiedzi na KingMods`, loading: 'Wczytywanie…',
 		vehicles: n => n === 1 ? 'Pojazd w modzie' : `Pojazdy w modzie (${n})`, hp: 'KM', speed: 'km/h', models: 'Wersje', open3d: 'Otwórz podgląd 3D', configs: n => `${n} wersje 3D`, standard: 'Standard', drag: 'Przeciągnij, żeby obrócić', loading3d: (a, b) => `Wczytywanie 3D ${a}/${b}`, back: 'Wróć do moda', photos: 'Zdjęcia', zoom: 'Powiększ zdjęcie', share: 'Udostępnij', copied: 'Skopiowano link', fullscreen: 'Pełny ekran', tapFull: 'Kliknij, żeby otworzyć na pełnym ekranie', maxSpeed: 'Prędkość maks.', autoplay: 'Obracaj', stop: 'Zatrzymaj', err: 'Nie udało się wczytać szczegółów.', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', likes: 'polubień',
 	} : {
-		dl: 'Download', km: 'View on KingMods', videos: 'Videos', play: 'Play video', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
+		dl: 'Download', km: 'View on KingMods', ls: 'View on LS-Portal', incl: 'incl.', videos: 'Videos', play: 'Play video', desc: 'Description', more: 'Show more', less: 'Show less', changes: 'Changelog',
 		comments: 'Comments', allComments: n => `See all ${n} comments on KingMods`, noComments: 'No comments yet. Be the first on KingMods!',
 		fromKm: 'Comments from KingMods', downloads: 'downloads', rating: 'Rating', version: 'Version', updated: 'Updated', authors: 'Credits',
 		replies: n => n === 1 ? '1 reply on KingMods' : `${n} replies on KingMods`, loading: 'Loading…',
@@ -519,12 +519,13 @@
 				h('div', { class: 'sheet-facts' },
 					d.rating != null ? h('span', { class: 'fact' }, stars(d.rating), h('b', { text: d.rating.toFixed(1) })) : null,
 					d.version ? h('span', { class: 'fact' }, h('small', { text: L.version }), h('b', { text: 'v' + d.version })) : null,
-					d.downloads != null ? h('span', { class: 'fact' }, h('b', { text: fmtNum(d.downloads) }), h('small', { text: L.downloads })) : null,
+					d.downloads != null ? h('span', { class: 'fact' }, h('b', { text: fmtNum(d.downloads) }), h('small', { text: L.downloads }), d.ls?.dl ? h('small', { class: 'dl-src', text: `${L.incl} LS-Portal: ${fmtNum(d.ls.dl)}` }) : null) : null,
 					d.date ? h('span', { class: 'fact' }, h('small', { text: L.updated }), h('b', { text: fmtDate(d.date) })) : null),
 				d.credits?.length ? h('p', { class: 'sheet-credits' }, h('small', { text: L.authors + ': ' }), d.credits.join(', ')) : null,
 				h('div', { class: 'actions' },
 					safe(d.download) ? dlBtn(d) : null,
 					onKm ? h('a', { class: 'btn', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, L.km, ' ', icon('ext')) : null,
+					safe(d.ls?.url) ? h('a', { class: 'btn', href: d.ls.url, target: '_blank', rel: 'noopener noreferrer' }, L.ls, ' ', icon('ext')) : null,
 					shareBtn(d, title))),
 			desc ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.desc }), descBox, moreBtn) : null,
 			changes.length ? h('section', { class: 'sheet-sec' }, h('h3', { text: L.changes }),
@@ -565,8 +566,9 @@
 				cache.set(id, await r.json());
 			}
 			// zmiany z panelu (własny opis, zdjęcia, link pobierania, autorzy) i połączone mody są w indeksie
-			const ix = await loadIndex().catch(() => null), ed = ix?.get(String(id))?.ed;
-			if (openId === id) render(ed ? { ...cache.get(id), ...ed } : cache.get(id), card);
+			const ix = await loadIndex().catch(() => null), m = ix?.get(String(id)), ls = m?.ls;
+			// mod jest też na LS-Portal: łączna liczba pobrań jak na karcie i drugi link
+			if (openId === id) render({ ...cache.get(id), ...(m?.ed || {}), ...(ls ? { ls, downloads: m.dl } : {}) }, card);
 		} catch (_) {
 			// brak szczegółów (np. świeżo dodany mod) — od razu na KingMods
 			if (card && card.href) { close(false); window.open(card.href, '_blank', 'noopener'); }
