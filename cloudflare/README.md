@@ -102,10 +102,10 @@ Podział: **Ty** (urządzenia, na których logowałeś się do panelu jako wła�
 
 ## Załączniki w formularzu
 
-Wiadomość bez plików idzie przez Formspree. Wiadomość z plikami (do 5, razem 5 MB) przyjmuje `src/contact.js` i wysyła na `CONTACT_TO` przez Cloudflare Email Service. Plików nie zapisujemy.
+Wiadomość bez plików idzie przez Formspree. Wiadomość z plikami (do 5, razem 5 MB) przyjmuje `src/contact.js` (sprawdzanie plików: `src/files.js`) i wysyła na `CONTACT_TO` przez Cloudflare Email Service. Plików nie zapisujemy.
 W darmowym planie Workers wysyłka działa tylko na potwierdzone adresy, więc raz trzeba w panelu Cloudflare (Compute → Email Service):
 
-1. Email Sending → Onboard Domain → `dodoscompany.com`. Rekordy powstają w `cf-bounce…`; rekordów MX głównej domeny nie zmieniać. Jeśli Cloudflare chce dodać `_dmarc` z `p=reject`, najpierw sprawdzić, czy skrzynka Google ma włączone DKIM.
+1. Email Sending → Onboard Domain → `dodoscompany.com`, subdomena `formularz` (zrobione 30.12.2026). Osobna subdomena, żeby rekordy (w tym DMARC `p=reject`) nie dotyczyły zwykłej poczty w Google.
 2. Email Routing → Destination Addresses → dodać `dodo@dodoscompany.com` i kliknąć link z maila. Samego Email Routing nie włączać (poczta jest w Google).
 
 ## Czat ze strony kontaktowej
@@ -118,6 +118,7 @@ Gość pisze bez konta, anonimowo albo pod nazwą; rozmowa jest zapamiętana w j
 - Most do Fluxera włącza sekret `FLUXER_BOT_TOKEN` (Cloudflare → Workers & Pages → dodoscompany → Settings → Variables and Secrets → Add → typ „Secret”). Bez niego czat działa tylko w panelu. Kanał zakłada bot z `fluxer-bot/server.json` (kategoria „🔒 Staff”).
 - Most do Discorda (serwer „Dodo's Company”, prywatny kanał `#integracja-fluxer-strona`, id w zmiennej `DISCORD_CHAT_CHANNEL`) włącza sekret `DISCORD_BOT_TOKEN` — token bota z Discord Developer Portal. Bot musi mieć włączone „Message Content Intent” i dostęp do kanału (View Channel, Send Messages, Read Message History, Add Reactions).
 - Oba kanały są połączone ze sobą: wiadomość gościa trafia na oba, odpowiedź z jednego („Odpowiedz” albo `#KOD`) idzie na stronę i na drugi kanał, a zwykłą wiadomość zespołu bot przepisuje na drugi kanał. Nasłuch: co minutę z crona, a przy otwartym czacie co kilka sekund. Edycje i usunięcia wiadomości nie są przenoszone.
+- Załączniki (`src/files.js`): do 5 plików, razem 5 MB, w obie strony. Pliki leżą w D1 (`chat_files`, `chat_chunks`, łącznie do 250 MB) i znikają po 30 dniach. Na kanały zespołu idzie odnośnik; pliki dołączone do odpowiedzi na Discordzie lub Fluxerze serwer kopiuje i pokazuje gościowi.
 - Wyłączenie czatu: zmienna `CHAT` = `off` w `wrangler.jsonc`.
 - Ochrona: limity tempa (nowe rozmowy i wiadomości), pułapka na automaty, blokowanie rozmowy z panelu. Adresy IP nie są zapisywane; rozmowy bez aktywności przez 180 dni są kasowane.
 

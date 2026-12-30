@@ -303,8 +303,9 @@
 		zly_typ: attT('Tego typu pliku nie przyjmujemy. Dodaj zdjęcie, PDF, dokument albo plik tekstowy.', 'We cannot accept this file type. Attach a photo, PDF, document or text file.'),
 		za_szybko: attT('Za dużo wiadomości w krótkim czasie. Spróbuj ponownie później.', 'Too many messages in a short time. Please try again later.'),
 	};
-	function attachments(form, status) {
-		const box = $('[data-attach]', form); if (!box) return null;
+	// wybór plików: przycisk, ukryte pole i lista z usuwaniem; używa go też czat (assets/chat.js). say(tekst, czyBłąd) pokazuje komunikat
+	function attachments(box, say) {
+		if (!box) return null;
 		const input = $('input[type=file]', box), list = $('.attach-list', box), add = $('button', box);
 		let files = [], busy = false;
 		const draw = () => {
@@ -312,7 +313,7 @@
 				const li = document.createElement('li'), n = document.createElement('span'), s = document.createElement('small'), x = document.createElement('button');
 				n.textContent = f.name; n.title = f.name; s.textContent = attSize(f.size);
 				x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', attT('Usuń załącznik: ', 'Remove attachment: ') + f.name);
-				x.addEventListener('click', () => { if (busy) return; files = files.filter(o => o !== f); status.className = 'form-status'; status.textContent = ''; draw(); add.focus(); });
+				x.addEventListener('click', () => { if (busy) return; files = files.filter(o => o !== f); say(''); draw(); add.focus(); });
 				li.append(n, s, x); return li;
 			}));
 		};
@@ -327,14 +328,15 @@
 				if (code) bad = attErr[code] + ' (' + f.name + ')'; else files.push(f);
 			}
 			input.value = ''; // ten sam plik da się wybrać ponownie po usunięciu
-			status.className = 'form-status' + (bad ? ' err' : ''); status.textContent = bad;
+			say(bad, !!bad);
 			draw();
 		});
 		box.hidden = false;
 		return { get files() { return files; }, set busy(v) { busy = v; }, clear() { files = []; draw(); } };
 	}
+	window.__dodoAttach = { pick: attachments, size: attSize, err: attErr };
 	$$('form[data-ajax]').forEach(form => {
-		const status = $('.form-status', form), att = attachments(form, status);
+		const status = $('.form-status', form), att = attachments($('[data-attach]', form), (t, bad) => { status.className = 'form-status' + (bad ? ' err' : ''); status.textContent = t; });
 		form.addEventListener('submit', async e => {
 			e.preventDefault();
 			if ($('.hp input', form).value) return;

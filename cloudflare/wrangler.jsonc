@@ -29,7 +29,7 @@
 		"FLUXER_CHAT_CHANNEL": "site-chat", // prywatny kanał zarządu (zakłada go bot z fluxer-bot/server.json); token bota = sekret FLUXER_BOT_TOKEN w panelu Cloudflare
 		"DISCORD_CHAT_CHANNEL": "1583942458457325601", // Discord „Dodo's Company” → prywatny kanał #integracja-fluxer-strona; token bota = sekret DISCORD_BOT_TOKEN w panelu Cloudflare
 		"CONTACT_TO": "dodo@dodoscompany.com",         // skrzynka na wiadomości z załącznikami; musi być potwierdzona w Cloudflare jako „Destination address”
-		"CONTACT_FROM": "formularz@dodoscompany.com",  // nadawca tych wiadomości (domena włączona w Email Sending; taka skrzynka nie musi istnieć)
+		"CONTACT_FROM": "kontakt@formularz.dodoscompany.com", // nadawca tych wiadomości (subdomena włączona w Email Sending 30.12.2026; takiej skrzynki nie ma)
 		"MAIL_FROM": ""                     // np. "Dodos Modding <konto@dodoscompany.com>" (domena potwierdzona w Resend)
 	},
 

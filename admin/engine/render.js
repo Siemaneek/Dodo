@@ -178,8 +178,9 @@ ${modsSite || active === 3 ? '' : contact(C, lang, fname.endsWith(p.det) ? DET_F
 
 // załączniki w formularzu: obsługa w assets/site.js, wysyłka przez cloudflare/src/contact.js. Bez JavaScriptu pole jest ukryte, a sam formularz działa jak dotąd.
 // Pole pliku celowo nie ma „name”: Formspree nie przyjmuje plików w darmowym planie.
+const CLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11.5-8.8 8.8a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg>';
 const attachField = lang => `<div class="attach" data-attach hidden>
-						<button class="btn small" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11.5-8.8 8.8a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg>${lang === 'pl' ? 'Dodaj załącznik' : 'Attach a file'}</button>
+						<button class="btn small" type="button">${CLIP}${lang === 'pl' ? 'Dodaj załącznik' : 'Attach a file'}</button>
 						<small>${lang === 'pl' ? 'Zdjęcia, PDF, dokumenty lub logi. Do 5 plików, razem maks. 5 MB.' : 'Photos, PDFs, documents or logs. Up to 5 files, 5 MB in total.'}</small>
 						<input type="file" multiple hidden>
 						<ul class="attach-list"></ul>
@@ -221,12 +222,15 @@ function chatCard(lang, origin) {
 							<input class="chat-name" name="name" type="text" maxlength="40" placeholder="${pl ? 'Twoja nazwa lub nick' : 'Your name or nickname'}" aria-label="${pl ? 'Twoja nazwa lub nick' : 'Your name or nickname'}" autocomplete="nickname" hidden>
 						</div>
 						<div class="chat-row">
+							<button class="chat-clip" type="button" hidden aria-label="${pl ? 'Dodaj załącznik (do 5 plików, razem maks. 5 MB)' : 'Attach a file (up to 5 files, 5 MB in total)'}" title="${pl ? 'Dodaj załącznik (razem maks. 5 MB)' : 'Attach a file (5 MB in total)'}">${CLIP}</button>
+							<input class="chat-file" type="file" multiple hidden>
 							<textarea name="text" rows="1" maxlength="1500" placeholder="${pl ? 'Napisz wiadomość…' : 'Write a message…'}" aria-label="${pl ? 'Wiadomość' : 'Message'}" required></textarea>
 							<button class="btn primary chat-go" type="submit" aria-label="${pl ? 'Wyślij' : 'Send'}">${I.arrow}</button>
 						</div>
+						<ul class="attach-list"></ul>
 						<div class="hp" aria-hidden="true"><input type="text" name="hp" tabindex="-1" autocomplete="off"></div>
 						<p class="chat-status" role="status" aria-live="polite"></p>
-						<p class="form-note">${pl ? 'Wiadomość trafia do naszego zespołu: do panelu strony i na nasze prywatne kanały na Discordzie i Fluxerze. Rozmowę zobaczysz w tej przeglądarce także po powrocie na stronę. Nie podawaj haseł ani danych kart.' : 'Your message goes to our team: to the site panel and to our private channels on Discord and Fluxer. You can close the page and come back to this conversation in the same browser. Never share passwords or card details.'} ${privNote(lang)}</p>
+						<p class="form-note">${pl ? 'Wiadomość trafia do naszego zespołu: do panelu strony i na nasze prywatne kanały na Discordzie i Fluxerze. Rozmowę zobaczysz w tej przeglądarce także po powrocie na stronę. Załączniki (razem do 5 MB) kasujemy po 30 dniach. Nie podawaj haseł ani danych kart.' : 'Your message goes to our team: to the site panel and to our private channels on Discord and Fluxer. You can close the page and come back to this conversation in the same browser. Attachments (up to 5 MB in total) are deleted after 30 days. Never share passwords or card details.'} ${privNote(lang)}</p>
 					</form>
 					<noscript><p class="form-note">${pl ? 'Czat wymaga włączonego JavaScript — skorzystaj z formularza.' : 'The chat needs JavaScript — please use the form.'}</p></noscript>
 				</div>`;
@@ -1492,6 +1496,7 @@ const PRIV = {
 			['Czat z zespołem', () => [
 				'Zapisujemy treść rozmowy, nazwę lub nick (jeśli je podasz), język, stronę, z której piszesz, i datę. Możesz pisać anonimowo.',
 				'Rozmowę widzi nasz zespół w panelu strony. Wiadomości trafiają też na nasze prywatne kanały na Discordzie i Fluxerze, żebyśmy mogli szybciej odpisać.',
+				'Pliki, które dołączysz, zapisujemy w bazie strony i kasujemy po 30 dniach. Na kanały zespołu trafia tylko odnośnik do pliku. Otworzy go każdy, kto ma ten odnośnik.',
 				'Rozmowy bez nowych wiadomości przez 180 dni usuwamy z bazy strony. Kopie na kanałach zespołu nie znikają same. Jeśli chcesz, żebyśmy usunęli je wcześniej, napisz do nas i podaj kod rozmowy.']],
 			['Formularz i e-mail', () => [
 				'Z formularza dostajemy imię lub nick, adres e-mail, temat, treść wiadomości i pliki, jeśli je dołączysz. Wysyłkę obsługuje Formspree, a gdy są załączniki, Cloudflare. Wiadomość trafia na naszą skrzynkę pocztową, a załączników nie zapisujemy na serwerze strony.',
@@ -1531,6 +1536,7 @@ const PRIV = {
 			['Chat with the team', () => [
 				'We store the conversation, your name or nickname (if you give one), the language, the page you write from and the date. You can write anonymously.',
 				'Our team sees the conversation in the site panel. Messages are also copied to our private channels on Discord and Fluxer so that we can reply faster.',
+				'Files you attach are stored in the site database and deleted after 30 days. The team channels only get a link to the file. Anyone who has that link can open it.',
 				'Conversations with no new messages for 180 days are deleted from the site database. Copies in the team channels do not disappear on their own. If you want them removed earlier, write to us and give the conversation code.']],
 			['Form and email', () => [
 				'The form sends us your name or nickname, email address, subject, message and any files you attach. Delivery is handled by Formspree, or by Cloudflare when there are attachments. The message arrives in our mailbox and we do not store attachments on the site server.',

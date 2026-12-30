@@ -1822,7 +1822,7 @@ html[data-mode="light"] .only-dark, html:not([data-mode="light"]) .only-light { 
 .chat-note { align-self: center; max-width: 92%; margin: 4px 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); text-align: center; }
 @keyframes chat-in { from { opacity: 0; transform: translateY(6px) scale(.98); } }
 html[data-motion="off"] .chat-msg { animation: none; }
-.chat-form { display: grid; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid rgba(var(--fg), .08); }
+.chat-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 16px 16px; border-top: 1px solid rgba(var(--fg), .08); }
 .chat-who { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 36px; }
 .chat-anon { display: inline-flex; align-items: center; gap: 9px; padding: 4px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .chat-anon .sw { flex: none; position: relative; width: 40px; height: 24px; border-radius: 999px; background: rgba(var(--fg), .18); transition: background .2s; }
@@ -1837,6 +1837,17 @@ html[data-motion="off"] .chat-msg { animation: none; }
 .chat-name::placeholder, .chat-row textarea::placeholder { color: var(--faint); }
 .chat-go { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; justify-content: center; }
 .chat-go svg { width: 18px; height: 18px; margin: 0; }
+.chat-clip { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
+.chat-clip[hidden] { display: none; }
+.chat-clip:hover { background: rgba(var(--fg), .1); color: var(--text); }
+.chat-clip:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.chat-clip svg { width: 21px; height: 21px; }
+.chat .attach-list { max-height: 150px; overflow-y: auto; }
+.chat-att { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; color: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.chat-att small { flex: none; display: inline; margin: 0; }
+.chat-att.img { display: block; }
+.chat-att img { display: block; max-width: 100%; max-height: 240px; border-radius: 12px; }
+.chat-msg .chat-file-gone { font-size: 13px; color: var(--muted); }
 .chat-status { margin: 0; font-size: 13px; color: var(--muted); }
 .chat-status:empty { display: none; }
 .chat-status.err { color: #ff8a8a; }

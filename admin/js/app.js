@@ -1710,8 +1710,8 @@ function trafficChart(D, range) {
 // To samo widać na prywatnym kanale #site-chat na Fluxerze — odpowiedź z jednego miejsca pojawia się w drugim i u gościa.
 const CHAT = { timer: null, bg: null, open: null, dead: false };
 async function chatApi(path, body) {
-	const r = await fetch('/api/chat/admin/' + path, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${S.gh.token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
-	if (!r.ok) { const e = new Error(r.status === 401 ? (S.user?.panel ? 'Zostałeś wylogowany — poproś właściciela strony o nowe hasło jednorazowe.' : 'Brak dostępu — klucz GitHub musi mieć prawo zapisu do repozytorium strony.') : r.status === 404 ? 'Czat nie odpowiada pod tym adresem. Otwórz panel na dodoscompany.com/admin/ (czat działa na serwerze Cloudflare).' : `Błąd serwera czatu (${r.status}).`); e.status = r.status; throw e; }
+	const r = await fetch('/api/chat/admin/' + path, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${S.gh.token}`, ...(body && !(body instanceof FormData) ? { 'content-type': 'application/json' } : {}) }, body: body ? (body instanceof FormData ? body : JSON.stringify(body)) : undefined, cache: 'no-store' });
+	if (!r.ok) { const e = new Error(r.status === 401 ? (S.user?.panel ? 'Zostałeś wylogowany — poproś właściciela strony o nowe hasło jednorazowe.' : 'Brak dostępu — klucz GitHub musi mieć prawo zapisu do repozytorium strony.') : r.status === 404 ? 'Czat nie odpowiada pod tym adresem. Otwórz panel na dodoscompany.com/admin/ (czat działa na serwerze Cloudflare).' : r.status === 413 ? 'Pliki są za duże albo jest ich za dużo (do 5 plików, razem 5 MB).' : r.status === 415 ? 'Tego typu pliku czat nie przyjmuje.' : r.status === 507 ? 'Brak miejsca na pliki czatu. Usuń stare rozmowy z plikami.' : `Błąd serwera czatu (${r.status}).`); e.status = r.status; throw e; }
 	return r.json();
 }
 const chatWhen = t => { const d = new Date(t * 1000), n = new Date(); const hm = d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }) + ', ' + hm; };
@@ -1724,6 +1724,14 @@ function chatBackground() {
 	clearInterval(CHAT.bg);
 	const tick = async () => { if (CHAT.dead || document.hidden || S.section === 'chat') return; try { chatBadge((await chatApi('list')).threads); } catch (e) { if (e.status === 404 || e.status === 401) CHAT.dead = true; } };
 	tick(); CHAT.bg = setInterval(tick, 60000);
+}
+// załączniki czatu: te same limity co na serwerze (cloudflare/src/files.js)
+const CHAT_ATT = { files: 5, total: 5 * 1024 * 1024, ext: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif', 'pdf', 'txt', 'log', 'csv', 'xml', 'doc', 'docx', 'odt', 'xls', 'xlsx', 'ods'] };
+const chatSize = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+function chatFile(f) {
+	if (!f.k) return h('p', { class: 'ca-gone', text: `📎 ${f.n} (plik usunięty po 30 dniach)` });
+	const href = '/api/chat/file?k=' + encodeURIComponent(f.k), img = /\.(jpe?g|png|webp|gif)$/i.test(f.n);
+	return h('a', { class: 'ca-att' + (img ? ' img' : ''), href, target: '_blank', rel: 'noopener' }, img ? h('img', { src: href, alt: f.n, loading: 'lazy' }) : `📎 ${f.n} (${chatSize(f.s)})`);
 }
 async function chatView(c) {
 	clearTimeout(CHAT.timer);
@@ -1740,7 +1748,7 @@ async function chatView(c) {
 			h('span', { class: 'ca-meta' }, h('span', { class: 'ca-tag', text: t.origin === 'modding' ? 'Modding' : 'Firma' }), h('span', { class: 'ca-tag', text: t.lang.toUpperCase() }), t.status !== 'open' ? h('span', { class: 'ca-tag ' + t.status, text: t.status === 'closed' ? 'zamknięta' : 'zablokowana' }) : null, h('span', { class: 'ca-n', text: t.n + ' wiad.' })))) : [h('p', { class: 'desc ca-empty', text: 'Nie ma jeszcze żadnych rozmów. Pojawią się tu, gdy ktoś napisze na czacie na stronie Kontakt.' })]));
 		chatBadge(threads);
 	};
-	const bubble = m => h('div', { class: 'ca-msg ' + (m.s === 'v' ? 'guest' : 'team') }, h('small', { text: (m.s === 'v' ? 'Gość' : (m.a || 'Zespół') + (m.via === 'fluxer' ? ' · z Fluxera' : m.via === 'discord' ? ' · z Discorda' : '')) + ' · ' + chatWhen(m.t) }), h('p', { text: m.b }));
+	const bubble = m => h('div', { class: 'ca-msg ' + (m.s === 'v' ? 'guest' : 'team') }, h('small', { text: (m.s === 'v' ? 'Gość' : (m.a || 'Zespół') + (m.via === 'fluxer' ? ' · z Fluxera' : m.via === 'discord' ? ' · z Discorda' : '')) + ' · ' + chatWhen(m.t) }), m.b ? h('p', { text: m.b }) : null, (m.f || []).map(chatFile));
 	async function openThread(id, quiet) {
 		let T;
 		try { T = await chatApi('thread?id=' + encodeURIComponent(id)); } catch (e) { if (!quiet) toast(e.message, 'err'); return; }
@@ -1757,12 +1765,25 @@ async function chatView(c) {
 		const log = h('div', { class: 'ca-log' }, T.msgs.map(bubble));
 		const ta = h('textarea', { rows: '3', maxlength: '1500', placeholder: 'Napisz odpowiedź… (Ctrl+Enter wysyła)' });
 		const send = async () => {
-			const text = ta.value.trim(); if (!text) return;
-			sendBtn.disabled = true;
-			try { const r = await chatApi('reply', { id, text }); log.append(bubble(r.msg)); shown = r.msg.id; ta.value = ''; log.scrollTop = log.scrollHeight; refresh(true); }
+			const text = ta.value.trim(); if ((!text && !files.length) || sendBtn.disabled) return;
+			sendBtn.disabled = clipBtn.disabled = true;
+			let body = { id, text };
+			if (files.length) { body = new FormData(); body.append('id', id); body.append('text', text); files.forEach(f => body.append('files', f, f.name)); }
+			try { const r = await chatApi('reply', body); log.append(bubble(r.msg)); shown = r.msg.id; ta.value = ''; files = []; drawFiles(); log.scrollTop = log.scrollHeight; refresh(true); }
 			catch (e) { toast(e.message, 'err'); }
-			sendBtn.disabled = false; ta.focus();
+			sendBtn.disabled = clipBtn.disabled = false; ta.focus();
 		};
+		let files = [];
+		const fileList = h('div', { class: 'ca-files' }), fileIn = h('input', { type: 'file', multiple: true, hidden: true, accept: CHAT_ATT.ext.map(e => '.' + e).join(',') });
+		const drawFiles = () => fileList.replaceChildren(...files.map(f => h('span', { class: 'ca-tag' }, `${f.name} (${chatSize(f.size)}) `, h('button', { type: 'button', 'aria-label': 'Usuń załącznik: ' + f.name, onclick: () => { if (clipBtn.disabled) return; files = files.filter(o => o !== f); drawFiles(); } }, '×'))));
+		fileIn.addEventListener('change', () => {
+			for (const f of fileIn.files) {
+				const bad = !f.size ? 'Plik jest pusty' : !CHAT_ATT.ext.includes((/\.([a-z0-9]+)$/i.exec(f.name) || [])[1]?.toLowerCase()) ? 'Tego typu pliku czat nie przyjmuje' : files.length >= CHAT_ATT.files ? 'Najwyżej 5 plików' : files.reduce((n, o) => n + o.size, f.size) > CHAT_ATT.total ? 'Razem najwyżej 5 MB' : '';
+				if (bad) toast(`${bad}: ${f.name}`, 'err'); else files.push(f);
+			}
+			fileIn.value = ''; drawFiles();
+		});
+		const clipBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => fileIn.click() }, 'Dodaj załącznik');
 		const sendBtn = h('button', { class: 'btn primary', type: 'button', onclick: send }, 'Wyślij odpowiedź');
 		ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
 		const setStatus = async st => { try { await chatApi('status', { id, status: st }); toast(st === 'open' ? 'Rozmowa otwarta.' : st === 'closed' ? 'Rozmowa zamknięta — gość zobaczy o tym informację.' : 'Gość zablokowany w tej rozmowie.'); await refresh(true); pane.replaceChildren(); openThread(id); } catch (e) { toast(e.message, 'err'); } };
@@ -1776,7 +1797,7 @@ async function chatView(c) {
 					T.status === 'open' ? h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('closed') }, 'Zamknij') : h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('open') }, 'Otwórz ponownie'),
 					T.status !== 'blocked' ? h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('blocked'), title: 'Gość nie będzie mógł pisać w tej rozmowie' }, 'Zablokuj') : null,
 					h('button', { class: 'btn ghost danger', type: 'button', onclick: del }, 'Usuń'))),
-			log, h('div', { class: 'ca-reply' }, ta, sendBtn));
+			log, h('div', { class: 'ca-reply' }, ta, fileList, fileIn, h('div', { class: 'ca-send' }, clipBtn, sendBtn)));
 		log.scrollTop = log.scrollHeight;
 		drawList();
 	}

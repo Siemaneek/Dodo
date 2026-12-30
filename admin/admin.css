@@ -397,7 +397,15 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 .ca-msg p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
 .ca-reply { display: grid; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid rgba(var(--fg), .08); }
 .ca-reply textarea { width: 100%; resize: vertical; min-height: 70px; padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid rgba(var(--fg), .14); background: rgba(var(--shd), .25); color: inherit; font: inherit; }
-.ca-reply .btn { justify-self: end; }
+.ca-send { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.ca-files { display: flex; flex-wrap: wrap; gap: 6px; }
+.ca-files:empty { display: none; }
+.ca-files .ca-tag { max-width: 100%; overflow-wrap: anywhere; padding: 4px 4px 4px 10px; }
+.ca-files button { width: 26px; height: 26px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
+.ca-files button:hover { background: rgba(var(--fg), .14); }
+.ca-att { display: block; margin-top: 6px; color: inherit; font-size: 14px; overflow-wrap: anywhere; }
+.ca-att img { display: block; max-width: 100%; max-height: 260px; border-radius: 10px; }
+.ca-msg .ca-gone { color: var(--muted); font-size: 13px; }
 @media (max-width: 860px) { .chat-admin { grid-template-columns: 1fr; } .ca-list { max-height: 300px; } .ca-log { max-height: 50vh; } }
 
 /* =====================================================================
