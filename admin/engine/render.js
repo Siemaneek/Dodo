@@ -1151,7 +1151,7 @@ ${modTop(lang)}
 						${ext(ytUrl(C), `${I.play} YouTube`, 'btn yt')}
 						${S.paypal && /^https:\/\/(www\.)?paypal\.(com|me)\//i.test(S.paypal) ? ext(S.paypal, `${I.heart} ${pl ? 'Wesprzyj przez PayPal' : 'Support on PayPal'}`, 'btn support') : ''}
 					</div>
-					${partners.length ? `<div class="actions collab-more"><a class="btn more-collabs" href="${p.collab}">${I.users || ''} ${pl ? 'Więcej współprac' : 'More collabs'} <span class="n">${partners.length}</span> ${I.arrow}</a></div>` : ''}
+					${partners.length || T(M.orders?.title) ? `<div class="actions collab-more">${T(M.orders?.title) ? `<a class="btn" href="#${pl ? 'zlecenia' : 'orders'}">${pl ? 'Zamów mod' : 'Order a mod'} ${I.arrow}</a>` : ''}${partners.length ? `<a class="btn more-collabs" href="${p.collab}">${I.users || ''} ${pl ? 'Więcej współprac' : 'More collabs'} <span class="n">${partners.length}</span> ${I.arrow}</a>` : ''}</div>` : ''}
 					<p class="sub">${esc(M.subline)}</p>
 				</div>
 			</div>
@@ -1206,7 +1206,17 @@ ${projects}
 				${all.length > 9 ? `<div class="actions center reveal"><a class="btn primary" href="${p.gal}">${pl ? `Zobacz całą galerię (${all.length})` : `See the full gallery (${all.length})`} ${I.arrow}</a></div>` : ''}
 			</div>
 		</section>
-${modSheet(lang)}`;
+${T(M.orders?.title) ? `
+		<section id="${pl ? 'zlecenia' : 'orders'}">
+			<div class="wrap">
+				<div class="glass card collab-join reveal">
+					<h2>${title(T(M.orders.title))}</h2>
+					<p>${fmt(T(M.orders.text))}</p>
+					<div class="actions center"><a class="btn primary" href="${p.mcontact}?temat=${encodeURIComponent(pl ? 'Zlecenie na mod' : 'Mod commission')}#kontakt">${pl ? 'Opisz swój mod' : 'Describe your mod'} ${I.arrow}</a></div>
+				</div>
+			</div>
+		</section>
+` : ''}${modSheet(lang)}`;
 	const fname = (pl ? '' : 'en/') + p.mod;
 	const L = IMG['images/brand/siemanek-logo.png'];
 	const head = `
@@ -1744,7 +1754,7 @@ function modsContactPage(C, lang) {
 	const p = PAGES[lang], pl = lang === 'pl', u = UI[lang], S = C.settings, M = C.modding || {};
 	const fname = (pl ? '' : 'en/') + p.mcontact;
 	const yt = /^https:\/\//.test(M.youtube || '') ? M.youtube : 'https://www.youtube.com/@Siemaneek';
-	const topics = pl ? ['Współpraca przy modach', 'Błąd w modzie lub na stronie', 'Zgłoszenie kradzieży moda', 'Prawa autorskie i znaki wodne'] : ['Mod collaboration', 'A bug in a mod or on the site', 'Report a stolen mod', 'Copyright and watermarks'];
+	const topics = pl ? ['Zlecenie na mod', 'Współpraca przy modach', 'Błąd w modzie lub na stronie', 'Zgłoszenie kradzieży moda', 'Prawa autorskie i znaki wodne'] : ['Mod commission', 'Mod collaboration', 'A bug in a mod or on the site', 'Report a stolen mod', 'Copyright and watermarks'];
 	const body = `		<section class="mods-bar"><div class="wrap">
 ${modTop(lang)}
 		</div></section>

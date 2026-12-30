@@ -157,6 +157,8 @@ export const SECTIONS = [
 			{ k: 'subline', t: 'text', label: 'Mały napis pod przyciskami', placeholder: 'Farming Simulator 25 · Modding · 2026' },
 			{ k: 'projectsTitle', t: 'i18nTitle', label: 'Nagłówek sekcji projektów' },
 			{ k: 'galleryTitle', t: 'i18nTitle', label: 'Nagłówek galerii' },
+			{ k: 'orders', t: 'group', label: 'Sekcja „Zlecenia na mody”', fields: [
+				{ k: 'title', t: 'i18nTitle', label: 'Nagłówek', hint: 'Puste = sekcja i przycisk „Zamów mod” znikają.' }, { k: 'text', t: 'i18nArea', label: 'Tekst' }] },
 			{ k: 'seoDescription', t: 'i18nArea', label: 'Opis dla Google i podglądu linku', hint: '{mody} i {pobrania} wstawią się same.' },
 		],
 	},

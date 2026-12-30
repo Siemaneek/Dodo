@@ -973,6 +973,16 @@
    "pl": "Prosto z gry.",
    "en": "Straight from the game."
   },
+  "orders": {
+   "title": {
+    "pl": "Robimy też mody *na zamówienie.*",
+    "en": "We also make mods *to order.*"
+   },
+   "text": {
+    "pl": "Ciągnik, budynek, mapa albo skrypt do Farming Simulator 25. Napisz, co ma powstać i do czego tego potrzebujesz, a odpiszemy, czy i jak możemy to zrobić.",
+    "en": "A tractor, building, map or script for Farming Simulator 25. Tell us what you want made and what you need it for, and we will reply whether and how we can do it."
+   }
+  },
   "gallery": [
    {
     "image": "images/gallery/promo-1224-cycles-bodycam-2026-12-17-154-cfdvg.jpg",
