@@ -15,7 +15,7 @@
  "rating": 4.2,
  "version": "1.0.0.9",
  "date": "2026-12-15T07:23:58Z",
- "downloads": 13019,
+ "downloads": 13861,
  "categoryEn": "Forage Harvesters",
  "credits": [
   "Dor Jannik",
@@ -131,8 +131,18 @@
    }
   ]
  },
- "commentCount": 39,
+ "commentCount": 40,
  "comments": [
+  {
+   "id": "290452",
+   "author": "Leondersuchti",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-68042-Z4Nhci2C31.jpg",
+   "date": "2026-12-31T12:37:29Z",
+   "text": "bei der klappbaren rohr config fehlen die arbeitscheinwerfer am rohr",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "287349",
    "author": "ben123 fendt",
@@ -205,8 +215,8 @@
   },
   {
    "id": "284286",
-   "author": "D3rHabicht",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-95621-uPEleYg7Yq.jpg",
+   "author": "50er Le0n",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-95621-KYNaaF0GCs.jpg",
    "date": "2026-12-12T19:39:30Z",
    "text": "kommen noch Warnstreifen am Rohr?",
    "likes": 1,
@@ -222,17 +232,7 @@
    "likes": 0,
    "version": "1.0.0.5",
    "replies": 4
-  },
-  {
-   "id": "281414",
-   "author": "PfuscherByLukas",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-58742-XOQEu1uUOR.jpg",
-   "date": "2026-11-30T09:18:52Z",
-   "text": "900 reifen vorne bitte",
-   "likes": 1,
-   "version": "1.0.0.2",
-   "replies": 1
   }
  ],
- "updated": "2026-12-23T21:52:16.547Z"
+ "updated": "2026-12-31T12:46:02.265Z"
 }

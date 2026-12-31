@@ -15,7 +15,7 @@
  "rating": 2.9,
  "version": "1.0.4.0",
  "date": "2026-12-03T07:31:17Z",
- "downloads": 7661,
+ "downloads": 8240,
  "categoryEn": "Small Tractors",
  "credits": [
   "kasztan18m",
@@ -71,8 +71,18 @@
    }
   ]
  },
- "commentCount": 11,
+ "commentCount": 12,
  "comments": [
+  {
+   "id": "290438",
+   "author": "mlodyhunter25",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2026-12-31T12:17:29Z",
+   "text": "siema dasz rade poprawic nazwe w grze na poprawna a nie lizard ?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "287046",
    "author": "BUGII",
@@ -124,5 +134,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-23T16:34:32.138Z"
+ "updated": "2026-12-31T12:45:04.218Z"
 }
