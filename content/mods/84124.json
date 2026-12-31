@@ -15,7 +15,7 @@
  "rating": 4.5,
  "version": "1.0.0.0",
  "date": "2026-11-06T08:35:43Z",
- "downloads": 10774,
+ "downloads": 10780,
  "categoryEn": "Medium Tractors",
  "credits": [
   "Siemanek"
@@ -40,7 +40,7 @@
    }
   ]
  },
- "commentCount": 38,
+ "commentCount": 39,
  "comments": [
   {
    "id": "289828",
@@ -50,7 +50,7 @@
    "text": "Could you add support for real rain mod? the front glass wipers cant be recognized automatically",
    "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 2
   },
   {
    "id": "283073",
@@ -143,5 +143,5 @@
    "replies": 1
   }
  ],
- "updated": "2026-12-31T08:57:20.966Z"
+ "updated": "2026-12-31T12:13:11.934Z"
 }

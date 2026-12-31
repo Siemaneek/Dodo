@@ -2,19 +2,20 @@
  "id": "85395",
  "title": "Bizon Grzesia Elbordo Edit",
  "url": "https://www.kingmods.net/en/fs25/mods/85395/bizon-grzesia-elbordo-edit",
- "download": "https://modsfire.com/3kJ709x9U56hzEy",
+ "download": "https://modsfire.com/jSWBhEnJUYrWSkd",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-dsCsy.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-aGCDv.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-CxCKb.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-disoj.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-B5Y4E.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-lTd1u.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-wOU7z.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-PTHcp.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-n3O46.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-U07ph.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-aREJ5.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/bizon-grzesia-elbordo-edit-fs25-e5rGf.jpg"
  ],
+ "videos": [],
  "rating": 4,
- "version": "2.0.0.1",
- "date": "2026-12-06T14:45:33Z",
- "downloads": 2521,
+ "version": "2.0.0.2",
+ "date": "2026-12-31T09:29:57Z",
+ "downloads": 4111,
  "categoryEn": "Combine Harvesters",
  "credits": [
   "RadeON24",
@@ -28,6 +29,11 @@
  "changelog": {
   "en": [
    {
+    "version": "2.0.0.2",
+    "date": "2026-12-31T09:29:57Z",
+    "text": "Another update for the Bizon brings even more realism, distinctive sounds and details that will let you feel the true atmosphere of Polish harvests.\n\n\n\n🔊 New, realistic sounds\n\n- Added authentic header startup sounds.\n\n- Added random squeaks, grinding, creaking and distinctive mechanical groans.\n\n- Introduced gradual fading of mechanical sounds as the header operates.\n\n- Added the distinctive sound of the cleaning system fan, dependent on engine RPM.\n\n- Added sounds of an unsuccessful header drive engagement.\n\n\n\n💡 Completely redesigned lighting\n\n- Redesigned the interiors of the headlights.\n\n- Added realistic chrome reflectors and headlight lenses.\n\n- Improved natural reflections of light and the surroundings inside the lamps.\n\n- Improved the appearance of the headlights even when the lights are switched off.\n\n- Introduced a visual difference between dipped and main-beam headlights.\n\n- Added an effect that illuminates the entire reflector when using the main beam.\n\n- Improved the appearance of the front, side and rear work lights.\n\n- Corrected the beacon's position, eliminating overlap with the side headlight.\n\n\n\n🌾 Realistic header wear\n\n- Redesigned the system for ageing and wearing of header surfaces.\n\n- Introduced gradual wear beginning in the centre of the header and spreading towards the sides with use.\n\n- Improved the natural appearance of worn components.\n\n\n\n⚙️ Physics and handling\n\n- Improved the combine's driving physics.\n\n- Adjusted the suspension and drivetrain settings.\n\n- Reduced the combine's bouncing while working in the field.\n\n- Improved driving stability over uneven terrain.\n\n- Improved the maintenance of working speed while harvesting.\n\n\n\n❄️ Additional equipment\n\n- Added the ability to cover both headers with tarps for the winter period.\n\n- Added tarp support via Interactive Control.\n\n\n\n👥 Multiplayer\n\n- Added the possibility of driving together with two people on dedicated servers.\n\n- From now on, on dedicated servers it is also possible to travel in the Bizon as a driver and passenger.\n\nEven more realism, the distinctive sound of the Bizon and the unique atmosphere of Polish harvests!"
+   },
+   {
     "version": "2.0.0.1",
     "date": "2026-12-06T14:45:33Z",
     "text": "Ghost lights fixed."
@@ -39,6 +45,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "2.0.0.2",
+    "date": "2026-12-31T09:29:57Z",
+    "text": "Kolejna aktualizacja Bizona wprowadza jeszcze więcej realizmu, charakterystycznych dźwięków oraz detali, które pozwolą poczuć prawdziwy klimat polskich żniw.\n\n\n\n🔊 Nowe, realistyczne dźwięki\n\n- Dodano autentyczne dźwięki uruchamiania hedera.\n\n- Dodano losowe piski, zgrzyty, trzeszczenie oraz charakterystyczne jęki mechanizmów.\n\n- Wprowadzono stopniowe wyciszanie odgłosów mechanicznych wraz z czasem pracy hedera.\n\n- Dodano charakterystyczny dźwięk pracy wiatru układu czyszczącego, zależny od obrotów silnika.\n\n- Dodano dźwięki nieudanego załączenia napędu hedera.\n\n\n\n💡 Całkowicie przebudowane oświetlenie\n\n- Przebudowano wnętrza reflektorów.\n\n- Dodano realistyczne chromowane odbłyśniki oraz szkła reflektorów.\n\n- Poprawiono naturalne odbicia światła i otoczenia wewnątrz lamp.\n\n- Poprawiono wygląd reflektorów również przy wyłączonym oświetleniu.\n\n- Wprowadzono wizualną różnicę pomiędzy światłami mijania a drogowymi.\n\n- Dodano efekt rozświetlenia całego odbłyśnika podczas korzystania ze świateł drogowych.\n\n- Poprawiono wygląd przednich, bocznych i tylnych halogenów roboczych.\n\n- Skorygowano położenie koguta, eliminując nachodzenie na boczny reflektor.\n\n\n\n🌾 Realistyczne zużycie hederów\n\n- Przebudowano system starzenia się i wycierania powierzchni hederów.\n\n- Wprowadzono stopniowe zużycie rozpoczynające się od środka hedera i rozchodzące się na boki wraz z eksploatacją.\n\n- Poprawiono naturalny wygląd zużywających się elementów.\n\n\n\n⚙️ Fizyka i prowadzenie\n\n- Poprawiono fizykę jazdy kombajnu.\n\n- Skorygowano ustawienia zawieszenia oraz układu napędowego.\n\n- Ograniczono podskakiwanie kombajnu podczas pracy na polu.\n\n- Poprawiono stabilność jazdy po nierównościach.\n\n- Poprawiono utrzymywanie prędkości roboczej podczas koszenia.\n\n\n\n❄️ Wyposażenie dodatkowe\n\n- Dodano możliwość przykrywania obu hederów narzutami na okres zimowy.\n\n- Dodano obsługę narzut za pomocą Interactive Control.\n\n\n\n👥 Multiplayer\n\n- Dodano możliwość wspólnej jazdy w dwie osoby na serwerach dedykowanych.\n\n- Od teraz również na serwerach dedykowanych można podróżować Bizonem jako kierowca i pasażer.\n\nJeszcze więcej realizmu, charakterystycznego brzmienia Bizona i niepowtarzalnego klimatu polskich żniw!"
+   },
    {
     "version": "2.0.0.1",
     "date": "2026-12-06T14:45:33Z",
@@ -60,9 +71,9 @@
    "date": "2026-12-13T20:25:23Z",
    "text": "Musze aż pobrać",
    "likes": 1,
-   "version": null,
+   "version": "2.0.0.1",
    "replies": 0
   }
  ],
- "updated": "2026-12-18T07:18:02.322Z"
+ "updated": "2026-12-31T12:16:36.540Z"
 }
