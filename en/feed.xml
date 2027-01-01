@@ -168,16 +168,6 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-932-934-1132-1134-1034-1035-pack-fs25-pltBo.jpg"/>
   </entry>
   <entry>
-    <title>SDF Series 7 – 7 TTV, R6 VRT, Mach VRT, Audax 1.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85095"/>
-    <id>https://dodoscompany.com/en/mod-85095#1.0.0.0</id>
-    <updated>2026-11-30T10:56:34.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="Medium Tractors"/>
-    <summary>SDF Pack 7 – SAME Deutz-Fahr Group Twin Tractors, Series 7 (2012-2016) Four tractors, one shared base – just like the real SDF Group 7 series. Every model has its own bonnet, paint, decals, badges and lights, built on one common chassis, MaxiVision cab and interior. Included tractors: - Deutz-Fahr 7210 / 7230 / 7250 TTV (224-263 hp) - Lamborghini R6.210 / R6.230 / R6.250 VRT (224-263 hp) - Lamborg</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/sdf-series-7-7-ttv-r6-vrt-mach-vrt-audax-fs25-kBGUy.jpg"/>
-  </entry>
-  <entry>
     <title>Krone GPS (Prefab) 1.0.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-85085"/>
     <id>https://dodoscompany.com/en/mod-85085#1.0.0.0</id>
@@ -378,16 +368,6 @@
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-srPFZ.jpg"/>
   </entry>
   <entry>
-    <title>SDF Series 6 – Agrotron 6, Fortis, Spark, XL T4i 1.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84124"/>
-    <id>https://dodoscompany.com/en/mod-84124#1.0.0.0</id>
-    <updated>2026-11-06T08:35:43.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="Medium Tractors"/>
-    <summary>SDF Pack 6 – SAME Deutz-Fahr Group Twin Tractors, Series 6 (2013-2017) Four brands, one shared base – just like the real SDF Group tractors. Every brand has its own bonnet, paint, decals, badges and lights, built on one common chassis, cab and interior. Included tractors: - Deutz-Fahr Agrotron 6150 / 6160 / 6180 / 6190 (150-190 hp) - SAME Fortis 150 / 160 / 180 / 190 (150-190 hp) - Lamborghini Spa</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-KX3S7.jpg"/>
-  </entry>
-  <entry>
     <title>Ursus C-385 V8 TwinTurbo</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84078"/>
     <id>https://dodoscompany.com/en/mod-84078#2026-11-05T10:57:07.000Z</id>
@@ -406,5 +386,25 @@
     <category term="Scripts"/>
     <summary>New mods!!! from outside ModHub!!! can be added without closing the FS25 application by reloading the savegame. The game itself scans the mods folder — Mod Refresh provides diagnostics for this process. Installation and usage: 1. Place FS25_ModRefresh.zip in the mods folder and select it when loading the savegame. 2. While the map is running, copy the new mod in ZIP format into the mods folder. 3.</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ingame-mod-refresh-fs25-cEx3i.jpg"/>
+  </entry>
+  <entry>
+    <title>Polonez Cargo 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-75604"/>
+    <id>https://dodoscompany.com/en/mod-75604#2.0.0.0</id>
+    <updated>2026-10-28T10:01:45.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cars"/>
+    <summary>-cost 8000 -speed 105 km/h -engine power 81 HP -weight 2.1 t -fuel tank 60 l -manual gearbox configuration -engine -rims -superstructures -license plates Interactive control</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-Jy3Fc.jpg"/>
+  </entry>
+  <entry>
+    <title>Nysa 522 2.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-78083"/>
+    <id>https://dodoscompany.com/en/mod-78083#2.0.0.0</id>
+    <updated>2026-10-27T08:10:08.000Z</updated>
+    <author><name>Agro Kamilos</name></author>
+    <category term="Cars"/>
+    <summary>Nysa 522 is one of the most recognizable Polish delivery vans of the PRL era — a model that served the militia, emergency services, administration, agriculture and ordinary people for years. cost 5400 power 70km speed 80km/h interactive control</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-J6fLs.jpg"/>
   </entry>
 </feed>

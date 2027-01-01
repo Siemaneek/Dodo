@@ -2,28 +2,35 @@
  "id": "75564",
  "title": "Unia Ares L 3m Old",
  "url": "https://www.kingmods.net/en/fs25/mods/75564/unia-ares-l-3m-old",
- "download": "https://modsfire.com/xdNlZ59582UO261",
+ "download": "https://modsfire.com/s7Jx7lrbl1xXPYN",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-SQspZ.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-1kmqS.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-zD2eq.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-uc3B6.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-7QiHm.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-j6b4G.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-KBGH4.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-Acxrz.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-oyMlQ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-tdMzk.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/unia-ares-l-3m-old-fs25-FMFd1.jpg"
  ],
+ "videos": [],
  "rating": 1.8,
- "version": "1.0.0.0",
- "date": "2026-03-10T07:53:53Z",
- "downloads": 3058,
+ "version": "2.0.0.0",
+ "date": "2027-01-01T08:42:51Z",
+ "downloads": 3229,
  "categoryEn": "Cultivators",
  "credits": [
   "Agro Kamilos"
  ],
  "description": {
-  "en": "reeskin !!!!\n\nUnia Ares L 3 m\n\nPrice: $22,000\n\nPower requirement: 90 HP\n\nWorking width: 3.0 m\n\nWorking speed: 15 km/h\n\n\n\nConfigurations:\n\n\n\nHydropack – Yes / No\n\nDiscs – Classic 510 / Aggressive 510\n\nRollers – Tubular roller / Packer roller / Rubber roller / Ring roller",
-  "pl": "reeskin !!!!\n\nUnia Ares L 3 m\n\nPrice: $22,000\n\nPower requirement: 90 HP\n\nWorking width: 3.0 m\n\nWorking speed: 15 km/h\n\n\n\nConfigurations:\n\n\n\nHydropack – Yes / No\n\nDiscs – Classic 510 / Aggressive 510\n\nRollers – Tubular roller / Packer roller / Rubber roller / Ring roller"
+  "en": "Unia Ares L 3 m\n\nPrice: $22,000\n\nPower requirement: 90 HP\n\nWorking width: 3.0 m\n\nWorking speed: 15 km/h\n\nreeskin !!!!\n\n\n\nConfigurations:\n\n\n\nHydropack – Yes / No\n\nDiscs – Classic 510 / Aggressive 510\n\nRollers – Tubular roller / Packer roller / Rubber roller / Ring roller",
+  "pl": "Unia Ares L 3 m\n\nCena: $22,000\n\nZapotrzebowanie mocy: 90 HP\n\nSzerokość robocza: 3.0 m\n\nPrędkość robocza: 15 km/h\n\nreeskin !!!!\n\n\n\nKonfiguracje:\n\n\n\nHydropack – Tak / Nie\n\nTalerze – Klasyczne 510 / Agresywne 510\n\nWały – Wał rurowy / Wał packera / Wał gumowy / Wał pierścieniowy"
  },
  "changelog": {
   "en": [
+   {
+    "version": "2.0.0.0",
+    "date": "2027-01-01T08:42:51Z",
+    "text": "new decals\n\nColor corrected\n\nmoddesc updated"
+   },
    {
     "version": "1.0.0.0",
     "date": "2026-03-10T07:53:53Z",
@@ -31,6 +38,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "2.0.0.0",
+    "date": "2027-01-01T08:42:51Z",
+    "text": "nowe naklejki\n\nSkorygowano kolor\n\nzaaktualizowano moddesc"
+   },
    {
     "version": "1.0.0.0",
     "date": "2026-03-10T07:53:53Z",
@@ -47,7 +59,7 @@
    "date": "2026-04-15T09:37:16Z",
    "text": "I wouldn't recommend red in log – that guy just swaps out the vehicleshader.xml file!!!!",
    "likes": 0,
-   "version": null,
+   "version": "1.0.0.0",
    "replies": 0
   },
   {
@@ -57,9 +69,9 @@
    "date": "2026-03-15T14:38:42Z",
    "text": "taki stary ze na najnowszych naklejkach...",
    "likes": 0,
-   "version": null,
+   "version": "1.0.0.0",
    "replies": 0
   }
  ],
- "updated": "2026-12-17T22:56:19.856Z"
+ "updated": "2027-01-01T09:44:36.319Z"
 }
