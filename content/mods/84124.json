@@ -15,7 +15,7 @@
  "rating": 4.5,
  "version": "1.1.0.0",
  "date": "2027-01-01T08:47:42Z",
- "downloads": 10990,
+ "downloads": 11050,
  "categoryEn": "Medium Tractors",
  "credits": [
   "Siemanek"
@@ -50,8 +50,18 @@
    }
   ]
  },
- "commentCount": 39,
+ "commentCount": 40,
  "comments": [
+  {
+   "id": "290700",
+   "author": "Fredthefarmer",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2027-01-01T10:08:43Z",
+   "text": "planujesz może dodać IC do podnoszenia/opuszczania i włączania maszyn?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "289828",
    "author": "A LE X",
@@ -141,17 +151,7 @@
    "likes": 1,
    "version": "1.0.0.0",
    "replies": 4
-  },
-  {
-   "id": "276570",
-   "author": "NathanAgri2023",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
-   "date": "2026-11-07T13:44:30Z",
-   "text": "bravo et merci si tu pourais faire la gamme viti si possible bonne journée",
-   "likes": 1,
-   "version": "1.0.0.0",
-   "replies": 1
   }
  ],
- "updated": "2027-01-01T09:41:24.378Z"
+ "updated": "2027-01-01T10:11:56.584Z"
 }
