@@ -2,20 +2,20 @@
  "id": "84124",
  "title": "SDF Series 6 – Agrotron 6, Fortis, Spark, XL T4i",
  "url": "https://www.kingmods.net/en/fs25/mods/84124/sdf-series-6-agrotron-6-fortis-spark-xl-t4i",
- "download": "https://modsfire.com/2VeAdHqhi2sLKRr",
+ "download": "https://modsfire.com/kwYCtbwdNsJ4hrK",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-3jJW7.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-tqFWE.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-gvCW2.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-TtTni.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-59Kqd.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-RSrHs.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-lPgk4.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-OQc4D.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-Nv4mH.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-fNUi8.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-0DbwB.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/sdf-series-6-agrotron-6-fortis-spark-xl-t4i-fs25-L96aY.jpg"
  ],
  "videos": [],
  "rating": 4.5,
- "version": "1.1.0.0",
- "date": "2027-01-01T08:47:42Z",
- "downloads": 11443,
+ "version": "1.1.0.1",
+ "date": "2027-01-01T17:51:42Z",
+ "downloads": 11694,
  "categoryEn": "Medium Tractors",
  "credits": [
   "Siemanek"
@@ -26,6 +26,11 @@
  },
  "changelog": {
   "en": [
+   {
+    "version": "1.1.0.1",
+    "date": "2027-01-01T17:51:42Z",
+    "text": "- Fixed: beacons are back in their place on the cab roof\n\n- Fixed: work lights and lights linked to the cab in the wrong places"
+   },
    {
     "version": "1.1.0.0",
     "date": "2027-01-01T08:47:42Z",
@@ -39,6 +44,11 @@
   ],
   "pl": [
    {
+    "version": "1.1.0.1",
+    "date": "2027-01-01T17:51:42Z",
+    "text": "- Naprawiono: lampy ostrzegawcze wróciły na swoje miejsce na dachu kabiny\n\n- Naprawiono: światła robocze i światła powiązane z kabiną znajdowały się w niewłaściwych miejscach"
+   },
+   {
     "version": "1.1.0.0",
     "date": "2027-01-01T08:47:42Z",
     "text": "- Obsługa Real Rain, Working Wipers i Vehicle Years, wycieraczki przebudowane i automatycznie rozpoznawane\n\n- Wnętrze w kolorach każdej marki, opcja „Jasnoszary (fabryczny)”, pedały perforowane, monitor wydajności na prawym słupku\n\n- Logo na siedzeniu porusza się razem z siedzeniem, tylna wycieraczka otwiera się wraz z tylną szybą\n\n- Naklejka modelu zmienia się wraz z silnikiem, ciemny numer Spark, biała obwódka numeru XL T4i\n\n- SAME Fortis: biały dach, wzorzyste szkło w dolnych reflektorach; Lamborghini Spark również w kolorze srebrnym; opcja czerwonego grilla dla Hürlimann\n\n- Konsola ładowacza czołowego Stoll, animowany joystick jazdy, opcja bez przednich błotników, opcja światła ostrzegawczego\n\n- Opcjonalny odbiornik GPS AGROSKY na dachu, połączony z Buyable GPS\n\n- Naprawiono: zabrudzenia na kratkach maski, opony dotykające dolnych przednich cięgien i prawej skrzynki podczas skręcania, zużycie paliwa silnika o mocy 160 KM\n\n- Nowe ceny, zużycie paliwa zależne od mocy silnika, uproszczone modele z odległości"
@@ -50,17 +60,27 @@
    }
   ]
  },
- "commentCount": 41,
+ "commentCount": 48,
  "comments": [
+  {
+   "id": "290857",
+   "author": "Kohns",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2027-01-01T16:32:03Z",
+   "text": "Die Rundumleuchten sind nicht an der richtigen stelle, diese sind hinten an der heckscheibensäule",
+   "likes": 1,
+   "version": "1.1.0.0",
+   "replies": 1
+  },
   {
    "id": "290778",
    "author": "Bvrtek1998",
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
    "date": "2027-01-01T13:53:16Z",
    "text": "Koguty nie na swoim miejscu",
-   "likes": 0,
-   "version": null,
-   "replies": 0
+   "likes": 1,
+   "version": "1.1.0.0",
+   "replies": 1
   },
   {
    "id": "290700",
@@ -68,8 +88,8 @@
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
    "date": "2027-01-01T10:08:43Z",
    "text": "planujesz może dodać IC do podnoszenia/opuszczania i włączania maszyn?",
-   "likes": 0,
-   "version": null,
+   "likes": 1,
+   "version": "1.1.0.0",
    "replies": 0
   },
   {
@@ -80,7 +100,7 @@
    "text": "Could you add support for real rain mod? the front glass wipers cant be recognized automatically",
    "likes": 1,
    "version": "1.0.0.0",
-   "replies": 2
+   "replies": 3
   },
   {
    "id": "283073",
@@ -90,7 +110,7 @@
    "text": "great mod and nice interiors, however the decal on the seat moves with the cabin rather than the seat.",
    "likes": 1,
    "version": "1.0.0.0",
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "278767",
@@ -110,7 +130,7 @@
    "text": "das hintere fenster da bugt der scheibenwischer rum",
    "likes": 1,
    "version": "1.0.0.0",
-   "replies": 2
+   "replies": 3
   },
   {
    "id": "278370",
@@ -130,7 +150,7 @@
    "text": "Hey, the Decal of the Seat is moving with the Cabin, not with the Seat :)",
    "likes": 1,
    "version": "1.0.0.0",
-   "replies": 0
+   "replies": 1
   },
   {
    "id": "277664",
@@ -141,17 +161,7 @@
    "likes": 1,
    "version": "1.0.0.0",
    "replies": 1
-  },
-  {
-   "id": "277510",
-   "author": "DeerePoWr7",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-36628-2lmTSdPMoG.jpg",
-   "date": "2026-11-11T11:42:37Z",
-   "text": "Hi man,sorry for bother you again, i saw you made the same's roof white in the other pack,could you do it as well in this one,and also, the hurlimann, if i'm not wrong ,have the front grid painted red and not green. Cheers mate,finally another one taking care of sdf group!!!",
-   "likes": 1,
-   "version": "1.0.0.0",
-   "replies": 0
   }
  ],
- "updated": "2027-01-01T14:49:22.258Z"
+ "updated": "2027-01-01T18:10:30.208Z"
 }

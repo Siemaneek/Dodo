@@ -6,7 +6,27 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/mody-fs25"/>
   <id>https://dodoscompany.com/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2026-12-29T07:26:08.000Z</updated>
+  <updated>2027-01-01T17:54:18.000Z</updated>
+  <entry>
+    <title>Extended Shop Info 1.2.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-87176"/>
+    <id>https://dodoscompany.com/mod-87176#1.2.0.0</id>
+    <updated>2027-01-01T17:54:18.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Skrypty"/>
+    <summary>Wiedz, co kupujesz, zanim to kupisz! Extended Shop Info dodaje do statystyk pojazdów w sklepie do 16 przydatnych informacji — miejsca, napęd, zaczep, wymiary, Interactive Control i wiele więcej. CIĄGNIKI I POJAZDY - Miejsca: &quot;1&quot; = tylko kierowca, &quot;1 + 1&quot; = kierowca + jeden pasażer - Przedni zaczep i przedni WOM - Rodzaj napędu: 4x4, 4x2 lub gąsienice - Zużycie paliwa w l/h - Liczba biegów (do przo</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/extended-shop-info-fs25-VSIIZ.jpg"/>
+  </entry>
+  <entry>
+    <title>Lizard PiQup</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-87175"/>
+    <id>https://dodoscompany.com/mod-87175#2027-01-01T17:54:10.000Z</id>
+    <updated>2027-01-01T17:54:10.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Samochody"/>
+    <summary>PIQUP Z FS15 POWRACA Ten mod przenosi model Lizard PiQup z Farming Simulator 15 do Farming Simulator 25: oryginalne nadwozie z gładkimi panelami, materiały FS25 i pełna kabina. OTWARTA BETA Pickup jest ukończony i można go używać, ale nadal wymaga testów na większej liczbie komputerów, map i serwerów. Napiszcie w komentarzach, co znaleźliście. Zrzut ekranu i plik log.txt bardzo pomogą. DANE TECHNI</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/lizard-piqup-fs25-G3bd9.jpg"/>
+  </entry>
   <entry>
     <title>Bjornholm FS15 Remake RCS 1.0.8.3</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-86086"/>
@@ -386,25 +406,5 @@
     <category term="Skrypty"/>
     <summary>Nowe mody!!! spoza ModHub!!! można dodać bez zamykania aplikacji FS25, korzystając z ponownego wczytania zapisu. Skanowanie folderu modów wykonuje sama gra - Mod Refresh dostarcza diagnostykę tego procesu. Instalacja i obsługa: 1. Umieść FS25_ModRefresh.zip w folderze mods i zaznacz go przy wczytywaniu zapisu. 2. Podczas działania mapy skopiuj nowego moda w formacie ZIP do folderu mods. 3. Poczeka</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ingame-mod-refresh-fs25-cEx3i.jpg"/>
-  </entry>
-  <entry>
-    <title>Polonez Cargo 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-75604"/>
-    <id>https://dodoscompany.com/mod-75604#2.0.0.0</id>
-    <updated>2026-10-28T10:01:45.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Samochody"/>
-    <summary>-koszt 8000 -prędkość 105KM/H -moc silnika 81KM -waga 2,1 T -bak paliwa 60L -skrzynia biegów manualna konfigurację -silnik -felgi -nadbudowy -tablice rejestracyjne Interactive control</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/polonez-cargo-fs25-Jy3Fc.jpg"/>
-  </entry>
-  <entry>
-    <title>Nysa 522 2.0.0.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/mod-78083"/>
-    <id>https://dodoscompany.com/mod-78083#2.0.0.0</id>
-    <updated>2026-10-27T08:10:08.000Z</updated>
-    <author><name>Agro Kamilos</name></author>
-    <category term="Samochody"/>
-    <summary>Nysa 522 to jeden z najbardziej rozpoznawalnych polskich samochodów dostawczych epoki PRL — model, który przez lata służył milicji, pogotowiu, administracji, rolnictwu i zwykłym ludziom. koszt 5400 moc 70km prędkość 80km/h interacive control</summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/nysa-522-fs25-J6fLs.jpg"/>
   </entry>
 </feed>

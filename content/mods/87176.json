@@ -1,0 +1,43 @@
+{
+ "id": "87176",
+ "title": "Extended Shop Info",
+ "url": "https://www.kingmods.net/en/fs25/mods/87176/extended-shop-info",
+ "download": "https://modsfire.com/MRGwCi4FqGGCjRm",
+ "images": [
+  "https://www.kingmods.net/uploads/fs25/mods/extended-shop-info-fs25-VSIIZ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/extended-shop-info-fs25-QbCZK.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/extended-shop-info-fs25-7o7Ex.jpg"
+ ],
+ "videos": [],
+ "rating": 4.8,
+ "version": "1.2.0.0",
+ "date": "2027-01-01T17:54:18Z",
+ "downloads": 84,
+ "categoryEn": "Scripts",
+ "credits": [
+  "Siemanek"
+ ],
+ "description": {
+  "en": "Know what you buy before you buy it! Extended Shop Info adds up to 16 useful entries to the vehicle stats in the shop - seats, drive, hitch, dimensions, Interactive Control and more.\n\n\n\nTRACTORS AND VEHICLES\n\n- Seats: \"1\" = driver only, \"1 + 1\" = driver + one passenger\n\n- Front hitch and front PTO\n\n- Drive type: 4x4, 4x2 or tracks\n\n- Fuel usage in l/h\n\n- Number of gears (forward / reverse)\n\n- Power per ton\n\n- Front loader: installed or available as an option\n\n- 4-wheel steering and reverse drive\n\n- Interactive Control (IC): number of controls, with a hint if the IC mod is not active\n\n\n\nTRAILERS AND TOOLS\n\n- Hitch type, with PTO if the tool needs it\n\n- Tipping sides\n\n- Steering axle\n\n- Cover: installed or available as an option\n\n- Unloading speed in l/s\n\n- Transport width of folding tools\n\n\n\nEVERYTHING\n\n- Dimensions: length x width x height\n\n\n\nSETTINGS\n\n- Every entry can be switched on and off in the general settings of the game, section \"Extended Shop Info\"\n\n- One additional switch shows or hides all entries at once\n\n- No extra menu and no key bindings\n\n\n\nGOOD TO KNOW\n\n- Works automatically with base game vehicles and mods that use the standard game systems\n\n- An entry is only shown if the vehicle has the matching data\n\n- No vehicle files are changed\n\n- Interactive Control is optional and not required\n\n- English, German and Polish\n\n\n\nCOMING FROM SHOP SEAT INFO?\n\nThis mod is the successor of my Shop Seat Info and replaces it completely. Please delete the old FS25_ShopSeatInfo.zip from your mods folder and activate the new mod in your savegame. The mod reminds you if the old file is still there.\n\n\n\nCredits: Siemanek",
+  "pl": "Wiedz, co kupujesz, zanim to kupisz! Extended Shop Info dodaje do statystyk pojazdów w sklepie do 16 przydatnych informacji — miejsca, napęd, zaczep, wymiary, Interactive Control i wiele więcej.\n\n\n\nCIĄGNIKI I POJAZDY\n\n- Miejsca: \"1\" = tylko kierowca, \"1 + 1\" = kierowca + jeden pasażer\n\n- Przedni zaczep i przedni WOM\n\n- Rodzaj napędu: 4x4, 4x2 lub gąsienice\n\n- Zużycie paliwa w l/h\n\n- Liczba biegów (do przodu / do tyłu)\n\n- Moc na tonę\n\n- Ładowacz czołowy: zamontowany lub dostępny jako opcja\n\n- Skręt na 4 koła i jazda do tyłu\n\n- Interactive Control (IC): liczba elementów sterujących, z informacją, jeśli mod IC nie jest aktywny\n\n\n\nPRZYCZEPY I NARZĘDZIA\n\n- Typ zaczepu, z WOM-em, jeśli narzędzie go wymaga\n\n- Strony wyładunku\n\n- Oś skrętna\n\n- Pokrywa: zamontowana lub dostępna jako opcja\n\n- Prędkość rozładunku w l/s\n\n- Szerokość transportowa składanych narzędzi\n\n\n\nWSZYSTKO\n\n- Wymiary: długość x szerokość x wysokość\n\n\n\nUSTAWIENIA\n\n- Każdą informację można włączyć lub wyłączyć w ogólnych ustawieniach gry, w sekcji „Extended Shop Info”\n\n- Dodatkowy przełącznik pokazuje lub ukrywa wszystkie informacje jednocześnie\n\n- Brak dodatkowego menu i przypisań klawiszy\n\n\n\nDOBRZE WIEDZIEĆ\n\n- Działa automatycznie z pojazdami z podstawowej wersji gry oraz modami korzystającymi ze standardowych systemów gry\n\n- Informacja jest wyświetlana tylko wtedy, gdy pojazd ma odpowiednie dane\n\n- Żadne pliki pojazdów nie są zmieniane\n\n- Interactive Control jest opcjonalny i nie jest wymagany\n\n- Angielski, niemiecki i polski\n\n\n\nPRZECHODZISZ Z SHOP SEAT INFO?\n\nTen mod jest następcą mojego Shop Seat Info i całkowicie go zastępuje. Usuń stary plik FS25_ShopSeatInfo.zip z folderu z modami i aktywuj nowy mod w swoim zapisie gry. Mod przypomni Ci, jeśli stary plik nadal się tam znajduje.\n\n\n\nAutor: Siemanek"
+ },
+ "changelog": {
+  "en": [
+   {
+    "version": "1.2.0.0",
+    "date": "2027-01-01T17:54:18Z",
+    "text": ""
+   }
+  ],
+  "pl": [
+   {
+    "version": "1.2.0.0",
+    "date": "2027-01-01T17:54:18Z",
+    "text": ""
+   }
+  ]
+ },
+ "commentCount": 0,
+ "comments": [],
+ "updated": "2027-01-01T18:10:56.779Z"
+}
