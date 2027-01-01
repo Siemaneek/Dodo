@@ -12,7 +12,7 @@
  "rating": 4.7,
  "version": "1.0.0.1",
  "date": "2026-12-19T08:28:40Z",
- "downloads": 12870,
+ "downloads": 14517,
  "categoryEn": "Scripts",
  "credits": [
   "Dor Jannik"
@@ -47,8 +47,18 @@
    }
   ]
  },
- "commentCount": 41,
+ "commentCount": 42,
  "comments": [
+  {
+   "id": "290994",
+   "author": "Teuteuchdugiron8456",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-358477-37nkFGFeLV.jpg",
+   "date": "2027-01-01T21:18:53Z",
+   "text": "Bonjour le mod est super en solo mais il ne fonctionne pas en multijoueur",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "288634",
    "author": "AgrarlohnMarling",
@@ -138,17 +148,7 @@
    "likes": 2,
    "version": null,
    "replies": 1
-  },
-  {
-   "id": "285130",
-   "author": "Kreatos79",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
-   "date": "2026-12-16T15:18:15Z",
-   "text": "Great mod, I really like it! It’s especially realistic how the material is blown into the trailer and the silo particles bounce around! It would be even better if you could fix the issue where the particles pass right through the trailer walls! Still, a 5-star mod!",
-   "likes": 1,
-   "version": null,
-   "replies": 1
   }
  ],
- "updated": "2026-12-27T19:25:34.309Z"
+ "updated": "2027-01-01T21:35:29.406Z"
 }

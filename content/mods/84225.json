@@ -12,7 +12,7 @@
  "rating": 4.5,
  "version": "1.0.0.1",
  "date": "2026-11-11T08:46:02Z",
- "downloads": 10377,
+ "downloads": 10384,
  "categoryEn": "Medium Tractors",
  "credits": [
   "Siemanek"
@@ -47,8 +47,18 @@
    }
   ]
  },
- "commentCount": 30,
+ "commentCount": 31,
  "comments": [
+  {
+   "id": "290991",
+   "author": "Kohns",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_1.jpg",
+   "date": "2027-01-01T21:12:58Z",
+   "text": "Das Dach vom Deutz ist in der falsche Farbe es ist in weiß sollte aber glaube ich grün \n\n\n\nsein oder ? Wäre es vielleicht möglich, dass grün oder weiß zu machen \n\n\n\ndanke! Sonst geiler mod !",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "280377",
    "author": "NHFAN34",
@@ -128,17 +138,7 @@
    "likes": 1,
    "version": "1.0.0.0",
    "replies": 0
-  },
-  {
-   "id": "277071",
-   "author": "TESTAUCCOUNT",
-   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-172642-OFMTwViRGz.jpg",
-   "date": "2026-11-09T14:52:08Z",
-   "text": "Good Mod!!! Will you ever Make a SDF pack with the Same Rubin and the other ones??",
-   "likes": 1,
-   "version": "1.0.0.0",
-   "replies": 2
   }
  ],
- "updated": "2027-01-01T21:06:20.413Z"
+ "updated": "2027-01-01T21:33:43.937Z"
 }
