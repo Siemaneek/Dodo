@@ -5,6 +5,7 @@ import { PARTNER_MOD_FIELDS, SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORI
 import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, liveThumb, profSlug, ytId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
+import { planUpdate, applyUpdate } from './vehicles.js';
 
 /* ================================================================ narzędzia DOM */
 const $ = (s, r = document) => r.querySelector(s);
@@ -492,10 +493,14 @@ function vehFor(id) {
 	toast(`Wskaż plik .zip moda „${modTitle(id)}” — pojazdy, ikony i konfiguracje zostaną przypisane do niego.`);
 }
 const vehCount = id => (S.draft.site.modding.vehicles?.[id]?.vehicles || []).length;
+const showVeh = id => document.querySelector(`[data-mod-id="${id}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 function vehBtn(id) {
 	const n = vehCount(id);
-	return h('button', { class: 'btn small' + (n ? '' : ' primary'), title: 'Wgraj plik .zip moda: pojazdy, ikony sklepu, konfiguracje i obrót 3D', onclick: () => n ? (go('vehicles'), document.querySelector(`[data-mod-id="${id}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })) : vehFor(id) }, svgEl('tractor'), n ? `Pojazdy i 3D (${n})` : 'Dodaj pojazdy i 3D');
+	if (!n) return h('button', { class: 'btn small primary', title: 'Wgraj plik .zip moda: pojazdy, ikony sklepu, konfiguracje i obrót 3D', onclick: () => vehFor(id) }, svgEl('tractor'), 'Dodaj pojazdy i 3D');
+	return [h('button', { class: 'btn small', title: 'Pokaż pojazdy tego moda', onclick: () => { go('vehicles'); showVeh(id); } }, svgEl('tractor'), `Pojazdy i 3D (${n})`),
+		h('button', { class: 'btn small', title: UPD_HINT, onclick: () => { go('vehicles'); showVeh(id); S.pickUpdate?.(id); } }, svgEl('upload'), 'Aktualizuj plik')];
 }
+const UPD_HINT = 'Wgraj nową wersję pliku .zip moda: odświeży dane i ikony pojazdów, a obrót 3D, nazwy i konfiguracje zostaną';
 /* co faktycznie trafia na stronę u każdego współtwórcy — te same reguły co przy budowaniu (próg dat, ukryte, połączone duplikaty) */
 function partnerSiteState() {
 	const out = new Map();
@@ -616,18 +621,22 @@ function editPartner(sec, pt) {
 function vehiclesView(c, sec) {
 	const all = () => (S.draft.site.modding.vehicles ||= {});
 	const zipIn = h('input', { type: 'file', accept: '.zip,.xml', multiple: true, hidden: true, onchange: e => { importModFiles([...e.target.files]); e.target.value = ''; } });
+	let updId = null; // mod, dla którego otwarto wybór nowej wersji pliku
+	const updIn = h('input', { type: 'file', accept: '.zip,.xml', multiple: true, hidden: true, onchange: e => { importModFiles([...e.target.files], updId); e.target.value = ''; } });
 	const head = [h('h1', { text: sec.label }), h('p', { class: 'desc', text: sec.desc }),
 		h('div', { class: 'banner info' }, h('span', {}, 'Obrót 3D: kliknij „Wgraj obrót 3D” przy pojeździe i wskaż cały folder z renderami (np. ', h('code', { text: 'galeria_dodos\\ursus-1614' }), '), z plikami ', h('code', { text: 'nazwa_000.png … nazwa_345.png' }), ' i plikiem ', h('code', { text: 'nazwa.json' }), '. Panel sam doda małe logo Siemanek i zmniejszy klatki.')),
-		h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: () => zipIn.click() }, svgEl('upload'), 'Dodaj pojazdy z pliku moda (.zip lub .xml)'), zipIn)];
+		h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: () => zipIn.click() }, svgEl('upload'), 'Dodaj pojazdy z pliku moda (.zip lub .xml)'), zipIn, updIn)];
 	const listEl = h('div');
 	c.replaceChildren(...head, listEl);
 	S.pickZip = () => zipIn.click();
+	S.pickUpdate = id => { updId = id; updIn.click(); };
 	function draw() {
 		const mods = Object.entries(all());
 		if (!mods.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Brak pojazdów. Dodaj je z pliku moda (.zip).')); return; }
 		listEl.replaceChildren(...mods.map(([id, m]) => h('div', { class: 'veh-mod card', 'data-mod-id': id },
 			h('div', { class: 'veh-mod-head' }, h('b', { text: modTitle(id) }), h('small', { class: 'muted', text: m.zip || '' }),
-				h('button', { class: 'btn ghost small', onclick: async () => { if (await confirmBox(`Usunąć listę pojazdów moda „${modTitle(id)}”?`, 'Pojazdy znikną z podglądu moda na stronie po opublikowaniu.', { ok: 'Usuń', danger: true })) { delete all()[id]; saveDraft(); draw(); } } }, svgEl('trash'), 'Usuń listę')),
+				h('div', { class: 'veh-mod-acts' }, h('button', { class: 'btn small', title: UPD_HINT, onclick: () => S.pickUpdate(id) }, svgEl('upload'), 'Aktualizuj plik moda'),
+				h('button', { class: 'btn ghost small', onclick: async () => { if (await confirmBox(`Usunąć listę pojazdów moda „${modTitle(id)}”?`, 'Pojazdy znikną z podglądu moda na stronie po opublikowaniu.', { ok: 'Usuń', danger: true })) { delete all()[id]; saveDraft(); draw(); } } }, svgEl('trash'), 'Usuń listę'))),
 			h('div', { class: 'items' }, (m.vehicles || []).map(v => vehicleRow(v))))));
 	}
 	function vehicleRow(v) {
@@ -751,10 +760,11 @@ function vehiclesView(c, sec) {
 		saveDraft(); draw();
 		toast(`Obrót 3D gotowy: ${angles.length} klatek. Sprawdź w podglądzie i opublikuj.`, 'ok');
 	}
-	async function importModFiles(list) {
+	async function importModFiles(list, target = null) {
 		let parsed;
 		try { parsed = await readModVehicles(list); } catch (e) { toast(e.message, 'err'); return; }
 		if (!parsed.vehicles.length) { toast('W tych plikach nie ma pojazdów (szukam plików XML z <vehicle> i <storeData>).', 'err'); return; }
+		if (target) return updateMod(target, parsed);
 		const groups = modChoices(), mods = groups.flatMap(g => g[1]);
 		const sel = h('select', {}, groups.map(([author, list]) => h('optgroup', { label: author }, list.map(([id, t]) => h('option', { value: id, text: t })))));
 		const guess = mods.find(([, t]) => parsed.vehicles.some(v => t.toLowerCase().includes(v.name.toLowerCase()))); if (S.vehTarget && mods.some(m => m[0] === S.vehTarget)) sel.value = S.vehTarget; else if (guess) sel.value = guess[0];
@@ -763,10 +773,30 @@ function vehiclesView(c, sec) {
 			h('p', { text: parsed.vehicles.map(v => `${v.brand} ${v.name}`).join(', ') }), h('div', { class: 'field' }, h('label', { text: 'Do którego moda na stronie należą?' }), sel),
 			h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => { done = true; mm.close(); res(false); } }, 'Anuluj'), h('button', { class: 'btn primary', onclick: () => { done = true; mm.close(); res(true); } }, 'Dodaj'))], { onClose: () => { if (!done) res(false); } }); });
 		if (!ok) return;
-		const old = Object.fromEntries((all()[sel.value]?.vehicles || []).map(v => [v.key, v]));
-		for (const v of parsed.vehicles) { const o = old[v.key]; if (o) { v.spin = o.spin; v.thumb = v.thumb || o.thumb; v.name = o.name; v.hidden = o.hidden; v.configs = o.configs || []; v.spinLabel = o.spinLabel; } }
-		all()[sel.value] = { zip: parsed.zip || all()[sel.value]?.zip || '', vehicles: parsed.vehicles };
+		if (vehCount(sel.value)) return updateMod(sel.value, parsed); // mod ma już pojazdy: to aktualizacja, nic nie może zniknąć bez pytania
+		all()[sel.value] = { zip: parsed.zip || '', vehicles: parsed.vehicles };
 		saveDraft(); draw(); const nt = parsed.vehicles.filter(v => v.thumb).length; toast(nt ? `Dodano pojazdy (${parsed.vehicles.length}) z ikonami ze sklepu (${nt}).` : 'Dodano pojazdy. Ikon sklepu nie znaleziono — miniatury pojawią się po wgraniu obrotu 3D.', 'ok');
+	}
+	// nowa wersja pliku moda: najpierw pokazuje, co się zmieni, a o pojazdy, których nie ma w nowym pliku, pyta
+	async function updateMod(id, parsed) {
+		const prev = all()[id], fresh = parsed.vehicles, plan = planUpdate(prev?.vehicles || [], fresh), { pairs, added, missing } = plan;
+		const full = v => `${v.brand} ${v.name}`.trim();
+		const guess = missing.length === 1 && added.length === 1 ? '0' : 'keep'; // jeden zniknął i jeden doszedł: najpewniej zmiana nazwy
+		const sels = missing.map(o => { const s = h('select', { 'aria-label': `Co zrobić z: ${full(o)}` },
+			h('option', { value: 'keep', text: 'Zostaw na liście' }), added.map((f, i) => h('option', { value: String(i), text: `To teraz „${full(f)}”` })), h('option', { value: 'drop', text: 'Usuń z listy' })); s.value = guess; return s; });
+		const names = (label, list) => list.length ? h('p', {}, h('b', { text: `${label} (${list.length}): ` }), list.map(full).join(', ')) : null;
+		const ok = await new Promise(res => { let done = false; const mm = openModal([h('h2', { text: `Aktualizacja: ${modTitle(id)}` }),
+			h('p', { class: 'muted', text: parsed.zip && prev?.zip && parsed.zip !== prev.zip ? `Plik: ${parsed.zip} (poprzednio ${prev.zip})` : `Plik: ${parsed.zip || 'XML'}` }),
+			pairs.length ? null : h('div', { class: 'banner warn' }, h('span', { text: 'Żaden pojazd z tego pliku nie pasuje nazwą do obecnej listy. Sprawdź, czy to na pewno plik tego moda.' })),
+			names('Odświeżone', pairs.map(p => p[0])), names('Nowe', added),
+			missing.length ? h('div', { class: 'field veh-missing' }, h('label', { text: 'Nie ma ich w nowym pliku. Co z nimi zrobić?' }), missing.map((o, i) => h('div', { class: 'row-inline' }, h('span', { text: full(o) + (o.spin || o.configs?.some(c => c.spin) ? ' (ma 3D)' : '') }), sels[i]))) : null,
+			h('p', { class: 'muted', text: 'Obrót 3D, własne nazwy, konfiguracje i ukrycie zostają bez zmian. Plik do pobrania dla graczy nadal aktualizujesz na KingMods.' }),
+			h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => { done = true; mm.close(); res(false); } }, 'Anuluj'), h('button', { class: 'btn primary', onclick: () => { done = true; mm.close(); res(true); } }, 'Aktualizuj'))], { onClose: () => { if (!done) res(false); } }); });
+		if (!ok) return;
+		const before = prev && clone(prev);
+		all()[id] = { ...prev, zip: parsed.zip || prev?.zip || '', vehicles: applyUpdate(fresh, plan, sels.map(s => s.value)) };
+		saveDraft(); draw(); showVeh(id);
+		toast(`Zaktualizowano „${modTitle(id)}”. Sprawdź w podglądzie i kliknij „Opublikuj”.`, 'ok', before && { label: 'Cofnij', fn: () => { all()[id] = before; saveDraft(); if (listEl.isConnected) draw(); } });
 	}
 	draw();
 }
@@ -1958,6 +1988,8 @@ function helpView(c) {
 		h('h2', { text: 'Mody innych twórców' }),
 		P('W sekcji ', B('Mody'), ' pod Twoją listą jest ', B('Mody współtwórców'), '. Przycisk ', B('Edytuj'), ' otwiera mod z tym, co jest teraz na stronie: nazwa, miniaturka, kategoria, krótki i pełny opis, zdjęcia, link pobierania. Możesz to poprawiać, usuwać zdjęcia i dodawać własne — zapisują się tylko różnice względem KingMods, a wyczyszczone pole wraca do danych z KingMods. Pobrania, ocena, wersja i data zawsze pochodzą z KingMods. Tak samo działa „Edytuj” przy Twoich modach.'),
 		P('Sekcja ', B('Współpraca'), ' pokazuje każdego twórcę z danymi z jego profilu KingMods (awatar, subskrybenci, liczba modów) i tym, ile jego modów jest u nas. ', B('Edytuj dane'), ' zmienia opis, linki i próg dat; po rozwinięciu ', B('Mody twórcy'), ' dodasz mod z linku, ukryjesz go albo otworzysz do edycji. Dopisek „poza progiem dat” oznacza, że mod jest na liście, ale strona go nie pokazuje.'),
+		h('h2', { text: 'Nowa wersja moda z pojazdami' }),
+		P('W sekcji ', B('Pojazdy i 3D'), ' (albo przy modzie na liście ', B('Mody'), ') kliknij ', B('Aktualizuj plik'), ' i wskaż nowy plik .zip. Panel odświeży moc, wersje i ikony, a obrót 3D, własne nazwy i konfiguracje zostawi. Jeśli jakiegoś pojazdu nie ma w nowym pliku, zapyta, co z nim zrobić.'),
 		h('h2', { text: 'Ten sam mod dwa razy? Połącz' }),
 		P('Gdy mod został opublikowany dwa razy (np. ponownie wrzucony na KingMods albo najpierw dodany u nas ręcznie, a potem wykryty na KingMods), kliknij ikonę ', B('łańcucha'), ' przy modzie, który ma zostać, i wybierz duplikat. Duplikat znika z list, jego stary adres prowadzi do moda głównego, a pobrania się sumują. ', B('Rozłącz'), ' cofa połączenie.'),
 		h('h2', { text: 'Konta dla obsługi (e‑mail i hasło)' }),
