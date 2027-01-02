@@ -41,6 +41,8 @@ const ensure = db => (ready ||= (async () => {
 	if (!(await db.prepare("SELECT 1 AS x FROM pragma_table_info('panel_ok') WHERE name = 'base'").first())) await db.prepare("ALTER TABLE panel_ok ADD COLUMN base TEXT NOT NULL DEFAULT ''").run().catch(() => { });
 })().catch(e => { ready = null; throw e; }));
 
+export const ensurePanel = db => ensure(db);
+
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function kdf(password, salt, iters) {

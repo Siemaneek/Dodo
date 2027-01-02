@@ -506,3 +506,53 @@ textarea.tall { min-height: 220px; }
 .acc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; }
 .once-box { align-items: flex-start; margin-bottom: 18px; }
 .once-box pre { margin: 10px 0 0; padding: 10px 12px; border-radius: var(--r-sm); background: rgba(var(--shd), .28); font-size: .9rem; white-space: pre-wrap; word-break: break-all; user-select: all; }
+
+/* ---------- Powiadomienia ---------- */
+.push-card { padding: 20px 22px; margin-bottom: 24px; }
+.push-card .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.push-state { display: flex; align-items: center; gap: 14px; }
+.push-state > svg { width: 44px; height: 44px; padding: 10px; flex: none; border-radius: 14px; background: rgba(var(--fg), .08); color: var(--muted); }
+.push-state.on > svg { background: rgba(48, 209, 88, .16); color: var(--ok); }
+.push-state b, .push-state small { display: block; }
+.push-state small { color: var(--muted); font-size: 13.5px; }
+.push-h { font-size: 17px; margin: 0 0 10px; }
+.hist .push-dev { grid-template-columns: 1fr auto; }
+
+/* ---------- telefon: pasek na dole, rozmowa na pełnym ekranie ---------- */
+.tabs, .only-phone, .side-shade, .ca-back { display: none; }
+@media (max-width: 900px) {
+	.only-phone { display: flex; }
+	.item .acts { flex-wrap: wrap; }
+	.side { height: 100dvh; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+	.side.on + .side-shade { display: block; position: fixed; inset: 0; z-index: 39; background: rgba(var(--scr), .55); }
+	.top { flex-wrap: nowrap; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; }
+	.top .menu-toggle, .top .user { display: none; }
+	.top .status { flex: 1; min-width: 0; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.top .status i { display: inline-block; margin-right: 8px; }
+	.top .btn { padding: 9px 13px; }
+	.top .btn:not(.primary) { width: 40px; padding: 0; flex: none; }
+	.top .btn:not(.primary) > span { display: none; }
+	.content { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+	/* poniżej 16 px telefon sam przybliża stronę po dotknięciu pola */
+	input:not([type=checkbox]):not([type=range]), select, textarea, .ca-reply textarea { font-size: 16px; }
+	.tabs { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: rgb(var(--sfs)); border-top: 1px solid var(--line); }
+	.tabs button { position: relative; display: grid; justify-items: center; gap: 3px; min-height: 48px; padding: 5px 0 3px; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
+	.tabs svg { width: 22px; height: 22px; }
+	.tabs button.on { color: var(--accent); }
+	.tab-n { position: absolute; top: 2px; left: calc(50% + 5px); min-width: 17px; padding: 0 5px; border-radius: 999px; background: var(--err); color: #fff; font-size: 11px; line-height: 17px; font-style: normal; text-align: center; }
+}
+@media (max-width: 860px) {
+	.ca-list { max-height: none; padding-right: 0; }
+	.chat-admin .ca-thread { display: none; }
+	.in-thread .ca-list { display: none; }
+	.in-thread .ca-thread { display: flex; position: fixed; z-index: 35; inset: 0; min-height: 0; border: 0; border-radius: 0; background: var(--bg); }
+	.in-thread .ca-back { display: inline-flex; flex: none; margin-left: -6px; }
+	.in-thread .ca-head { flex-wrap: wrap; justify-content: flex-start; gap: 6px 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; }
+	.in-thread .ca-head > div:nth-child(2) { flex: 1; min-width: 0; }
+	.in-thread .ca-actions { width: 100%; }
+	.in-thread .ca-actions .btn { min-height: 36px; padding: 6px 12px; }
+	.in-thread .ca-log { min-height: 0; max-height: none; padding: 14px 12px; }
+	.in-thread .ca-msg { max-width: 86%; }
+	.in-thread .ca-reply { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+	.in-thread .ca-reply textarea { min-height: 52px; resize: none; }
+}

@@ -9,6 +9,7 @@
 // Prywatność: nie zapisujemy adresów IP (do limitów tempa służy ich skrót z solą), rozmowy starsze niż 180 dni są kasowane, a załączniki po 30 dniach (files.js).
 import { now, randomId, sha256, json, err, body, rateOk, clean, sameOrigin, ipHash } from './util.js';
 import { sessionUser, isSessionToken } from './panel.js';
+import { handlePush, pushAll, pushCron } from './push.js';
 import { FILES_SCHEMA, MAX_FILES, MAX_TOTAL, isMultipart, readForm, takeFiles, readLimited, allowed, fileMeta, storeFiles, dropFiles, dropThreadFiles, dropOldFiles, pubFiles, serveFile } from './files.js';
 
 const MAX_TEXT = 1500, MAX_NAME = 40, KEEP_DAYS = 180;
@@ -233,6 +234,8 @@ async function send(req, env, ctx, url) {
 	const ins = await db.prepare('INSERT INTO chat_msgs (thread_id, sender, via, body, created_at, files) VALUES (?1, \'v\', \'site\', ?2, ?3, ?4) RETURNING id, created_at').bind(t.id, text, now(), list ? JSON.stringify(list) : null).first();
 	await db.prepare('UPDATE chat_threads SET updated_at = ?1, last_from = \'v\', status = CASE WHEN status = \'closed\' THEN \'open\' ELSE status END WHERE id = ?2').bind(now(), t.id).run();
 	ctx.waitUntil(relay(env, `💬 ${who(t)}${text ? '\n' + quote(text) : ''}${fileLines(env, list)}\n-# Odpowiedz (Reply) na tę wiadomość, żeby odpisać gościowi · panel: ${env.SITE_URL || ''}/admin/`, ins.id).catch(e => console.error(e)));
+	// powiadomienie push na telefony zespołu (push.js); „g” łączy wiadomości jednej rozmowy w jedno powiadomienie
+	ctx.waitUntil(pushAll(env, { t: `${t.name || 'Anonim'} · czat ${t.origin === 'modding' ? 'Dodos Modding' : 'Dodos Company'}`, b: cut(text || '📎 Załącznik', 180), u: '/admin/#czat=' + t.id, g: 'czat-' + t.id }).catch(e => console.error('push', e)));
 	return json({ ok: true, id: t.id, code: t.code, ...(token ? { token } : {}), msg: { id: ins.id, s: 'v', a: '', b: text, t: ins.created_at, f: list || undefined } });
 }
 
@@ -267,6 +270,7 @@ async function staff(req, env) {
 async function admin(req, env, ctx, url, action) {
 	const me = await staff(req, env);
 	if (!me) return err(401, 'brak_dostepu');
+	if (action.startsWith('push/')) return handlePush(req, env, url, action.slice(5), me);
 	const db = env.DB;
 	if (req.method === 'GET' && action === 'list') {
 		await netSync(env).catch(e => console.error(e));
@@ -337,6 +341,7 @@ export async function chatCron(env) {
 	if ((env.CHAT || 'on') === 'off' || !env.DB) return;
 	await ensure(env.DB);
 	await netSync(env, true).catch(e => console.error(e));
+	await pushCron(env).catch(e => console.error(e));
 	const old = now() - KEEP_DAYS * 86400;
 	await env.DB.batch([
 		...dropOldFiles(env.DB),
