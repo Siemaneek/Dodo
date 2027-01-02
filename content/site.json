@@ -667,7 +667,7 @@
     },
     "filter": "tractor",
     "date": "2027-01-02",
-    "downloads": 432,
+    "downloads": 487,
     "url": "https://www.kingmods.net/en/fs25/mods/87188/armatrac-1104-lux",
     "image": "https://www.kingmods.net/uploads/fs25/mods/armatrac-1104-lux-fs25-VzYqw.jpg",
     "description": {
@@ -686,7 +686,7 @@
     },
     "filter": "script",
     "date": "2027-01-01",
-    "downloads": 1100,
+    "downloads": 1154,
     "url": "https://www.kingmods.net/en/fs25/mods/87176/extended-shop-info",
     "image": "https://www.kingmods.net/uploads/fs25/mods/extended-shop-info-fs25-VSIIZ.jpg",
     "description": {
@@ -705,7 +705,7 @@
     },
     "filter": "tractor",
     "date": "2027-01-01",
-    "downloads": 974,
+    "downloads": 1006,
     "url": "https://www.kingmods.net/en/fs25/mods/87175/lizard-piqup",
     "image": "https://www.kingmods.net/uploads/fs25/mods/lizard-piqup-fs25-G3bd9.jpg",
     "description": {
@@ -724,7 +724,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 9844,
+    "downloads": 9885,
     "url": "https://www.kingmods.net/en/fs25/mods/86086/bjornholm-fs15-remake-rcs",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-YbVPo.jpg",
     "description": {
@@ -743,7 +743,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 6109,
+    "downloads": 6124,
     "url": "https://www.kingmods.net/en/fs25/mods/86085/bjornholm-fs15-remake",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-3pbu7.jpg",
     "description": {
@@ -762,7 +762,7 @@
     },
     "filter": "tractor",
     "date": "2026-12-29",
-    "downloads": 9368,
+    "downloads": 9404,
     "url": "https://www.kingmods.net/en/fs25/mods/86084/fs15-classics-pack",
     "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-9Je2Q.jpg",
     "description": {
@@ -781,7 +781,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 4484,
+    "downloads": 4498,
     "url": "https://www.kingmods.net/en/fs25/mods/86083/bjornholm-farmhouse",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-ec8Rt.jpg",
     "description": {
@@ -3443,6 +3443,63 @@
        "1 x 50 kg",
        "2 x 50 kg",
        "3 x 50 kg"
+      ],
+      "configs": []
+     }
+    ]
+   },
+   "84078": {
+    "zip": "FS25_perkins_385.zip",
+    "vehicles": [
+     {
+      "key": "ursus-ursus-385",
+      "brand": "Ursus",
+      "name": "URSUS 385",
+      "category": "tractorsS",
+      "power": 420,
+      "maxSpeed": 52,
+      "models": [
+       {
+        "name": "C-385A",
+        "hp": 76
+       },
+       {
+        "name": "C-385A Fast transmission",
+        "hp": 76
+       },
+       {
+        "name": "Perkins V8 TURBO",
+        "hp": 450
+       }
+      ],
+      "thumb": "images/vehicles/ursus-ursus-385-14wyz.webp",
+      "spin": null,
+      "options": [
+       "Nie",
+       "Tak",
+       "Wide",
+       "Extended",
+       "High",
+       "Type 1",
+       "Type 2",
+       "Type 3",
+       "Plastic",
+       "Short",
+       "Long",
+       "Long 2",
+       "Type 4",
+       "Type 5",
+       "Type 6",
+       "Type 7",
+       "Type 8",
+       "Type 9",
+       "Type 10",
+       "Type 11",
+       "Type 12",
+       "Puszka 1",
+       "Puszka 2",
+       "Przelot",
+       "Przelot + klapka"
       ],
       "configs": []
      }
@@ -8525,7 +8582,7 @@
    "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as an app for Windows, Linux and Android."
   }
  },
- "_version": "2027-01-02T15:28:53.111Z Siemaneek",
+ "_version": "2027-01-02T16:57:54.851Z Siemaneek",
  "photos": [
   {
    "image": "images/foto/liscie-na-wodzie.jpg",
