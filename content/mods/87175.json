@@ -15,7 +15,7 @@
  "rating": 4,
  "version": null,
  "date": "2027-01-01T17:54:10Z",
- "downloads": 625,
+ "downloads": 640,
  "categoryEn": "Cars",
  "credits": [
   "Siemanek"
@@ -28,8 +28,18 @@
   "en": [],
   "pl": []
  },
- "commentCount": 2,
+ "commentCount": 3,
  "comments": [
+  {
+   "id": "291046",
+   "author": "cas1531",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2027-01-02T03:21:41Z",
+   "text": "THATS awsome, are you gonna do the pickup from fs17 too?",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "290993",
    "author": "Maskio",
@@ -41,5 +51,5 @@
    "replies": 1
   }
  ],
- "updated": "2027-01-02T02:56:20.240Z"
+ "updated": "2027-01-02T03:23:42.746Z"
 }
