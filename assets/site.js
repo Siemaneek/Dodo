@@ -123,7 +123,8 @@
 		const scrolling = () => root.classList.contains('is-scrolling');
 		const raf = fn => { let q = false, ev; return e => { if (scrolling()) return; ev = e; if (!q) { q = true; requestAnimationFrame(() => { q = false; fn(ev); }); } }; };
 		$$('.glass').forEach(el => {
-			const tilt = el.classList.contains('card') || el.classList.contains('stat');
+			/* duży panel na stronie moda zostaje nieruchomy, przechylają się tylko kafelki */
+			const tilt = (el.classList.contains('card') && !el.classList.contains('mod-static')) || el.classList.contains('stat');
 			let r = null;
 			el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); if (tilt) el.classList.add('tracking'); });
 			el.addEventListener('pointermove', raf(e => {
