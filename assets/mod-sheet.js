@@ -364,7 +364,7 @@
 	let vehLayer = null;
 	function closeVehicle() {
 		if (!vehLayer) return;
-		vehLayer.viewer && vehLayer.viewer.stop(); vehLayer.el.remove(); const back = vehLayer.from; vehLayer = null;
+		vehLayer.viewer && vehLayer.viewer.stop(); vehLayer.el.remove(); if (vehLayer.el.classList.contains('alone')) document.documentElement.classList.remove('sheet-open'); const back = vehLayer.from; vehLayer = null;
 		back && back.focus({ preventScroll: true });
 	}
 	function openVehicle(v, start = 0, init = {}) {
@@ -393,7 +393,9 @@
 						v.maxSpeed ? h('span', { class: 'fact' }, h('small', { text: L.maxSpeed }), h('b', { text: `${v.maxSpeed} ${L.speed}` })) : null),
 					v.models?.length > 1 ? h('div', {}, h('small', { class: 'muted', text: L.models }), h('ul', { class: 'veh-models' }, v.models.map(m => h('li', {}, h('span', { text: m.name }), m.hp ? h('b', { text: `${m.hp} ${L.hp}` }) : null)))) : null,
 					h('button', { type: 'button', class: 'btn', onclick: closeVehicle, text: L.back }))));
-		sheet.append(el); // na cały ekran, nie w ramce karty moda
+		// na cały ekran, nie w ramce karty moda; na stronie moda okno jest zamknięte, więc widok trafia wprost do strony
+		const alone = !sheet.classList.contains('on');
+		if (alone) { el.classList.add('alone'); document.body.append(el); document.documentElement.classList.add('sheet-open'); } else sheet.append(el);
 		vehLayer = { el, get viewer() { return viewer; }, set viewer(x) { viewer = x; }, from: document.activeElement };
 		(el.querySelector('.spin-canvas') || el.querySelector('.sheet-close')).focus({ preventScroll: true });
 	}
@@ -407,7 +409,7 @@
 		inline.stage.classList.remove('has-inline'); inline = null;
 	}
 	function showInline(v, start, card) {
-		const stage = body.querySelector('.sheet-stage');
+		const page = card?.closest('.mod-static'), stage = page ? page.querySelector('.mod-stage') : body.querySelector('.sheet-stage'); // strona moda albo okno z listy
 		if (!stage) { openVehicle(v, start); return; } // mod bez zdjęć — od razu pełny ekran
 		if (inline && inline.v === v && inline.start === start) { openFull(); return; } // drugi klik w ten sam pojazd = pełny ekran
 		hideInline();
@@ -431,7 +433,7 @@
 			h('button', { type: 'button', class: 'si-btn glass', onclick: e => { e.stopPropagation(); openFull(); } }, icon('full'), L.fullscreen));
 		const el = h('div', { class: 'sheet-inline' }, area, tabs, bar);
 		stage.append(el); stage.classList.add('has-inline');
-		body.querySelectorAll('.veh[aria-pressed="true"]').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.classList.remove('on'); });
+		(page || body).querySelectorAll('.veh[aria-pressed="true"]').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.classList.remove('on'); });
 		card?.setAttribute('aria-pressed', 'true'); card?.classList.add('on');
 		inline = { el, stage, v, start, pick, card, get viewer() { return viewer; }, set viewer(x) { viewer = x; } };
 		stage.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -486,8 +488,22 @@
 		const head = body.querySelector('.sheet-head');
 		(head || body.firstChild)?.after(sec);
 	}
+	// komentarze z KingMods: to samo w oknie moda i na stronie moda
+	function commentList(d) {
+		const comments = (d.comments || []).map(c => h('li', { class: 'comment' },
+			h('img', { class: 'avatar', src: safe(c.avatar) || '', alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }),
+			h('div', {},
+				h('div', { class: 'c-head' }, h('b', { text: c.author }), c.date ? h('time', { datetime: c.date, title: fmtDate(c.date), text: ago(c.date) }) : null, c.version ? h('span', { class: 'c-ver', text: 'v' + c.version }) : null),
+				h('div', { class: 'c-text' }, richText(c.text)),
+				h('div', { class: 'c-foot' }, h('span', { class: 'c-likes', title: L.likes }, icon('heart'), String(c.likes || 0)),
+					c.replies ? h('a', { href: d.url, target: '_blank', rel: 'noopener noreferrer', text: L.replies(c.replies) }) : null))));
+		return [
+				comments.length ? h('ul', { class: 'comments' }, comments) : h('p', { class: 'muted', text: L.noComments }),
+				h('p', { class: 'sheet-src' }, h('small', { text: L.fromKm + ' · ' }), safe(d.url) ? h('a', { href: d.url + '#comments', target: '_blank', rel: 'noopener noreferrer', text: d.commentCount > comments.length ? L.allComments(d.commentCount) : 'KingMods' }) : null),
+		];
+	}
 	function render(d, card) {
-		if (inline) { inline.viewer?.stop(); inline = null; }
+		hideInline();
 		const onKm = /^https:\/\/(www\.)?kingmods\.net\//.test(d.url || ''); // mody spoza KingMods nie mają tam strony ani komentarzy
 		const title = d.title || card?.querySelector('h3')?.textContent || '';
 		const desc = (PL ? d.description?.pl : d.description?.en) || d.description?.en || d.description?.pl || '';
@@ -500,14 +516,6 @@
 
 		const descBox = h('div', { class: 'sheet-desc clamp' }, richText(desc));
 		const moreBtn = h('button', { class: 'link-btn', text: L.more, onclick: () => { const c = descBox.classList.toggle('clamp'); moreBtn.textContent = c ? L.more : L.less; } });
-
-		const comments = (d.comments || []).map(c => h('li', { class: 'comment' },
-			h('img', { class: 'avatar', src: safe(c.avatar) || '', alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }),
-			h('div', {},
-				h('div', { class: 'c-head' }, h('b', { text: c.author }), c.date ? h('time', { datetime: c.date, title: fmtDate(c.date), text: ago(c.date) }) : null, c.version ? h('span', { class: 'c-ver', text: 'v' + c.version }) : null),
-				h('div', { class: 'c-text' }, richText(c.text)),
-				h('div', { class: 'c-foot' }, h('span', { class: 'c-likes', title: L.likes }, icon('heart'), String(c.likes || 0)),
-					c.replies ? h('a', { href: d.url, target: '_blank', rel: 'noopener noreferrer', text: L.replies(c.replies) }) : null))));
 
 		body.replaceChildren(...[
 			car ? car.el : null,
@@ -534,8 +542,7 @@
 					c.text ? h('div', { class: 'c-text' }, richText(c.text)) : null)))) : null,
 			onKm ? h('section', { class: 'sheet-sec' },
 				h('h3', {}, L.comments, d.commentCount ? h('span', { class: 'count', text: String(d.commentCount) }) : null),
-				comments.length ? h('ul', { class: 'comments' }, comments) : h('p', { class: 'muted', text: L.noComments }),
-				h('p', { class: 'sheet-src' }, h('small', { text: L.fromKm + ' · ' }), safe(d.url) ? h('a', { href: d.url + '#comments', target: '_blank', rel: 'noopener noreferrer', text: d.commentCount > comments.length ? L.allComments(d.commentCount) : 'KingMods' }) : null)) : null].filter(Boolean));
+				commentList(d)) : null].filter(Boolean));
 		loadIndex().then(ix => { const m = ix.get(String(d.id)), slot = body.querySelector('.tag-slot'); if (m && slot && openId === String(d.id)) { slot.replaceWith(tagRow(m)); body.querySelector('.sheet-head .eyebrow')?.remove(); } });
 		loadVehicles().then(all => { const list = all[d.id]; const slot = body.querySelector('.veh-slot'); if (list && list.length && slot && openId === String(d.id)) slot.replaceWith(vehicleRow(list)); });
 		// po wyrenderowaniu: przycisk „Pokaż więcej” tylko gdy opis jest naprawdę obcięty
@@ -579,7 +586,7 @@
 		if (!sheet.classList.contains('on')) return;
 		closeVehicle();
 		sheet.classList.remove('on'); sheet.inert = true; document.documentElement.classList.remove('sheet-open');
-		openId = null; car = null; dropBar(); if (inline) { inline.viewer?.stop(); inline = null; }
+		openId = null; car = null; dropBar(); hideInline();
 		if (back && history.state && history.state.mod) history.back();
 		else if (location.hash.startsWith('#mod-')) history.replaceState(null, '', location.pathname + location.search);
 		else if (!PAGE_ID && idFromUrl()) history.replaceState(null, '', HOME_URL);
@@ -591,6 +598,7 @@
 		if (e.target.closest('.sheet [data-close]')) close();
 	});
 	addEventListener('keydown', e => {
+		if (vehLayer && !sheet.classList.contains('on')) { if (e.key === 'Escape') closeVehicle(); return; } // pełny ekran 3D na stronie moda
 		if (!sheet.classList.contains('on') || document.documentElement.classList.contains('lb-open')) return;
 		if (e.key === 'Escape') { if (vehLayer) closeVehicle(); else close(); }
 		else if (!vehLayer && car && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/INPUT|TEXTAREA|SUMMARY/.test(document.activeElement?.tagName || '')) { e.preventDefault(); car.go(e.key === 'ArrowRight' ? 1 : -1); }
@@ -616,6 +624,12 @@
 			im.classList.add('can-zoom'); im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', `${L.zoom} ${k + 1} / ${pics.length}`);
 			im.addEventListener('click', go); im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 		});
+		// pojazdy i podgląd 3D pod zdjęciem oraz komentarze pod opisem — to samo, co w oknie otwieranym z listy
+		const veh = document.querySelector('.mod-veh'), com = document.querySelector('.mod-comments');
+		if (veh) loadVehicles().then(all => { const list = all[PAGE_ID]; if (list?.length) veh.replaceChildren(vehicleRow(list)); else veh.remove(); });
+		if (com) fetch(`${ROOT}content/mods/${PAGE_ID}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+			com.replaceChildren(...[h('h2', {}, L.comments, d.commentCount ? h('span', { class: 'count', text: String(d.commentCount) }) : null), ...commentList(d)].filter(Boolean));
+		}).catch(() => com.remove());
 		document.querySelector('.mod-top .actions')?.append(shareBtn({ id: PAGE_ID }, document.querySelector('.mod-page h1')?.textContent || ''));
 	} else if (m0) open(m0[1], document.querySelector(`[data-mod="${m0[1]}"]`), false);
 })();

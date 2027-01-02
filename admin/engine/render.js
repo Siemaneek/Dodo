@@ -43,7 +43,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20270102-mod';
+export const ASSET_V = '20270102-3d';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -1726,6 +1726,7 @@ function modDetailPage(C, lang, m, all) {
 	const catUrl = (k, v) => `${gamePage(gameOf(m), lang)}?${{ a: pl ? 'tworca' : 'creator', k: pl ? 'kategoria' : 'category', b: pl ? 'marka' : 'brand' }[k]}=${encodeURIComponent(v)}`;
 	const chip = (k, v, pic, text, cls) => `<a class="sheet-tag glass ${cls}" href="${esc(catUrl(k, v))}">${pic ? `<img src="${esc(pic)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(text)}</a>`;
 	const catName = pl ? (m.cat.pl || m.cat.en) : (m.cat.en || m.cat.pl);
+	const vehs = (vehiclesData(C)[m.id] || []).length; // pojazdy w modzie i podgląd 3D: kafelki dokłada assets/mod-sheet.js
 	const more = all.filter(x => x.id !== m.id && !x.in && !(m.parts || []).includes(String(x.id)) && (x.a === m.a || (m.brand && x.brand?.slug === m.brand.slug))).slice(0, 4);
 	const plainDesc = desc.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 	// opis w Google: zawsze zaczyna się od nazwy moda (opisy z KingMods bywają samą listą parametrów)
@@ -1738,7 +1739,7 @@ ${modTop(lang)}
 				<nav class="crumbs" aria-label="${pl ? 'Ścieżka' : 'Breadcrumb'}"><a href="${p.mod}">Dodos Modding</a><span aria-hidden="true">›</span><a href="${p.mods}">${pl ? 'Wszystkie mody' : 'All mods'}</a><span aria-hidden="true">›</span><span aria-current="page">${esc(m.title)}</span></nav>
 				<article class="glass card mod-static">
 					<div class="mod-top">
-						${imgs[0] ? `<img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high">` : ''}
+						${imgs[0] || vehs ? `<div class="mod-media">${imgs[0] ? `<div class="mod-stage"><img class="mod-hero" src="${esc(imgs[0])}" alt="${esc(m.title)}" referrerpolicy="no-referrer" fetchpriority="high"></div>` : ''}${vehs ? '<div class="mod-veh"></div>' : ''}</div>` : ''}
 						<div class="mod-top-info">
 						<div class="sheet-tags">${m.ck ? chip('k', m.ck, m.ci, catName, 'cat') : ''}${m.brand?.slug ? chip('b', m.brand.slug, m.brand.logo, m.brand.name, 'brand') : ''}${m.a ? chip('a', m.a, m.avatar, m.author, 'who') : ''}</div>
 						<h1>${esc(m.title)}</h1>
@@ -1746,7 +1747,6 @@ ${modTop(lang)}
 						<div class="sheet-facts">${m.rating != null ? `<span class="fact">${starsHtml(m.rating)}<b>${Number(m.rating).toFixed(1)}</b></span>` : ''}${m.version ? `<span class="fact"><small>${pl ? 'Wersja' : 'Version'}</small><b>v${esc(m.version)}</b></span>` : ''}<span class="fact"><b>${num(m.dl, lang)}</b><small>${pl ? 'pobrań' : 'downloads'}</small>${m.ls?.dl ? `<small class="dl-src">${pl ? 'w tym' : 'incl.'} LS-Portal: ${num(m.ls.dl, lang)}</small>` : ''}</span>${m.date ? `<span class="fact"><small>${pl ? 'Aktualizacja' : 'Updated'}</small><b>${day(m.date)}</b></span>` : ''}</div>
 						<div class="actions">
 							${/^https:\/\//.test(D.download || '') ? `<a class="btn primary" href="${esc(D.download)}" target="_blank" rel="noopener noreferrer">${I.dl || ''} ${pl ? 'Pobierz' : 'Download'} <small class="dl-host">(${esc(new URL(D.download).hostname.replace(/^www\./, ''))})</small></a>` : ''}
-							${(() => { const v3 = (vehiclesData(C)[m.id] || []).some(v => v.spin || v.configs?.length), km = !!kmId(m.url); return v3 || km ? `<button class="btn" type="button" data-mod="${esc(m.id)}">${v3 ? (km ? (pl ? 'Podgląd 3D i komentarze' : '3D view and comments') : (pl ? 'Podgląd 3D' : '3D view')) : (pl ? 'Komentarze' : 'Comments')}</button>` : ''; })()}
 							${kmId(m.url) ? `<a class="btn" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na KingMods' : 'View on KingMods'}</a>` : ''}
 							${m.ls ? `<a class="btn" href="${esc(safeUrl(m.ls.url))}" target="_blank" rel="noopener noreferrer">${pl ? 'Strona na LS-Portal' : 'View on LS-Portal'}</a>` : ''}
 							${(() => { const yt = authorYt(C, m); return yt ? `<a class="btn yt" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${I.play} ${pl ? `YouTube: ${esc(m.author || 'Siemanek')}` : `${esc(m.author || 'Siemanek')} on YouTube`}</a>` : ''; })()}
@@ -1761,6 +1761,7 @@ ${modTop(lang)}
 						<div class="mod-desc">${richHtml(desc)}</div>` : ''}
 						${changes.length ? `<h2>${pl ? 'Historia zmian' : 'Changelog'}</h2>
 						<ul class="mod-changes">${changes.map(c => `<li><b>v${esc(c.version)}</b> <time datetime="${esc(c.date)}">${day(c.date)}</time>${c.text ? `<div>${richHtml(c.text)}</div>` : ''}</li>`).join('')}</ul>` : ''}
+						${kmId(m.url) ? '<div class="mod-comments"></div>' : ''}
 					</div>
 				</article>
 				${(() => { const ps = (m.parts || []).map(id => all.find(x => String(x.id) === String(id))).filter(Boolean); return ps.length ? `<h2 class="mod-more-h" id="zestaw">${pl ? `W zestawie (${ps.length + 1} części)` : `In this bundle (${ps.length + 1} parts)`}</h2>
