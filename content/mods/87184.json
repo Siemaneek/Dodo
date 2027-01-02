@@ -13,10 +13,10 @@
  "videos": [
   "P6iDvlM8Uu0"
  ],
- "rating": 3.2,
+ "rating": 3,
  "version": null,
  "date": "2027-01-02T08:11:12Z",
- "downloads": 415,
+ "downloads": 568,
  "categoryEn": "Scripts",
  "credits": [
   "RadeON24"
@@ -29,18 +29,28 @@
   "en": [],
   "pl": []
  },
- "commentCount": 2,
+ "commentCount": 5,
  "comments": [
+  {
+   "id": "291138",
+   "author": "argentus",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2027-01-02T11:20:50Z",
+   "text": "Bonjour , je n'arrive pas à ouvrir le menu pour accéder au mod. Le caractère demandé pour ouvrir le menu n'existe pas sur mon clavier. comment faire ? Merci",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "291098",
    "author": "micha1988",
    "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
    "date": "2027-01-02T10:03:12Z",
    "text": "cant open the familymenu. on Laptopyou havent that sign alone. i dont find the task in steering.",
-   "likes": 1,
+   "likes": 2,
    "version": null,
-   "replies": 1
+   "replies": 3
   }
  ],
- "updated": "2027-01-02T11:18:33.663Z"
+ "updated": "2027-01-02T12:44:16.268Z"
 }
