@@ -133,6 +133,12 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 .content .desc { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
 .toolbar .grow { flex: 1; min-width: 200px; }
+.filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.filter-bar .fb-q, .filter-bar .fb-info { grid-column: 1 / -1; }
+.filter-bar select { min-width: 0; text-overflow: ellipsis; }
+.filter-bar select.set { border-color: rgba(var(--acc), .7); background-color: rgba(var(--acc), .14); }
+.fb-info { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+.filter-bar[hidden], .fb-info[hidden] { display: none; }
 .form-card { padding: 22px 22px 6px; }
 
 /* ---------- lista elementów ---------- */
@@ -230,7 +236,8 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 	.content { padding: 18px 14px 120px; }
 	.top { padding: 10px 14px; }
 	.item { grid-template-columns: 72px 1fr; }
-	.item .grip { display: none; }
+	.item .grip, .item > span:first-child:empty, .item > .cfg-arrow { display: none; }
+	.filter-bar select:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
 	.item .th { width: 72px; }
 	.item .acts { grid-column: 1 / -1; justify-content: flex-end; }
 	.two, .mini-row { grid-template-columns: 1fr; }
@@ -316,7 +323,7 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 
 /* statystyki pobrań */
 .seg { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0; }
 .stat-card { padding: 14px 16px; border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 4px; }
 .stat-card small { color: var(--muted, #9aa); font-size: .8rem; }
 .stat-card b { font-size: 1.5rem; }
