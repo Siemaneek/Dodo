@@ -319,7 +319,7 @@ const CAT_EN = {
 };
 /* skraca tekst do n znaków na granicy słowa (opisy w Google i w podglądzie linku) */
 const cutText = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[\s,;:–—-]+$/, '') + '…';
-const catOf = en => { const k = String(en || '').toLowerCase(); if (CAT_EN[k]) return CAT_EN[k]; return [en || 'Mod', /pen|shed|build|silo|barn|house|fence|decor|place|product|sty|stable|tree|map/.test(k) ? 'map' : /script|tool|i3d/.test(k) ? 'script' : 'tractor']; };
+export const catOf = en => { const k = String(en || '').toLowerCase(); if (CAT_EN[k]) return CAT_EN[k]; return [en || 'Mod', /pen|shed|build|silo|barn|house|fence|decor|place|product|sty|stable|tree|map/.test(k) ? 'map' : /script|tool|i3d/.test(k) ? 'script' : 'tractor']; };
 /* ikony kategorii z KingMods: /uploads/fs25/categories/<slug>.png (np. „Small Tractors” → small-tractors.png) */
 export const catIcon = en => { const k = String(en || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return k ? `https://www.kingmods.net/uploads/fs25/categories/${k}.png` : null; };
 /* nazwy kategorii jak na KingMods: każde słowo wielką literą („Medium Tractors”), i3D bez zmian */

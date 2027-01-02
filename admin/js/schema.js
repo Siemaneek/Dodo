@@ -52,7 +52,7 @@ export const SECTIONS = [
 		itemTitle: m => m.title || '(bez nazwy)', itemThumb: m => m.image,
 		itemMeta: (m, live) => [m.category?.pl, fmtDate(live?.date ? live.date.slice(0, 10) : m.date), `⬇ ${fmtNum(live?.downloads ?? m.downloads)}`, live?.rating != null ? `★ ${live.rating}` : '', live?.version ? `v${live.version}` : '', live ? '🔄 na żywo z KingMods' : '', m.auto ? '✨ dodany automatycznie' : '', m.badge === 'new' ? '🟢 Nowość' : m.badge === 'upd' ? '🔵 Aktualizacja' : '', m.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
 		newItem: () => ({ title: '', category: T('Średnie ciągniki', 'Medium tractors'), filter: 'tractor', date: today(), downloads: 0, url: '', image: '', description: T(), badge: 'new', visible: true }),
-		sorters: [['date', 'Sortuj od najnowszych', (a, b) => String(b.date).localeCompare(String(a.date))], ['downloads', 'Sortuj wg pobrań', (a, b) => (b.downloads || 0) - (a.downloads || 0)]],
+		sorters: [['date', 'Od najnowszych', (a, b) => String(b.date).localeCompare(String(a.date))], ['downloads', 'Według pobrań', (a, b) => (b.downloads || 0) - (a.downloads || 0)]],
 		fields: [
 			{ k: 'title', t: 'text', label: 'Nazwa moda', required: true, placeholder: 'np. Ursus 1614', hint: 'Tak jak na KingMods. Nazwa jest ta sama w obu językach.' },
 			{ k: 'url', t: 'url', label: 'Link do moda', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…', hint: 'Skopiuj adres strony moda z KingMods (albo ModsFire).' },
