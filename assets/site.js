@@ -221,7 +221,7 @@
 	}
 
 	/* Ochrona zdjęć: bez menu „Zapisz obraz”, przeciągania i długiego przytrzymania (znak wodny jest i tak wtopiony) */
-	const PROT = '.protected img, .lightbox img, .lightbox .lb-frame, .sheet-stage, .sheet-thumbs img, .mod-hero, .mod-thumbs img, .wip-lightbox img, .spin-canvas, .veh-img img, .veh-big';
+	const PROT = '.protected img, .lightbox img, .lightbox .lb-frame, .sheet-stage, .sheet-thumbs img, .mod-hero, .mod-thumbs img, .wip-lightbox img, .spin-canvas, .sheet-inline, .veh-img img, .veh-big';
 	let noteT = 0;
 	const note = () => {
 		let t = $('.copy-toast');

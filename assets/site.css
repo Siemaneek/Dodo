@@ -2070,6 +2070,27 @@ html[data-mode="light"] .chat-status.err { color: #b91c1c; }
 	.mod-thumbs { padding: 14px 14px 0; }
 	.mod-thumbs img { width: 118px; }
 }
+/* strona moda: pojazdy z podglądem 3D pod zdjęciem i komentarze pod opisem (te same elementy co w oknie moda) */
+.mod-stage { position: relative; overflow: hidden; scroll-margin-top: 90px; }
+.mod-veh { min-height: 214px; padding: 18px 28px 0; }
+.mod-comments h2 { display: flex; align-items: center; gap: 10px; }
+.mod-comments .count { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(var(--fg), .1); color: var(--muted); }
+.veh-layer.alone { z-index: 110; }
+.sheet-inline, .veh-view { color: var(--text); } /* ciemne tło także w jasnym motywie, więc napisy jasne */
+.mod-veh .veh-row { margin: 0 -4px; padding: 4px 4px 8px; } /* miejsce na obwódkę wybranego pojazdu */
+@media (min-width: 900px) {
+	.mod-stage { border-radius: 0 0 18px 0; }
+	.mod-veh { padding-right: 0; }
+}
+@media (max-width: 899px) {
+	/* na telefonie najpierw tytuł i „Pobierz”, potem pojazdy */
+	.mod-top { display: flex; flex-direction: column; }
+	.mod-media { display: contents; }
+	.mod-top-info { order: 1; }
+	.mod-veh { order: 2; }
+}
+@media (max-width: 600px) { .mod-veh { padding: 14px 14px 0; } }
+
 /* okno moda: pasek z „Pobierz”, gdy przycisk przy tytule jest poza ekranem */
 .sheet-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: rgb(var(--sf)); border-top: 1px solid rgba(var(--fg), .12); border-radius: 0 0 29px 29px; transform: translateY(105%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
 .sheet-bar.on { transform: none; visibility: visible; transition: transform .3s var(--ease); }
