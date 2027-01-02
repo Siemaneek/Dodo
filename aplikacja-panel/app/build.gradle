@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+
+// Podpis: PANEL_KLUCZ (ścieżka do panel.p12) i PANEL_HASLO. Bez nich powstaje niepodpisany APK. Klucza nie dodawać do repozytorium (jest publiczne).
+def klucz = System.getenv('PANEL_KLUCZ')
+
+android {
+    namespace 'com.dodoscompany.panel'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.dodoscompany.panel'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        if (klucz) wydanie { storeFile file(klucz); storeType 'PKCS12'; storePassword System.getenv('PANEL_HASLO'); keyAlias 'panel'; keyPassword System.getenv('PANEL_HASLO') }
+    }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); if (klucz) signingConfig signingConfigs.wydanie } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { disable 'OldTargetApi', 'GradleDependency' }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }

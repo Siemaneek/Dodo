@@ -6,6 +6,7 @@ import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, adoptLive, l
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
 import { planUpdate, applyUpdate } from './vehicles.js';
+import { pushSupported, pushId, pushOn, pushOff, pushRefresh, pushClear } from './push.js';
 
 /* ================================================================ narzędzia DOM */
 const $ = (s, r = document) => r.querySelector(s);
@@ -26,7 +27,7 @@ function h(tag, props = {}, ...kids) {
 }
 const icoBtn = (name, label, on, cls = 'btn ghost icon') => h('button', { class: cls, type: 'button', title: label, 'aria-label': label, onclick: on }, svgEl(name));
 function svgEl(name) {
-	const extra = { merge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>', chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>', up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>', chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-6"/></svg>' };
+	const extra = { bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9zM10 20a2.2 2.2 0 0 0 4 0"/></svg>', back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>', merge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>', chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>', up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>', edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l3-3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13l-3 1 3-5M11 16l-1 3 5-3"/></svg>', clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h0"/></svg>', menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>', undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>', chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-6"/></svg>' };
 	const wrap = document.createElement('span');
 	wrap.innerHTML = extra[name] || ICONS[name] || '';
 	const s = wrap.firstChild || document.createTextNode('');
@@ -42,12 +43,14 @@ function toast(msg, type = '', action) {
 	$('#toasts').append(t);
 	setTimeout(() => t.remove(), action ? 9000 : 5000);
 }
+// otwarte okno, menu albo rozmowa dokłada krok w historii, który „wstecz” w telefonie zdejmuje (najwyżej jeden na raz)
+function arm() { if (S.base && !history.state?.l) history.pushState({ s: S.section, l: 1 }, '', location.pathname); }
 let layer = 0;
 function openModal(content, { wide = false, onClose } = {}) {
 	const ov = h('div', { class: 'overlay' });
 	const m = h('div', { class: `modal${wide ? ' wide' : ''}`, role: 'dialog', 'aria-modal': 'true' }, content);
 	ov.style.zIndex = 65 + layer * 10; m.style.zIndex = 70 + layer * 10; layer++;
-	document.body.append(ov, m);
+	document.body.append(ov, m); arm();
 	requestAnimationFrame(() => { ov.classList.add('on'); m.classList.add('on'); });
 	const close = () => { layer--; ov.classList.remove('on'); m.classList.remove('on'); setTimeout(() => { ov.remove(); m.remove(); }, 300); document.removeEventListener('keydown', esc); onClose && onClose(); };
 	const esc = e => { if (e.key === 'Escape') close(); };
@@ -294,7 +297,7 @@ async function loadContent() {
 }
 
 function logout() {
-	const leave = async () => { if (S.user?.panel) await panelApi('logout', {}, S.gh.token).catch(() => { }); localStorage.removeItem(LS.token); sessionStorage.removeItem(LS.token); location.reload(); };
+	const leave = async () => { if (pushId()) await pushOff(chatApi).catch(() => { }); if (S.user?.panel) await panelApi('logout', {}, S.gh.token).catch(() => { }); localStorage.removeItem(LS.token); sessionStorage.removeItem(LS.token); location.reload(); };
 	if (changedSections().length) confirmBox('Wylogować się?', 'Twoje nieopublikowane zmiany zostaną na tym komputerze — po ponownym zalogowaniu będzie można je dokończyć.', { ok: 'Wyloguj' }).then(ok => ok && leave());
 	else leave();
 }
@@ -367,23 +370,56 @@ function appView() {
 		groups.map(g => [h('h4', { text: g }), SECTIONS.filter(s => s.group === g).map(s => h('button', { class: 'nav-item', 'data-id': s.id, onclick: () => go(s.id) }, svgEl(s.icon), h('span', { text: s.label }), h('span', { class: 'count' })))]),
 		h('h4', { text: 'Inne' }),
 		h('button', { class: 'nav-item', 'data-id': 'chat', onclick: () => go('chat') }, svgEl('chat'), h('span', { text: 'Czat ze strony' }), h('span', { class: 'count', id: 'chat-unread' })),
+		h('button', { class: 'nav-item', 'data-id': 'push', onclick: () => go('push') }, svgEl('bell'), h('span', { text: 'Powiadomienia' })),
 		h('button', { class: 'nav-item', 'data-id': 'downloads', onclick: () => go('downloads') }, svgEl('chart'), h('span', { text: 'Statystyki' })),
 		h('button', { class: 'nav-item', 'data-id': 'cloudflare', onclick: () => go('cloudflare') }, svgEl('rocket'), h('span', { text: 'Cloudflare (podgląd)' })),
 		h('button', { class: 'nav-item', 'data-id': 'history', onclick: () => go('history') }, svgEl('clock'), h('span', { text: 'Historia zmian' })),
 		S.user.panel ? null : h('button', { class: 'nav-item', 'data-id': 'accounts', onclick: () => go('accounts') }, svgEl('users'), h('span', { text: 'Konta panelu' })),
 		h('button', { class: 'nav-item', 'data-id': 'help', onclick: () => go('help') }, svgEl('help'), h('span', { text: 'Pomoc' })),
-		h('a', { class: 'nav-item', href: '../', target: '_blank', rel: 'noopener' }, svgEl('globe'), h('span', { text: 'Otwórz stronę' })));
+		h('a', { class: 'nav-item', href: '../', target: '_blank', rel: 'noopener' }, svgEl('globe'), h('span', { text: 'Otwórz stronę' })),
+		h('button', { class: 'nav-item only-phone', onclick: logout }, svgEl('out'), h('span', { text: 'Wyloguj' })));
 	const top = h('div', { class: 'top' },
-		h('button', { class: 'btn icon ghost menu-toggle', 'aria-label': 'Menu', onclick: () => $('#side').classList.toggle('on') }, svgEl('menu')),
+		h('button', { class: 'btn icon ghost menu-toggle', 'aria-label': 'Menu', onclick: toggleMenu }, svgEl('menu')),
 		h('div', { class: 'status', id: 'status' }),
-		h('button', { class: 'btn', onclick: () => preview() }, svgEl('eye'), 'Podgląd'),
+		h('button', { class: 'btn', 'aria-label': 'Podgląd', onclick: () => preview() }, svgEl('eye'), h('span', { text: 'Podgląd' })),
 		h('button', { class: 'btn ghost', id: 'discard', onclick: discardAll, title: 'Cofnij wszystkie nieopublikowane zmiany' }, svgEl('undo'), h('span', { text: 'Odrzuć zmiany' })),
 		h('button', { class: 'btn primary', id: 'publish', onclick: publish }, svgEl('rocket'), 'Opublikuj', h('span', { class: 'badge', id: 'pubcount' })),
 		h('div', { class: 'user' }, S.user.avatar ? h('img', { src: S.user.avatar, alt: '' }) : h('span', { class: 'user-ini', text: (S.user.name || '?').slice(0, 1).toUpperCase() }), h('span', { text: S.user.name }), icoBtn('out', 'Wyloguj', logout)));
-	$('#root').replaceChildren(h('div', { class: 'app' }, side, h('div', { class: 'main' }, top, h('div', { class: 'content', id: 'content' }))));
-	go(S.section);
+	// telefon: najczęstsze miejsca pod kciukiem, reszta w „Menu”
+	const tab = (id, icon, label, on) => h('button', { type: 'button', 'data-id': id, onclick: on || (() => { if (id === 'chat') CHAT.open = null; go(id); }) }, svgEl(icon), h('span', { text: label }), id === 'chat' ? h('i', { class: 'tab-n', id: 'chat-unread-tab', hidden: true }) : null);
+	const tabs = h('nav', { class: 'tabs', 'aria-label': 'Skróty' }, tab('chat', 'chat', 'Czat'), tab('mods', 'tractor', 'Mody'), tab('downloads', 'chart', 'Statystyki'), tab('push', 'bell', 'Powiadomienia'), tab('', 'menu', 'Menu', toggleMenu));
+	$('#root').replaceChildren(h('div', { class: 'app' }, side, h('div', { class: 'side-shade', onclick: () => $('#side').classList.remove('on') }), h('div', { class: 'main' }, top, h('div', { class: 'content', id: 'content' })), tabs));
+	if (!openHash(location.hash)) go(S.section, true);
 	chatBackground();
+	pushRefresh(chatApi).catch(e => console.warn('powiadomienia', e));
 }
+const toggleMenu = () => { if ($('#side').classList.toggle('on')) arm(); };
+const isPhone = () => matchMedia('(max-width: 860px)').matches;
+// adresy z powiadomień: #czat=ID otwiera rozmowę, #powiadomienia ustawienia
+function openHash(hash) {
+	const m = /^#(?:czat=([\w-]{10,40})|(powiadomienia))$/.exec(hash || '');
+	if (!m || !S.gh) return false;
+	if (m[2]) { go('push'); return true; }
+	CHAT.open = m[1]; go('chat'); return true;
+}
+// przycisk „wstecz” w telefonie: najpierw zamyka menu, okno albo rozmowę, potem wraca do poprzedniej sekcji
+window.addEventListener('popstate', e => {
+	if (!S.base || !$('#content')) return;
+	const wins = [...document.querySelectorAll('.overlay.on')];
+	if (wins.length) { wins.pop().click(); if (wins.length || document.querySelector('.drawer.on')) arm(); return; }
+	if ($('#side')?.classList.contains('on')) return $('#side').classList.remove('on');
+	if (S.section === 'chat' && CHAT.open && isPhone()) return CHAT.back?.();
+	if (e.state?.s && e.state.s !== S.section) go(e.state.s, true);
+});
+navigator.serviceWorker?.addEventListener('message', e => {
+	const d = e.data || {};
+	if (d.kind === 'open') openHash(d.hash);
+	if (d.kind !== 'push' || !S.gh || !d.msg) return;
+	const id = /czat=([\w-]+)/.exec(d.msg.u || '')?.[1];
+	if (S.section === 'chat' && CHAT.open === id) return; // ta rozmowa jest na ekranie, zaraz sama się odświeży
+	toast(`${d.msg.t}: ${d.msg.b}`, '', { label: 'Otwórz', fn: () => openHash(d.msg.u.slice(d.msg.u.indexOf('#'))) });
+	chatApi('list').then(r => chatBadge(r.threads)).catch(() => { });
+});
 function refreshChrome() {
 	const ch = changedSections();
 	const st = $('#status'); if (!st) return;
@@ -392,6 +428,7 @@ function refreshChrome() {
 	$('#pubcount').textContent = ch.length || '';
 	$('#publish').disabled = !ch.length;
 	$('#discard').hidden = !ch.length;
+	document.querySelectorAll('.tabs [data-id]').forEach(b => b.classList.toggle('on', b.dataset.id === S.section));
 	document.querySelectorAll('.nav-item[data-id]').forEach(b => {
 		const s = SECTIONS.find(x => x.id === b.dataset.id);
 		b.classList.toggle('on', b.dataset.id === S.section);
@@ -403,14 +440,17 @@ function refreshChrome() {
 		}
 	});
 }
-function go(id) {
+function go(id, back = false) {
+	// każda sekcja to krok w historii, żeby „wstecz” w telefonie nie zamykało od razu panelu
+	if (back || (history.state?.s === id && !history.state.l)) history.replaceState({ s: id }, '', location.pathname); else history.pushState({ s: id }, '', location.pathname);
 	S.section = id; S.search = '';
 	$('#side')?.classList.remove('on');
-	const c = $('#content');
+	const c = $('#content'); c.classList.remove('in-thread');
 	if (id === 'history') historyView(c);
 	else if (id === 'accounts') accountsView(c);
 	else if (id === 'downloads') downloadsView(c);
 	else if (id === 'chat') chatView(c);
+	else if (id === 'push') pushView(c);
 	else if (id === 'cloudflare') cloudflareView(c);
 	else if (id === 'help') helpView(c);
 	else { const s = SECTIONS.find(x => x.id === id); s.kind === 'partners' ? partnersView(c, s) : s.kind === 'list' ? listView(c, s) : s.kind === 'vehicles' ? vehiclesView(c, s) : objectView(c, s); }
@@ -1219,7 +1259,7 @@ function openDrawer({ sec, fields, obj, isNew = false, heading, commit }) {
 		h('header', {}, h('h2', { text: heading }), h('button', { class: 'btn ghost icon', 'aria-label': 'Zamknij', onclick: () => tryClose() }, '✕')),
 		body,
 		h('footer', {}, h('span', { class: 'left', text: 'Zmiany trafią na stronę po kliknięciu „Opublikuj”.' }), h('button', { class: 'btn', onclick: () => tryClose() }, 'Anuluj'), h('button', { class: 'btn primary', onclick: save }, isNew ? 'Dodaj' : 'Zapisz')));
-	document.body.append(ov, dr);
+	document.body.append(ov, dr); arm();
 	requestAnimationFrame(() => { ov.classList.add('on'); dr.classList.add('on'); setTimeout(() => dr.querySelector('input, textarea, select')?.focus(), 350); });
 	const start = JSON.stringify(obj);
 	const close = () => { ov.classList.remove('on'); dr.classList.remove('on'); setTimeout(() => { ov.remove(); dr.remove(); }, 450); document.removeEventListener('keydown', onKey); };
@@ -1729,6 +1769,7 @@ const chatWhen = t => { const d = new Date(t * 1000), n = new Date(); const hm =
 function chatBadge(list) {
 	const n = (list || []).filter(t => t.unread).length, el = $('#chat-unread');
 	if (el) el.replaceChildren(n ? h('span', { class: 'dot', title: 'Nieprzeczytane' }) : '', n ? String(n) : '');
+	const tab = $('#chat-unread-tab'); if (tab) { tab.hidden = !n; tab.textContent = n > 9 ? '9+' : n; }
 }
 // w tle (co minutę): licznik nieprzeczytanych przy „Czat ze strony” w menu
 function chatBackground() {
@@ -1750,6 +1791,10 @@ async function chatView(c) {
 	c.replaceChildren(h('h1', { text: 'Czat ze strony' }),
 		h('p', { class: 'desc', text: 'Wiadomości z okienka czatu na stronie „Kontakt” (firma i Dodos Modding). Odpisz tutaj albo na kanale #site-chat na Fluxerze — gość zobaczy odpowiedź w swoim okienku.' }),
 		note, h('div', { class: 'chat-admin' }, listEl, pane));
+	// telefon: lista i rozmowa na zmianę, na pełnym ekranie
+	const phoneThread = on => c.classList.toggle('in-thread', on);
+	CHAT.back = () => { CHAT.open = null; phoneThread(false); pane.replaceChildren(h('p', { class: 'desc ca-empty', text: 'Wybierz rozmowę z listy.' })); drawList(); };
+	phoneThread(false);
 	let threads = [], shown = 0;
 	const label = t => t.name || 'Anonim';
 	const drawList = () => {
@@ -1762,9 +1807,11 @@ async function chatView(c) {
 	const bubble = m => h('div', { class: 'ca-msg ' + (m.s === 'v' ? 'guest' : 'team') }, h('small', { text: (m.s === 'v' ? 'Gość' : (m.a || 'Zespół') + (m.via === 'fluxer' ? ' · z Fluxera' : m.via === 'discord' ? ' · z Discorda' : '')) + ' · ' + chatWhen(m.t) }), m.b ? h('p', { text: m.b }) : null, (m.f || []).map(chatFile));
 	async function openThread(id, quiet) {
 		let T;
-		try { T = await chatApi('thread?id=' + encodeURIComponent(id)); } catch (e) { if (!quiet) toast(e.message, 'err'); return; }
+		try { T = await chatApi('thread?id=' + encodeURIComponent(id)); } catch (e) { if (!quiet) { toast(e.status === 404 && threads.length ? 'Tej rozmowy już nie ma.' : e.message, 'err'); CHAT.back(); } return; }
+		if (S.section !== 'chat' || (quiet && CHAT.open !== id)) return; // w międzyczasie ktoś wyszedł z rozmowy
+		pushClear('czat-' + id).catch(() => { });
 		const fresh = CHAT.open !== id || !pane.querySelector('.ca-log');
-		CHAT.open = id;
+		CHAT.open = id; phoneThread(true); if (isPhone()) arm();
 		const th = threads.find(t => t.id === id); if (th) th.unread = false;
 		if (!fresh) { // tylko dopisz nowe wiadomości — nie ruszaj pisanej właśnie odpowiedzi
 			const log = pane.querySelector('.ca-log'), stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
@@ -1774,7 +1821,7 @@ async function chatView(c) {
 		}
 		shown = T.msgs.length ? T.msgs[T.msgs.length - 1].id : 0;
 		const log = h('div', { class: 'ca-log' }, T.msgs.map(bubble));
-		const ta = h('textarea', { rows: '3', maxlength: '1500', placeholder: 'Napisz odpowiedź… (Ctrl+Enter wysyła)' });
+		const ta = h('textarea', { rows: '3', maxlength: '1500', placeholder: isPhone() ? 'Napisz odpowiedź…' : 'Napisz odpowiedź… (Ctrl+Enter wysyła)' });
 		const send = async () => {
 			const text = ta.value.trim(); if ((!text && !files.length) || sendBtn.disabled) return;
 			sendBtn.disabled = clipBtn.disabled = true;
@@ -1800,10 +1847,10 @@ async function chatView(c) {
 		const setStatus = async st => { try { await chatApi('status', { id, status: st }); toast(st === 'open' ? 'Rozmowa otwarta.' : st === 'closed' ? 'Rozmowa zamknięta — gość zobaczy o tym informację.' : 'Gość zablokowany w tej rozmowie.'); await refresh(true); pane.replaceChildren(); openThread(id); } catch (e) { toast(e.message, 'err'); } };
 		const del = async () => {
 			if (!(await confirmBox('Usunąć tę rozmowę?', 'Rozmowa zniknie z panelu i z okienka gościa. Wiadomości już wysłane na kanał Fluxera tam zostaną. Tego nie da się cofnąć.', { ok: 'Usuń rozmowę', danger: true }))) return;
-			try { await chatApi('delete', { id }); CHAT.open = null; pane.replaceChildren(h('p', { class: 'desc ca-empty', text: 'Rozmowa usunięta.' })); refresh(true); } catch (e) { toast(e.message, 'err'); }
+			try { await chatApi('delete', { id }); CHAT.open = null; phoneThread(false); pane.replaceChildren(h('p', { class: 'desc ca-empty', text: 'Rozmowa usunięta.' })); refresh(true); } catch (e) { toast(e.message, 'err'); }
 		};
 		pane.replaceChildren(
-			h('div', { class: 'ca-head' }, h('div', {}, h('b', { text: (T.name || 'Anonim') + ' ' }), h('span', { class: 'ca-code', text: '#' + T.code }), h('small', { text: `${T.origin === 'modding' ? 'Dodos Modding' : 'Dodos Company'} · ${T.lang.toUpperCase()} · od ${chatWhen(T.created)}${T.status === 'closed' ? ' · zamknięta' : T.status === 'blocked' ? ' · zablokowana' : ''}` })),
+			h('div', { class: 'ca-head' }, icoBtn('back', 'Wróć do listy rozmów', () => CHAT.back(), 'btn ghost icon ca-back'), h('div', {}, h('b', { text: (T.name || 'Anonim') + ' ' }), h('span', { class: 'ca-code', text: '#' + T.code }), h('small', { text: `${T.origin === 'modding' ? 'Dodos Modding' : 'Dodos Company'} · ${T.lang.toUpperCase()} · od ${chatWhen(T.created)}${T.status === 'closed' ? ' · zamknięta' : T.status === 'blocked' ? ' · zablokowana' : ''}` })),
 				h('div', { class: 'ca-actions' },
 					T.status === 'open' ? h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('closed') }, 'Zamknij') : h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('open') }, 'Otwórz ponownie'),
 					T.status !== 'blocked' ? h('button', { class: 'btn ghost', type: 'button', onclick: () => setStatus('blocked'), title: 'Gość nie będzie mógł pisać w tej rozmowie' }, 'Zablokuj') : null,
@@ -1827,7 +1874,7 @@ async function chatView(c) {
 		return true;
 	}
 	if (!(await refresh())) return;
-	if (CHAT.open && threads.some(t => t.id === CHAT.open)) openThread(CHAT.open);
+	if (CHAT.open) openThread(CHAT.open);
 	// na żywo: co 6 s lista i otwarta rozmowa, dopóki ta zakładka jest na wierzchu
 	const loop = async () => {
 		if (S.section !== 'chat' || !document.body.contains(listEl)) return;
@@ -1835,6 +1882,30 @@ async function chatView(c) {
 		CHAT.timer = setTimeout(loop, 6000);
 	};
 	CHAT.timer = setTimeout(loop, 6000);
+}
+
+/* ================================================================ powiadomienia push na tym urządzeniu */
+async function pushView(c) {
+	const box = h('div'), listEl = h('div');
+	c.replaceChildren(h('h1', { text: 'Powiadomienia' }), h('p', { class: 'desc', text: 'Gdy ktoś napisze na czacie na stronie, telefon lub komputer od razu Cię powiadomi, także przy zamkniętym panelu. Dotknięcie powiadomienia otwiera rozmowę.' }), box, listEl);
+	const act = (btn, fn) => async () => { btn.disabled = true; try { await fn(); } catch (e) { toast(e.message, 'err'); } btn.disabled = false; };
+	const button = (cls, label, fn) => { const b = h('button', { class: 'btn ' + cls, type: 'button' }, label); b.addEventListener('click', act(b, fn)); return b; };
+	const draw = async () => {
+		let devices;
+		try { ({ devices } = await chatApi('push/list', {})); } catch (e) { box.replaceChildren(h('div', { class: 'banner warn' }, h('span', { text: e.message }))); return; }
+		if (!document.body.contains(box)) return;
+		const on = pushSupported() && Notification.permission === 'granted' && devices.some(d => d.id === pushId());
+		box.replaceChildren(!pushSupported()
+			? h('div', { class: 'banner warn' }, h('span', { text: /iPhone|iPad/.test(navigator.userAgent) ? 'Na iPhonie najpierw dodaj panel do ekranu początkowego (Udostępnij → Do ekranu początkowego) i otwórz go stamtąd.' : 'Ta przeglądarka nie obsługuje powiadomień. Użyj aplikacji na Androida albo Chrome.' }))
+			: h('div', { class: 'glass form-card push-card' }, h('div', { class: 'push-state' + (on ? ' on' : '') }, svgEl('bell'), h('div', {}, h('b', { text: on ? 'Włączone na tym urządzeniu' : 'Wyłączone na tym urządzeniu' }), h('small', { text: on ? 'Wyloguj się albo wyłącz, jeśli oddajesz telefon.' : 'Telefon zapyta o zgodę. Wybierz „Zezwól”.' }))),
+				h('div', { class: 'acts' }, on
+					? [button('primary', 'Wyślij próbne', async () => { try { await chatApi('push/test', { id: pushId() }); toast('Wysłane. Powiadomienie powinno pojawić się za chwilę.', 'ok'); } catch (e) { throw e.status === 502 ? new Error('Nie udało się dostarczyć powiadomienia. Wyłącz je i włącz ponownie.') : e.status === 429 ? new Error('Za dużo prób. Odczekaj minutę.') : e; } }), button('', 'Wyłącz', async () => { await pushOff(chatApi); await draw(); })]
+					: button('primary', 'Włącz powiadomienia', async () => { await pushOn(chatApi); toast('Powiadomienia włączone.', 'ok'); await draw(); }))));
+		const day = t => new Date(t * 1000).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
+		listEl.replaceChildren(devices.length ? h('h2', { class: 'push-h', text: 'Urządzenia zespołu z powiadomieniami' }) : '', h('div', { class: 'hist' }, devices.map(d => h('div', { class: 'h push-dev' }, h('div', {}, h('b', { text: `${d.name} · ${d.device}${d.id === pushId() ? ' (to urządzenie)' : ''}` }), h('small', { text: `Panel otwarty ostatnio: ${day(d.seen)}` })),
+			d.id === pushId() ? null : button('small', 'Usuń', async () => { try { await chatApi('push/off', { id: d.id }); } catch (e) { throw e.status === 403 ? new Error('Cudze urządzenie może usunąć tylko właściciel.') : e; } await draw(); })))));
+	};
+	await draw();
 }
 
 async function downloadsView(c) {
@@ -1976,6 +2047,8 @@ function helpView(c) {
 		P('Gdy mod został opublikowany dwa razy (np. ponownie wrzucony na KingMods albo najpierw dodany u nas ręcznie, a potem wykryty na KingMods), kliknij ikonę ', B('łańcucha'), ' przy modzie, który ma zostać, i wybierz duplikat. Duplikat znika z list, jego stary adres prowadzi do moda głównego, a pobrania się sumują. ', B('Rozłącz'), ' cofa połączenie.'),
 		h('h2', { text: 'Konta dla obsługi (e‑mail i hasło)' }),
 		P('Właściciel strony (logowanie kluczem GitHub) ma w menu zakładkę ', B('Konta panelu'), '. Dodaje tam e‑mail i hasło jednorazowe dla osoby z obsługi i przekazuje jej te dane — ta osoba loguje się nimi raz na ekranie logowania panelu i zostaje zalogowana na swoim urządzeniu (hasło po użyciu znika). Takie konto edytuje i publikuje treść strony, odpisuje na czacie i widzi statystyki; nie zarządza kontami. Na kolejne urządzenie albo po wylogowaniu wydaje się nowe hasło jednorazowe. Konto można w każdej chwili wylogować, wyłączyć albo usunąć.'),
+		h('h2', { text: 'Panel w telefonie' }),
+		P('Aplikacja ', B('Panel Dodo'), ' na Androida otwiera ten sam panel na pełnym ekranie. Zaloguj się w niej kontem z zakładki ', B('Konta panelu'), ' (hasło jednorazowe wystarczy wpisać raz), a potem w zakładce ', B('Powiadomienia'), ' kliknij ', B('Włącz powiadomienia'), '. Zgubiony telefon odetniesz przyciskiem ', B('Wyloguj'), ' przy tym koncie.'),
 		h('h2', { text: 'Zdjęcia' }),
 		P('Przeciągnij zdjęcie na pole albo kliknij ', B('Wgraj z komputera'), '. Panel sam je zmniejszy i przygotuje lekkie wersje dla telefonów — nie musisz niczego obrabiać. W galerii możesz wgrać kilka zdjęć naraz.'),
 		h('h2', { text: 'Formatowanie tekstu' }),
@@ -1995,6 +2068,13 @@ window.addEventListener('beforeunload', e => { if (S.base && changedSections().l
 (async () => {
 	const t = localStorage.getItem(LS.token) || sessionStorage.getItem(LS.token);
 	if (!t) return loginView();
-	try { await start(t, !!localStorage.getItem(LS.token)); }
-	catch (e) { localStorage.removeItem(LS.token); sessionStorage.removeItem(LS.token); loginView(e.message); }
+	const enter = async () => {
+		try { await start(t, !!localStorage.getItem(LS.token)); }
+		catch (e) {
+			// wylogowujemy tylko, gdy dostęp naprawdę wygasł. Brak zasięgu albo chwilowy błąd nie może skasować sesji, bo hasło jest jednorazowe
+			if (['auth', 'perm', 'norepo'].includes(e.kind)) { localStorage.removeItem(LS.token); sessionStorage.removeItem(LS.token); return loginView(e.message); }
+			$('#root').replaceChildren(h('div', { class: 'login' }, h('div', { class: 'login-card glass' }, h('h1', { text: 'Nie udało się połączyć' }), h('p', { class: 'hint', text: e.message }), h('div', { class: 'acts' }, h('button', { class: 'btn primary', type: 'button', onclick: enter }, 'Spróbuj ponownie')))));
+		}
+	};
+	await enter();
 })();

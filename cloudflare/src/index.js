@@ -25,12 +25,18 @@ class Inject {
 const CSP_SITE = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests";
 const CSP_ADMIN = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'";
 
+// potwierdzenie dla Androida, że aplikacja panelu (aplikacja-panel/) należy do tej strony: bez niego otwierałaby się z paskiem adresu.
+// Odcisk certyfikatu jest jawny; klucz podpisu nie jest i nie może trafić do repozytorium
+const ASSETLINKS = JSON.stringify([{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: 'com.dodoscompany.panel', sha256_cert_fingerprints: ['2E:7E:64:49:ED:BA:CE:40:D8:EA:52:6C:0D:0F:41:5D:96:A3:E8:95:69:07:28:08:02:67:AD:B9:0F:4E:C2:6C'] } }]);
+
 export default {
 	async fetch(req, env, ctx) {
 		const url = new URL(req.url);
 
 		// www → adres bez www (jeden adres strony, bez duplikatów w Google)
 		if (url.hostname === 'www.dodoscompany.com') { url.hostname = 'dodoscompany.com'; return Response.redirect(url.toString(), 301); }
+
+		if (url.pathname === '/.well-known/assetlinks.json') return new Response(ASSETLINKS, { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600' } });
 
 		// licznik ruchu pod własnym adresem strony: przeglądarka nie musi łączyć się z *.workers.dev (u części osób ten adres się nie otwiera —
 		// zawodny DNS albo bloker), a zapytanie jest „swoje”, więc nie potrzebuje CORS. Idzie wewnętrznym połączeniem do Workera dodos-stats.
