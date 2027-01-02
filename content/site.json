@@ -667,7 +667,7 @@
     },
     "filter": "tractor",
     "date": "2027-01-02",
-    "downloads": 388,
+    "downloads": 432,
     "url": "https://www.kingmods.net/en/fs25/mods/87188/armatrac-1104-lux",
     "image": "https://www.kingmods.net/uploads/fs25/mods/armatrac-1104-lux-fs25-VzYqw.jpg",
     "description": {
@@ -686,7 +686,7 @@
     },
     "filter": "script",
     "date": "2027-01-01",
-    "downloads": 1080,
+    "downloads": 1100,
     "url": "https://www.kingmods.net/en/fs25/mods/87176/extended-shop-info",
     "image": "https://www.kingmods.net/uploads/fs25/mods/extended-shop-info-fs25-VSIIZ.jpg",
     "description": {
@@ -705,7 +705,7 @@
     },
     "filter": "tractor",
     "date": "2027-01-01",
-    "downloads": 948,
+    "downloads": 974,
     "url": "https://www.kingmods.net/en/fs25/mods/87175/lizard-piqup",
     "image": "https://www.kingmods.net/uploads/fs25/mods/lizard-piqup-fs25-G3bd9.jpg",
     "description": {
@@ -724,7 +724,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 9809,
+    "downloads": 9844,
     "url": "https://www.kingmods.net/en/fs25/mods/86086/bjornholm-fs15-remake-rcs",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-YbVPo.jpg",
     "description": {
@@ -743,7 +743,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 6087,
+    "downloads": 6109,
     "url": "https://www.kingmods.net/en/fs25/mods/86085/bjornholm-fs15-remake",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-3pbu7.jpg",
     "description": {
@@ -762,7 +762,7 @@
     },
     "filter": "tractor",
     "date": "2026-12-29",
-    "downloads": 9344,
+    "downloads": 9368,
     "url": "https://www.kingmods.net/en/fs25/mods/86084/fs15-classics-pack",
     "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-9Je2Q.jpg",
     "description": {
@@ -781,7 +781,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 4470,
+    "downloads": 4484,
     "url": "https://www.kingmods.net/en/fs25/mods/86083/bjornholm-farmhouse",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-ec8Rt.jpg",
     "description": {
@@ -3221,6 +3221,117 @@
        "reverse": false
       },
       "options": [],
+      "configs": []
+     }
+    ]
+   },
+   "83690": {
+    "zip": "FS25_Pronar_1025A.zip",
+    "vehicles": [
+     {
+      "key": "pronar-1025a",
+      "brand": "Pronar",
+      "name": "1025A",
+      "category": "tractorsS",
+      "power": 82,
+      "maxSpeed": 35,
+      "models": [
+       {
+        "name": "Pronar 82A",
+        "hp": 82
+       },
+       {
+        "name": "Pronar 82SA",
+        "hp": 82
+       },
+       {
+        "name": "Pronar 1025A",
+        "hp": 105
+       }
+      ],
+      "thumb": "images/vehicles/pronar-1025a-ywzt8.webp",
+      "spin": {
+       "path": "images/vehicles/spin/pronar-1025a-aroab/",
+       "angles": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200,
+        205,
+        210,
+        215,
+        220,
+        225,
+        230,
+        235,
+        240,
+        245,
+        250,
+        255,
+        260,
+        265,
+        270,
+        275,
+        280,
+        285,
+        290,
+        295,
+        300,
+        305,
+        310,
+        315,
+        320,
+        325,
+        330,
+        335,
+        340,
+        345,
+        350,
+        355
+       ],
+       "reverse": false
+      },
+      "options": [
+       "nie",
+       "tak"
+      ],
       "configs": []
      }
     ]
@@ -8250,6 +8361,19 @@
      "pl": "Do mapy potrzebny jest też mod PlanET BGA Modular (biogazownia), a do edycji RCS — Row Crop System (FS25_0_THRowCropSystem).",
      "en": "The map also needs the PlanET BGA Modular mod (biogas plant), and the RCS edition needs Row Crop System (FS25_0_THRowCropSystem)."
     }
+   },
+   {
+    "name": "Ursus 1934",
+    "kingmods": "https://www.kingmods.net/en/fs25/work-in-progress/2194/ursus-1934",
+    "images": [
+     {
+      "src": "https://www.kingmods.net/uploads/fs25/wips/ursus-1934-fs25-fdt01.jpg",
+      "pl": "Przebudowane podwozie, kabina i komora silnika",
+      "en": "Chassis, cab and engine bay rebuilt"
+     }
+    ],
+    "visible": true,
+    "auto": true
    }
   ],
   "bundles": [
@@ -8401,7 +8525,7 @@
    "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as an app for Windows, Linux and Android."
   }
  },
- "_version": "2027-01-02T14:18:47.112Z Siemaneek",
+ "_version": "2027-01-02T15:28:53.111Z Siemaneek",
  "photos": [
   {
    "image": "images/foto/liscie-na-wodzie.jpg",
