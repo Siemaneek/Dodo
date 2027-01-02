@@ -88,6 +88,37 @@ export function parseModDetail(html) {
 	return { description: d ? textOf(d[1]) : '', images, videos, changelog, credits, download: dl ? dl[1] : null, commentCount: cc ? +cc[1] : 0, commentsSnapshot: snapEl || null, csrf };
 }
 
+/* ---------------------------------------------------------------- projekty „Work in progress” */
+export const wipIdFromUrl = u => (/\/work-in-progress\/(\d+)(?:\/|$)/.exec(u || '') || [])[1] || null;
+// komponent strony (Livewire): zapisany stan, którego KingMods wymaga przy doładowywaniu kolejnych części
+export const snapshotOf = (html, name) => [...String(html || '').matchAll(/wire:snapshot="([^"]*)"/g)].map(m => decode(m[1])).find(s => s.includes(`"name":"${name}"`)) || null;
+export const csrfOf = html => (/data-csrf="([^"]+)"/.exec(html) || /<meta name="csrf-token" content="([^"]+)"/.exec(html) || [])[1] || null;
+export function parseWipLinks(html) {
+	const ids = new Map();
+	for (const m of String(html || '').matchAll(/https?:\/\/www\.kingmods\.net\/[a-z]{2}\/(fs\d{2})\/work-in-progress\/(\d+)\/([a-z0-9-]+)/g)) ids.set(m[2], `https://www.kingmods.net/en/${m[1]}/work-in-progress/${m[2]}/${m[3]}`);
+	return [...ids].map(([id, url]) => ({ id, url }));
+}
+// wpisy z postępami (od najnowszego); na stronie są 2, reszta doładowuje się osobno
+export function parseWipPosts(html) {
+	const out = [], parts = String(html || '').split(/id="wip-post-(\d+)"/);
+	for (let i = 1; i < parts.length; i += 2) {
+		const h = parts[i + 1].split(/wire:snapshot="/)[0]; // dalej są polubienia i komentarze
+		const t = /<time[^>]*datetime="([^"]+)"/i.exec(h); if (!t) continue;
+		const title = /<div[^>]*>([^<]*)<\/div>\s*$/.exec(h.slice(0, t.index)), text = /x-data="lineClamp\(\d+,\s*\d+\)"[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/i.exec(h);
+		const images = [...new Set([...h.matchAll(/<img[^>]+src="(https:\/\/www\.kingmods\.net\/uploads\/fs\d{2}\/wips\/[^"\s]+)"/gi)].map(m => m[1]))];
+		out.push({ id: parts[i], date: t[1], title: title ? decode(title[1]).replace(/\s+/g, ' ').trim() : '', text: text ? textOf(text[1]).replace(/\n\n/g, '\n') : '', images }); // „<br>” i nowa linia w kodzie to jedno przejście
+	}
+	return out;
+}
+export function parseWip(html) {
+	const url = meta(html, 'og:url'), at = html.search(/<h1/i), top = at > -1 ? html.slice(at).split(/id="wip-post-/)[0] : ''; // nagłówek: autor, kategoria, postęp
+	const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(top), pct = />\s*(\d{1,3})\s*%\s*</.exec(top);
+	const cat = /<a[^>]+href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/fs\d{2}\/categories\/[^"]+"[^>]*>([\s\S]*?)<\/a>/i.exec(top);
+	const author = ((/href="https?:\/\/www\.kingmods\.net\/[a-z]{2}\/profile\/([^"/?#]+)"/i.exec(top) || [])[1] || '').toLowerCase();
+	return { id: wipIdFromUrl(url), title: h1 ? strip(h1[1]) : '', url, image: meta(html, 'og:image'), author, mine: author === AUTHOR, progress: pct ? Math.min(100, +pct[1]) : null, categoryEn: (cat && strip(cat[1])) || null,
+		posts: parseWipPosts(html), postIds: [...new Set([...html.matchAll(/scroll-to-wip-post-id'\s*,\s*\{\s*wipPostId:\s*(\d+)/g)].map(m => m[1]))] };
+}
+
 export function parseComments(html) {
 	const out = [];
 	const parts = String(html || '').split(/x-data="commentItem\((\d+)\)"/);

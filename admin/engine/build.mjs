@@ -23,5 +23,5 @@ for (const [f, html] of Object.entries(out)) {
 }
 // strony modów, których już nie ma na liście (usunięte lub ukryte), znikają
 import { unlinkSync } from 'node:fs';
-for (const dir of ['', 'en/']) for (const f of readdirSync(join(target, dir || '.'))) if (/^mod-\d+\.html$/.test(f) && !out[dir + f]) { unlinkSync(join(target, dir, f)); console.log('Usunięto', dir + f); }
+for (const dir of ['', 'en/']) for (const f of readdirSync(join(target, dir || '.'))) if (/^(?:mod|wip)-\d+\.html$/.test(f) && !out[dir + f]) { unlinkSync(join(target, dir, f)); console.log('Usunięto', dir + f); }
 console.log('Zbudowano', Object.keys(out).length, 'plików');
