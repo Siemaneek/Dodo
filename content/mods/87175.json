@@ -15,7 +15,7 @@
  "rating": 4,
  "version": null,
  "date": "2027-01-01T17:54:10Z",
- "downloads": 917,
+ "downloads": 925,
  "categoryEn": "Cars",
  "credits": [
   "Siemanek"
@@ -28,8 +28,18 @@
   "en": [],
   "pl": []
  },
- "commentCount": 5,
+ "commentCount": 6,
  "comments": [
+  {
+   "id": "291198",
+   "author": "Maskio",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_3.jpg",
+   "date": "2027-01-02T13:11:45Z",
+   "text": "the pick-up has a problem with going for full speed and the underside has one pipe unfinished and two going throught textures",
+   "likes": 1,
+   "version": null,
+   "replies": 0
+  },
   {
    "id": "291086",
    "author": "Mateusz41",
@@ -61,5 +71,5 @@
    "replies": 1
   }
  ],
- "updated": "2027-01-02T13:11:22.570Z"
+ "updated": "2027-01-02T13:26:38.064Z"
 }
