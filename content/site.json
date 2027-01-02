@@ -667,7 +667,7 @@
     },
     "filter": "tractor",
     "date": "2027-01-02",
-    "downloads": 326,
+    "downloads": 356,
     "url": "https://www.kingmods.net/en/fs25/mods/87188/armatrac-1104-lux",
     "image": "https://www.kingmods.net/uploads/fs25/mods/armatrac-1104-lux-fs25-VzYqw.jpg",
     "description": {
@@ -686,7 +686,7 @@
     },
     "filter": "script",
     "date": "2027-01-01",
-    "downloads": 1050,
+    "downloads": 1067,
     "url": "https://www.kingmods.net/en/fs25/mods/87176/extended-shop-info",
     "image": "https://www.kingmods.net/uploads/fs25/mods/extended-shop-info-fs25-VSIIZ.jpg",
     "description": {
@@ -705,7 +705,7 @@
     },
     "filter": "tractor",
     "date": "2027-01-01",
-    "downloads": 917,
+    "downloads": 934,
     "url": "https://www.kingmods.net/en/fs25/mods/87175/lizard-piqup",
     "image": "https://www.kingmods.net/uploads/fs25/mods/lizard-piqup-fs25-G3bd9.jpg",
     "description": {
@@ -724,7 +724,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 9777,
+    "downloads": 9794,
     "url": "https://www.kingmods.net/en/fs25/mods/86086/bjornholm-fs15-remake-rcs",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-YbVPo.jpg",
     "description": {
@@ -743,7 +743,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 6073,
+    "downloads": 6081,
     "url": "https://www.kingmods.net/en/fs25/mods/86085/bjornholm-fs15-remake",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-3pbu7.jpg",
     "description": {
@@ -762,7 +762,7 @@
     },
     "filter": "tractor",
     "date": "2026-12-29",
-    "downloads": 9319,
+    "downloads": 9336,
     "url": "https://www.kingmods.net/en/fs25/mods/86084/fs15-classics-pack",
     "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-9Je2Q.jpg",
     "description": {
@@ -781,7 +781,7 @@
     },
     "filter": "map",
     "date": "2026-12-29",
-    "downloads": 4457,
+    "downloads": 4465,
     "url": "https://www.kingmods.net/en/fs25/mods/86083/bjornholm-farmhouse",
     "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-ec8Rt.jpg",
     "description": {
@@ -3393,7 +3393,7 @@
       "brand": "Deutz-Fahr",
       "name": "Agrotron 6",
       "category": "tractorsM",
-      "power": 156,
+      "power": 190,
       "maxSpeed": 50,
       "models": [
        {
@@ -3413,25 +3413,26 @@
         "hp": 190
        }
       ],
-      "thumb": "images/vehicles/deutz-fahr-agrotron-6.webp",
+      "thumb": "images/vehicles/deutz-fahr-agrotron-6-x6tb4.webp",
       "spin": null,
       "options": [
+       "Left",
+       "Right",
+       "Left and right",
        "Folded",
        "Unfolded",
        "Light (beige)",
        "Dark (anthracite)",
        "Deutz-Fahr Agrotron 6"
       ],
-      "configs": [],
-      "hidden": false,
-      "spinLabel": null
+      "configs": []
      },
      {
       "key": "lamborghini-spark",
       "brand": "Lamborghini",
       "name": "Spark",
       "category": "tractorsM",
-      "power": 156,
+      "power": 190,
       "maxSpeed": 50,
       "models": [
        {
@@ -3451,25 +3452,27 @@
         "hp": 190
        }
       ],
-      "thumb": "images/vehicles/lamborghini-spark.webp",
+      "thumb": "images/vehicles/lamborghini-spark-yejtn.webp",
       "spin": null,
       "options": [
+       "Left",
+       "Right",
+       "Left and right",
        "Folded",
        "Unfolded",
-       "Light (beige)",
+       "Light grey (factory)",
        "Dark (anthracite)",
+       "Light (beige)",
        "Lamborghini Spark"
       ],
-      "configs": [],
-      "hidden": false,
-      "spinLabel": null
+      "configs": []
      },
      {
       "key": "same-fortis",
       "brand": "SAME",
       "name": "Fortis",
       "category": "tractorsM",
-      "power": 156,
+      "power": 190,
       "maxSpeed": 50,
       "models": [
        {
@@ -3489,25 +3492,27 @@
         "hp": 190
        }
       ],
-      "thumb": "images/vehicles/same-fortis.webp",
+      "thumb": "images/vehicles/same-fortis-7ijfz.webp",
       "spin": null,
       "options": [
+       "Left",
+       "Right",
+       "Left and right",
        "Folded",
        "Unfolded",
-       "Light (beige)",
+       "Light grey (factory)",
        "Dark (anthracite)",
+       "Light (beige)",
        "SAME Fortis"
       ],
-      "configs": [],
-      "hidden": false,
-      "spinLabel": null
+      "configs": []
      },
      {
       "key": "hurlimann-xl-t4i",
       "brand": "Hürlimann",
       "name": "XL T4i",
       "category": "tractorsM",
-      "power": 156,
+      "power": 190,
       "maxSpeed": 50,
       "models": [
        {
@@ -3527,18 +3532,20 @@
         "hp": 190
        }
       ],
-      "thumb": "images/vehicles/hurlimann-xl-t4i.webp",
+      "thumb": "images/vehicles/hurlimann-xl-t4i-c9z7s.webp",
       "spin": null,
       "options": [
+       "Left",
+       "Right",
+       "Left and right",
        "Folded",
        "Unfolded",
-       "Light (beige)",
+       "Light grey (factory)",
        "Dark (anthracite)",
+       "Light (beige)",
        "Hürlimann XL T4i"
       ],
-      "configs": [],
-      "hidden": false,
-      "spinLabel": null
+      "configs": []
      }
     ]
    },
@@ -4886,7 +4893,7 @@
         "hp": 263
        }
       ],
-      "thumb": "images/vehicles/deutz-fahr-7-ttv-r6qxg.webp",
+      "thumb": "images/vehicles/deutz-fahr-7-ttv-vf9xs.webp",
       "spin": {
        "path": "images/vehicles/spin/deutz-fahr-7-ttv-zcuhx/",
        "angles": [
@@ -5000,7 +5007,7 @@
         "hp": 263
        }
       ],
-      "thumb": "images/vehicles/lamborghini-r6-vrt-6aqyj.webp",
+      "thumb": "images/vehicles/lamborghini-r6-vrt-qpre2.webp",
       "spin": {
        "path": "images/vehicles/spin/lamborghini-r6-vrt-6hym4/",
        "angles": [
@@ -5114,7 +5121,7 @@
         "hp": 263
        }
       ],
-      "thumb": "images/vehicles/lamborghini-mach-vrt-i643d.webp",
+      "thumb": "images/vehicles/lamborghini-mach-vrt-hysq9.webp",
       "spin": {
        "path": "images/vehicles/spin/lamborghini-mach-vrt-z87dz/",
        "angles": [
@@ -5224,7 +5231,7 @@
         "hp": 220
        }
       ],
-      "thumb": "images/vehicles/same-audax-u2zu9.webp",
+      "thumb": "images/vehicles/same-audax-j3f4w.webp",
       "spin": {
        "path": "images/vehicles/spin/same-audax-1cedu/",
        "angles": [
@@ -8134,7 +8141,7 @@
    "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as an app for Windows, Linux and Android."
   }
  },
- "_version": "2027-01-02T13:25:49.479Z Siemaneek",
+ "_version": "2027-01-02T14:03:57.847Z Siemaneek",
  "photos": [
   {
    "image": "images/foto/liscie-na-wodzie.jpg",
