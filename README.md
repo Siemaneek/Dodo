@@ -47,8 +47,8 @@ Adresy: PL `/`, `/oferta`, `/modding-fs25`, `/detailing` (pliki mają końcówk�
 `.github/workflows/kingmods.yml` uruchamia co ~25 minut `scripts/kingmods-sync.mjs`, który pobiera z KingMods
 liczby pobrań, oceny, wersje i daty modów Siemanka, liczbę subskrybentów oraz wykrywa nowe mody z profilu.
 Wynik trafia do `content/kingmods.json` (nie edytuj ręcznie), po czym strony są przebudowywane i publikowane.
-Treść z panelu (nazwy, opisy, kolejność) ma pierwszeństwo; nowe mody pojawiają się na stronie same,
-a w panelu można je „Przejąć” (dopisać opis) albo „Ukryć”. Ręcznie: Actions → „Aktualizacja z KingMods” → Run workflow.
+Treść z panelu (nazwy, opisy, kolejność) ma pierwszeństwo; nowe mody pojawiają się same na stronie
+i na górze listy w panelu (wpis z `auto: true` idzie w całości za KingMods, dopóki ktoś go nie zmieni; kosz usuwa go na stałe). Ręcznie: Actions → „Aktualizacja z KingMods” → Run workflow.
 
 Mod znika ze strony dopiero, gdy KingMods nie pokazuje go w co najmniej 3 odczytach z rzędu przez co najmniej 12 godzin.
 Liczby pobrań na listach odświeżają się co rundę, a na osobnych stronach modów raz na dobę (`scripts/kingmods-trim.mjs`).

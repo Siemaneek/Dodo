@@ -333,18 +333,35 @@ export const kmId = u => (/kingmods\.net\/.*\/mods\/(\d+)(?:\/|$)/.exec(u || '')
 /* Miniaturka własnego moda: link do zdjęcia z KingMods zawsze ustępuje aktualnej miniaturce stamtąd (po aktualizacji moda
    zdjęcia mają nowe adresy). Własne zdjęcie wgrane w panelu (images/…) albo z innej strony zostaje. */
 export const liveThumb = (own, live) => live && (!own || /^https?:\/\/(?:www\.)?kingmods\.net\/uploads\//i.test(own)) ? live : own || '';
+const recentDay = d => !!d && (Date.now() - Date.parse(d)) < 30 * 864e5;
+/* wpis na liście modów zrobiony z danych KingMods. „auto: true” = nikt go jeszcze nie edytował w panelu, więc cały idzie za KingMods */
+const autoEntry = x => {
+	const c = CAT_EN[String(x.categoryEn || '').toLowerCase()] || [x.categoryEn || 'Mod', 'tractor'];
+	return { title: x.title, category: { pl: c[0], en: x.categoryEn || c[0] }, filter: c[1], date: (x.date || '').slice(0, 10), downloads: x.downloads || 0, url: x.url, image: x.image || '', description: { pl: '', en: '' }, badge: recentDay(x.date) ? 'new' : '', visible: true, auto: true };
+};
+/* nowe mody z KingMods, których nie ma na liście ani wśród ukrytych, od najnowszych */
+const newLive = (M, K) => { const have = new Set((M.mods || []).map(m => kmId(m.url))), hidden = new Set((M.hiddenKingmods || []).map(String)); return Object.values(K.mods).filter(x => !have.has(String(x.id)) && !hidden.has(String(x.id))).sort((a, b) => String(b.date).localeCompare(String(a.date))); };
+/* wpisy „auto”: świeże dane, a mod usunięty z KingMods znika */
+const syncAuto = (M, K) => { M.mods = (M.mods || []).filter(m => !m.auto || K.mods[kmId(m.url)]); for (const m of M.mods) if (m.auto) Object.assign(m, autoEntry(K.mods[kmId(m.url)]), { visible: m.visible !== false }); };
+/* panel: dopisuje nowe mody z KingMods na górę listy (połączonych duplikatów nie), a nieedytowane odświeża */
+export function adoptLive(M, K) {
+	if (!M || !K?.mods) return;
+	syncAuto(M, K);
+	const mg = mergesOf(M);
+	M.mods.unshift(...newLive(M, K).filter(x => !mg.has(String(x.id))).map(autoEntry));
+}
 /* Łączy treść z panelu z aktualnymi danymi z KingMods. Treść z panelu (nazwa, opis, kolejność) ma pierwszeństwo,
    a liczby (pobrania, ocena, wersja, data) są brane na żywo. Mody wykryte na KingMods, których nie ma w panelu, dochodzą automatycznie. */
 export function applyLive(C, K) {
 	if (!K || !K.mods) return C;
 	const out = JSON.parse(JSON.stringify(C)), M = out.modding;
-	const seen = new Set();
-	for (const m of M.mods || []) {
+	syncAuto(M, K);
+	const autos = newLive(M, K).map(x => ({ ...autoEntry(x), rating: x.rating, version: x.version, categoryEn: x.categoryEn, brand: x.brand, dateFull: x.date, versions: x.versions, first: x.first, live: true }));
+	for (const m of M.mods) {
 		const id = kmId(m.url), live = id && K.mods[id];
 		// mod spoza KingMods: liczba z panelu + kliknięcia „Pobierz” na naszej stronie
 		if (!id) { const c = Number(K.clicks?.[modIdOf(m)]) || 0; if (c) m.downloads = (Number(m.downloads) || 0) + c; }
 		if (!live) continue;
-		seen.add(id);
 		if (live.downloads != null) m.downloads = live.downloads;
 		if (live.rating != null) m.rating = live.rating;
 		if (live.version) m.version = live.version;
@@ -356,14 +373,7 @@ export function applyLive(C, K) {
 		if (live.categoryEn) m.categoryEn = live.categoryEn;
 		m.live = true;
 	}
-	const hidden = new Set(M.hiddenKingmods || []);
-	const recent = d => d && (Date.now() - Date.parse(d)) < 30 * 864e5;
-	const autos = Object.values(K.mods).filter(x => !seen.has(x.id) && !hidden.has(x.id)).sort((a, b) => String(b.date).localeCompare(String(a.date))).map(x => {
-		const c = CAT_EN[String(x.categoryEn || '').toLowerCase()] || [x.categoryEn || 'Mod', 'tractor'];
-		return { title: x.title, url: x.url, image: x.image, downloads: x.downloads, rating: x.rating, version: x.version, date: (x.date || '').slice(0, 10),
-			category: { pl: c[0], en: x.categoryEn || c[0] }, categoryEn: x.categoryEn, brand: x.brand, dateFull: x.date, versions: x.versions, first: x.first, filter: c[1], description: { pl: '', en: '' }, badge: recent(x.date) ? 'new' : '', visible: true, live: true, auto: true };
-	});
-	M.mods = [...autos, ...(M.mods || [])];
+	M.mods = [...autos, ...M.mods];
 	if (K.profile?.subscribers != null) M.subscribers = K.profile.subscribers;
 	if (K.profile?.avatar) M.ownAvatar = K.profile.avatar;
 	// współpracujący twórcy: dane z ich profilu i wybranych modów

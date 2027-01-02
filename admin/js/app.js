@@ -2,7 +2,7 @@
 import { GitHub, GitHubError, REPO } from './github.js';
 import { processImage, watermark, wmAssets, wmLogoRect, wmNormalize, WM_DEFAULT } from './images.js';
 import { PARTNER_MOD_FIELDS, SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
-import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, liveThumb, profSlug, ytId } from '../engine/render.js';
+import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, adoptLive, liveThumb, profSlug, ytId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
 
@@ -257,40 +257,13 @@ const normQ = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u03
 const matchQ = (q, ...parts) => { const words = normQ(q).split(' ').filter(Boolean); if (!words.length) return true; const hay = normQ(parts.flat().map(x => x && typeof x === 'object' ? [x.pl, x.en, x.name, x.slug].filter(Boolean).join(' ') : x).join(' ')); return words.every(w => hay.includes(w)); };
 const modHit = (q, sec, it) => sec.id === 'mods' ? matchQ(q, sec.itemTitle(it), it.category, it.url, liveOf(it)?.title, liveOf(it)?.categoryEn, liveOf(it)?.brand, liveOf(it)?.version) : matchQ(q, JSON.stringify(it));
 const liveOf = m => { const id = kmId(m?.url); return id && S.live?.mods?.[id] || null; };
-function detectedMods() {
-	if (!S.live?.mods) return [];
-	const M = S.draft.site.modding || {};
-	const have = new Set((M.mods || []).map(m => kmId(m.url)).filter(Boolean));
-	const hidden = new Set(M.hiddenKingmods || []), mg = mergesOf(M);
-	return Object.values(S.live.mods).filter(x => !have.has(x.id) && !hidden.has(x.id) && !mg.has(String(x.id))).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-}
 const CAT_MAP = { 'small tractors': ['Małe ciągniki', 'Small tractors', 'tractor'], 'medium tractors': ['Średnie ciągniki', 'Medium tractors', 'tractor'], 'large tractors': ['Duże ciągniki', 'Large tractors', 'tractor'], weights: ['Obciążniki', 'Weights', 'tractor'], scripts: ['Skrypty', 'Scripts', 'script'], i3d: ['Narzędzia i3D', 'i3D tools', 'script'], 'other buildings': ['Budynki', 'Buildings', 'map'], 'other decorations': ['Dekoracje', 'Decorations', 'map'], maps: ['Mapy', 'Maps', 'map'] };
-function liveBanner(c, draw) {
+// nowe mody z KingMods trafiają na listę same; robimy to i w szkicu, i w wersji porównawczej, więc nie liczą się jako zmiana do opublikowania
+const adopt = site => adoptLive(site?.modding, S.live);
+function liveBanner() {
 	if (!S.live) return null;
 	const when = S.live.updated ? new Date(S.live.updated).toLocaleString('pl-PL') : '—';
-	const box = h('div');
-	const paint = () => {
-		const det = detectedMods();
-		box.replaceChildren(...[
-			h('div', { class: 'banner ok' }, h('span', {}, '🔄 Pobrania, oceny, wersje i daty modów z KingMods aktualizują się ', h('b', { text: 'same, co ok. 30 minut' }), ` (ostatnia zmiana danych: ${when}). Nie musisz ich wpisywać ręcznie — wystarczy poprawny link do KingMods.`)),
-			det.length ? h('div', { class: 'banner warn detected' },
-				h('div', {}, h('b', { text: `Na KingMods ${det.length === 1 ? 'pojawił się nowy mod' : `są ${det.length} nowe mody`}, których nie ma na liście.` }), h('br'), 'Już są na stronie z automatycznym opisem. Kliknij „Przejmij”, żeby dopisać własny opis, albo „Ukryj”, żeby nie pokazywać go na stronie.'),
-				h('div', { class: 'items' }, det.map(x => h('div', { class: 'item' }, h('span'), thumb(x.image),
-					h('div', { class: 'tt' }, h('b', { text: x.title }), h('div', { class: 'meta' }, h('span', { text: x.categoryEn || '' }), h('span', { text: fmtDate((x.date || '').slice(0, 10)) }), h('span', { text: `⬇ ${fmtNum(x.downloads)}` }), x.rating != null ? h('span', { text: `★ ${x.rating}` }) : null)),
-					h('div', { class: 'acts' },
-						h('button', { class: 'btn small primary', onclick: () => adopt(x) }, svgEl('plus'), 'Przejmij'),
-						h('button', { class: 'btn small', onclick: () => { const M = S.draft.site.modding; (M.hiddenKingmods ||= []).push(x.id); saveDraft(); paint(); toast(`„${x.title}” nie będzie pokazywany na stronie (po opublikowaniu).`, '', { label: 'Cofnij', fn: () => { M.hiddenKingmods = M.hiddenKingmods.filter(i => i !== x.id); saveDraft(); paint(); } }); } }, 'Ukryj')))))) : null].filter(Boolean));
-	};
-	liveBanner.repaint = paint; // po łączeniu duplikatów lista „nowych z KingMods” też się zmienia
-	function adopt(x) {
-		const c = CAT_MAP[String(x.categoryEn || '').toLowerCase()] || [x.categoryEn || 'Mod', x.categoryEn || 'Mod', 'tractor'];
-		const fresh = x.date && Date.now() - Date.parse(x.date) < 30 * 864e5;
-		S.draft.site.modding.mods.unshift({ title: x.title, category: { pl: c[0], en: c[1] }, filter: c[2], date: (x.date || '').slice(0, 10), downloads: x.downloads || 0, url: x.url, image: x.image, description: { pl: '', en: '' }, badge: fresh ? 'new' : '', visible: true });
-		saveDraft(); paint(); draw(); editItem(SECTIONS.find(s => s.id === 'mods'), 0);
-		toast('Dodano do listy — dopisz krótki opis i zapisz.', 'ok');
-	}
-	paint();
-	return box;
+	return h('div', { class: 'banner ok' }, h('span', {}, '🔄 Nowe mody z KingMods ', h('b', { text: 'dodają się same' }), ' na górę listy, a pobrania, oceny, wersje i daty aktualizują się ', h('b', { text: 'co ok. 30 minut' }), ` (ostatnia zmiana danych: ${when}). Mod, którego nie chcesz na stronie, usuń koszem — nie wróci.`));
 }
 
 async function loadContent() {
@@ -300,11 +273,13 @@ async function loadContent() {
 	// motyw startowy strony (Ustawienia → motyw części modderskiej) obowiązuje też w panelu, dopóki ktoś nie wybierze własnego w okienku „Wygląd”
 	try { document.documentElement.dataset.look = S.base.site.settings?.modsTheme || ''; window.dodoLook?.apply(window.dodoLook.read()); } catch (_) { /* */ }
 	S.live = await loadLive();
+	adopt(S.base.site);
 	S.draft = { site: clone(S.base.site), images: clone(S.base.images) };
 	S.uploads = await idb.all();
 	// niedokończony szkic?
 	let saved = null;
 	try { saved = JSON.parse(localStorage.getItem(LS.draft) || 'null'); } catch (_) { /* */ }
+	if (saved?.site) adopt(saved.site);
 	appView();
 	if (saved && !same(saved.site, S.base.site)) {
 		const when = new Date(saved.at).toLocaleString('pl-PL');
@@ -917,12 +892,12 @@ function listView(c, sec) {
 		sec.sorters ? h('select', { 'aria-label': 'Sortowanie', onchange: e => { const s = sec.sorters.find(x => x[0] === e.target.value); if (s) { arr().sort(s[2]); saveDraft(); draw(); toast('Posortowano. Kolejność zmieni się na stronie po opublikowaniu.'); } e.target.value = ''; } }, h('option', { value: '', text: 'Sortuj…' }), sec.sorters.map(s => h('option', { value: s[0], text: s[1] }))) : null);
 	const listEl = h('div');
 	const partnerEl = h('div'), dupEl = h('div');
-	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner(c, () => draw()) || '' : '', dupEl, toolbar, listEl, partnerEl);
+	c.replaceChildren(...head, sec.id === 'mods' ? liveBanner() || '' : '', dupEl, toolbar, listEl, partnerEl);
 	let dragFrom = -1;
 	function draw() {
 		const items = arr();
 		const q = S.search.trim().toLowerCase();
-		if (sec.id === 'mods') { partnerEl.replaceChildren(partnerModsBox(q) || ''); dupEl.replaceChildren(dupBanner() || ''); liveBanner.repaint?.(); }
+		if (sec.id === 'mods') { partnerEl.replaceChildren(partnerModsBox(q) || ''); dupEl.replaceChildren(dupBanner() || ''); }
 		if (!items.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Jeszcze nic tu nie ma. Kliknij „', sec.addLabel, '”.')); return; }
 		if (sec.grid) {
 			// galeria: ta sama kolejność co na stronie (od najnowszego pliku), więc bez ręcznego przesuwania
@@ -943,7 +918,7 @@ function listView(c, sec) {
 				h('div', { class: 'tt' }, h('b', { text: sec.itemTitle(it) }), h('div', { class: 'meta' }, (sec.itemMeta(it, sec.id === 'mods' ? liveOf(it) : null) || []).map(m => h('span', { text: m })), sec.id === 'mods' ? mergeMeta(kmId(it.url)) : null, sec.id === 'mods' && kmId(it.url) && S.draft.site.modding.modEdits?.[kmId(it.url)] ? h('span', { text: '✎ zmieniona strona moda' }) : null, isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
 				h('div', { class: 'acts' },
 					icoBtn('up', 'Przesuń wyżej', () => move(i, -1)), icoBtn('down', 'Przesuń niżej', () => move(i, 1)),
-					icoBtn('copy', 'Duplikuj', () => { const cp = clone(it); if (cp.title && typeof cp.title === 'string') cp.title += ' (kopia)'; items.splice(i + 1, 0, cp); saveDraft(); draw(); editItem(sec, i + 1); }),
+					icoBtn('copy', 'Duplikuj', () => { const cp = clone(it); delete cp.auto; if (cp.title && typeof cp.title === 'string') cp.title += ' (kopia)'; items.splice(i + 1, 0, cp); saveDraft(); draw(); editItem(sec, i + 1); }),
 					sec.quickHide ? h('label', { class: 'switch', title: it.visible === false ? 'Ukryty na stronie — kliknij, żeby pokazać' : 'Widoczny na stronie — kliknij, żeby ukryć' },
 						h('input', { type: 'checkbox', checked: it.visible !== false, 'aria-label': `Widoczny na stronie: ${sec.itemTitle(it)}`, onchange: e => {
 							it.visible = e.target.checked; saveDraft(); draw();
@@ -1002,6 +977,8 @@ async function addUpload(file, opts = {}) {
 }
 
 /* ================================================================ edycja elementu listy (szuflada) */
+// ręcznie dodany wpis z linkiem do moda, który dodał się już sam: zostaje ręczny
+function dropAuto(obj) { const id = kmId(obj.url), M = S.draft.site.modding; if (id) M.mods = M.mods.filter(m => m === obj || !m.auto || kmId(m.url) !== id); }
 function editItem(sec, index) {
 	const items = getPath(S.draft.site, sec.path);
 	const isNew = index < 0;
@@ -1009,7 +986,7 @@ function editItem(sec, index) {
 	if (sec.id === 'partners' && !isNew) return editPartner(sec, items[index]);
 	const obj = isNew ? sec.newItem() : clone(items[index]);
 	openDrawer({ sec, fields: sec.fields, obj, isNew, heading: isNew ? sec.addLabel : `Edycja: ${sec.itemTitle(obj)}`,
-		commit: () => { if (isNew) items.unshift(obj); else items[index] = obj; return isNew ? `Dodano „${sec.itemTitle(obj)}”. Kliknij „Opublikuj”, gdy skończysz.` : 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
+		commit: () => { if (isNew) items.unshift(obj); else items[index] = obj; if (sec.id === 'mods') dropAuto(obj); return isNew ? `Dodano „${sec.itemTitle(obj)}”. Kliknij „Opublikuj”, gdy skończysz.` : 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
 }
 /* ================================================================ pełny edytor moda: dane z KingMods widoczne w formularzu, do pliku strony trafiają tylko różnice */
 const detailCache = new Map();
@@ -1066,8 +1043,11 @@ async function editOwnMod(sec, item) {
 	const items = getPath(S.draft.site, sec.path), index = items.indexOf(item);
 	if (index < 0) return;
 	const obj = clone(item); obj._page = pg.val; obj.image = liveThumb(obj.image, L?.image);
-	openDrawer({ sec, fields: [{ k: '_info', t: 'node', el: () => modInfoEl({ id, title: obj.title || L?.title, image: obj.image || L?.image, author: 'Siemanek', L, D }) }, ...sec.fields, pageFields(pg, D)], obj, heading: `Edycja: ${sec.itemTitle(obj)}`,
-		commit: () => { const v = obj._page; delete obj._page; pageCommit(id, pg.src, v); const i = items.indexOf(item); if (i >= 0) items[i] = obj; return 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
+	openDrawer({ sec, fields: [{ k: '_info', t: 'node', el: () => modInfoEl({ id, title: obj.title || L?.title, image: obj.image || L?.image, author: 'Siemanek', L, D }) }, ...sec.fields.map(f => f.kmOptional ? { ...f, required: false } : f), pageFields(pg, D)], obj, heading: `Edycja: ${sec.itemTitle(obj)}`,
+		commit: () => { const v = obj._page; delete obj._page; pageCommit(id, pg.src, v);
+			// po zmianie w panelu wpis jest już Twój: nazwa, opis i kategoria zostają, liczby dalej z KingMods, a „Nowość” wygasa sama
+			if (obj.auto && !same(obj, item)) { delete obj.auto; if (obj.badge === item.badge) obj.badge = ''; }
+			const i = items.indexOf(item); if (i >= 0) items[i] = obj; return 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
 }
 /* mod współtwórcy: formularz otwiera się z tym, co jest teraz na stronie (dane z KingMods + wcześniejsze zmiany); zapisują się tylko różnice.
    Mod „nowy z KingMods” (dodany przez bota) po zapisaniu zmian trafia na stałą listę twórcy — tam trzymane są jego ustawienia. */
@@ -1113,25 +1093,24 @@ function mergeInfo(id) {
 	const M = S.draft.site.modding || {}, mg = mergesOf(M), into = id && mg.get(String(id))?.into || null;
 	return { into, dups: id ? [...mg].filter(([, g]) => g.into === String(id)).map(([from, g]) => ({ from, sum: g.sum })) : [] };
 }
-// wszystkie pozycje, które można ze sobą łączyć: mody z numerem KingMods (moje z listy, moje wykryte, współtwórców) i moje wpisy ręczne bez KingMods
+// wszystkie pozycje, które można ze sobą łączyć: mody z numerem KingMods (moje z listy, współtwórców) i moje wpisy ręczne bez KingMods
 function mergeUniverse() {
 	const M = S.draft.site.modding || {}, out = [], seen = new Set();
 	const put = o => { if (o.id) { if (seen.has(o.id)) return; seen.add(o.id); } out.push(o); };
 	for (const m of M.mods || []) { const id = kmId(m.url), L = id && S.live?.mods?.[id]; put({ id, title: m.title || L?.title || '(bez nazwy)', image: liveThumb(m.image, L?.image), author: 'Siemanek', date: L?.date || m.date, downloads: L?.downloads ?? m.downloads, own: true, entry: m, url: m.url }); }
-	for (const x of detectedMods()) put({ id: String(x.id), title: x.title, image: x.image, author: 'Siemanek', date: x.date, downloads: x.downloads, own: true, url: x.url });
 	for (const [author, list, pt] of modChoices().slice(1)) for (const [id, t] of list) { const L = liveAny(id), entry = (pt.mods || []).find(m => kmId(m.url) === id); put({ id, title: t, image: entry?.image || L?.image, author, date: L?.date, downloads: L?.downloads, pt, entry, url: entry?.url || L?.url }); }
 	return out;
 }
 function unmerge(from) {
 	const M = S.draft.site.modding; M.merges = (M.merges || []).filter(g => String(g.from) !== String(from)); if (!M.merges.length) delete M.merges;
-	saveDraft(); listView.redraw?.(); toast('Rozłączono — oba mody znowu są osobno (po opublikowaniu).', 'ok');
+	adopt(S.draft.site); saveDraft(); listView.redraw?.(); toast('Rozłączono — oba mody znowu są osobno (po opublikowaniu).', 'ok');
 }
 // X zostaje, Y znika. Oba mają numer KingMods → zapis połączenia; wpis ręczny (bez KingMods) po prostu wtapia się w mod z KingMods.
 function doMerge(X, Y, sum) {
 	const M = S.draft.site.modding, snap = JSON.stringify(M), has = d => !!(d?.pl || d?.en);
 	const fold = (man, T) => { // man = wpis ręczny z mojej listy, T = mod z KingMods
 		const dl = Number(man.entry.downloads) || 0;
-		if (T.own && !T.entry) { man.entry.url = T.url; if (sum && dl) man.entry.extraDownloads = dl; return; } // wpis ręczny przejmuje mod wykryty na KingMods (zostaje opis, kategoria, miejsce na liście)
+		if (T.own && T.entry?.auto) { M.mods = M.mods.filter(m => m !== T.entry); man.entry.url = T.url; if (sum && dl) man.entry.extraDownloads = dl; return; } // wpis ręczny zastępuje mod dodany automatycznie z KingMods (zostaje opis, kategoria, miejsce na liście)
 		let E = T.entry; if (!E) { E = { url: T.url, title: '', visible: true }; (T.pt.mods ||= []).push(E); }
 		if (!has(E.description) && has(man.entry.description)) E.description = clone(man.entry.description);
 		if (sum && dl) E.extraDownloads = (Number(E.extraDownloads) || 0) + dl;
@@ -1195,7 +1174,7 @@ function dupBanner() {
 	const list = [...groups.values()].filter(g => g.length > 1 && g.some(o => o.id) && !no.has(key(g)));
 	if (!list.length) return '';
 	return h('div', { class: 'banner warn detected' }, h('div', {}, h('b', { text: list.length === 1 ? 'Wygląda na to, że jeden mod jest na liście dwa razy.' : `Wygląda na to, że ${list.length} mody są na liście po dwa razy.` }), h('br'), 'Te same nazwy u różnych pozycji. „Połącz” zostawia jedną — z sumą pobrań i przekierowaniem starego adresu.'),
-		h('div', { class: 'items' }, list.map(g => { const keep = g.filter(o => o.id).sort((a, b) => (b.entry ? 1 : 0) - (a.entry ? 1 : 0) || (Number(b.downloads) || 0) - (Number(a.downloads) || 0))[0];
+		h('div', { class: 'items' }, list.map(g => { const keep = g.filter(o => o.id).sort((a, b) => (b.entry && !b.entry.auto ? 1 : 0) - (a.entry && !a.entry.auto ? 1 : 0) || (Number(b.downloads) || 0) - (Number(a.downloads) || 0))[0];
 			return h('div', { class: 'item' }, h('span'), thumb(keep.image), h('div', { class: 'tt' }, h('b', { text: keep.title }), h('div', { class: 'meta' }, g.map(o => h('span', { text: `${o.author} · ${o.id ? 'KingMods nr ' + o.id : 'wpis ręczny'} · ⬇ ${fmtNum(o.downloads || 0)}` })))),
 				h('div', { class: 'acts' }, h('button', { class: 'btn small primary', onclick: () => mergeDialog(keep, keep.title) }, svgEl('merge'), 'Połącz…'),
 					h('button', { class: 'btn small', onclick: () => { (M.notDup ||= []).push(key(g)); saveDraft(); listView.redraw?.(); } }, 'To nie duplikat'))); })));
@@ -1516,6 +1495,7 @@ async function publish() {
 			const images = clone(S.draft.images);
 			for (const p of Object.keys(images.images || {})) if (/^images\/(uploads|gallery)\//.test(p) && !used.includes(p)) delete images.images[p];
 			S.live = (await loadLive()) || S.live; // najświeższe dane z KingMods
+			adopt(site);
 			const pages = renderSite(site, images, S.live);
 			const files = [
 				{ path: 'content/site.json', text: JSON.stringify(site, null, 1) + '\n' },
@@ -1562,6 +1542,7 @@ async function waitLive(version) {
 async function mergeRemote() {
 	const [site, images] = await Promise.all([S.gh.readText('content/site.json'), S.gh.readText('content/images.json')]);
 	const remote = { site: JSON.parse(site.text), images: JSON.parse(images.text) };
+	[S.base.site, S.draft.site, remote.site].forEach(adopt); // te same dane z KingMods w każdej wersji, żeby nie wyglądały na czyjąś zmianę
 	const merged = clone(remote.site);
 	const conflicts = [];
 	for (const s of SECTIONS) {
@@ -1605,7 +1586,7 @@ async function restore(cm) {
 		let images = S.draft.images;
 		try { images = JSON.parse((await S.gh.readText('content/images.json', cm.sha)).text); } catch (_) { /* starsza wersja bez rejestru */ }
 		S.draft = { site: JSON.parse(site.text), images: { images: { ...(S.base.images.images || {}), ...(images.images || {}) } } };
-		saveDraft(); go('mods');
+		adopt(S.draft.site); saveDraft(); go('mods');
 		toast('Wczytano wcześniejszą wersję. Sprawdź ją w podglądzie i kliknij „Opublikuj”, żeby ją przywrócić.', 'ok');
 	} catch (e) { toast(e.message, 'err'); }
 }
@@ -1952,6 +1933,7 @@ function helpView(c) {
 		h('ol', {}, h('li', {}, B('Wybierz sekcję'), ' z menu po lewej (np. „Mody”).'), h('li', {}, B('Dodaj, edytuj albo usuń'), ' — zmiany zapisują się automatycznie jako szkic na tym komputerze.'), h('li', {}, B('Kliknij „Opublikuj”'), ' (niebieski przycisk na górze). Po 1–2 minutach zmiany są na dodoscompany.com.')),
 		h('div', { class: 'tipbox' }, '💡 Zanim opublikujesz, kliknij ', B('Podgląd'), ' — zobaczysz stronę dokładnie tak, jak będzie wyglądać (też na telefonie i po angielsku).'),
 		h('h2', { text: 'Dodawanie nowego moda' }),
+		P('Twoje mody z KingMods dodają się same: zwykle w ciągu pół godziny są na stronie i na górze listy ', B('Mody'), '. Możesz je od razu edytować. Mod usunięty koszem nie wraca. Ręcznie dodajesz tylko mody spoza KingMods albo takie, których jeszcze nie widać:'),
 		h('ol', {}, h('li', {}, 'Sekcja ', B('Mody'), ' → ', B('Dodaj mod'), '.'), h('li', {}, 'Wklej ', B('link do moda'), ' z KingMods — nazwa uzupełni się sama (sprawdź ją).'), h('li', {}, B('Miniaturka'), ': na KingMods kliknij prawym przyciskiem na obrazek moda → „Kopiuj adres obrazu” i wklej w pole linku. Możesz też wgrać zdjęcie z komputera.'), h('li', {}, 'Wybierz kategorię, wpisz liczbę pobrań i krótki opis po polsku. Angielski opis jest mile widziany, ale nieobowiązkowy.'), h('li', {}, B('Dodaj'), ', potem ', B('Opublikuj'), '.')),
 		P('Kolejność modów na stronie = kolejność na liście. Przeciągnij za ', C('⋮⋮'), ' albo użyj strzałek. Możesz też posortować od najnowszych.'),
 		P('Suma pobrań i liczba modów liczą się same. Gdy aktualizujesz liczby pobrań, ustaw też datę „Stan na…” w sekcji ', B('Statystyki i teksty'), ' (przycisk „Dziś”).'),

@@ -50,19 +50,19 @@ export const SECTIONS = [
 		desc: 'Lista modów na stronie „Modding FS25”. Kolejność tutaj = kolejność na stronie (najnowsze na górze).',
 		page: 'modding-fs25.html', addLabel: 'Dodaj mod', searchable: true,
 		itemTitle: m => m.title || '(bez nazwy)', itemThumb: m => m.image,
-		itemMeta: (m, live) => [m.category?.pl, fmtDate(live?.date ? live.date.slice(0, 10) : m.date), `⬇ ${fmtNum(live?.downloads ?? m.downloads)}`, live?.rating != null ? `★ ${live.rating}` : '', live?.version ? `v${live.version}` : '', live ? '🔄 na żywo z KingMods' : '', m.badge === 'new' ? '🟢 Nowość' : m.badge === 'upd' ? '🔵 Aktualizacja' : '', m.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
+		itemMeta: (m, live) => [m.category?.pl, fmtDate(live?.date ? live.date.slice(0, 10) : m.date), `⬇ ${fmtNum(live?.downloads ?? m.downloads)}`, live?.rating != null ? `★ ${live.rating}` : '', live?.version ? `v${live.version}` : '', live ? '🔄 na żywo z KingMods' : '', m.auto ? '✨ dodany automatycznie' : '', m.badge === 'new' ? '🟢 Nowość' : m.badge === 'upd' ? '🔵 Aktualizacja' : '', m.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
 		newItem: () => ({ title: '', category: T('Średnie ciągniki', 'Medium tractors'), filter: 'tractor', date: today(), downloads: 0, url: '', image: '', description: T(), badge: 'new', visible: true }),
 		sorters: [['date', 'Sortuj od najnowszych', (a, b) => String(b.date).localeCompare(String(a.date))], ['downloads', 'Sortuj wg pobrań', (a, b) => (b.downloads || 0) - (a.downloads || 0)]],
 		fields: [
 			{ k: 'title', t: 'text', label: 'Nazwa moda', required: true, placeholder: 'np. Ursus 1614', hint: 'Tak jak na KingMods. Nazwa jest ta sama w obu językach.' },
 			{ k: 'url', t: 'url', label: 'Link do moda', required: true, placeholder: 'https://www.kingmods.net/en/fs25/mods/…', hint: 'Skopiuj adres strony moda z KingMods (albo ModsFire).' },
-			{ k: 'image', t: 'image', label: 'Miniaturka', required: true, hint: 'Miniaturka z KingMods zmienia się sama po aktualizacji moda. Żeby na stałe mieć inną, wgraj zdjęcie z komputera.' },
+			{ k: 'image', t: 'image', label: 'Miniaturka', required: true, kmOptional: true, hint: 'Miniaturka z KingMods zmienia się sama po aktualizacji moda. Żeby na stałe mieć inną, wgraj zdjęcie z komputera.' },
 			{ k: 'game', t: 'select', label: 'Wersja gry', options: [['', 'Sama z linku (KingMods) / FS25'], ['fs25', 'Farming Simulator 25'], ['fs22', 'Farming Simulator 22'], ['fs19', 'Farming Simulator 19'], ['fs17', 'Farming Simulator 17'], ['fs15', 'Farming Simulator 15'], ['fs13', 'Farming Simulator 13']], hint: 'Każda odsłona ma na stronie własną listę modów. Lista pojawia się sama, gdy dodasz do niej pierwszy mod.' },
 			{ k: '_cat', t: 'modCategory', label: 'Kategoria', hint: 'Decyduje też, pod którym filtrem mod się pokaże.' },
-			{ k: 'date', t: 'date', label: 'Data dodania / aktualizacji', required: true },
+			{ k: 'date', t: 'date', label: 'Data dodania / aktualizacji', required: true, kmOptional: true },
 			{ k: 'downloads', t: 'number', label: 'Liczba pobrań', min: 0, hint: 'Dla modów z KingMods uzupełnia się automatycznie (co ok. 30 min) — tak samo ocena, wersja i data. Dla linków spoza KingMods wpisz liczbę startową: kliknięcia „Pobierz” z naszej strony doliczą się same.' },
 			{ k: 'badge', t: 'select', label: 'Oznaczenie na miniaturce', options: BADGES },
-			{ k: 'description', t: 'i18nArea', label: 'Krótki opis (1–2 zdania)', required: 'pl', hint: 'Wersja angielska jest opcjonalna — jeśli ją pominiesz, na angielskiej stronie pokaże się polski opis.' },
+			{ k: 'description', t: 'i18nArea', label: 'Krótki opis (1–2 zdania)', required: 'pl', kmOptional: true, hint: 'Przy modach z KingMods możesz zostawić puste. Wersja angielska jest opcjonalna — jeśli ją pominiesz, na angielskiej stronie pokaże się polski opis.' },
 			{ k: 'visible', t: 'check', label: 'Widoczny na stronie', hint: 'Odznacz, żeby ukryć mod bez usuwania.' },
 		],
 	},
@@ -289,11 +289,13 @@ export const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : 
 export const setPath = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => (a[k] ??= {}), o); t[last] = v; };
 
 /* walidacja pojedynczego obiektu wg pól; zwraca listę { k, msg } */
+// mod z linkiem do KingMods: miniaturka i data są stamtąd, a krótki opis można pominąć
+const fromKm = m => /kingmods\.net\/.*\/mods\/\d+/.test(m?.url || '');
 export function validate(obj, fields) {
 	const errs = [];
 	for (const f of fields) {
 		const v = f.k.startsWith('_') ? null : obj[f.k];
-		if (f.required) {
+		if (f.required && !(f.kmOptional && fromKm(obj))) {
 			const empty = f.t.startsWith('i18n') ? !(v && (f.required === 'pl' ? (v.pl || '').trim() : ((v.pl || '').trim() || (v.en || '').trim()))) : (v == null || String(v).trim() === '');
 			if (empty) errs.push({ k: f.k, msg: f.required === 'pl' && f.t.startsWith('i18n') ? 'Uzupełnij wersję polską.' : 'To pole jest wymagane.' });
 		}
