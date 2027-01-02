@@ -13,10 +13,10 @@
  "videos": [
   "P6iDvlM8Uu0"
  ],
- "rating": 2,
+ "rating": 3.3,
  "version": null,
  "date": "2027-01-02T08:11:12Z",
- "downloads": 100,
+ "downloads": 314,
  "categoryEn": "Scripts",
  "credits": [
   "RadeON24"
@@ -29,7 +29,18 @@
   "en": [],
   "pl": []
  },
- "commentCount": 0,
- "comments": [],
- "updated": "2027-01-02T08:31:28.137Z"
+ "commentCount": 1,
+ "comments": [
+  {
+   "id": "291098",
+   "author": "micha1988",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/basic_avatar_2.jpg",
+   "date": "2027-01-02T10:03:12Z",
+   "text": "cant open the familymenu. on Laptopyou havent that sign alone. i dont find the task in steering.",
+   "likes": 0,
+   "version": null,
+   "replies": 0
+  }
+ ],
+ "updated": "2027-01-02T10:22:25.350Z"
 }
