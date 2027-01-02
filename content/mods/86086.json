@@ -15,7 +15,7 @@
  "rating": 3.7,
  "version": "1.0.8.3",
  "date": "2026-12-29T07:26:08Z",
- "downloads": 9816,
+ "downloads": 9828,
  "categoryEn": "European Maps",
  "credits": [
   "Siemanek",
@@ -61,8 +61,18 @@
    }
   ]
  },
- "commentCount": 12,
+ "commentCount": 15,
  "comments": [
+  {
+   "id": "291242",
+   "author": "Mateusz41",
+   "avatar": "https://www.kingmods.net/uploads/members/avatars/user-203789-6Xj9ezmonP.jpg",
+   "date": "2027-01-02T14:29:28Z",
+   "text": "zajebista mapa tylko u mnie jest problem z jęczmienem, pszenicą i kukurydzą bo jak stoję na polu jak jest np. kukurydza to mam 10 fps tak ogólnie mam na mapie od 40 do 50 czyli dobrze jest",
+   "likes": 1,
+   "version": null,
+   "replies": 2
+  },
   {
    "id": "289434",
    "author": "Mateusz41",
@@ -104,5 +114,5 @@
    "replies": 2
   }
  ],
- "updated": "2027-01-02T14:25:56.630Z"
+ "updated": "2027-01-02T14:41:07.970Z"
 }
