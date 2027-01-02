@@ -967,7 +967,7 @@ function listView(c, sec) {
 	const baseSet = new Set((getPath(S.base.site, sec.path) || []).map(x => JSON.stringify(x)));
 	const head = [h('h1', { text: sec.label }), h('p', { class: 'desc', text: sec.desc })];
 	const toolbar = h('div', { class: 'toolbar' },
-		h('button', { class: 'btn primary', onclick: () => editItem(sec, -1) }, svgEl('plus'), sec.addLabel),
+		sec.fixed ? null : h('button', { class: 'btn primary', onclick: () => editItem(sec, -1) }, svgEl('plus'), sec.addLabel),
 		sec.id === 'projects' ? h('button', { class: 'btn', onclick: () => projectFromMod(sec, () => draw()) }, svgEl('upload'), 'Dodaj z KingMods / ModsFire') : null,
 		sec.multiUpload ? h('label', { class: 'btn' }, svgEl('upload'), 'Wgraj kilka zdjęć naraz', h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: e => multiUpload(sec, e.target.files) })) : null,
 		sec.searchable ? h('input', { type: 'search', class: 'grow', placeholder: 'Szukaj…', value: S.search, oninput: e => { S.search = e.target.value; draw(); } }) : h('span', { class: 'grow' }),
@@ -980,7 +980,7 @@ function listView(c, sec) {
 		const items = arr();
 		const q = S.search.trim().toLowerCase();
 		if (sec.id === 'mods') { partnerEl.replaceChildren(partnerModsBox(q) || ''); dupEl.replaceChildren(dupBanner() || ''); }
-		if (!items.length) { listEl.replaceChildren(h('div', { class: 'empty' }, 'Jeszcze nic tu nie ma. Kliknij „', sec.addLabel, '”.')); return; }
+		if (!items.length) { listEl.replaceChildren(sec.fixed ? h('div', { class: 'empty', text: 'Jeszcze nic tu nie ma.' }) : h('div', { class: 'empty' }, 'Jeszcze nic tu nie ma. Kliknij „', sec.addLabel, '”.')); return; }
 		if (sec.grid) {
 			// galeria: ta sama kolejność co na stronie (od najnowszego pliku), więc bez ręcznego przesuwania
 			const byDate = sec.id === 'gallery';
@@ -1000,22 +1000,22 @@ function listView(c, sec) {
 				h('div', { class: 'tt' }, h('b', { text: sec.itemTitle(it) }), h('div', { class: 'meta' }, (sec.itemMeta(it, sec.id === 'mods' ? liveOf(it) : null) || []).map(m => h('span', { text: m })), sec.id === 'mods' ? mergeMeta(kmId(it.url)) : null, sec.id === 'mods' && kmId(it.url) && S.draft.site.modding.modEdits?.[kmId(it.url)] ? h('span', { text: '✎ zmieniona strona moda' }) : null, isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
 				h('div', { class: 'acts' },
 					icoBtn('up', 'Przesuń wyżej', () => move(i, -1)), icoBtn('down', 'Przesuń niżej', () => move(i, 1)),
-					icoBtn('copy', 'Duplikuj', () => { const cp = clone(it); delete cp.auto; if (cp.title && typeof cp.title === 'string') cp.title += ' (kopia)'; items.splice(i + 1, 0, cp); saveDraft(); draw(); editItem(sec, i + 1); }),
+					sec.fixed ? null : icoBtn('copy', 'Duplikuj', () => { const cp = clone(it); delete cp.auto; if (cp.title && typeof cp.title === 'string') cp.title += ' (kopia)'; items.splice(i + 1, 0, cp); saveDraft(); draw(); editItem(sec, i + 1); }),
 					sec.quickHide ? h('label', { class: 'switch', title: it.visible === false ? 'Ukryty na stronie — kliknij, żeby pokazać' : 'Widoczny na stronie — kliknij, żeby ukryć' },
 						h('input', { type: 'checkbox', checked: it.visible !== false, 'aria-label': `Widoczny na stronie: ${sec.itemTitle(it)}`, onchange: e => {
 							it.visible = e.target.checked; saveDraft(); draw();
-							toast(it.visible ? `„${sec.itemTitle(it)}” znowu widoczny. Kliknij „Opublikuj”.` : `Ukryto „${sec.itemTitle(it)}” i wszystko, co z nim związane (karta, mody na liście, statystyki). Kliknij „Opublikuj”.`, 'ok');
+							toast(it.visible ? `„${sec.itemTitle(it)}” znowu widoczny. Kliknij „Opublikuj”.` : `Ukryto „${sec.itemTitle(it)}”${sec.fixed ? '' : ' i wszystko, co z nim związane (karta, mody na liście, statystyki)'}. Kliknij „Opublikuj”.`, 'ok');
 						} }), h('span', { class: 'track' }), h('span', { class: 'lbl', text: it.visible === false ? 'Ukryty' : 'Widoczny' })) : null,
 					sec.id === 'mods' && kmId(it.url) ? vehBtn(kmId(it.url)) : null,
 					sec.id === 'mods' ? (mergeInfo(kmId(it.url)).into ? h('button', { class: 'btn small', onclick: () => unmerge(kmId(it.url)) }, 'Rozłącz') : mergeBtn({ id: kmId(it.url), title: sec.itemTitle(it), own: true, entry: it, url: it.url })) : null,
-					h('button', { class: 'btn small', onclick: () => editItem(sec, i) }, svgEl('edit'), 'Edytuj'),
-					icoBtn('trash', 'Usuń', () => removeItem(sec, i))));
+					sec.fixed ? null : h('button', { class: 'btn small', onclick: () => editItem(sec, i) }, svgEl('edit'), 'Edytuj'),
+					sec.fixed ? null : icoBtn('trash', 'Usuń', () => removeItem(sec, i))));
 			row.addEventListener('dragstart', e => { dragFrom = i; row.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
 			row.addEventListener('dragend', () => row.classList.remove('dragging'));
 			row.addEventListener('dragover', e => { e.preventDefault(); row.classList.add('drop-before'); });
 			row.addEventListener('dragleave', () => row.classList.remove('drop-before'));
 			row.addEventListener('drop', e => { e.preventDefault(); row.classList.remove('drop-before'); if (dragFrom < 0 || dragFrom === i) return; const [x] = items.splice(dragFrom, 1); items.splice(dragFrom < i ? i - 1 : i, 0, x); dragFrom = -1; saveDraft(); draw(); });
-			row.addEventListener('dblclick', () => editItem(sec, i));
+			if (!sec.fixed) row.addEventListener('dblclick', () => editItem(sec, i));
 			return row;
 		}).filter(Boolean).concat(q && !items.some(it => modHit(q, sec, it)) ? [h('div', { class: 'empty' }, `Brak wyników dla „${S.search.trim()}” w tej liście.`)] : [])));
 	}

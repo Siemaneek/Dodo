@@ -43,7 +43,7 @@ const UI = {
 	en: { menu: 'Menu', contactH: "Let's start with just one thing.", contactP: "No need to sign a massive contract right away. Tell us what you want to achieve — we'll get back to you as soon as we can.", addr: 'Address', phone: 'Phone', email: 'Email', fName: 'Name or company', fMail: 'Email address', fMsg: 'Tell us what you need', fSubj: 'Subject (optional)', fSend: 'Send message', fNote: 'Your message is sent securely over an encrypted HTTPS connection.', fSending: 'Sending…', fOk: "Thanks! Your message arrived — we'll be in touch soon.", fErr: 'Could not send. Please try again or email ', rights: 'All rights reserved.', close: 'Close' },
 };
 // wersja plików CSS/JS w adresach (…/site.css?v=…): podbij po każdej zmianie w assets/, żeby przeglądarki nie trzymały starych plików
-export const ASSET_V = '20270102-3d';
+export const ASSET_V = '20270102-wip';
 // licznik ruchu (Cloudflare Worker na workers.dev) — pusty adres = strona nic nie wysyła
 let STATS_URL = '';
 let MODS_THEME = ''; // motyw startowy części modderskiej (Ustawienia w panelu); gość może wybrać własny
@@ -349,11 +349,47 @@ export function adoptLive(M, K) {
 	syncAuto(M, K);
 	const mg = mergesOf(M);
 	M.mods.unshift(...newLive(M, K).filter(x => !mg.has(String(x.id))).map(autoEntry));
+	if (K.wip) M.wip = mergeWips(M, K).map(w => w.auto ? { name: w.name, kingmods: w.kingmods, images: w.images.slice(0, 1), visible: w.visible, auto: true } : w);
+}
+/* projekty „Work in progress” z KingMods (K.wip): dochodzą same za projektami z modding.wip. Ten sam projekt opisany ręcznie
+   (pole „kingmods” z linkiem albo ta sama nazwa) ma pierwszeństwo. W panelu wpis „auto: true” pamięta tylko kolejność i ukrycie,
+   a treść zawsze idzie za KingMods; projekt usunięty z KingMods znika. */
+export const wipId = u => (/kingmods\.net\/.*\/work-in-progress\/(\d+)(?:\/|$)/.exec(u || '') || [])[1] || null;
+const wipKey = s => String(s || '').toLowerCase().replace(/\bfs\s?\d{2}\b/g, '').replace(/[^\p{L}\p{N}]+/gu, '');
+// zdjęcia ze wszystkich wpisów, od najnowszych; podpis = tytuł wpisu
+const wipShots = x => {
+	const seen = new Set(), all = (x.posts || []).flatMap(q => (q.images || []).map(src => ({ src, pl: q.title?.pl || '', en: q.title?.en || '' }))).filter(i => !seen.has(i.src) && seen.add(i.src));
+	return (all.length ? all : [{ src: x.image }]).filter(i => /^https:\/\/www\.kingmods\.net\/uploads\//.test(i.src || '')).slice(0, 14);
+};
+function liveWips(M, K) {
+	const own = (M.wip || []).filter(w => !w.auto), ids = new Set(own.map(w => wipId(w.kingmods))), names = new Set(own.map(w => wipKey(w.name)));
+	return Object.values(K.wip || {}).filter(x => x.title && !ids.has(String(x.id)) && !names.has(wipKey(x.title)))
+		.sort((a, b) => String(b.date).localeCompare(String(a.date)) || b.id - a.id)
+		.map(x => {
+			const L = lang => {
+				const v = o => String(o?.[lang] || o?.en || '').trim();
+				// wpis: akapity, a linie od myślnika jako lista — w kolejności z KingMods
+				const blocks = txt => txt.split(/\n+/).map(t => t.trim()).filter(Boolean).reduce((a, t) => { const li = /^[-•*]\s+(.+)/.exec(t); if (!li) a.push(t); else if (Array.isArray(a.at(-1))) a.at(-1).push(li[1]); else a.push([li[1]]); return a; }, []);
+				const posts = x.posts || [], lead = blocks(v(posts[0]?.text)).find(b => typeof b === 'string') || '';
+				return { tag: [`FS${(/\/fs(\d{2})\//.exec(x.url) || [])[1] || '25'}`, x.categoryEn && (lang === 'pl' ? catOf(x.categoryEn)[0] : x.categoryEn)].filter(Boolean).join(' · '), lead: cutText(lead, 220), stages: [], article: posts.map(q => ({ h: v(q.title) || (lang === 'pl' ? 'Postępy' : 'Progress update'), date: q.date, blocks: blocks(v(q.text)) })) };
+			};
+			return { id: String(x.id), name: x.title, visible: true, auto: true, kingmods: x.url, date: x.date, progress: x.progress, images: wipShots(x), pl: L('pl'), en: L('en') };
+		});
+}
+/* lista projektów: kolejność i ukrycie z panelu + świeże dane; nowe na końcu */
+function mergeWips(M, K) {
+	const live = new Map(liveWips(M, K).map(w => [w.id, w])), out = [];
+	for (const w of M.wip || []) {
+		if (!w.auto) { out.push(w); continue; }
+		const id = wipId(w.kingmods), x = live.get(id);
+		if (x) { out.push({ ...x, visible: w.visible !== false }); live.delete(id); }
+	}
+	return [...out, ...live.values()];
 }
 /* Łączy treść z panelu z aktualnymi danymi z KingMods. Treść z panelu (nazwa, opis, kolejność) ma pierwszeństwo,
    a liczby (pobrania, ocena, wersja, data) są brane na żywo. Mody wykryte na KingMods, których nie ma w panelu, dochodzą automatycznie. */
 export function applyLive(C, K) {
-	if (!K || !K.mods) return C;
+	if (!K || !K.mods) return C.modding?.wip?.some(w => w.auto) ? { ...C, modding: { ...C.modding, wip: C.modding.wip.filter(w => !w.auto) } } : C;
 	const out = JSON.parse(JSON.stringify(C)), M = out.modding;
 	syncAuto(M, K);
 	const autos = newLive(M, K).map(x => ({ ...autoEntry(x), rating: x.rating, version: x.version, categoryEn: x.categoryEn, brand: x.brand, dateFull: x.date, versions: x.versions, first: x.first, live: true }));
@@ -374,6 +410,7 @@ export function applyLive(C, K) {
 		m.live = true;
 	}
 	M.mods = [...autos, ...M.mods];
+	M.wip = mergeWips(M, K);
 	if (K.profile?.subscribers != null) M.subscribers = K.profile.subscribers;
 	if (K.profile?.avatar) M.ownAvatar = K.profile.avatar;
 	// współpracujący twórcy: dane z ich profilu i wybranych modów
@@ -994,7 +1031,7 @@ function bundlesOf(C) {
 		if (b.visible === false) continue;
 		const id = bundleId(b.main); if (!id) continue;
 		const parts = (b.parts || []).map(x => bundleId(typeof x === 'string' ? x : x.url)).filter(x => x && x !== id);
-		main.set(id, { parts, wip: /^[a-z0-9-]+\.html$/.test(b.wip || '') ? b.wip : '' });
+		main.set(id, { parts, wip: /^[a-z0-9-]+\.html$/.test(b.wip || '') && !(C.modding?.wip || []).some(w => w.visible === false && wipFile('pl', w) === b.wip) ? b.wip : '' });
 		for (const x of parts) partOf.set(x, id);
 	}
 	return { main, partOf };
@@ -1916,6 +1953,10 @@ const wipFile = (lang, w) => (lang === 'pl' ? '' : 'en/') + `wip-${w.slug || w.i
 const wipImgs = w => (w.images || []).filter(Boolean).map(x => typeof x === 'string' ? { src: x } : x);
 const wipPct = (w, stages) => Math.max(0, Math.min(100, Number(w.progress) || Math.round(100 * stages.filter(x => x[1] === 'done').length / Math.max(1, stages.length))));
 const wipStatus = lang => lang === 'pl' ? { done: 'Gotowe', wip: 'W trakcie', plan: 'Planowane', hold: 'Wstrzymane' } : { done: 'Done', wip: 'In progress', plan: 'Planned', hold: 'On hold' };
+// pasek postępu: projekt bez etapów i bez podanego procentu (np. z KingMods) go nie ma
+const wipBar = (w, stages, pct, lang, role = true) => stages.length || Number(w.progress) ? `<${role ? 'div' : 'span'} class="wip-progress"${role ? ` role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${lang === 'pl' ? 'Postęp prac' : 'Progress'}"` : ''}><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></${role ? 'div' : 'span'}>` : '';
+const wipDay = (d, lang) => new Date(d).toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
+const wipDate = (w, lang) => w.date ? `${lang === 'pl' ? 'Ostatnia aktualizacja' : 'Last update'}: ${wipDay(w.date, lang)}` : '';
 // logo projektu (np. RT²⁵) na tle promieni
 const wipLogo = (w, badge = true) => `<div class="wip-logo" aria-hidden="true"><span class="wip-rays"><i></i><i></i><i></i><i></i><i></i></span><b>${esc(w.logo?.main || 'WIP')}</b>${w.logo?.sup ? `<sup>${esc(w.logo.sup)}</sup>` : ''}${badge ? '<span class="wip-badge"><i></i>Work in progress</span>' : ''}</div>`;
 // karuzela zdjęć: przewijanie palcem / myszą / strzałkami, miniatury; klik w zdjęcie → artykuł (karta) albo pełny ekran (strona projektu)
@@ -1947,9 +1988,9 @@ function wipCard(w, lang) {
 						<span class="tool-tag">${esc(L.tag || '')}</span>
 						<h3><a href="${href}">${esc(w.name)}</a></h3>
 						<p class="tool-pitch">${esc(L.lead || '')}</p>
-						<div class="wip-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pl ? 'Postęp prac' : 'Progress'}"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></div>
-						<p class="wip-done">${I.checkC || '✓'} ${pl ? `${done} z ${stages.length} etapów gotowe` : `${done} of ${stages.length} stages done`}</p>
-						<ol class="wip-stages">${short.map(([t, k]) => `<li class="${esc(k)}"><span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><small>${st[k] || ''}</small></li>`).join('')}</ol>
+						${wipBar(w, stages, pct, lang)}
+						${stages.length ? `<p class="wip-done">${I.checkC || '✓'} ${pl ? `${done} z ${stages.length} etapów gotowe` : `${done} of ${stages.length} stages done`}</p>` : w.date ? `<p class="wip-done">${wipDate(w, lang)}</p>` : ''}
+						${short.length ? `<ol class="wip-stages">${short.map(([t, k]) => `<li class="${esc(k)}"><span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><small>${st[k] || ''}</small></li>`).join('')}</ol>` : ''}
 						<div class="actions"><a class="btn primary" href="${href}">${pl ? 'Szczegóły projektu' : 'Project details'} ${I.arrow}</a></div>
 					</div>
 				</article>`;
@@ -1962,13 +2003,13 @@ function wipIndexPage(C, lang) {
 		const L = w[lang] || w.pl || {}, stages = L.stages || [], pct = wipPct(w, stages), i0 = wipImgs(w)[0], href = wipFile(lang, w).replace(/^en\//, ''), done = stages.filter(x => x[1] === 'done').length;
 		const next = stages.find(x => x[1] === 'wip');
 		return `<a class="wip-tile glass reveal" href="${href}">
-					<span class="wip-tile-img">${i0 ? `<img src="${esc(/^https?:/.test(i0.src) ? i0.src : i0.src + '-800.webp')}" alt="" width="800" height="450" loading="lazy">` : ''}${wipLogo(w, false)}<span class="wip-badge"><i></i>${(w.downloads || []).length ? (pl ? 'Beta do pobrania' : 'Beta available') : 'Work in progress'}</span></span>
+					<span class="wip-tile-img">${i0 ? `<img src="${esc(/^https?:/.test(i0.src) ? i0.src : i0.src + '-800.webp')}" alt="" width="800" height="450" loading="lazy" referrerpolicy="no-referrer">` : ''}${wipLogo(w, false)}<span class="wip-badge"><i></i>${(w.downloads || []).length ? (pl ? 'Beta do pobrania' : 'Beta available') : 'Work in progress'}</span></span>
 					<span class="wip-tile-body">
 						<span class="tool-tag">${esc(L.tag || '')}</span>
 						<b>${esc(w.name)}</b>
 						<span class="muted">${esc(L.lead || '')}</span>
-						<span class="wip-progress"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></span>
-						<span class="wip-tile-meta"><span>${pl ? `${done} z ${stages.length} etapów gotowe` : `${done} of ${stages.length} stages done`}</span>${next ? `<span>${pl ? 'Teraz' : 'Now'}: ${esc(next[0])}</span>` : ''}</span>
+						${wipBar(w, stages, pct, lang, false)}
+						<span class="wip-tile-meta"><span>${!stages.length ? wipDate(w, lang) : pl ? `${done} z ${stages.length} etapów gotowe` : `${done} of ${stages.length} stages done`}</span>${next ? `<span>${pl ? 'Teraz' : 'Now'}: ${esc(next[0])}</span>` : ''}</span>
 						<span class="wip-tile-cta">${pl ? 'Czytaj więcej' : 'Read more'} ${I.arrow}</span>
 					</span>
 				</a>`;
@@ -1988,7 +2029,7 @@ ${modTop(lang)}
 				</div>
 			</div>
 		</section>`;
-	return [fname, shell(C, lang, fname, 'mods', pl ? 'Work in progress — projekty w budowie | Dodos Modding' : 'Work in progress — projects under construction | Dodos Modding', pl ? 'Projekty Dodos Modding w budowie: FS25 RayTracing, Bjornholm FS15 Remake i inne.' : 'Dodos Modding projects under construction: FS25 RayTracing, Bjornholm FS15 Remake and more.', body, (wipImgs(list[0] || {})[0]?.src || 'images/collab/siemanek-x-dodos') + (wipImgs(list[0] || {})[0] ? '-1600.webp' : '.jpg'))];
+	return [fname, shell(C, lang, fname, 'mods', pl ? 'Work in progress — projekty w budowie | Dodos Modding' : 'Work in progress — projects under construction | Dodos Modding', pl ? `Projekty Dodos Modding w budowie: ${list.slice(0, 3).map(w => w.name).join(', ')}.` : `Dodos Modding projects under construction: ${list.slice(0, 3).map(w => w.name).join(', ')}.`, body, (i => !i ? 'images/collab/siemanek-x-dodos.jpg' : /^https?:/.test(i.src) ? i.src : i.src + '-1600.webp')(wipImgs(list[0] || {})[0]))];
 }
 /* strona projektu WIP: pełny artykuł */
 function wipPage(C, lang, w) {
@@ -2006,7 +2047,9 @@ function wipPage(C, lang, w) {
 						</div>` : '';
 	const art = (L.article || []).map(s => `
 					<section class="wip-sec">
-						<h2>${esc(s.h)}</h2>
+						<h2>${esc(s.h)}</h2>${s.date ? `
+						<p class="muted small"><time datetime="${esc(s.date)}">${wipDay(s.date, lang)}</time></p>` : ''}
+						${(s.blocks || []).map(b => Array.isArray(b) ? `<ul>${b.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : para(b)).join('\n\t\t\t\t\t\t')}
 						${(s.p || []).map(para).join('\n\t\t\t\t\t\t')}
 						${s.list?.length ? `<ul>${s.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 					</section>`).join('');
@@ -2022,7 +2065,7 @@ ${modTop(lang)}
 						<span class="tool-tag">${esc(L.tag || '')}</span>
 						<h1>${esc(w.name)}</h1>
 						<p class="lead">${esc(L.lead || '')}</p>
-						<div class="wip-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pl ? 'Postęp prac' : 'Progress'}"><span class="wip-bar"><b class="w${Math.round(pct / 5) * 5}"></b></span><small>${pct}%</small></div>
+						${wipBar(w, stages, pct, lang)}
 						${dls.length ? `<div class="actions"><a class="btn primary" href="#${pl ? 'pobierz' : 'download'}">${I.dl || ''} ${pl ? 'Pobierz betę' : 'Download the beta'}</a></div>` : ''}
 					</div>
 				</header>
@@ -2032,10 +2075,15 @@ ${modTop(lang)}
 					</article>
 					<aside class="wip-side">
 						${dlBox}
-						<div class="glass wip-box">
+						${stages.length ? `<div class="glass wip-box">
 							<h2>${pl ? 'Etapy' : 'Stages'}</h2>
 							<ol class="wip-stages">${stages.map(([t, k]) => `<li class="${esc(k)}"><span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><small>${st[k] || ''}</small></li>`).join('')}</ol>
-						</div>
+						</div>` : ''}
+						${w.kingmods ? `<div class="glass wip-box">
+							<h2>KingMods</h2>
+							<p class="muted">${[wipDate(w, lang), pl ? 'Projekt ma też stronę na KingMods: tam można go obserwować i komentować.' : 'The project also has a page on KingMods, where you can follow and comment on it.'].filter(Boolean).join('. ')}</p>
+							<a class="btn" href="${esc(w.kingmods)}" target="_blank" rel="noopener noreferrer">${pl ? 'Zobacz na KingMods' : 'View on KingMods'}</a>
+						</div>` : ''}
 						<div class="glass wip-box yt">
 							<h2>${pl ? 'Śledź postępy' : 'Follow the progress'}</h2>
 							<p class="muted">${pl ? 'Nowe zdjęcia i filmy z prac wrzucamy na YouTube.' : 'New photos and videos from the work go up on YouTube.'}</p>
@@ -2046,7 +2094,7 @@ ${modTop(lang)}
 				</div>
 				${others.length ? `<div class="wip-more">
 					<h2>${pl ? 'Inne projekty w budowie' : 'Other projects in progress'}</h2>
-					<div class="wip-more-list">${others.map(o => { const oi = wipImgs(o)[0]; return `<a class="glass wip-mini" href="${wipFile(lang, o).replace(/^en\//, '')}">${oi ? `<img src="${esc(/^https?:/.test(oi.src) ? oi.src : oi.src + '-800.webp')}" alt="" width="800" height="450" loading="lazy">` : ''}<b>${esc(o.name)}</b><small>${esc((o[lang] || o.pl || {}).tag || '')}</small></a>`; }).join('')}</div>
+					<div class="wip-more-list">${others.map(o => { const oi = wipImgs(o)[0]; return `<a class="glass wip-mini" href="${wipFile(lang, o).replace(/^en\//, '')}">${oi ? `<img src="${esc(/^https?:/.test(oi.src) ? oi.src : oi.src + '-800.webp')}" alt="" width="800" height="450" loading="lazy" referrerpolicy="no-referrer">` : ''}<b>${esc(o.name)}</b><small>${esc((o[lang] || o.pl || {}).tag || '')}</small></a>`; }).join('')}</div>
 				</div>` : ''}
 			</div>
 		</section>`;
@@ -2057,6 +2105,7 @@ ${modTop(lang)}
 }
 
 /* ------------------------------------------------------------------ wszystko naraz */
+const redirectPage = (lang, to, t) => `<!DOCTYPE html>\n<html lang="${lang}"><head><meta charset="utf-8">\n<title>${esc(t)}</title>\n<meta http-equiv="refresh" content="0; url=${esc(to)}">\n<link rel="canonical" href="${esc(to)}">\n<meta name="robots" content="noindex">\n</head><body><a href="${esc(to)}">${esc(t)}</a></body></html>\n`;
 let DETAILS = {};
 // „Na czasie”: przyrost pobrań z content/stats-history.json (ostatnie 7 dni, a jeśli historia krótsza — od pierwszego dnia)
 let HISTORY = null;
@@ -2108,8 +2157,14 @@ export function renderSite(C, images = {}, live = null, details = {}, history = 
 	{ const have = new Set(ALL.map(m => String(m.id)));
 		for (const [from, g] of mergesOf(C.modding)) if (have.has(g.into) && !have.has(from)) for (const lang of ['pl', 'en']) {
 			const to = urlOf(modFile(lang, g.into)), t = ALL.find(m => String(m.id) === g.into)?.title || 'Mod';
-			out[modFile(lang, from)] = `<!DOCTYPE html>\n<html lang="${lang}"><head><meta charset="utf-8">\n<title>${esc(t)}</title>\n<meta http-equiv="refresh" content="0; url=${esc(to)}">\n<link rel="canonical" href="${esc(to)}">\n<meta name="robots" content="noindex">\n</head><body><a href="${esc(to)}">${esc(t)}</a></body></html>\n`;
+			out[modFile(lang, from)] = redirectPage(lang, to, t);
 		} }
+	// ukryty projekt: stary adres prowadzi do wydanego moda (zestaw z tym artykułem), a bez niego do listy „W budowie”
+	for (const w of (C.modding?.wip || []).filter(w => w.visible === false && w.name)) for (const lang of ['pl', 'en']) {
+		const b = (C.modding.bundles || []).find(b => b.visible !== false && b.wip === wipFile('pl', w)), id = b && kmId(b.main);
+		const to = urlOf(id && ALL.some(m => String(m.id) === id) ? modFile(lang, id) : (lang === 'pl' ? '' : 'en/') + PAGES[lang].wip);
+		out[wipFile(lang, w)] = redirectPage(lang, to, w.name);
+	}
 	// strony projektów „Work in progress”
 	for (const w of wipList(C)) for (const lang of ['pl', 'en']) { const [f, h] = wipPage(C, lang, w); out[f] = fixPaths(f, h); modPages.push([f, '']); }
 	for (const lang of ['pl', 'en']) { const [f, h] = wipIndexPage(C, lang); out[f] = fixPaths(f, h); }

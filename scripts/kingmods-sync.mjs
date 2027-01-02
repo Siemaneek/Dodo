@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { loadDict, trDetail, trDir } from './tlumacz.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseMod, parseProfile, parseProfileMeta, profileSlug, modIdFromUrl, parseModDetail, parseComments } from './kingmods-parse.mjs';
+import { parseMod, parseProfile, parseProfileMeta, profileSlug, modIdFromUrl, parseModDetail, parseComments, parseWip, parseWipPosts, parseWipLinks, snapshotOf, csrfOf } from './kingmods-parse.mjs';
 import { fetchLs, lsDue } from './lsportal.mjs';
 import { countMiss, dataSig, checkedStale, CHECK_EVERY } from './kingmods-rules.mjs';
 
@@ -45,7 +45,8 @@ const notMine = new Set(prev.notMine || []);
 // 1) profil: subskrybenci + mody z kanału aktywności (tu pojawiają się nowe)
 console.log('Profil:', PROFILE);
 let profile = { subscribers: prev.profile?.subscribers ?? null, candidates: [] };
-try { const ph = await get(PROFILE); profile = { ...parseProfile(ph), avatar: parseProfileMeta(ph).avatar }; } catch (e) { console.warn('  ' + e.message); }
+let profileHtml = '';
+try { const ph = profileHtml = await get(PROFILE); profile = { ...parseProfile(ph), avatar: parseProfileMeta(ph).avatar }; } catch (e) { console.warn('  ' + e.message); }
 
 // 2) lista do sprawdzenia: znane z panelu + znane z poprzednich przebiegów + nowe z profilu
 const ids = new Map();
@@ -54,17 +55,21 @@ for (const [id, m] of Object.entries(prev.mods || {})) ids.set(id, m.url);
 for (const c of profile.candidates) if (!ids.has(c.id) && !notMine.has(c.id)) ids.set(c.id, c.url);
 
 // 3) każdy mod osobno (z przerwą, żeby nie obciążać KingMods)
-async function fetchComments(detail) {
-	if (!detail.commentsSnapshot || !detail.csrf) return null;
+// doładowanie części strony, tak jak robi to przeglądarka przy przewijaniu; referer: strona, z której pochodzi „snapshot”
+async function livewire(snapshot, csrf, method, referer) {
 	const r = await fetch('https://www.kingmods.net/livewire/update', {
 		method: 'POST', signal: AbortSignal.timeout(20000),
-		headers: { 'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Livewire': '', 'Origin': 'https://www.kingmods.net', Cookie: cookieHeader() },
-		body: JSON.stringify({ _token: detail.csrf, components: [{ snapshot: detail.commentsSnapshot, updates: {}, calls: [{ path: '', method: 'unlock', params: [] }] }] }),
+		headers: { 'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Livewire': '', 'Origin': 'https://www.kingmods.net', ...(referer ? { Referer: referer } : {}), Cookie: cookieHeader() },
+		body: JSON.stringify({ _token: csrf, components: [{ snapshot, updates: {}, calls: [{ path: '', method, params: [] }] }] }),
 	});
 	keepCookies(r);
-	if (!r.ok) throw new Error(`komentarze: HTTP ${r.status}`);
-	const j = await r.json();
-	return parseComments(j.components?.[0]?.effects?.html || '');
+	if (!r.ok) throw new Error(`doładowanie (${method}): HTTP ${r.status}`);
+	const c = (await r.json()).components?.[0];
+	return { html: c?.effects?.html || '', snapshot: c?.snapshot || null };
+}
+async function fetchComments(detail) {
+	if (!detail.commentsSnapshot || !detail.csrf) return null;
+	return parseComments((await livewire(detail.commentsSnapshot, detail.csrf, 'unlock')).html);
 }
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (_) { return null; } };
 mkdirSync(DETAIL_DIR, { recursive: true });
@@ -183,6 +188,52 @@ for (const pt of site.modding?.partners || []) {
 
 if (!ok && ids.size) { console.error('Nie udało się pobrać żadnego moda — KingMods niedostępny albo blokuje. Nic nie zmieniam.'); process.exit(1); }
 
+// 5) projekty „Work in progress” z profilu Siemanka → strona „W budowie”
+async function wipPosts(html, url, ids, known) {
+	const posts = new Map(parseWipPosts(html).map(p => [p.id, p]));
+	let snapshot = snapshotOf(html, 'infinite-loading.wips.show.posts');
+	// starsze wpisy doładowujemy tylko wtedy, gdy któregoś jeszcze nie mamy
+	for (let i = 0; i < 15 && snapshot && ids.some(id => !posts.has(id) && !known.has(id)); i++) {
+		await sleep(700);
+		const r = await livewire(snapshot, csrfOf(html), 'loadNextPage', url), more = parseWipPosts(r.html);
+		if (!more.length) break;
+		for (const p of more) posts.set(p.id, p);
+		snapshot = r.snapshot;
+	}
+	return posts;
+}
+const wip = {}, wipMissing = {};
+{
+	const list = new Map(Object.values(prev.wip || {}).map(w => [w.id, w.url]));
+	for (const c of parseWipLinks(profileHtml)) list.set(c.id, c.url);
+	try {
+		const s = snapshotOf(profileHtml, 'infinite-loading.user-profile.wips');
+		if (s) for (const c of parseWipLinks((await livewire(s, csrfOf(profileHtml), 'unlock', PROFILE)).html)) list.set(c.id, c.url);
+	} catch (e) { console.warn('  lista Work in progress: ' + e.message); }
+	for (const [id, url] of list) {
+		const old = prev.wip?.[id];
+		try {
+			await sleep(700);
+			const html = await get(url), p = html ? parseWip(html) : null;
+			if (p && (!p.author || !p.title)) throw new Error('strona bez autora albo tytułu (zmienił się wygląd KingMods?)');
+			if (!p || !p.mine) { // profil pokazuje też cudze projekty, które Siemanek komentował
+				if (old) { const { gone, miss } = countMiss(prev.wipMissing?.[id]); if (!gone) { wip[id] = old; wipMissing[id] = miss; } }
+				console.log(`  WIP ${id}: ${p ? `autor ${p.author}` : 'nie istnieje'}${wip[id] ? ' — zostawiam poprzednie dane' : ', pomijam'}`); continue;
+			}
+			const known = new Map((old?.posts || []).map(x => [x.id, x])), ids = p.postIds.length ? p.postIds : [...new Set([...p.posts.map(x => x.id), ...known.keys()])];
+			let en = new Map(p.posts.map(x => [x.id, x])), pl = new Map();
+			try { en = await wipPosts(html, url, ids, known); } catch (e) { console.warn(`  WIP ${id}: starsze wpisy — ${e.message}`); }
+			try { await sleep(700); const u = url.replace('/en/', '/pl/'), h = await get(u); if (h) pl = await wipPosts(h, u, ids, known); } catch (e) { console.warn(`  WIP ${id}: wersja PL — ${e.message}`); }
+			const posts = ids.map(pid => {
+				const e = en.get(pid), k = known.get(pid), l = pl.get(pid); if (!e) return k;
+				return { id: pid, date: e.date, title: { en: e.title, pl: l ? l.title : k?.title?.pl || e.title }, text: { en: e.text, pl: l ? l.text : k?.text?.pl || e.text }, images: e.images };
+			}).filter(Boolean).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+			wip[id] = { id, title: p.title, url: p.url || url, image: p.image, categoryEn: p.categoryEn, progress: p.progress, date: posts[0]?.date || old?.date || null, posts };
+			console.log(`  WIP ${id}: ${p.title} — ${p.progress ?? '-'}%, wpisów: ${posts.length}/${ids.length}`);
+		} catch (e) { console.warn(`  WIP ${id}: BŁĄD ${e.message} — zostawiam poprzednie dane`); if (old) wip[id] = old; }
+	}
+}
+
 // kliknięcia „Pobierz” przy modach spoza KingMods (cloudflare/src/clicks.js); gdy serwer nie odpowie, zostają poprzednie
 let clicks = prev.clicks || {};
 try {
@@ -212,6 +263,8 @@ const next = {
 	profile: { url: PROFILE, subscribers: profile.subscribers ?? prev.profile?.subscribers ?? null, avatar: profile.avatar ?? prev.profile?.avatar ?? null },
 	mods,
 	partners,
+	wip,
+	...(Object.keys(wipMissing).length ? { wipMissing } : {}),
 	clicks,
 	lsportal,
 	notMine: [...notMine].sort(),

@@ -105,6 +105,13 @@ export const SECTIONS = [
 		],
 	},
 	{
+		id: 'wip', icon: 'bolt', group: 'Modding FS25', label: 'W budowie', path: 'modding.wip', kind: 'list', quickHide: true, fixed: true,
+		desc: 'Projekty na stronie „W budowie”. Work in progress z Twojego profilu KingMods dochodzą tu same i same się odświeżają. Przełącznik „Widoczny” zdejmuje projekt ze strony, np. gdy mod już wyszedł. Strzałkami ustawisz kolejność.',
+		page: 'w-budowie.html', fields: [],
+		itemTitle: w => w.name || '(bez nazwy)', itemThumb: w => { const i = (w.images || [])[0], s = typeof i === 'string' ? i : i?.src; return !s || /^https?:/.test(s) ? s || '' : s + '-320.webp'; },
+		itemMeta: w => [w.auto ? '✨ z KingMods' : 'opisany ręcznie', w.visible === false ? '🙈 ukryty' : ''].filter(Boolean),
+	},
+	{
 		id: 'gallery', icon: 'camera', group: 'Modding FS25', label: 'Galeria', path: 'modding.gallery', kind: 'list', grid: true,
 		desc: 'Zdjęcia galerii. Na stronie „Modding FS25” widać 9 najnowszych, a wszystkie są na podstronie „Galeria”. Kolejność ustala się sama: od najnowszego pliku (data modyfikacji zdjęcia na komputerze).',
 		page: 'modding-fs25.html', addLabel: 'Dodaj zdjęcie', multiUpload: true,
