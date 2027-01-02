@@ -29,14 +29,14 @@
 	<meta property="og:locale" content="en_US">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="https://dodoscompany.com/images/wip/fs25-rt-01-water-1600.webp">
-	<script src="../assets/mods-browser.js?v=20270102-3d" defer></script>
+	<script src="../assets/mods-browser.js?v=20270102-wip" defer></script>
 	<link rel="preconnect" href="https://www.kingmods.net">
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dodos Modding","url":"https://dodoscompany.com/","logo":"https://dodoscompany.com/images/brand/icon-512.png","sameAs":["https://www.instagram.com/oliwier.dodoscompany/","https://www.kingmods.net/en/profile/siemanek","https://modsfire.com/authors/siemanek","https://github.com/Siemaneek"]}</script>
-	<script src="../assets/boot.js?v=20270102-3d"></script>
-	<link rel="stylesheet" href="../assets/site.css?v=20270102-3d">
-	<script src="../assets/site.js?v=20270102-3d" defer></script>
-	<script src="../assets/glass.js?v=20270102-3d" defer></script>
-	<script src="../assets/mods-look.js?v=20270102-3d" defer></script>
+	<script src="../assets/boot.js?v=20270102-wip"></script>
+	<link rel="stylesheet" href="../assets/site.css?v=20270102-wip">
+	<script src="../assets/site.js?v=20270102-wip" defer></script>
+	<script src="../assets/glass.js?v=20270102-wip" defer></script>
+	<script src="../assets/mods-look.js?v=20270102-wip" defer></script>
 </head>
 <body>
 	<a class="skip-link" href="#tresc">Skip to content</a>
@@ -111,12 +111,14 @@
 					<article class="wip-article">
 					<section class="wip-sec">
 						<h2>What is this about</h2>
+						
 						<p>Farming Simulator 25 looks nice, but flat: the picture is pale, light has no direction, shadows are blurry and water only reflects what is already on screen. FS25 RayTracing is our attempt to change that from the inside — without waiting for GIANTS.</p>
 						<p>Instead of a filter on top of the finished frame (like ReShade &quot;RT&quot; presets that only fake rays from what is visible) we add real hardware DirectX Raytracing (DXR) to the game — the same tech Cyberpunk 2077 and Alan Wake 2 use.</p>
 						
 					</section>
 					<section class="wip-sec">
 						<h2>How it works</h2>
+						
 						<p>FS25 renders through DirectX 12. Our renderer sits between the game and the graphics card: every frame it gathers the scene geometry (terrain, buildings, vehicles, trees), builds ray-tracing acceleration structures from it and traces rays on the GPU RT cores.</p>
 						<p>The result — shadows, reflections, occlusion — goes back into the game image before DLSS, so upscaling and frame generation keep working. The game does not know anything changed: mods, maps and savegames stay the same.</p>
 						<ul><li>Hardware DXR on the GPU, not a screen-space effect</li><li>The scene is traced off-screen too — trees and banks stay in the water when you turn the camera</li><li>Materials at the hit point (colour, normals, roughness), so reflections have the right colours</li><li>All options in the game graphics menu, in a RAY TRACING section</li></ul>
@@ -124,26 +126,31 @@
 					<section class="wip-sec">
 						<h2>What already works</h2>
 						
+						
 						<ul><li>RT sun shadows: sharp near the object, soft further away, leaf-accurate — no flicker or swimming shadow-map edges</li><li>RT reflections on water, puddles and wet ground, including what is off-screen</li><li>Contact shadows and occlusion where a wheel or frame meets the ground</li><li>Settings in the game menu: shadow trace resolution 25–100%, upscaling (nearest, bilateral, temporal) and accumulation speed</li><li>Measured on an RTX 5080 at 1440p: RT shadows at 50% resolution cost about 1.3 ms of GPU time per frame — the frame is limited by the game CPU, not the rays</li></ul>
 					</section>
 					<section class="wip-sec">
 						<h2>Real HDR</h2>
+						
 						<p>The built-in HDR of FS25 is in practice a brighter SDR picture: the sun, reflections and lights never go above ordinary white. The project has a separate stage that outputs the game in real HDR — using the full brightness range of the monitor (we test on a screen that peaks around 1300 nits in a small window) with tone mapping matched to it.</p>
 						<p>This stage is on hold for now so we can focus on ray tracing itself — HDR comes back once reflections and indirect light are in, because they gain the most from it.</p>
 						
 					</section>
 					<section class="wip-sec">
 						<h2>The road to full path tracing</h2>
+						
 						<p>The goal is a picture made entirely of rays — no rasterization, like the Overdrive / Path Tracing modes of the newest games. We get there in stages, each one switchable and adjustable on its own:</p>
 						<ul><li>Scene foundation: complete geometry at low CPU cost</li><li>Materials at the hit point</li><li>RT reflections instead of the game screen-space reflections</li><li>Ray-traced occlusion and indirect light (RTAO → ReSTIR GI)</li><li>Local RT lights: street lamps, headlights, beacons (ReSTIR DI)</li><li>Full path tracing with DLSS Ray Reconstruction denoising</li></ul>
 					</section>
 					<section class="wip-sec">
 						<h2>Settings for players</h2>
+						
 						<p>Everyone has a different PC, so everything is adjustable: from a &quot;Low&quot; preset up to &quot;Path Tracing&quot;, and separately for shadows, reflections, GI and lights — trace resolution, rays per pixel, upscaling and denoising method. NVIDIA Reflex for lower latency, and FSR next to DLSS so the game runs the same on AMD cards.</p>
 						
 					</section>
 					<section class="wip-sec">
 						<h2>When and for whom</h2>
+						
 						<p>The project is under construction and has no release date yet. It needs a graphics card with DirectX Raytracing (NVIDIA RTX or AMD Radeon RX 6000 and newer). Progress goes up on YouTube and on our Fluxer server.</p>
 						
 					</section>
@@ -154,6 +161,7 @@
 							<h2>Stages</h2>
 							<ol class="wip-stages"><li class="done"><span class="dot" aria-hidden="true"></span><span>Real DXR renderer injected into the game</span><small>Done</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>RT shadows: soft, leaf-accurate, no flicker</span><small>Done</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>RT reflections on water and puddles, including off-screen</span><small>Done</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>RT options in the graphics menu: effect resolution and upscaling</span><small>Done</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>Ray-traced ambient occlusion and indirect light (AO / GI)</span><small>In progress</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>RT shadows for grass and crops</span><small>In progress</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>NVIDIA Reflex and Ray Reconstruction</span><small>In progress</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>Local RT lights: street lamps, headlights, beacons</span><small>Planned</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>FSR alongside DLSS — the same experience for everyone</span><small>Planned</small></li><li class="hold"><span class="dot" aria-hidden="true"></span><span>Real HDR — full monitor brightness and proper tone mapping</span><small>On hold</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>Full path tracing with no rasterization</span><small>Planned</small></li></ol>
 						</div>
+						
 						<div class="glass wip-box yt">
 							<h2>Follow the progress</h2>
 							<p class="muted">New photos and videos from the work go up on YouTube.</p>
@@ -162,10 +170,7 @@
 						</div>
 					</aside>
 				</div>
-				<div class="wip-more">
-					<h2>Other projects in progress</h2>
-					<div class="wip-more-list"><a class="glass wip-mini" href="wip-fs25-bjornholm"><img src="../images/wip/fs25-bjornholm-01-map-800.webp" alt="" width="800" height="450" loading="lazy"><b>Bjornholm FS15 Remake</b><small>Map · FS15 remake</small></a></div>
-				</div>
+				
 			</div>
 		</section>
 

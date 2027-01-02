@@ -12,7 +12,7 @@
  "rating": 4.5,
  "version": "1.0.0.1",
  "date": "2026-11-11T08:46:02Z",
- "downloads": 10539,
+ "downloads": 10546,
  "categoryEn": "Medium Tractors",
  "credits": [
   "Siemanek"
@@ -47,7 +47,7 @@
    }
   ]
  },
- "commentCount": 32,
+ "commentCount": 34,
  "comments": [
   {
    "id": "290991",
@@ -57,7 +57,7 @@
    "text": "Das Dach vom Deutz ist in der falsche Farbe es ist in weiß sollte aber glaube ich grün \n\n\n\nsein oder ? Wäre es vielleicht möglich, dass grün oder weiß zu machen \n\n\n\ndanke! Sonst geiler mod !",
    "likes": 1,
    "version": null,
-   "replies": 1
+   "replies": 3
   },
   {
    "id": "280377",
@@ -140,5 +140,5 @@
    "replies": 0
   }
  ],
- "updated": "2027-01-02T14:49:01.609Z"
+ "updated": "2027-01-02T15:13:02.928Z"
 }

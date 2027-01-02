@@ -29,14 +29,14 @@
 	<meta property="og:locale" content="pl_PL">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="https://dodoscompany.com/images/wip/fs25-rt-01-water-1600.webp">
-	<script src="assets/mods-browser.js?v=20270102-3d" defer></script>
+	<script src="assets/mods-browser.js?v=20270102-wip" defer></script>
 	<link rel="preconnect" href="https://www.kingmods.net">
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dodos Modding","url":"https://dodoscompany.com/","logo":"https://dodoscompany.com/images/brand/icon-512.png","sameAs":["https://www.instagram.com/oliwier.dodoscompany/","https://www.kingmods.net/en/profile/siemanek","https://modsfire.com/authors/siemanek","https://github.com/Siemaneek"]}</script>
-	<script src="assets/boot.js?v=20270102-3d"></script>
-	<link rel="stylesheet" href="assets/site.css?v=20270102-3d">
-	<script src="assets/site.js?v=20270102-3d" defer></script>
-	<script src="assets/glass.js?v=20270102-3d" defer></script>
-	<script src="assets/mods-look.js?v=20270102-3d" defer></script>
+	<script src="assets/boot.js?v=20270102-wip"></script>
+	<link rel="stylesheet" href="assets/site.css?v=20270102-wip">
+	<script src="assets/site.js?v=20270102-wip" defer></script>
+	<script src="assets/glass.js?v=20270102-wip" defer></script>
+	<script src="assets/mods-look.js?v=20270102-wip" defer></script>
 </head>
 <body>
 	<a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -111,12 +111,14 @@
 					<article class="wip-article">
 					<section class="wip-sec">
 						<h2>O co tu chodzi</h2>
+						
 						<p>Farming Simulator 25 wygląda ładnie, ale płasko: obraz jest blady, światło nie ma kierunku, cienie są rozmyte, a woda odbija tylko to, co akurat jest na ekranie. FS25 RayTracing to nasza próba zmiany tego od środka — bez czekania na GIANTS.</p>
 						<p>Zamiast filtra nakładanego na gotowy obraz (jak presety ReShade „RT”, które tylko udają promienie na podstawie tego, co widać) dokładamy do gry prawdziwy, sprzętowy ray tracing DirectX Raytracing (DXR) — ten sam, którego używają Cyberpunk 2077 czy Alan Wake 2.</p>
 						
 					</section>
 					<section class="wip-sec">
 						<h2>Jak to działa</h2>
+						
 						<p>FS25 rysuje obraz przez DirectX 12. Nasz renderer wpina się między grę a kartę graficzną: w każdej klatce zbiera geometrię sceny (teren, budynki, pojazdy, drzewa), buduje z niej struktury przyspieszające dla promieni i wysyła promienie na rdzeniach RT karty.</p>
 						<p>Wynik — cienie, odbicia, okluzja — trafia z powrotem do obrazu gry jeszcze przed DLSS, więc skalowanie i generowanie klatek dalej działają. Gra nie wie, że coś się zmieniło: mody, mapy i zapisy zostają takie same.</p>
 						<ul><li>Sprzętowe DXR na karcie graficznej, nie efekt ekranowy</li><li>Scena śledzona także poza kadrem — odbicia drzew i brzegów zostają w wodzie, gdy obrócisz kamerę</li><li>Materiały w punkcie trafienia (kolor, normalne, chropowatość), więc odbicia mają właściwe kolory</li><li>Wszystkie opcje w menu grafiki gry, w sekcji RAY TRACING</li></ul>
@@ -124,26 +126,31 @@
 					<section class="wip-sec">
 						<h2>Co już działa</h2>
 						
+						
 						<ul><li>Cienie RT ze słońca: ostre przy obiekcie, miękkie w dali, co do liścia — bez migotania i „pływania” cieni z map cieni</li><li>Odbicia RT na wodzie, kałużach i mokrej ziemi, także tego, czego nie ma na ekranie</li><li>Cienie kontaktowe i okluzja tam, gdzie koło czy rama dotyka ziemi</li><li>Ustawienia w menu gry: rozdzielczość śledzenia cieni 25–100%, skalowanie (najbliższa próbka, bilateralne, czasowe) i szybkość akumulacji</li><li>Pomiar na RTX 5080 w 1440p: cienie RT w 50% rozdzielczości to ok. 1,3 ms pracy GPU na klatkę — klatkę i tak ogranicza procesor gry, nie promienie</li></ul>
 					</section>
 					<section class="wip-sec">
 						<h2>Prawdziwy HDR</h2>
+						
 						<p>Wbudowany HDR w FS25 to w praktyce jaśniejszy obraz SDR: słońce, odbicia i światła nie wychodzą ponad zwykłą biel. W projekcie jest osobny etap, który wyprowadza obraz gry w prawdziwym HDR — z pełnym zakresem jasności monitora (testujemy na ekranie, który w małym oknie pokazuje ok. 1300 nitów) i tone mappingiem dopasowanym do jego możliwości.</p>
 						<p>Na razie ten etap jest wstrzymany, żeby skupić się na samym ray tracingu — HDR wróci, gdy dojdą odbicia i oświetlenie pośrednie, bo właśnie one najbardziej na nim zyskują.</p>
 						
 					</section>
 					<section class="wip-sec">
 						<h2>Droga do pełnego path tracingu</h2>
+						
 						<p>Docelowo cały obraz ma pochodzić z promieni — bez rasteryzacji, tak jak tryby Overdrive / Path Tracing w najnowszych grach. Idziemy do tego etapami, a każdy da się włączyć i ustawić osobno:</p>
 						<ul><li>Fundament sceny: kompletna geometria przy niskim koszcie procesora</li><li>Materiały w punkcie trafienia</li><li>Odbicia RT zamiast odbić ekranowych gry</li><li>Okluzja i oświetlenie pośrednie z promieni (RTAO → ReSTIR GI)</li><li>Światła lokalne RT: latarnie, reflektory, koguty (ReSTIR DI)</li><li>Pełny path tracing z odszumianiem DLSS Ray Reconstruction</li></ul>
 					</section>
 					<section class="wip-sec">
 						<h2>Ustawienia dla gracza</h2>
+						
 						<p>Każdy ma inny komputer, więc wszystko ma być regulowane: od presetu „Niski” po „Path Tracing”, a do tego osobno dla cieni, odbić, GI i świateł — rozdzielczość śledzenia, liczba promieni, metoda skalowania i odszumiania. NVIDIA Reflex dla mniejszego opóźnienia, a obok DLSS także FSR, żeby gra działała tak samo na kartach AMD.</p>
 						
 					</section>
 					<section class="wip-sec">
 						<h2>Kiedy i dla kogo</h2>
+						
 						<p>Projekt jest w budowie i nie ma jeszcze daty premiery. Do działania potrzebna jest karta z obsługą DirectX Raytracing (NVIDIA RTX albo AMD Radeon RX 6000 i nowsze). Postępy pokazujemy na YouTube i na naszym serwerze Fluxer.</p>
 						
 					</section>
@@ -154,6 +161,7 @@
 							<h2>Etapy</h2>
 							<ol class="wip-stages"><li class="done"><span class="dot" aria-hidden="true"></span><span>Renderer z prawdziwym DXR wstrzyknięty w grę</span><small>Gotowe</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>Cienie RT: miękkie, co do liścia, bez migotania</span><small>Gotowe</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>Odbicia RT na wodzie i kałużach, także spoza ekranu</span><small>Gotowe</small></li><li class="done"><span class="dot" aria-hidden="true"></span><span>Opcje RT w menu grafiki: rozdzielczość i skalowanie efektów</span><small>Gotowe</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>Okluzja i oświetlenie pośrednie (AO / GI) z promieni</span><small>W trakcie</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>Cienie RT dla trawy i upraw</span><small>W trakcie</small></li><li class="wip"><span class="dot" aria-hidden="true"></span><span>NVIDIA Reflex i Ray Reconstruction</span><small>W trakcie</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>Światła lokalne RT: latarnie, reflektory, koguty</span><small>Planowane</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>FSR obok DLSS — gra działa tak samo u wszystkich</span><small>Planowane</small></li><li class="hold"><span class="dot" aria-hidden="true"></span><span>Prawdziwy HDR — pełna jasność monitora i porządny tone mapping</span><small>Wstrzymane</small></li><li class="plan"><span class="dot" aria-hidden="true"></span><span>Pełny path tracing bez rasteryzacji</span><small>Planowane</small></li></ol>
 						</div>
+						
 						<div class="glass wip-box yt">
 							<h2>Śledź postępy</h2>
 							<p class="muted">Nowe zdjęcia i filmy z prac wrzucamy na YouTube.</p>
@@ -162,10 +170,7 @@
 						</div>
 					</aside>
 				</div>
-				<div class="wip-more">
-					<h2>Inne projekty w budowie</h2>
-					<div class="wip-more-list"><a class="glass wip-mini" href="wip-fs25-bjornholm"><img src="images/wip/fs25-bjornholm-01-map-800.webp" alt="" width="800" height="450" loading="lazy"><b>Bjornholm FS15 Remake</b><small>Mapa · Remake FS15</small></a></div>
-				</div>
+				
 			</div>
 		</section>
 
