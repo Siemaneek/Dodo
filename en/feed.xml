@@ -6,7 +6,27 @@
   <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/fs25-mods"/>
   <id>https://dodoscompany.com/en/feed.xml</id>
   <icon>https://dodoscompany.com/images/brand/icon-192.png</icon>
-  <updated>2027-01-01T17:54:18.000Z</updated>
+  <updated>2027-01-02T08:20:09.000Z</updated>
+  <entry>
+    <title>ArmaTrac 1104 Lux 1.0.0.0</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-87188"/>
+    <id>https://dodoscompany.com/en/mod-87188#1.0.0.0</id>
+    <updated>2027-01-02T08:20:09.000Z</updated>
+    <author><name>Siemanek</name></author>
+    <category term="Small Tractors"/>
+    <summary>ArmaTrac 1104 Lux (since 2015) Turkish utility tractor with a 110 hp 4-cylinder engine and a 16/16 powershift transmission. The bonnet, fenders, chassis and cab were modelled from photos of the real tractor. Features: - FS25 game shaders and materials only, base game grids in the bonnet grilles - opening bonnet on gas struts with a full engine bay and a turning fan - &quot;1104 Lux CRD5&quot; decals, silver</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/armatrac-1104-lux-fs25-VzYqw.jpg"/>
+  </entry>
+  <entry>
+    <title>Real Family Life</title>
+    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-87184"/>
+    <id>https://dodoscompany.com/en/mod-87184#2027-01-02T08:11:12.000Z</id>
+    <updated>2027-01-02T08:11:12.000Z</updated>
+    <author><name>RadeON24</name></author>
+    <category term="Scripts"/>
+    <summary>Bring real family life to your farm in Farming Simulator 25! Have you ever missed having life around the farmyard? Now, after returning from the field, you can meet your family, watch the children playing, see the grandparents relaxing, or invite your loved ones for a tractor ride together. Real Family Life lets you create your own family, whose members spend time on the farm independently, carry </summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/real-family-life-fs25-O4qSu.jpg"/>
+  </entry>
   <entry>
     <title>Extended Shop Info 1.2.0.0</title>
     <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-87176"/>
@@ -386,25 +406,5 @@
     <category term="Medium Tractors"/>
     <summary>New Holland T7 HD Series Power: 250-340 HP Top speed: 50 km/h Tank capacity: 630/96 L Diesel/AdBlue Tire sizes: 600/70R30-710/55R34 | 710/70R42-900/60R42 (Front axle | Rear axle) Configurations: - Tires - Front PTO - Front fenders - Rear fender extensions - Beacons - Warning signs - Roof headlights - Cameras - New Holland lettering on rear window - Start button - Front wheel reflectors - Additiona</summary>
     <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/new-holland-t7-275-315-hd-fs25-7hsZU.jpg"/>
-  </entry>
-  <entry>
-    <title>Ursus C-3120/3130 1.0.3.0</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-83758"/>
-    <id>https://dodoscompany.com/en/mod-83758#1.0.3.0</id>
-    <updated>2026-11-07T10:03:51.000Z</updated>
-    <author><name>Siemanek</name></author>
-    <category term="Small Tractors"/>
-    <summary>Ursus C-3120 / C-3130 Polish utility tractor Ursus C-3120 with a 4-cylinder 115 hp engine (C-3130: 125 hp) and a 16/16 powershift transmission. Price: 92,000 € Power: 115 – 125 hp Max. speed: 40 km/h Fuel tank: 180 l Features: - Engine: C-3120 (115 hp) or C-3130 (125 hp), with matching hood decals - Two engine hood versions: modern and classic, both with perforated grilles - Front weights: 250 kg </summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-srPFZ.jpg"/>
-  </entry>
-  <entry>
-    <title>Ursus C-385 V8 TwinTurbo</title>
-    <link rel="alternate" type="text/html" href="https://dodoscompany.com/en/mod-84078"/>
-    <id>https://dodoscompany.com/en/mod-84078#2026-11-05T10:57:07.000Z</id>
-    <updated>2026-11-05T10:57:07.000Z</updated>
-    <author><name>ferbiasty</name></author>
-    <category term="Small Tractors"/>
-    <summary>I present an advanced, thoroughly prepared Ursus 385 for Farming Simulator 25! The mod features numerous animations both inside and outside the tractor, as well as a huge number of visual and mechanical configurations. Features and technical data: Engine power: From 76 HP up to a mighty 450 HP (Perkins V8 TwinTurbo version). Top speed: From 28 km/h up to 52 km/h. Adjustment and customization: The </summary>
-    <link rel="enclosure" type="image/jpeg" href="https://www.kingmods.net/uploads/fs25/mods/ursus-c-385-v8-twinturbo-fs25-gBULP.jpg"/>
   </entry>
 </feed>

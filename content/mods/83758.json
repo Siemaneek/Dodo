@@ -2,28 +2,35 @@
  "id": "83758",
  "title": "Ursus C-3120/3130",
  "url": "https://www.kingmods.net/en/fs25/mods/83758/ursus-c-31203130",
- "download": "https://modsfire.com/eSNp0a1shweJ3qH",
+ "download": "https://modsfire.com/NSNIhDDJd0iHsV9",
  "images": [
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-srPFZ.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-nCsRK.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-0nMGb.jpg",
-  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-pi0EA.jpg"
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-eNUbA.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-l5Euk.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-nRyez.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-qwDuJ.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-wRO6D.jpg",
+  "https://www.kingmods.net/uploads/fs25/mods/ursus-c-31203130-fs25-PQTFd.jpg"
  ],
  "videos": [],
  "rating": 3.9,
- "version": "1.0.3.0",
- "date": "2026-11-07T10:03:51Z",
- "downloads": 5346,
+ "version": "1.1.0.0",
+ "date": "2027-01-02T08:07:11Z",
+ "downloads": 5398,
  "categoryEn": "Small Tractors",
  "credits": [
   "Siemanek"
  ],
  "description": {
-  "en": "Ursus C-3120 / C-3130\n\n\n\nPolish utility tractor Ursus C-3120 with a 4-cylinder 115 hp engine (C-3130: 125 hp) and a 16/16 powershift transmission.\n\n\n\nPrice: 92,000 €\n\nPower: 115 – 125 hp\n\nMax. speed: 40 km/h\n\nFuel tank: 180 l\n\n\n\nFeatures:\n\n- Engine: C-3120 (115 hp) or C-3130 (125 hp), with matching hood decals\n\n- Two engine hood versions: modern and classic, both with perforated grilles\n\n- Front weights: 250 kg block (standard) or 500 kg, with a front tow hitch in the weight\n\n- Tyres from 7 base game brands, including wide and dual wheels\n\n- 6 rim colours, including aluminium\n\n- Removable front fenders\n\n- Front loader console\n\n- Crop sensor\n\n- GPS terminal and 40 km/h speed sign\n\n- Passenger seat\n\n- Original black Ursus rear fenders with rear lights\n\n- Working doors, rear window and wipers\n\n\n\nInteractive Control support (optional, requires FS25_interactiveControl):\n\n- Open and close the doors from inside and outside, and open the rear window\n\n- Lights, front and rear work lights, beacon and hazard lights from the dashboard switches\n\n- External rear hitch (EHR) and rear PTO buttons on the rear fenders",
-  "pl": "Ursus C-3120 / C-3130\n\n\n\nPolski ciągnik użytkowy Ursus C-3120 z 4-cylindrowym silnikiem o mocy 115 KM (C-3130: 125 KM) oraz przekładnią powershift 16/16.\n\n\n\nCena: 92 000 €\n\nMoc: 115 – 125 KM\n\nPrędkość maks.: 40 km/h\n\nZbiornik paliwa: 180 l\n\n\n\nFunkcje:\n\n- Silnik: C-3120 (115 KM) lub C-3130 (125 KM), z odpowiednimi naklejkami na masce\n\n- Dwie wersje maski silnika: nowoczesna i klasyczna, obie z perforowanymi osłonami\n\n- Obciążniki przednie: blok 250 kg (standardowy) lub 500 kg, z przednim zaczepem holowniczym w obciążniku\n\n- Opony 7 marek z podstawowej wersji gry, w tym szerokie i bliźniacze\n\n- 6 kolorów felg, w tym aluminiowy\n\n- Demontowane przednie błotniki\n\n- Konsola ładowacza czołowego\n\n- Czujnik upraw\n\n- Terminal GPS i tabliczka z oznaczeniem prędkości 40 km/h\n\n- Fotel pasażera\n\n- Oryginalne czarne tylne błotniki Ursus z tylnymi światłami\n\n- Działające drzwi, tylna szyba i wycieraczki\n\n\n\nObsługa Interactive Control (opcjonalna, wymaga FS25_interactiveControl):\n\n- Otwieranie i zamykanie drzwi od wewnątrz i z zewnątrz oraz otwieranie tylnej szyby\n\n- Światła, przednie i tylne światła robocze, kogut oraz światła awaryjne obsługiwane przełącznikami na desce rozdzielczej\n\n- Przyciski zewnętrznego tylnego zaczepu (EHR) i tylnego WOM-u na tylnych błotnikach"
+  "en": "Ursus C-3120 / C-3130 (since 2018)\n\n\n\nPolish utility tractor with a 4-cylinder engine and a 16/16 powershift transmission. The bonnet, fenders, chassis, front linkage and cab were modelled from photos of the real tractors.\n\n\n\nIncluded:\n\n- Ursus C-3120 (115 hp)\n\n- Ursus C-3130 (125 hp)\n\n\n\nFeatures:\n\n- FS25 game shaders and materials only, base game grids in the bonnet grilles\n\n- opening bonnet on gas struts with a full engine bay and a turning fan\n\n- two bonnets: modern or classic\n\n- cab based on the real C-3130: seat, consoles, levers, EHR panel, keypad and air pressure gauge\n\n- headlights and work lamps with separate glowing bulbs\n\n- rear linkage with a hydraulic top link and a hydraulic right lift rod\n\n- passenger seat\n\n\n\nConfigurations:\n\n- front equipment: no hitch, trailer hitch, 300 kg or 500 kg suitcase weights, or a three-point linkage with PTO, folding arms and a trailer pin\n\n- tyres from 7 base game brands, including narrow, broad and twin wheels\n\n- wheel weights: up to 3 x 50 kg per wheel, front and rear chosen separately\n\n- rear fenders: black, or painted in the body colour with black flares and round lamps\n\n- rim colours: red (two shades), white, grey, black, silver\n\n- removable front fenders\n\n- front loader console for the base game front loaders (the front fenders come off with it)\n\n- crop sensor, GPS terminal, 40 km/h sign\n\n\n\nOptional mod support:\n\n- Interactive Control: bonnet, doors, rear window, lights, work lights, beacon, hazard lights, rear and front linkage, PTO\n\n- Real Rain or Realistic window rain and dust, use only one of them\n\n- Vehicle Years\n\n\n\nSpecifications:\n\n- Max speed: 40 km/h\n\n- C-3120: 115 hp, 485 Nm, 92 000 €\n\n- C-3130: 125 hp, 527 Nm, 104 000 €\n\n- Fuel tank 120 l, AdBlue 12 l\n\n\n\nCredits: Siemanek",
+  "pl": "Ursus C-3120 / C-3130 (od 2018 r.)\n\n\n\nPolski ciągnik uniwersalny z 4-cylindrowym silnikiem i przekładnią powershift 16/16. Maska, błotniki, podwozie, przedni TUZ oraz kabina zostały wymodelowane na podstawie zdjęć prawdziwych ciągników.\n\n\n\nZawiera:\n\n- Ursus C-3120 (115 KM)\n\n- Ursus C-3130 (125 KM)\n\n\n\nFunkcje:\n\n- wyłącznie shadery i materiały z gry FS25, kratki z gry podstawowej w kratkach maski\n\n- otwierana maska na siłownikach gazowych z kompletną komorą silnika i obracającym się wentylatorem\n\n- dwie maski: nowoczesna lub klasyczna\n\n- kabina oparta na prawdziwym C-3130: fotel, konsole, dźwignie, panel EHR, klawiatura i manometr ciśnienia powietrza\n\n- reflektory i lampy robocze z oddzielnie świecącymi żarówkami\n\n- tylny TUZ z hydraulicznym łącznikiem centralnym i hydraulicznym prawym wieszakiem\n\n- fotel pasażera\n\n\n\nKonfiguracje:\n\n- wyposażenie przednie: brak zaczepu, zaczep do przyczepy, obciążniki walizkowe 300 kg lub 500 kg albo trzypunktowy układ zawieszenia z WOM-em, składanymi ramionami i sworzniem do przyczepy\n\n- opony 7 marek z gry podstawowej, w tym wąskie, szerokie i bliźniacze koła\n\n- obciążniki kół: do 3 x 50 kg na koło, przód i tył wybierane oddzielnie\n\n- tylne błotniki: czarne lub lakierowane w kolorze nadwozia z czarnymi poszerzeniami i okrągłymi lampami\n\n- kolory felg: czerwony (dwa odcienie), biały, szary, czarny, srebrny\n\n- zdejmowane przednie błotniki\n\n- konsola ładowacza czołowego do ładowaczy czołowych z gry podstawowej (przednie błotniki są zdejmowane razem z nią)\n\n- czujnik upraw, terminal GPS, tablica 40 km/h\n\n\n\nObsługa opcjonalnych modów:\n\n- Interactive Control: maska, drzwi, tylna szyba, światła, światła robocze, kogut, światła awaryjne, tylny i przedni TUZ, WOM\n\n- Real Rain lub Realistic window rain and dust, używaj tylko jednego z nich\n\n- Vehicle Years\n\n\n\nDane techniczne:\n\n- Prędkość maksymalna: 40 km/h\n\n- C-3120: 115 KM, 485 Nm, 92 000 €\n\n- C-3130: 125 KM, 527 Nm, 104 000 €\n\n- Zbiornik paliwa 120 l, AdBlue 12 l\n\n\n\nAutor: Siemanek"
  },
  "changelog": {
   "en": [
+   {
+    "version": "1.1.0.0",
+    "date": "2027-01-02T08:07:11Z",
+    "text": "- New: opening bonnet on gas struts with a full engine bay, for both bonnets (Interactive Control)\n\n- New: front three-point linkage with PTO, folding arms and a trailer pin (5 500 €)\n\n- New: painted rear fenders with round lamps as an option (600 €)\n\n- New: 300 kg front weights, new 500 kg weights on their own carrier\n\n- New: wheel weights up to 3 x 50 kg per wheel, front and rear chosen separately; they replace the old wheel sets with weights\n\n- New cab based on the real C-3130: seat, consoles, levers, EHR panel, keypad, steering wheel, air pressure gauge, rebuilt doors\n\n- New chassis: gearbox, axles, fuel tank, steps, exhaust, ball hitch, rear linkage with a hydraulic top link\n\n- Bonnets, decals, front fenders, rims and hubs reworked from photos of the real tractor; the classic bonnet sits on the frame like the modern one\n\n- Separate glowing bulbs in the headlights and work lamps\n\n- Support for Real Rain, Realistic window rain and dust and Vehicle Years\n\n- Interactive Control added for the bonnet, front linkage and front PTO\n\n- Shop options named and sorted like in the base game\n\n- Fuel tank 120 l and AdBlue 12 l like on the real tractor (was 180 l)\n\n- Fixed: rear hitch too high, front fenders too low and cutting into the front loader console\n\n- Fixed: wipers cutting into the glass, gauge needles floating above the dials, stretched pattern on the bonnet grilles\n\n- Simplified models at a distance\n\n- Existing savegames: buy the 40 km/h sign again; tractors with the old weighted wheel sets get the default wheels"
+   },
    {
     "version": "1.0.3.0",
     "date": "2026-11-07T10:03:51Z",
@@ -46,6 +53,11 @@
    }
   ],
   "pl": [
+   {
+    "version": "1.1.0.0",
+    "date": "2027-01-02T08:07:11Z",
+    "text": "- Nowość: otwierana maska na siłownikach gazowych z pełną komorą silnika, dla obu masek (Interactive Control)\n\n- Nowość: przedni TUZ z WOM-em, składanymi ramionami i sworzniem przyczepy (5 500 €)\n\n- Nowość: lakierowane tylne błotniki z okrągłymi lampami jako opcja (600 €)\n\n- Nowość: przednie obciążniki 300 kg, nowe obciążniki 500 kg na osobnym nośniku\n\n- Nowość: obciążniki kół do 3 x 50 kg na koło, wybierane osobno z przodu i z tyłu; zastępują stare zestawy kół z obciążnikami\n\n- Nowa kabina wzorowana na prawdziwym C-3130: fotel, konsole, dźwignie, panel EHR, klawiatura, kierownica, manometr ciśnienia powietrza, przebudowane drzwi\n\n- Nowe podwozie: skrzynia biegów, osie, zbiornik paliwa, stopnie, wydech, zaczep kulowy, tylny TUZ z hydraulicznym łącznikiem górnym\n\n- Maski, naklejki, przednie błotniki, felgi i piasty zostały przerobione na podstawie zdjęć prawdziwego ciągnika; klasyczna maska jest osadzona na ramie tak jak nowoczesna\n\n- Osobne świecące żarówki w reflektorach i lampach roboczych\n\n- Wsparcie dla Real Rain, Realistic window rain and dust oraz Vehicle Years\n\n- Dodano Interactive Control dla maski, przedniego TUZ-u i przedniego WOM-u\n\n- Opcje w sklepie nazwane i uporządkowane jak w podstawowej wersji gry\n\n- Zbiornik paliwa 120 l i AdBlue 12 l, tak jak w prawdziwym ciągniku (wcześniej 180 l)\n\n- Naprawiono: tylny zaczep był za wysoko, przednie błotniki były za nisko i wchodziły w konsolę ładowacza czołowego\n\n- Naprawiono: wycieraczki wchodziły w szybę, wskazówki zegarów unosiły się nad tarczami, rozciągnięty wzór na kratkach maski\n\n- Uproszczone modele w oddali\n\n- Istniejące zapisy gry: kup ponownie znak 40 km/h; ciągniki ze starymi zestawami kół z obciążnikami otrzymają domyślne koła"
+   },
    {
     "version": "1.0.3.0",
     "date": "2026-11-07T10:03:51Z",
@@ -77,7 +89,7 @@
    "date": "2026-11-12T09:54:56Z",
    "text": "puedes indicar que cargadora frontal utiliza?",
    "likes": 0,
-   "version": null,
+   "version": "1.0.3.0",
    "replies": 0
   },
   {
@@ -101,5 +113,5 @@
    "replies": 3
   }
  ],
- "updated": "2027-01-02T08:02:26.336Z"
+ "updated": "2027-01-02T08:30:00.353Z"
 }
