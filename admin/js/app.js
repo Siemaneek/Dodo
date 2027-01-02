@@ -2,7 +2,7 @@
 import { GitHub, GitHubError, REPO } from './github.js';
 import { processImage, watermark, wmAssets, wmLogoRect, wmNormalize, WM_DEFAULT } from './images.js';
 import { PARTNER_MOD_FIELDS, SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORIES, FILTERS, validate, getPath, setPath, fmtDate, fmtNum, niceCaption } from './schema.js';
-import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, profSlug, ytId } from '../engine/render.js';
+import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, liveThumb, profSlug, ytId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
 
@@ -939,7 +939,7 @@ function listView(c, sec) {
 			const isNew = !baseSet.has(JSON.stringify(it));
 			const row = h('div', { class: 'item' + (it.visible === false ? ' hidden-item' : '') + (isNew ? ' changed-item' : ''), draggable: q ? 'false' : 'true' },
 				h('span', { class: 'grip', title: 'Przeciągnij, żeby zmienić kolejność', text: '⋮⋮' }),
-				sec.itemThumb ? thumb(sec.itemThumb(it)) : h('span'),
+				sec.itemThumb ? thumb(sec.id === 'mods' ? liveThumb(it.image, liveOf(it)?.image) : sec.itemThumb(it)) : h('span'),
 				h('div', { class: 'tt' }, h('b', { text: sec.itemTitle(it) }), h('div', { class: 'meta' }, (sec.itemMeta(it, sec.id === 'mods' ? liveOf(it) : null) || []).map(m => h('span', { text: m })), sec.id === 'mods' ? mergeMeta(kmId(it.url)) : null, sec.id === 'mods' && kmId(it.url) && S.draft.site.modding.modEdits?.[kmId(it.url)] ? h('span', { text: '✎ zmieniona strona moda' }) : null, isNew ? h('span', { text: '✎ zmienione — nieopublikowane' }) : null)),
 				h('div', { class: 'acts' },
 					icoBtn('up', 'Przesuń wyżej', () => move(i, -1)), icoBtn('down', 'Przesuń niżej', () => move(i, 1)),
@@ -1065,7 +1065,7 @@ async function editOwnMod(sec, item) {
 	const id = kmId(item.url), D = await modDetails(id), L = S.live?.mods?.[id], pg = pageStart(id, D);
 	const items = getPath(S.draft.site, sec.path), index = items.indexOf(item);
 	if (index < 0) return;
-	const obj = clone(item); obj._page = pg.val;
+	const obj = clone(item); obj._page = pg.val; obj.image = liveThumb(obj.image, L?.image);
 	openDrawer({ sec, fields: [{ k: '_info', t: 'node', el: () => modInfoEl({ id, title: obj.title || L?.title, image: obj.image || L?.image, author: 'Siemanek', L, D }) }, ...sec.fields, pageFields(pg, D)], obj, heading: `Edycja: ${sec.itemTitle(obj)}`,
 		commit: () => { const v = obj._page; delete obj._page; pageCommit(id, pg.src, v); const i = items.indexOf(item); if (i >= 0) items[i] = obj; return 'Zapisano. Kliknij „Opublikuj”, gdy skończysz.'; } });
 }
@@ -1117,7 +1117,7 @@ function mergeInfo(id) {
 function mergeUniverse() {
 	const M = S.draft.site.modding || {}, out = [], seen = new Set();
 	const put = o => { if (o.id) { if (seen.has(o.id)) return; seen.add(o.id); } out.push(o); };
-	for (const m of M.mods || []) { const id = kmId(m.url), L = id && S.live?.mods?.[id]; put({ id, title: m.title || L?.title || '(bez nazwy)', image: m.image || L?.image, author: 'Siemanek', date: L?.date || m.date, downloads: L?.downloads ?? m.downloads, own: true, entry: m, url: m.url }); }
+	for (const m of M.mods || []) { const id = kmId(m.url), L = id && S.live?.mods?.[id]; put({ id, title: m.title || L?.title || '(bez nazwy)', image: liveThumb(m.image, L?.image), author: 'Siemanek', date: L?.date || m.date, downloads: L?.downloads ?? m.downloads, own: true, entry: m, url: m.url }); }
 	for (const x of detectedMods()) put({ id: String(x.id), title: x.title, image: x.image, author: 'Siemanek', date: x.date, downloads: x.downloads, own: true, url: x.url });
 	for (const [author, list, pt] of modChoices().slice(1)) for (const [id, t] of list) { const L = liveAny(id), entry = (pt.mods || []).find(m => kmId(m.url) === id); put({ id, title: t, image: entry?.image || L?.image, author, date: L?.date, downloads: L?.downloads, pt, entry, url: entry?.url || L?.url }); }
 	return out;
