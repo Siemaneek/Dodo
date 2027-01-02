@@ -660,6 +660,139 @@
   ],
   "mods": [
    {
+    "title": "ArmaTrac 1104 Lux",
+    "category": {
+     "pl": "Małe ciągniki",
+     "en": "Small Tractors"
+    },
+    "filter": "tractor",
+    "date": "2027-01-02",
+    "downloads": 294,
+    "url": "https://www.kingmods.net/en/fs25/mods/87188/armatrac-1104-lux",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/armatrac-1104-lux-fs25-VzYqw.jpg",
+    "description": {
+     "pl": "",
+     "en": ""
+    },
+    "badge": "new",
+    "visible": true,
+    "auto": true
+   },
+   {
+    "title": "Extended Shop Info",
+    "category": {
+     "pl": "Skrypty",
+     "en": "Scripts"
+    },
+    "filter": "script",
+    "date": "2027-01-01",
+    "downloads": 1026,
+    "url": "https://www.kingmods.net/en/fs25/mods/87176/extended-shop-info",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/extended-shop-info-fs25-VSIIZ.jpg",
+    "description": {
+     "pl": "",
+     "en": ""
+    },
+    "badge": "new",
+    "visible": true,
+    "auto": true
+   },
+   {
+    "title": "Lizard PiQup",
+    "category": {
+     "pl": "Samochody",
+     "en": "Cars"
+    },
+    "filter": "tractor",
+    "date": "2027-01-01",
+    "downloads": 906,
+    "url": "https://www.kingmods.net/en/fs25/mods/87175/lizard-piqup",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/lizard-piqup-fs25-G3bd9.jpg",
+    "description": {
+     "pl": "",
+     "en": ""
+    },
+    "badge": "new",
+    "visible": true,
+    "auto": true
+   },
+   {
+    "title": "Bjornholm FS15 Remake RCS",
+    "category": {
+     "pl": "Mapy europejskie",
+     "en": "European Maps"
+    },
+    "filter": "map",
+    "date": "2026-12-29",
+    "downloads": 9760,
+    "url": "https://www.kingmods.net/en/fs25/mods/86086/bjornholm-fs15-remake-rcs",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-rcs-fs25-YbVPo.jpg",
+    "description": {
+     "pl": "",
+     "en": ""
+    },
+    "badge": "new",
+    "visible": true,
+    "auto": true
+   },
+   {
+    "title": "Bjornholm FS15 Remake",
+    "category": {
+     "pl": "Mapy europejskie",
+     "en": "European Maps"
+    },
+    "filter": "map",
+    "date": "2026-12-29",
+    "downloads": 6070,
+    "url": "https://www.kingmods.net/en/fs25/mods/86085/bjornholm-fs15-remake",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-fs15-remake-fs25-3pbu7.jpg",
+    "description": {
+     "pl": "",
+     "en": ""
+    },
+    "badge": "new",
+    "visible": true,
+    "auto": true
+   },
+   {
+    "title": "FS15 Classics Pack",
+    "category": {
+     "pl": "Małe ciągniki",
+     "en": "Small Tractors"
+    },
+    "filter": "tractor",
+    "date": "2026-12-29",
+    "downloads": 9310,
+    "url": "https://www.kingmods.net/en/fs25/mods/86084/fs15-classics-pack",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/fs15-classics-pack-fs25-9Je2Q.jpg",
+    "description": {
+     "pl": "",
+     "en": ""
+    },
+    "badge": "new",
+    "visible": true,
+    "auto": true
+   },
+   {
+    "title": "Bjornholm Farmhouse",
+    "category": {
+     "pl": "Budynki",
+     "en": "Other Buildings"
+    },
+    "filter": "map",
+    "date": "2026-12-29",
+    "downloads": 4451,
+    "url": "https://www.kingmods.net/en/fs25/mods/86083/bjornholm-farmhouse",
+    "image": "https://www.kingmods.net/uploads/fs25/mods/bjornholm-farmhouse-fs25-ec8Rt.jpg",
+    "description": {
+     "pl": "",
+     "en": ""
+    },
+    "badge": "new",
+    "visible": true,
+    "auto": true
+   },
+   {
     "title": "First Person Camera and FOV (FS15)",
     "game": "fs15",
     "category": {
@@ -5804,6 +5937,35 @@
       "configs": []
      }
     ]
+   },
+   "87188": {
+    "zip": "FS25_ArmaTrac1104Lux.zip",
+    "vehicles": [
+     {
+      "key": "armatrac-1104-lux",
+      "brand": "Armatrac",
+      "name": "1104 Lux",
+      "category": "tractorsS",
+      "power": 110,
+      "maxSpeed": 40,
+      "models": [
+       {
+        "name": "1104 Lux",
+        "hp": 110
+       }
+      ],
+      "thumb": "images/vehicles/armatrac-1104-lux-raom7.webp",
+      "spin": null,
+      "options": [
+       "Black",
+       "Painted",
+       "1 x 50 kg",
+       "2 x 50 kg",
+       "3 x 50 kg"
+      ],
+      "configs": []
+     }
+    ]
    }
   },
   "partners": [
@@ -7513,7 +7675,7 @@
    "en": "Free PC configurator: add parts from links, get the build total and keep to your budget. Works online with no installation, or as an app for Windows, Linux and Android."
   }
  },
- "_version": "2026-12-29T19:51:46.402Z Siemaneek",
+ "_version": "2027-01-02T12:46:31.187Z Siemaneek",
  "photos": [
   {
    "image": "images/foto/liscie-na-wodzie.jpg",
