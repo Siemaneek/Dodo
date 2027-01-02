@@ -277,11 +277,14 @@ details.sub > .inner { padding: 6px 14px 4px; border-top: 1px solid var(--line);
 .veh-mod { padding: 16px; margin-bottom: 16px; border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
 .veh-mod-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
 .veh-mod-head .btn { margin-left: auto; }
+.veh-mod-acts { display: flex; gap: 8px; margin-left: auto; }
 .veh-item .th img { object-fit: contain; background: radial-gradient(ellipse at 50% 70%, rgba(var(--fg), .12), transparent 70%); }
 .veh-item .tt input { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 2px 6px; font-weight: 600; min-width: 0; width: 100%; max-width: 280px; }
 .veh-item .tt input:hover, .veh-item .tt input:focus { border-color: var(--line2); background: var(--panel2); }
 .veh-item .acts { flex-wrap: wrap; justify-content: flex-end; }
 .ok-txt { color: var(--ok); }
+.veh-missing .row-inline { justify-content: space-between; gap: 12px; margin-top: 8px; }
+.veh-missing select { width: auto; max-width: 60%; }
 
 .veh-group { display: flex; flex-direction: column; gap: 6px; }
 .veh-configs { margin-left: 34px; padding-left: 14px; border-left: 2px solid var(--line2); display: flex; flex-direction: column; gap: 6px; }
