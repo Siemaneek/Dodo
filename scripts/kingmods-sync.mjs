@@ -172,7 +172,7 @@ for (const pt of site.modding?.partners || []) {
 			out.mods[id] = { ...(isAuto ? { auto: true } : {}), checked: new Date().toISOString(), id, title: p.title, url: p.url || url, image: p.image, downloads: p.downloads, rating: p.rating, version: p.version, date: p.date, categoryEn: p.categoryEn, brand: p.brand, author: p.author, download: en.download, comments: en.commentCount, versions: en.changelog.length || null, first: en.changelog.at(-1)?.date || null };
 			// opis PL i komentarze (2 dodatkowe zapytania) tylko gdy coś się zmieniło — przy ponad 100 modach współtwórców oszczędzamy KingMods
 			const old = before.mods?.[id];
-			if (!old || old.version !== p.version || old.comments !== en.commentCount || old.date !== p.date || !existsSync(join(DETAIL_DIR, `${id}.json`))) await saveDetail(id, url, p, en);
+			if (!old || old.version !== p.version || old.comments !== en.commentCount || old.date !== p.date || old.image !== p.image || !existsSync(join(DETAIL_DIR, `${id}.json`))) await saveDetail(id, url, p, en);
 			else patchVideos(id, en.videos);
 			console.log(`  ${id}: ${p.title} — ⬇ ${p.downloads}${isAuto ? ' (nowy z profilu)' : ''}${p.author !== slug ? ` (wrzucił: ${p.author})` : ''}`);
 		} catch (e) { console.warn(`  ${id}: BŁĄD ${e.message}`); if (before.mods?.[id]) out.mods[id] = before.mods[id]; }

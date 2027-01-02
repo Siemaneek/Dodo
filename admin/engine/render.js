@@ -330,6 +330,9 @@ export const profSlug = u => ((/kingmods\.net\/[a-z]{2}\/[a-z]+\/([^/?#]+)/i.exe
 // mod spoza KingMods (np. FS15 na ModsFire) dostaje własną stronę szczegółów po numerze „pageId” i pliku content/mods/<pageId>.json
 export const modIdOf = m => kmId(m?.url) || (/^\d{8,9}$/.test(String(m?.pageId || '')) ? String(m.pageId) : null);
 export const kmId = u => (/kingmods\.net\/.*\/mods\/(\d+)(?:\/|$)/.exec(u || '') || [])[1] || null;
+/* Miniaturka własnego moda: link do zdjęcia z KingMods zawsze ustępuje aktualnej miniaturce stamtąd (po aktualizacji moda
+   zdjęcia mają nowe adresy). Własne zdjęcie wgrane w panelu (images/…) albo z innej strony zostaje. */
+export const liveThumb = (own, live) => live && (!own || /^https?:\/\/(?:www\.)?kingmods\.net\/uploads\//i.test(own)) ? live : own || '';
 /* Łączy treść z panelu z aktualnymi danymi z KingMods. Treść z panelu (nazwa, opis, kolejność) ma pierwszeństwo,
    a liczby (pobrania, ocena, wersja, data) są brane na żywo. Mody wykryte na KingMods, których nie ma w panelu, dochodzą automatycznie. */
 export function applyLive(C, K) {
@@ -348,7 +351,7 @@ export function applyLive(C, K) {
 		if (live.date) { m.date = live.date.slice(0, 10); m.dateFull = live.date; }
 		if (live.versions) m.versions = live.versions;
 		if (live.first) m.first = live.first;
-		if (!m.image && live.image) m.image = live.image;
+		m.image = liveThumb(m.image, live.image);
 		if (live.brand) m.brand = live.brand;
 		if (live.categoryEn) m.categoryEn = live.categoryEn;
 		m.live = true;
