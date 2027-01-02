@@ -5,7 +5,7 @@ def klucz = System.getenv('PANEL_KLUCZ')
 
 android {
     namespace 'com.dodoscompany.panel'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId 'com.dodoscompany.panel'
         minSdk 23
@@ -20,4 +20,4 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     lint { disable 'OldTargetApi', 'GradleDependency' }
 }
-dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
