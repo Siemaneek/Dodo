@@ -12,8 +12,8 @@ export function planUpdate(old, fresh) {
 
 /* Nowe dane z moda + wszystko, co było ustawione ręcznie w panelu */
 const carry = (o, f, renamed) => ({
-	...f, name: renamed ? f.name : o.name, thumb: f.thumb || o.thumb || null, spin: o.spin || null, configs: o.configs || [],
-	...(o.hidden ? { hidden: true } : {}), ...(o.spinLabel ? { spinLabel: o.spinLabel } : {})
+	...f, name: renamed ? f.name : o.name, thumb: (o.ownIcon && o.thumb) || f.thumb || o.thumb || null, spin: o.spin || null, configs: o.configs || [],
+	...(o.ownIcon ? { ownIcon: true } : {}), ...(o.hidden ? { hidden: true } : {}), ...(o.spinLabel ? { spinLabel: o.spinLabel } : {})
 });
 
 /* choice[i] dla plan.missing[i]: 'keep' (zostaje na liście), 'drop' (usuń) albo numer pojazdu z plan.added (to ten sam, tylko zmienił nazwę) */
@@ -25,4 +25,13 @@ export function applyUpdate(fresh, plan, choice = []) {
 		...fresh.map(f => from.has(f) ? carry(from.get(f)[0], f, from.get(f)[1]) : f),
 		...plan.missing.filter((o, i) => !used.has(o) && choice[i] !== 'drop')
 	];
+}
+
+/* Plik ikony wskazany w XML moda. Dokładna ścieżka wygrywa z kopiami w innych folderach (np. stare/store_x.dds), potem najkrótsza ścieżka; .dds przed .png jak w grze */
+export function pickIcon(keys, imagePath) {
+	const base = imagePath.replace(/\\/g, '/').replace(/^\$moddir\$/i, '').replace(/^\/+/, '').toLowerCase().replace(/\.(png|dds)$/i, '');
+	const near = end => keys.filter(k => k.endsWith(end)).sort((a, b) => a.length - b.length)[0];
+	for (const find of [ext => keys.find(k => k === 'bin:' + base + ext), ext => near('/' + base + ext), ext => near('/' + base.split('/').pop() + ext)])
+		for (const ext of ['.dds', '.png']) { const k = find(ext); if (k) return k; }
+	return null;
 }

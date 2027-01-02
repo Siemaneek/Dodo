@@ -5,7 +5,7 @@ import { PARTNER_MOD_FIELDS, SECTIONS, ICON_CHOICES, COLOR_CHOICES, MOD_CATEGORI
 import { renderSite, modStats, kmId, mergesOf, pageEdit, applyLive, adoptLive, liveThumb, profSlug, ytId } from '../engine/render.js';
 import { ICONS } from '../engine/icons.js';
 import { decodeDDS } from './dds.js';
-import { planUpdate, applyUpdate } from './vehicles.js';
+import { planUpdate, applyUpdate, pickIcon } from './vehicles.js';
 import { pushSupported, pushId, pushOn, pushOff, pushRefresh, pushClear } from './push.js';
 
 /* ================================================================ narzędzia DOM */
@@ -658,15 +658,17 @@ function vehiclesView(c, sec) {
 		const name = h('input', { type: 'text', value: v.name, 'aria-label': 'Nazwa pojazdu', onchange: e => { v.name = e.target.value.trim() || v.name; saveDraft(); } });
 		const folder = h('input', { type: 'file', multiple: true, hidden: true, webkitdirectory: true, onchange: e => { importSpin(v, [...e.target.files]); e.target.value = ''; } });
 		const files = h('input', { type: 'file', multiple: true, hidden: true, accept: '.png,.webp,.json', onchange: e => { importSpin(v, [...e.target.files]); e.target.value = ''; } });
+		const icon = h('input', { type: 'file', hidden: true, accept: '.png,.webp,.jpg,.jpeg,.avif', onchange: e => { const f = e.target.files[0]; e.target.value = ''; f && importIcon(v, f, true); } });
 		const hp = (v.models || []).map(x => x.hp).filter(Boolean);
 		const src = vehSrc(v);
 		const row = h('div', { class: 'item veh-item' + (v.hidden ? ' hidden-item' : ''), 'data-key': v.key },
 			h('span'),
-			h('div', { class: 'th' }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', { text: 'brak' })),
+			h('button', { type: 'button', class: 'th tile-btn', title: 'Zmień ikonę', 'aria-label': `Zmień ikonę: ${v.name}`, onclick: () => icon.click() }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', { text: 'brak' })),
 			h('div', { class: 'tt' }, h('div', { class: 'row-inline' }, h('span', { class: 'muted', text: v.brand }), name),
 				h('div', { class: 'meta' }, hp.length ? h('span', { text: `${Math.min(...hp)}–${Math.max(...hp)} KM` }) : v.power ? h('span', { text: `${v.power} KM` }) : null,
 					(v.models || []).length > 1 ? h('span', { text: `${v.models.length} wersji` }) : null,
 					v.spin ? h('span', { class: 'ok-txt', text: `✓ 3D: ${v.spin.angles.length} klatek co ${v.spin.angles.length > 1 ? +(v.spin.angles[1] - v.spin.angles[0]).toFixed(2) : 360}°` }) : h('span', { text: 'bez 3D' }),
+					v.ownIcon ? h('span', { class: 'ok-txt', text: '✓ własna ikona' }) : null,
 					v.hidden ? h('span', { text: '🙈 ukryty' }) : null)),
 			h('div', { class: 'acts' },
 				h('button', { class: 'btn small primary', onclick: () => folder.click(), title: 'Wskaż folder z renderami obrotu' }, svgEl('upload'), v.spin ? 'Zmień obrót 3D' : 'Wgraj obrót 3D'),
@@ -675,7 +677,9 @@ function vehiclesView(c, sec) {
 				v.spin ? icoBtn('trash', 'Usuń obrót 3D', async () => { if (await confirmBox('Usunąć obrót 3D?', `${v.brand} ${v.name} wróci do zwykłej miniatury.`, { ok: 'Usuń', danger: true })) { v.spin = null; saveDraft(); draw(); } }) : null,
 				h('button', { class: 'btn ghost small', onclick: () => { v.hidden = !v.hidden; saveDraft(); draw(); } }, v.hidden ? 'Pokaż' : 'Ukryj'),
 				h('button', { class: 'btn ghost small', title: 'Inna wersja wyglądu z własnym obrotem 3D, np. Renault Nostalgia', onclick: () => addConfig(v) }, svgEl('plus'), 'Konfiguracja'),
-				folder, files));
+				h('button', { class: 'btn ghost small', title: 'Wgraj własną ikonę. Zostanie też po kolejnych aktualizacjach pliku moda', onclick: () => icon.click() }, svgEl('upload'), 'Ikona'),
+				v.ownIcon ? h('button', { class: 'btn ghost small', title: 'Przestań trzymać własną ikonę', onclick: () => { delete v.ownIcon; saveDraft(); draw(); toast('Ikona z moda wróci przy najbliższej aktualizacji pliku.'); } }, 'ikona z moda') : null,
+				folder, files, icon));
 		const cfgs = v.configs || [];
 		if (!cfgs.length) return row;
 		const base = h('input', { type: 'text', value: v.spinLabel || '', placeholder: 'Standard', 'aria-label': 'Nazwa podstawowej wersji', onchange: e => { v.spinLabel = e.target.value.trim() || null; saveDraft(); } });
@@ -705,7 +709,7 @@ function vehiclesView(c, sec) {
 				folder, files, icon));
 	}
 	// własna ikona konfiguracji: przezroczyste tło zostaje, max 512 px, WebP
-	async function importIcon(c, file) {
+	async function importIcon(c, file, own = false) {
 		try {
 			const bm = await createImageBitmap(file);
 			const k = Math.min(1, 512 / Math.max(bm.width, bm.height));
@@ -716,7 +720,7 @@ function vehiclesView(c, sec) {
 			const path = `images/vehicles/${c.key}-${Math.random().toString(36).slice(2, 7)}.webp`;
 			const preview = cv.toDataURL('image/webp', .9);
 			S.uploads.set(path, { files: [{ path, base64: btoa(bin) }], preview }); await idb.put(path, { files: [{ path, base64: btoa(bin) }], preview });
-			c.thumb = path; saveDraft(); draw();
+			c.thumb = path; if (own) c.ownIcon = true; saveDraft(); draw();
 			toast(`Ikona „${c.name}” gotowa. Sprawdź w podglądzie i opublikuj.`, 'ok');
 		} catch (e) { toast('Nie udało się wczytać obrazka (PNG, WebP albo JPG): ' + e.message, 'err'); }
 	}
@@ -792,6 +796,10 @@ function vehiclesView(c, sec) {
 		all()[sel.value] = { zip: parsed.zip || '', vehicles: parsed.vehicles };
 		saveDraft(); draw(); const nt = parsed.vehicles.filter(v => v.thumb).length; toast(nt ? `Dodano pojazdy (${parsed.vehicles.length}) z ikonami ze sklepu (${nt}).` : 'Dodano pojazdy. Ikon sklepu nie znaleziono — miniatury pojawią się po wgraniu obrotu 3D.', 'ok');
 	}
+	const iconData = async path => {
+		const u = S.uploads.get(path); if (u) return u.files[0].base64;
+		try { const b = new Uint8Array(await (await fetch('../' + path)).arrayBuffer()); let bin = ''; for (let j = 0; j < b.length; j += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(j, j + 0x8000)); return btoa(bin); } catch (_) { return null; }
+	};
 	// nowa wersja pliku moda: najpierw pokazuje, co się zmieni, a o pojazdy, których nie ma w nowym pliku, pyta
 	async function updateMod(id, parsed) {
 		const prev = all()[id], fresh = parsed.vehicles, plan = planUpdate(prev?.vehicles || [], fresh), { pairs, added, missing } = plan;
@@ -800,10 +808,16 @@ function vehiclesView(c, sec) {
 		const sels = missing.map(o => { const s = h('select', { 'aria-label': `Co zrobić z: ${full(o)}` },
 			h('option', { value: 'keep', text: 'Zostaw na liście' }), added.map((f, i) => h('option', { value: String(i), text: `To teraz „${full(f)}”` })), h('option', { value: 'drop', text: 'Usuń z listy' })); s.value = guess; return s; });
 		const names = (label, list) => list.length ? h('p', {}, h('b', { text: `${label} (${list.length}): ` }), list.map(full).join(', ')) : null;
+		const same = new Set(); // ikony co do bajta takie same jak dotychczas: zostaje stary plik
+		for (const [o, f] of pairs) if (f.thumb && o.thumb && await iconData(o.thumb) === await iconData(f.thumb)) { f.thumb = o.thumb; same.add(f); }
+		const pic = v => h('span', { class: 'th' }, vehSrc(v) ? h('img', { src: vehSrc(v), alt: '' }) : h('span', { text: 'brak' }));
+		const iconRows = pairs.map(([o, f]) => h('div', { class: 'veh-icon' }, pic(o), h('span', { text: '→' }), pic(o.ownIcon || !f.thumb ? o : f),
+			h('div', {}, h('b', { text: full(o) }), h('small', { class: 'muted', text: o.ownIcon ? 'Zostaje Twoja własna ikona' : !f.thumb ? 'W pliku nie ma ikony, zostaje poprzednia' : `${same.has(f) ? 'Taka sama jak dotychczas' : 'Nowa'}: ${parsed.icons.get(f) || ''}` }))));
 		const ok = await new Promise(res => { let done = false; const mm = openModal([h('h2', { text: `Aktualizacja: ${modTitle(id)}` }),
 			h('p', { class: 'muted', text: parsed.zip && prev?.zip && parsed.zip !== prev.zip ? `Plik: ${parsed.zip} (poprzednio ${prev.zip})` : `Plik: ${parsed.zip || 'XML'}` }),
 			pairs.length ? null : h('div', { class: 'banner warn' }, h('span', { text: 'Żaden pojazd z tego pliku nie pasuje nazwą do obecnej listy. Sprawdź, czy to na pewno plik tego moda.' })),
 			names('Odświeżone', pairs.map(p => p[0])), names('Nowe', added),
+			iconRows.length ? h('div', { class: 'veh-icons' }, h('b', { text: 'Ikony sklepowe (było → będzie)' }), iconRows, h('small', { class: 'muted', text: 'Jeśli ikona jest stara, w tym pliku .zip nadal jest stary obrazek. Własną wgrasz przyciskiem „Ikona” przy pojeździe.' })) : null,
 			missing.length ? h('div', { class: 'field veh-missing' }, h('label', { text: 'Nie ma ich w nowym pliku. Co z nimi zrobić?' }), missing.map((o, i) => h('div', { class: 'row-inline' }, h('span', { text: full(o) + (o.spin || o.configs?.some(c => c.spin) ? ' (ma 3D)' : '') }), sels[i]))) : null,
 			h('p', { class: 'muted', text: 'Obrót 3D, własne nazwy, konfiguracje i ukrycie zostają bez zmian. Plik do pobrania dla graczy nadal aktualizujesz na KingMods.' }),
 			h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => { done = true; mm.close(); res(false); } }, 'Anuluj'), h('button', { class: 'btn primary', onclick: () => { done = true; mm.close(); res(true); } }, 'Aktualizuj'))], { onClose: () => { if (!done) res(false); } }); });
@@ -819,10 +833,7 @@ function vehiclesView(c, sec) {
 /* ikona sklepu z moda (store_*.dds albo .png): przycięta do pojazdu, 360 px, WebP — jak w scripts/vehicles.py */
 async function storeIcon(files, imagePath, key) {
 	if (!imagePath) return null;
-	const base = imagePath.replace(/\\/g, '/').replace(/^\$moddir\$/i, '').replace(/^\/+/, '').toLowerCase().replace(/\.(png|dds)$/i, '');
-	const keys = [...files.keys()].filter(k => k.startsWith('bin:'));
-	const pick = ext => keys.find(k => k.endsWith('/' + base + ext) || k === 'bin:' + base + ext) || keys.find(k => k.endsWith('/' + base.split('/').pop() + ext));
-	const k = pick('.dds') || pick('.png'); if (!k) return null;
+	const k = pickIcon([...files.keys()].filter(x => x.startsWith('bin:')), imagePath); if (!k) return null;
 	const buf = await files.get(k)();
 	let cv;
 	if (k.endsWith('.dds')) { const im = decodeDDS(buf); cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; cv.getContext('2d').putImageData(new ImageData(im.data, im.width, im.height), 0, 0); }
@@ -838,7 +849,7 @@ async function storeIcon(files, imagePath, key) {
 	const u8 = new Uint8Array(await blob.arrayBuffer()); let bin = ''; for (let j = 0; j < u8.length; j += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(j, j + 0x8000));
 	const path = `images/vehicles/${key}-${Math.random().toString(36).slice(2, 7)}.webp`, preview = out.toDataURL('image/webp', .86);
 	S.uploads.set(path, { files: [{ path, base64: btoa(bin) }], preview }); await idb.put(path, { files: [{ path, base64: btoa(bin) }], preview });
-	return path;
+	return { path, file: k.slice(4) };
 }
 /* czytanie modów w przeglądarce: ZIP (bez bibliotek, DecompressionStream) albo luźne pliki XML */
 async function unzip(file) {
@@ -874,7 +885,7 @@ async function readModVehicles(list) {
 	let names = md ? [...md.querySelectorAll('storeItems storeItem')].map(si => (si.getAttribute('xmlFilename') || '').replace(/\\/g, '/').toLowerCase()) : [];
 	const find = n => files.get(n) || files.get(n.split('/').slice(-1)[0]);
 	if (!names.length) names = [...files.keys()].filter(k => k !== 'moddesc.xml');
-	const vehicles = [];
+	const vehicles = [], icons = new Map(); // icons: pojazd -> plik ikony w modzie
 	for (const n of names) {
 		const get = find(n); if (!get) continue;
 		const doc = xml(await get()); const root = doc.documentElement;
@@ -889,10 +900,11 @@ async function readModVehicles(list) {
 		const options = [];
 		root.querySelectorAll('*').forEach(el => { if (/^design\d*Configuration$/.test(el.nodeName)) { const nm = tr(el.getAttribute('name') || ''); if (nm && !nm.startsWith('$') && nm !== name && !options.includes(nm)) options.push(nm); } });
 		const key = vslug(`${brand} ${name}`);
-		const thumb = await storeIcon(files, q(':scope > image'), key).catch(e => { console.warn('ikona sklepu', e); return null; });
-		vehicles.push({ key, brand, name, category: q(':scope > category'), power: +q('specs > power') || null, maxSpeed: +q('specs > maxSpeed') || null, models, thumb, spin: null, options, configs: [] });
+		const icon = await storeIcon(files, q(':scope > image'), key).catch(e => { console.warn('ikona sklepu', e); return null; });
+		vehicles.push({ key, brand, name, category: q(':scope > category'), power: +q('specs > power') || null, maxSpeed: +q('specs > maxSpeed') || null, models, thumb: icon?.path || null, spin: null, options, configs: [] });
+		if (icon) icons.set(vehicles[vehicles.length - 1], icon.file);
 	}
-	return { zip: zipName, vehicles };
+	return { zip: zipName, vehicles, icons };
 }
 
 /* ================================================================ widok listy */

@@ -1,7 +1,7 @@
 // Aktualizacja pliku moda w „Pojazdy i 3D”: nowe dane z moda, a obrót 3D i ustawienia z panelu zostają
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planUpdate, applyUpdate } from '../admin/js/vehicles.js';
+import { planUpdate, applyUpdate, pickIcon } from '../admin/js/vehicles.js';
 
 const spin = { path: 'images/vehicles/spin/x/', angles: [0, 90, 180, 270] };
 const V = (key, o = {}) => ({ key, brand: 'Ursus', name: key, power: 100, models: [], thumb: null, spin: null, configs: [], ...o });
@@ -33,4 +33,15 @@ test('dwa stare wskazane na ten sam nowy: drugi nie ginie', () => {
 test('powtórzone klucze: każdy zachowuje swój obrót', () => {
 	const old = [V('p'), V('p', { spin })], fresh = [V('p'), V('p')];
 	assert.deepEqual(applyUpdate(fresh, planUpdate(old, fresh)).map(v => !!v.spin), [false, true]);
+});
+test('własna ikona zostaje po aktualizacji pliku', () => {
+	const old = [V('a', { thumb: 'moja.webp', ownIcon: true })], fresh = [V('a', { thumb: 'nowa.webp' })];
+	const [v] = applyUpdate(fresh, planUpdate(old, fresh));
+	assert.equal(v.thumb, 'moja.webp'); assert.equal(v.ownIcon, true);
+});
+test('ikona: dokładna ścieżka z XML przed kopią w innym folderze', () => {
+	assert.equal(pickIcon(['bin:backup/store/store_a.dds', 'bin:store/store_a.png'], 'store/store_a.png'), 'bin:store/store_a.png');
+	assert.equal(pickIcon(['bin:old/x/store_a.dds', 'bin:mod/store_a.dds'], '$moddir$store_a.png'), 'bin:mod/store_a.dds');
+	assert.equal(pickIcon(['bin:store_a.png', 'bin:store_a.dds'], 'store_a.png'), 'bin:store_a.dds');
+	assert.equal(pickIcon(['bin:inne.dds'], 'store_a.png'), null);
 });
